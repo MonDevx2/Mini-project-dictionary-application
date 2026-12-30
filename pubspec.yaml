@@ -28,15 +28,17 @@ flutter:
   assets:
     - assets/db/lexitron.sqlite
   fonts:
-    - family: Prompt
+    # LINE Seed Sans TH, © LY Corporation, SIL Open Font License 1.1
+    # (see assets/fonts/LINESeedSansTH/OFL.txt)
+    - family: LINESeedSansTH
       fonts:
-        - asset: assets/fonts/Prompt-Light.ttf
-          weight: 300
-        - asset: assets/fonts/Prompt-Regular.ttf
+        - asset: assets/fonts/LINESeedSansTH/LINESeedSansTH_Th.ttf
+          weight: 200
+        - asset: assets/fonts/LINESeedSansTH/LINESeedSansTH_Rg.ttf
           weight: 400
-        - asset: assets/fonts/Prompt-Medium.ttf
-          weight: 500
-        - asset: assets/fonts/Prompt-SemiBold.ttf
-          weight: 600
-        - asset: assets/fonts/Prompt-Bold.ttf
+        - asset: assets/fonts/LINESeedSansTH/LINESeedSansTH_Bd.ttf
           weight: 700
+        - asset: assets/fonts/LINESeedSansTH/LINESeedSansTH_XBd.ttf
+          weight: 800
+        - asset: assets/fonts/LINESeedSansTH/LINESeedSansTH_He.ttf
+          weight: 900

@@ -179,7 +179,7 @@ class _CountdownState extends State<Countdown>
                 scale: scale,
                 child: Text(label,
                     style: const TextStyle(
-                      fontFamily: 'Prompt',
+                      fontFamily: 'LINESeedSansTH',
                       fontSize: 96,
                       fontWeight: FontWeight.w800,
                       color: Colors.white,

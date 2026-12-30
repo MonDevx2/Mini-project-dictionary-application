@@ -22,6 +22,7 @@ A bilingual **English ↔ Thai** dictionary app built with Flutter and the offli
 - 🌗 **Light / dark / system theme**, 6 accent colours, adjustable text size
 - 🌐 **Thai and English interface**
 - 📴 Works fully **offline**
+- 📱 **Android and iOS**
 
 ---
 
@@ -58,7 +59,7 @@ A bilingual **English ↔ Thai** dictionary app built with Flutter and the offli
 | Storage | `shared_preferences` |
 | Speech | `flutter_tts` |
 | Sharing | `share_plus` |
-| Font | Prompt |
+| Font | LINE Seed Sans TH (SIL OFL 1.1) |
 
 ---
 
@@ -71,7 +72,7 @@ flutter pub get
 flutter run
 ```
 
-Requires Flutter 3.24 or newer (CI builds use 3.50.4) and the Android SDK.
+Requires Flutter 3.24 or newer (CI builds use 3.50.4), plus the Android SDK for Android or macOS with Xcode for iOS.
 
 ### Build an APK
 
@@ -82,14 +83,24 @@ flutter build apk --release
 
 ### Release builds on GitHub
 
-Pushing a version tag builds the APK in GitHub Actions and attaches it to a GitHub Release:
+Pushing a version tag builds the Android APK and an unsigned iOS IPA in GitHub Actions and attaches both to a GitHub Release:
 
 ```bash
 git tag -a v2.1.0 -m "v2.1.0"
 git push origin v2.1.0
 ```
 
-See `.github/workflows/release-apk.yml`. The release APK is signed with the debug key; add your own keystore before publishing to Google Play.
+See `.github/workflows/release-apk.yml`. Pushes to `claude/**` branches run the same builds and keep the files as workflow artifacts.
+
+- **Android:** the APK is signed with the debug key; add your own keystore before publishing to Google Play.
+- **iOS:** the IPA is **not signed**, so an iPhone will not install it as-is. Sign it with an Apple ID (for example with Sideloadly or AltStore), or build from Xcode with your Apple Developer account. Publishing to the App Store or TestFlight needs a paid Apple Developer account and signing certificates.
+
+### Build for iOS locally (macOS + Xcode)
+
+```bash
+flutter build ios --release          # needs a signing team set in Xcode
+open ios/Runner.xcworkspace          # or run from Xcode
+```
 
 ---
 
@@ -132,6 +143,9 @@ lib/
 ### Changelog
 
 #### v2.1.0
+- New floating pill navigation bar with animated selection
+- App font changed to LINE Seed Sans TH (SIL OFL 1.1)
+- iOS project added; CI builds an unsigned iOS IPA alongside the APK
 - New **Games** tab with two animated 2D games, Word Rain and Spell It, alongside the quiz
 - XP, levels and daily streak, shown on the home screen and games hub
 - Modernised UX: greeting header, animated counters, staggered entrance animations, tab and page transitions, pressable cards

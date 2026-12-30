@@ -5,7 +5,7 @@ ThemeData buildTheme(Color seed, Brightness brightness) {
   final base = ThemeData(
     useMaterial3: true,
     colorScheme: scheme,
-    fontFamily: 'Prompt',
+    fontFamily: 'LINESeedSansTH',
     brightness: brightness,
   );
   return base.copyWith(
@@ -15,7 +15,7 @@ ThemeData buildTheme(Color seed, Brightness brightness) {
       surfaceTintColor: Colors.transparent,
       centerTitle: false,
       titleTextStyle: TextStyle(
-        fontFamily: 'Prompt',
+        fontFamily: 'LINESeedSansTH',
         fontSize: 22,
         fontWeight: FontWeight.w600,
         color: scheme.onSurface,
@@ -40,7 +40,9 @@ ThemeData buildTheme(Color seed, Brightness brightness) {
       indicatorColor: scheme.primaryContainer,
       labelTextStyle: WidgetStatePropertyAll(
         const TextStyle(
-            fontFamily: 'Prompt', fontSize: 12, fontWeight: FontWeight.w500),
+            fontFamily: 'LINESeedSansTH',
+            fontSize: 12,
+            fontWeight: FontWeight.w500),
       ),
     ),
     pageTransitionsTheme: const PageTransitionsTheme(builders: {
