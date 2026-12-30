@@ -31,8 +31,7 @@ class _QuizPageState extends State<QuizPage> {
   bool _loading = false;
   bool _newBest = false;
 
-  int get _score =>
-      _questions?.where((q) => q.picked == q.answer).length ?? 0;
+  int get _score => _questions?.where((q) => q.picked == q.answer).length ?? 0;
 
   Future<void> _start({required bool fromSaved}) async {
     setState(() => _loading = true);
@@ -87,7 +86,8 @@ class _QuizPageState extends State<QuizPage> {
     setState(() {
       _current++;
       if (_current >= _questions!.length) {
-        _newBest = AppScope.read(context).recordQuizScore(_score);
+        _newBest = AppScope.read(context)
+            .finishGame('quiz', _score, xpEarned: _score * 5);
       }
     });
   }
@@ -147,7 +147,7 @@ class _QuizPageState extends State<QuizPage> {
           child: ListTile(
             leading: const Icon(Icons.emoji_events_outlined),
             title: Text(s.bestScore),
-            trailing: Text('${app.quizBest} / $_length',
+            trailing: Text('${app.bestScore("quiz")} / $_length',
                 style: text.titleMedium?.copyWith(fontWeight: FontWeight.w700)),
           ),
         ),
@@ -163,7 +163,8 @@ class _QuizPageState extends State<QuizPage> {
             padding: const EdgeInsets.only(top: 6),
             child: Text(s.quizNeedSaved,
                 textAlign: TextAlign.center,
-                style: text.bodySmall?.copyWith(color: scheme.onSurfaceVariant)),
+                style:
+                    text.bodySmall?.copyWith(color: scheme.onSurfaceVariant)),
           ),
         const SizedBox(height: 12),
         FilledButton.tonalIcon(
@@ -190,8 +191,7 @@ class _QuizPageState extends State<QuizPage> {
         ClipRRect(
           borderRadius: BorderRadius.circular(8),
           child: LinearProgressIndicator(
-              value: (_current + (answered ? 1 : 0)) / qs.length,
-              minHeight: 8),
+              value: (_current + (answered ? 1 : 0)) / qs.length, minHeight: 8),
         ),
         const SizedBox(height: 24),
         Card(
@@ -343,11 +343,7 @@ class _OptionTile extends StatelessWidget {
           Colors.green,
           Icons.check_circle
         ),
-      _OptState.wrong => (
-          scheme.errorContainer,
-          scheme.error,
-          Icons.cancel
-        ),
+      _OptState.wrong => (scheme.errorContainer, scheme.error, Icons.cancel),
       _OptState.dimmed => (
           scheme.surfaceContainerLow,
           scheme.outlineVariant.withValues(alpha: 0.4),

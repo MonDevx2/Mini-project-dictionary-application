@@ -38,7 +38,8 @@ class SpeakButton extends StatelessWidget {
       valueListenable: Tts.instance.speaking,
       builder: (context, speaking, _) {
         final active = speaking == text;
-        final icon = Icon(active ? Icons.stop_rounded : Icons.volume_up_rounded);
+        final icon =
+            Icon(active ? Icons.stop_rounded : Icons.volume_up_rounded);
         void onPressed() =>
             active ? Tts.instance.stop() : Tts.instance.speak(text, rate: rate);
         return filled
@@ -121,18 +122,40 @@ class TagPill extends StatelessWidget {
 /// Human readable part of speech.
 String posLabel(String pos, bool thai) {
   const en = {
-    'N': 'noun', 'V': 'verb', 'VT': 'verb (t.)', 'VI': 'verb (i.)',
-    'ADJ': 'adjective', 'ADV': 'adverb', 'PREP': 'preposition',
-    'PRON': 'pronoun', 'CONJ': 'conjunction', 'INT': 'interjection',
-    'DET': 'determiner', 'AUX': 'auxiliary', 'ABBR': 'abbreviation',
-    'IDM': 'idiom', 'PHRV': 'phrasal verb', 'CLAS': 'classifier',
+    'N': 'noun',
+    'V': 'verb',
+    'VT': 'verb (t.)',
+    'VI': 'verb (i.)',
+    'ADJ': 'adjective',
+    'ADV': 'adverb',
+    'PREP': 'preposition',
+    'PRON': 'pronoun',
+    'CONJ': 'conjunction',
+    'INT': 'interjection',
+    'DET': 'determiner',
+    'AUX': 'auxiliary',
+    'ABBR': 'abbreviation',
+    'IDM': 'idiom',
+    'PHRV': 'phrasal verb',
+    'CLAS': 'classifier',
   };
   const th = {
-    'N': 'คำนาม', 'V': 'คำกริยา', 'VT': 'กริยา (มีกรรม)', 'VI': 'กริยา (ไม่มีกรรม)',
-    'ADJ': 'คำคุณศัพท์', 'ADV': 'คำวิเศษณ์', 'PREP': 'คำบุพบท',
-    'PRON': 'คำสรรพนาม', 'CONJ': 'คำสันธาน', 'INT': 'คำอุทาน',
-    'DET': 'คำนำหน้านาม', 'AUX': 'กริยานุเคราะห์', 'ABBR': 'คำย่อ',
-    'IDM': 'สำนวน', 'PHRV': 'กริยาวลี', 'CLAS': 'ลักษณนาม',
+    'N': 'คำนาม',
+    'V': 'คำกริยา',
+    'VT': 'กริยา (มีกรรม)',
+    'VI': 'กริยา (ไม่มีกรรม)',
+    'ADJ': 'คำคุณศัพท์',
+    'ADV': 'คำวิเศษณ์',
+    'PREP': 'คำบุพบท',
+    'PRON': 'คำสรรพนาม',
+    'CONJ': 'คำสันธาน',
+    'INT': 'คำอุทาน',
+    'DET': 'คำนำหน้านาม',
+    'AUX': 'กริยานุเคราะห์',
+    'ABBR': 'คำย่อ',
+    'IDM': 'สำนวน',
+    'PHRV': 'กริยาวลี',
+    'CLAS': 'ลักษณนาม',
   };
   return (thai ? th : en)[pos] ?? pos;
 }

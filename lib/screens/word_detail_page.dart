@@ -1,3 +1,5 @@
+import 'dart:math';
+
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:share_plus/share_plus.dart';
@@ -7,6 +9,7 @@ import '../core/strings.dart';
 import '../core/tts.dart';
 import '../data/dictionary_db.dart';
 import '../data/models.dart';
+import '../games/game_fx.dart';
 import '../widgets/common.dart';
 
 class WordDetailPage extends StatefulWidget {
@@ -104,9 +107,17 @@ class _WordDetailPageState extends State<WordDetailPage> {
                 TagPill(e.isEnglish ? 'English → ไทย' : 'ไทย → English',
                     color: scheme.primary),
                 const SizedBox(height: 10),
-                SelectableText(e.word,
-                    style: text.displaySmall?.copyWith(
-                        fontWeight: FontWeight.w700, color: scheme.onSurface)),
+                TweenAnimationBuilder<double>(
+                  tween: Tween(begin: 0.8, end: 1),
+                  duration: const Duration(milliseconds: 500),
+                  curve: Curves.easeOutBack,
+                  builder: (context, v, child) => Transform.scale(
+                      scale: v, alignment: Alignment.centerLeft, child: child),
+                  child: SelectableText(e.word,
+                      style: text.displaySmall?.copyWith(
+                          fontWeight: FontWeight.w700,
+                          color: scheme.onSurface)),
+                ),
                 const SizedBox(height: 4),
                 Text(s.senseCount(e.senses.length),
                     style: TextStyle(color: scheme.onSurfaceVariant)),
@@ -125,8 +136,11 @@ class _WordDetailPageState extends State<WordDetailPage> {
                       selectedIcon: const Icon(Icons.star_rounded),
                       onPressed: () {
                         final added = app.toggleFavorite(e.word);
-                        showToast(context,
-                            added ? s.addedToSaved(e.word) : s.removedFromSaved(e.word));
+                        showToast(
+                            context,
+                            added
+                                ? s.addedToSaved(e.word)
+                                : s.removedFromSaved(e.word));
                       },
                     ),
                   ),
@@ -150,31 +164,38 @@ class _WordDetailPageState extends State<WordDetailPage> {
         SliverPadding(
           padding: const EdgeInsets.fromLTRB(16, 8, 16, 32),
           sliver: SliverList.list(children: [
-            for (final g in groups.entries) ...[
-              Padding(
-                padding: const EdgeInsets.fromLTRB(8, 16, 8, 8),
-                child: Text(
-                  g.key.isEmpty ? s.meanings : posLabel(g.key, s.th),
-                  style: text.titleMedium?.copyWith(
-                      color: scheme.primary, fontWeight: FontWeight.w600),
-                ),
-              ),
-              Card(
-                child: Padding(
-                  padding: const EdgeInsets.symmetric(vertical: 8),
-                  child: Column(children: [
-                    for (final (i, sense) in g.value.indexed) ...[
-                      if (i > 0)
-                        Divider(
-                            height: 1,
-                            indent: 56,
-                            color: scheme.outlineVariant.withValues(alpha: 0.5)),
-                      _SenseTile(index: i + 1, sense: sense),
-                    ],
-                  ]),
-                ),
-              ),
-            ],
+            for (final (gi, g) in groups.entries.indexed)
+              FadeSlideIn(
+                  delay: Duration(milliseconds: 80 + min(gi, 6) * 70),
+                  child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Padding(
+                          padding: const EdgeInsets.fromLTRB(8, 16, 8, 8),
+                          child: Text(
+                            g.key.isEmpty ? s.meanings : posLabel(g.key, s.th),
+                            style: text.titleMedium?.copyWith(
+                                color: scheme.primary,
+                                fontWeight: FontWeight.w600),
+                          ),
+                        ),
+                        Card(
+                          child: Padding(
+                            padding: const EdgeInsets.symmetric(vertical: 8),
+                            child: Column(children: [
+                              for (final (i, sense) in g.value.indexed) ...[
+                                if (i > 0)
+                                  Divider(
+                                      height: 1,
+                                      indent: 56,
+                                      color: scheme.outlineVariant
+                                          .withValues(alpha: 0.5)),
+                                _SenseTile(index: i + 1, sense: sense),
+                              ],
+                            ]),
+                          ),
+                        ),
+                      ])),
           ]),
         ),
       ],

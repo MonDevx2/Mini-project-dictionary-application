@@ -45,11 +45,8 @@ class WordEntry {
       .take(3)
       .join(', ');
 
-  List<String> get partsOfSpeech => senses
-      .map((s) => s.partOfSpeech)
-      .whereType<String>()
-      .toSet()
-      .toList();
+  List<String> get partsOfSpeech =>
+      senses.map((s) => s.partOfSpeech).whereType<String>().toSet().toList();
 }
 
 /// A lightweight row used for search suggestions.

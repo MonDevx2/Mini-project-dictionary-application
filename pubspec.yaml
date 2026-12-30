@@ -2,7 +2,7 @@ name: mini_project
 description: A bilingual English-Thai dictionary app with search, word details, favorites, history, flashcard quiz and text-to-speech.
 publish_to: 'none'
 
-version: 2.0.0+3
+version: 2.1.0+4
 
 environment:
   sdk: ">=3.4.0 <4.0.0"

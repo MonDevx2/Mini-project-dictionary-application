@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../core/app_state.dart';
 import '../core/strings.dart';
 import '../data/models.dart';
+import '../games/game_fx.dart';
 import '../widgets/common.dart';
 
 enum WordListKind { saved, history }
@@ -109,60 +110,69 @@ class _WordListPageState extends State<WordListPage> {
                   itemCount: items.length,
                   itemBuilder: (context, i) {
                     final w = items[i];
-                    return Dismissible(
-                      key: ValueKey('${widget.kind}-$w'),
-                      direction: DismissDirection.endToStart,
-                      background: Container(
-                        alignment: Alignment.centerRight,
-                        padding: const EdgeInsets.symmetric(horizontal: 24),
-                        margin: const EdgeInsets.symmetric(vertical: 2),
-                        decoration: BoxDecoration(
-                          color: scheme.errorContainer,
-                          borderRadius: BorderRadius.circular(16),
-                        ),
-                        child: Icon(Icons.delete_outline,
-                            color: scheme.onErrorContainer),
-                      ),
-                      onDismissed: (_) {
-                        final pos = all.indexOf(w);
-                        _saved ? app.removeFavorite(w) : app.removeHistory(w);
-                        showToast(context, s.deleted(w),
-                            actionLabel: s.undo,
-                            onAction: () => _saved
-                                ? app.restoreFavorite(w, pos)
-                                : app.restoreHistory(w, pos));
-                      },
-                      child: ListTile(
-                        leading: CircleAvatar(
-                          backgroundColor: scheme.secondaryContainer,
-                          foregroundColor: scheme.onSecondaryContainer,
-                          child: Text(
-                            isThaiText(w) ? 'TH' : 'EN',
-                            style: const TextStyle(
-                                fontSize: 12, fontWeight: FontWeight.w600),
+                    return FadeSlideIn(
+                        key: ValueKey('fade-${widget.kind}-$w'),
+                        delay: Duration(milliseconds: i < 12 ? i * 35 : 0),
+                        offset: const Offset(24, 0),
+                        child: Dismissible(
+                          key: ValueKey('${widget.kind}-$w'),
+                          direction: DismissDirection.endToStart,
+                          background: Container(
+                            alignment: Alignment.centerRight,
+                            padding: const EdgeInsets.symmetric(horizontal: 24),
+                            margin: const EdgeInsets.symmetric(vertical: 2),
+                            decoration: BoxDecoration(
+                              color: scheme.errorContainer,
+                              borderRadius: BorderRadius.circular(16),
+                            ),
+                            child: Icon(Icons.delete_outline,
+                                color: scheme.onErrorContainer),
                           ),
-                        ),
-                        title: Text(w,
-                            style:
-                                const TextStyle(fontWeight: FontWeight.w500)),
-                        trailing: Row(
-                          mainAxisSize: MainAxisSize.min,
-                          children: [
-                            SpeakButton(w, tooltip: s.listen),
-                            if (!_saved)
-                              IconButton(
-                                tooltip: app.isFavorite(w) ? s.saved : s.save,
-                                icon: Icon(app.isFavorite(w)
-                                    ? Icons.star_rounded
-                                    : Icons.star_outline_rounded),
-                                color: app.isFavorite(w) ? scheme.primary : null,
-                                onPressed: () => app.toggleFavorite(w),
+                          onDismissed: (_) {
+                            final pos = all.indexOf(w);
+                            _saved
+                                ? app.removeFavorite(w)
+                                : app.removeHistory(w);
+                            showToast(context, s.deleted(w),
+                                actionLabel: s.undo,
+                                onAction: () => _saved
+                                    ? app.restoreFavorite(w, pos)
+                                    : app.restoreHistory(w, pos));
+                          },
+                          child: ListTile(
+                            leading: CircleAvatar(
+                              backgroundColor: scheme.secondaryContainer,
+                              foregroundColor: scheme.onSecondaryContainer,
+                              child: Text(
+                                isThaiText(w) ? 'TH' : 'EN',
+                                style: const TextStyle(
+                                    fontSize: 12, fontWeight: FontWeight.w600),
                               ),
-                          ],
-                        ),
-                        onTap: () => openWord(context, w),
-                      ),
-                    );
+                            ),
+                            title: Text(w,
+                                style: const TextStyle(
+                                    fontWeight: FontWeight.w500)),
+                            trailing: Row(
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                SpeakButton(w, tooltip: s.listen),
+                                if (!_saved)
+                                  IconButton(
+                                    tooltip:
+                                        app.isFavorite(w) ? s.saved : s.save,
+                                    icon: Icon(app.isFavorite(w)
+                                        ? Icons.star_rounded
+                                        : Icons.star_outline_rounded),
+                                    color: app.isFavorite(w)
+                                        ? scheme.primary
+                                        : null,
+                                    onPressed: () => app.toggleFavorite(w),
+                                  ),
+                              ],
+                            ),
+                            onTap: () => openWord(context, w),
+                          ),
+                        ));
                   },
                 ),
               ),

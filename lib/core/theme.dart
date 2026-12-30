@@ -43,6 +43,9 @@ ThemeData buildTheme(Color seed, Brightness brightness) {
             fontFamily: 'Prompt', fontSize: 12, fontWeight: FontWeight.w500),
       ),
     ),
+    pageTransitionsTheme: const PageTransitionsTheme(builders: {
+      TargetPlatform.android: FadeForwardsPageTransitionsBuilder(),
+    }),
     listTileTheme: ListTileThemeData(
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
     ),

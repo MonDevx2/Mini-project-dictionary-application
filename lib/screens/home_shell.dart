@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../core/strings.dart';
-import 'quiz_page.dart';
+import '../games/games_hub_page.dart';
 import 'search_page.dart';
 import 'settings_page.dart';
 import 'word_list_page.dart';
@@ -25,7 +25,7 @@ class _HomeShellState extends State<HomeShell> {
       SearchPage(onOpenPractice: () => _go(3)),
       const WordListPage(kind: WordListKind.saved),
       const WordListPage(kind: WordListKind.history),
-      const QuizPage(),
+      const GamesHubPage(),
       const SettingsPage(),
     ];
     return PopScope(
@@ -34,7 +34,23 @@ class _HomeShellState extends State<HomeShell> {
         if (!didPop) _go(0);
       },
       child: Scaffold(
-        body: IndexedStack(index: _index, children: pages),
+        body: IndexedStack(
+          index: _index,
+          children: [
+            for (final (i, p) in pages.indexed)
+              AnimatedOpacity(
+                opacity: i == _index ? 1 : 0,
+                duration: const Duration(milliseconds: 260),
+                curve: Curves.easeOut,
+                child: AnimatedSlide(
+                  offset: i == _index ? Offset.zero : const Offset(0, 0.02),
+                  duration: const Duration(milliseconds: 260),
+                  curve: Curves.easeOutCubic,
+                  child: p,
+                ),
+              ),
+          ],
+        ),
         bottomNavigationBar: NavigationBar(
           selectedIndex: _index,
           onDestinationSelected: _go,
@@ -52,8 +68,8 @@ class _HomeShellState extends State<HomeShell> {
                 selectedIcon: const Icon(Icons.history),
                 label: s.navHistory),
             NavigationDestination(
-                icon: const Icon(Icons.school_outlined),
-                selectedIcon: const Icon(Icons.school),
+                icon: const Icon(Icons.sports_esports_outlined),
+                selectedIcon: const Icon(Icons.sports_esports),
                 label: s.navQuiz),
             NavigationDestination(
                 icon: const Icon(Icons.settings_outlined),

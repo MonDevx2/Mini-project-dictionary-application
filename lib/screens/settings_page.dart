@@ -50,7 +50,8 @@ class SettingsPage extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(s.theme, style: const TextStyle(fontWeight: FontWeight.w500)),
+                  Text(s.theme,
+                      style: const TextStyle(fontWeight: FontWeight.w500)),
                   const SizedBox(height: 10),
                   SizedBox(
                     width: double.infinity,
@@ -74,7 +75,8 @@ class SettingsPage extends StatelessWidget {
                     ),
                   ),
                   const SizedBox(height: 20),
-                  Text(s.accent, style: const TextStyle(fontWeight: FontWeight.w500)),
+                  Text(s.accent,
+                      style: const TextStyle(fontWeight: FontWeight.w500)),
                   const SizedBox(height: 10),
                   Wrap(
                     spacing: 12,
@@ -107,7 +109,8 @@ class SettingsPage extends StatelessWidget {
                   ),
                   const SizedBox(height: 20),
                   Row(children: [
-                    Text(s.textSize, style: const TextStyle(fontWeight: FontWeight.w500)),
+                    Text(s.textSize,
+                        style: const TextStyle(fontWeight: FontWeight.w500)),
                     const Spacer(),
                     Text('${(app.textScale * 100).round()}%'),
                   ]),
@@ -143,7 +146,8 @@ class SettingsPage extends StatelessWidget {
                   Row(children: [
                     Expanded(
                         child: Text(s.speechRate,
-                            style: const TextStyle(fontWeight: FontWeight.w500))),
+                            style:
+                                const TextStyle(fontWeight: FontWeight.w500))),
                     TextButton.icon(
                       onPressed: () => Tts.instance.speak(
                           s.th ? 'สวัสดีครับ' : 'Hello, how are you?',
