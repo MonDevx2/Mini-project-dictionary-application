@@ -90,7 +90,7 @@ git tag -a v2.1.0 -m "v2.1.0"
 git push origin v2.1.0
 ```
 
-See `.github/workflows/release-apk.yml`. Pushes to `claude/**` branches run the same builds and keep the files as workflow artifacts.
+See `.github/workflows/release-apk.yml`. Pushes to `claude/**` branches run the same builds and keep the files as workflow artifacts. The release is published once the Android build passes; if the iOS build fails (for example when no macOS runner is free), re-run the failed job in the Actions tab and the IPA is added to the same release.
 
 - **Android:** the APK is signed with the debug key; add your own keystore before publishing to Google Play.
 - **iOS:** the IPA is **not signed**, so an iPhone will not install it as-is. Sign it with an Apple ID (for example with Sideloadly or AltStore), or build from Xcode with your Apple Developer account. Publishing to the App Store or TestFlight needs a paid Apple Developer account and signing certificates.
