@@ -1,0 +1,225 @@
+import 'package:flutter/material.dart';
+
+import '../core/app_state.dart';
+import '../core/strings.dart';
+import '../core/tts.dart';
+import '../main.dart' show appVersion;
+import '../widgets/common.dart';
+
+class SettingsPage extends StatelessWidget {
+  const SettingsPage({super.key});
+
+  Future<void> _confirmReset(BuildContext context, S s, AppState app) async {
+    final ok = await showDialog<bool>(
+      context: context,
+      builder: (context) => AlertDialog(
+        icon: const Icon(Icons.restart_alt_rounded),
+        title: Text(s.resetQ),
+        content: Text('${s.resetDataSub}. ${s.cannotUndo}'),
+        actions: [
+          TextButton(
+              onPressed: () => Navigator.pop(context, false),
+              child: Text(s.cancel)),
+          FilledButton(
+              onPressed: () => Navigator.pop(context, true),
+              child: Text(s.delete)),
+        ],
+      ),
+    );
+    if (ok == true) {
+      await app.resetAll();
+      if (context.mounted) showToast(context, s.allCleared);
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final s = S.of(context);
+    final app = AppScope.of(context);
+    final scheme = Theme.of(context).colorScheme;
+
+    return Scaffold(
+      appBar: AppBar(title: Text(s.navSettings)),
+      body: ListView(
+        padding: const EdgeInsets.fromLTRB(16, 0, 16, 32),
+        children: [
+          _Section(s.appearance),
+          Card(
+            child: Padding(
+              padding: const EdgeInsets.all(16),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(s.theme, style: const TextStyle(fontWeight: FontWeight.w500)),
+                  const SizedBox(height: 10),
+                  SizedBox(
+                    width: double.infinity,
+                    child: SegmentedButton<ThemeMode>(
+                      segments: [
+                        ButtonSegment(
+                            value: ThemeMode.system,
+                            icon: const Icon(Icons.brightness_auto_outlined),
+                            label: Text(s.themeSystem)),
+                        ButtonSegment(
+                            value: ThemeMode.light,
+                            icon: const Icon(Icons.light_mode_outlined),
+                            label: Text(s.themeLight)),
+                        ButtonSegment(
+                            value: ThemeMode.dark,
+                            icon: const Icon(Icons.dark_mode_outlined),
+                            label: Text(s.themeDark)),
+                      ],
+                      selected: {app.themeMode},
+                      onSelectionChanged: (v) => app.themeMode = v.first,
+                    ),
+                  ),
+                  const SizedBox(height: 20),
+                  Text(s.accent, style: const TextStyle(fontWeight: FontWeight.w500)),
+                  const SizedBox(height: 10),
+                  Wrap(
+                    spacing: 12,
+                    runSpacing: 12,
+                    children: [
+                      for (final (i, c) in accentColors.indexed)
+                        InkResponse(
+                          onTap: () => app.accentIndex = i,
+                          radius: 26,
+                          child: AnimatedContainer(
+                            duration: const Duration(milliseconds: 200),
+                            width: 42,
+                            height: 42,
+                            decoration: BoxDecoration(
+                              color: c,
+                              shape: BoxShape.circle,
+                              border: Border.all(
+                                color: i == app.accentIndex
+                                    ? scheme.onSurface
+                                    : Colors.transparent,
+                                width: 3,
+                              ),
+                            ),
+                            child: i == app.accentIndex
+                                ? const Icon(Icons.check, color: Colors.white)
+                                : null,
+                          ),
+                        ),
+                    ],
+                  ),
+                  const SizedBox(height: 20),
+                  Row(children: [
+                    Text(s.textSize, style: const TextStyle(fontWeight: FontWeight.w500)),
+                    const Spacer(),
+                    Text('${(app.textScale * 100).round()}%'),
+                  ]),
+                  Slider(
+                    value: app.textScale,
+                    min: 0.85,
+                    max: 1.4,
+                    divisions: 11,
+                    onChanged: (v) => app.textScale = v,
+                  ),
+                ],
+              ),
+            ),
+          ),
+          _Section(s.language),
+          Card(
+            child: RadioGroup<String>(
+              groupValue: app.languageCode,
+              onChanged: (v) => app.languageCode = v!,
+              child: const Column(children: [
+                RadioListTile(value: 'th', title: Text('ไทย')),
+                RadioListTile(value: 'en', title: Text('English')),
+              ]),
+            ),
+          ),
+          _Section(s.speech),
+          Card(
+            child: Padding(
+              padding: const EdgeInsets.fromLTRB(16, 12, 8, 8),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Row(children: [
+                    Expanded(
+                        child: Text(s.speechRate,
+                            style: const TextStyle(fontWeight: FontWeight.w500))),
+                    TextButton.icon(
+                      onPressed: () => Tts.instance.speak(
+                          s.th ? 'สวัสดีครับ' : 'Hello, how are you?',
+                          rate: app.speechRate),
+                      icon: const Icon(Icons.play_arrow_rounded),
+                      label: Text(s.testVoice),
+                    ),
+                  ]),
+                  Row(children: [
+                    const Icon(Icons.slow_motion_video_rounded, size: 20),
+                    Expanded(
+                      child: Slider(
+                        value: app.speechRate,
+                        min: 0.2,
+                        max: 1.0,
+                        divisions: 8,
+                        label: app.speechRate.toStringAsFixed(1),
+                        onChanged: (v) => app.speechRate = v,
+                      ),
+                    ),
+                    const Icon(Icons.speed_rounded, size: 20),
+                    const SizedBox(width: 8),
+                  ]),
+                ],
+              ),
+            ),
+          ),
+          _Section(s.data),
+          Card(
+            child: Column(children: [
+              SwitchListTile(
+                secondary: const Icon(Icons.history_toggle_off_rounded),
+                title: Text(s.saveHistory),
+                value: app.keepHistory,
+                onChanged: (v) => app.keepHistory = v,
+              ),
+              ListTile(
+                leading: Icon(Icons.restart_alt_rounded, color: scheme.error),
+                title: Text(s.resetData, style: TextStyle(color: scheme.error)),
+                subtitle: Text(s.resetDataSub),
+                onTap: () => _confirmReset(context, s, app),
+              ),
+            ]),
+          ),
+          _Section(s.about),
+          Card(
+            child: Column(children: [
+              ListTile(
+                leading: const Icon(Icons.info_outline_rounded),
+                title: Text(s.version),
+                trailing: Text(appVersion),
+              ),
+              ListTile(
+                leading: const Icon(Icons.menu_book_outlined),
+                title: Text(s.dataSource),
+              ),
+            ]),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _Section extends StatelessWidget {
+  const _Section(this.title);
+  final String title;
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(8, 24, 8, 8),
+      child: Text(title,
+          style: Theme.of(context).textTheme.titleSmall?.copyWith(
+              color: Theme.of(context).colorScheme.primary,
+              fontWeight: FontWeight.w600)),
+    );
+  }
+}

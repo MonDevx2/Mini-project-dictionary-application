@@ -1,43 +1,51 @@
 import 'package:flutter/material.dart';
-import 'package:get/get.dart';
-import 'package:mini_project/widgets/loading.dart';
-
-import 'constants/constants.dart';
-import 'controllers/controllers.dart';
-import 'localization/localizations.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
-void main() {
-  Get.put<LanguageController>(LanguageController());
-  runApp(MyApp());
+
+import 'core/app_state.dart';
+import 'core/theme.dart';
+import 'data/dictionary_db.dart';
+import 'screens/home_shell.dart';
+
+const appVersion = '2.0.0';
+
+Future<void> main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  final state = await AppState.load();
+  // Copy/open the dictionary in the background while the UI starts.
+  DictionaryDb.instance.warmUp();
+  runApp(DictionaryApp(state: state));
 }
 
-class MyApp extends StatelessWidget {
-  // This widget is the root of your application.
+class DictionaryApp extends StatelessWidget {
+  const DictionaryApp({super.key, required this.state});
+  final AppState state;
+
   @override
   Widget build(BuildContext context) {
-
-    return GetBuilder<LanguageController>(
-      builder: (languageController) => Loading(
-        child: GetMaterialApp(
-          //begin language translation stuff //https://github.com/aloisdeniel/flutter_sheet_localization
-          locale: languageController.getLocale, // <- Current locale
-          localizationsDelegates: [
-            const AppLocalizationsDelegate(), // <- Your custom delegate
+    return AppScope(
+      state: state,
+      child: ListenableBuilder(
+        listenable: state,
+        builder: (context, _) => MaterialApp(
+          title: 'Dictionary',
+          debugShowCheckedModeBanner: false,
+          theme: buildTheme(state.accent, Brightness.light),
+          darkTheme: buildTheme(state.accent, Brightness.dark),
+          themeMode: state.themeMode,
+          locale: Locale(state.languageCode),
+          supportedLocales: const [Locale('th'), Locale('en')],
+          localizationsDelegates: const [
             GlobalMaterialLocalizations.delegate,
             GlobalWidgetsLocalizations.delegate,
+            GlobalCupertinoLocalizations.delegate,
           ],
-          supportedLocales:
-              AppLocalizations.languages.keys.toList(), // <- Supported locales
-          //end language translation stuff
-          debugShowCheckedModeBanner: false,
-          defaultTransition: Transition.fade,
-          theme: ThemeData(
-            fontFamily: 'Prompt',
-            primarySwatch: Colors.blue,
+          builder: (context, child) => MediaQuery(
+            data: MediaQuery.of(context).copyWith(
+              textScaler: TextScaler.linear(state.textScale),
+            ),
+            child: child!,
           ),
-          title: 'Dictionary ',
-          initialRoute: "/home",
-          getPages: AppRoutes.routes,
+          home: const HomeShell(),
         ),
       ),
     );
