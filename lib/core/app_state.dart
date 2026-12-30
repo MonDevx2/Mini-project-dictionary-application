@@ -35,6 +35,13 @@ class AppState extends ChangeNotifier {
   static const _kSpeechRate = 'speech_rate';
   static const _kKeepHistory = 'keep_history';
   static const _kQuizBest = 'quiz_best';
+  static const _kXp = 'xp';
+  static const _kStreak = 'streak';
+  static const _kLastPlayed = 'last_played';
+  static const _kBestPrefix = 'best_';
+
+  /// XP needed per level.
+  static const xpPerLevel = 250;
 
   static const maxHistory = 200;
 
@@ -47,12 +54,16 @@ class AppState extends ChangeNotifier {
   late double _speechRate;
   late bool _keepHistory;
   late int _quizBest;
+  late int _xp;
+  late int _streak;
+  late String? _lastPlayed;
 
   void _load() {
     _favorites = _prefs.getStringList(_kFavorites) ?? [];
     _history = _prefs.getStringList(_kHistory) ?? [];
     final device = PlatformDispatcher.instance.locale.languageCode;
-    _languageCode = _prefs.getString(_kLanguage) ?? (device == 'th' ? 'th' : 'en');
+    _languageCode =
+        _prefs.getString(_kLanguage) ?? (device == 'th' ? 'th' : 'en');
     _themeMode = ThemeMode.values[
         (_prefs.getInt(_kTheme) ?? 0).clamp(0, ThemeMode.values.length - 1)];
     _accentIndex =
@@ -61,6 +72,9 @@ class AppState extends ChangeNotifier {
     _speechRate = _prefs.getDouble(_kSpeechRate) ?? 0.5;
     _keepHistory = _prefs.getBool(_kKeepHistory) ?? true;
     _quizBest = _prefs.getInt(_kQuizBest) ?? 0;
+    _xp = _prefs.getInt(_kXp) ?? 0;
+    _streak = _prefs.getInt(_kStreak) ?? 0;
+    _lastPlayed = _prefs.getString(_kLastPlayed);
   }
 
   // ---------- settings ----------
@@ -71,7 +85,6 @@ class AppState extends ChangeNotifier {
   double get textScale => _textScale;
   double get speechRate => _speechRate;
   bool get keepHistory => _keepHistory;
-  int get quizBest => _quizBest;
 
   set languageCode(String v) {
     _languageCode = v;
@@ -109,13 +122,51 @@ class AppState extends ChangeNotifier {
     notifyListeners();
   }
 
-  /// Records a quiz score; returns true if it is a new best.
-  bool recordQuizScore(int score) {
-    if (score <= _quizBest) return false;
-    _quizBest = score;
-    _prefs.setInt(_kQuizBest, score);
+  // ---------- games & progress ----------
+  int get xp => _xp;
+  int get level => _xp ~/ xpPerLevel + 1;
+  double get levelProgress => (_xp % xpPerLevel) / xpPerLevel;
+
+  /// Days in a row with at least one game; 0 if the streak is broken.
+  int get streak {
+    if (_lastPlayed == null) return 0;
+    final last = DateTime.parse(_lastPlayed!);
+    final gap = _today().difference(last).inDays;
+    return gap <= 1 ? _streak : 0;
+  }
+
+  int bestScore(String game) {
+    final v = _prefs.getInt('$_kBestPrefix$game') ?? 0;
+    return game == 'quiz' && _quizBest > v ? _quizBest : v;
+  }
+
+  /// Records a finished game: adds XP, updates the daily streak and the best
+  /// score. Returns true if [score] is a new best.
+  bool finishGame(String game, int score, {int xpEarned = 0}) {
+    _xp += xpEarned;
+    _prefs.setInt(_kXp, _xp);
+
+    final today = _today();
+    final key = today.toIso8601String().substring(0, 10);
+    if (_lastPlayed != key) {
+      final last = _lastPlayed == null ? null : DateTime.parse(_lastPlayed!);
+      _streak = (last != null && today.difference(last).inDays == 1)
+          ? _streak + 1
+          : 1;
+      _lastPlayed = key;
+      _prefs.setInt(_kStreak, _streak);
+      _prefs.setString(_kLastPlayed, key);
+    }
+
+    final isBest = score > bestScore(game);
+    if (isBest) _prefs.setInt('$_kBestPrefix$game', score);
     notifyListeners();
-    return true;
+    return isBest;
+  }
+
+  static DateTime _today() {
+    final n = DateTime.now();
+    return DateTime(n.year, n.month, n.day);
   }
 
   // ---------- favorites ----------
@@ -139,7 +190,8 @@ class AppState extends ChangeNotifier {
   /// Puts [word] back at its position in the newest-first list.
   void restoreFavorite(String word, int newestFirstIndex) {
     if (_favorites.contains(word)) return;
-    final i = (_favorites.length - newestFirstIndex).clamp(0, _favorites.length);
+    final i =
+        (_favorites.length - newestFirstIndex).clamp(0, _favorites.length);
     _favorites.insert(i, word);
     _saveFavorites();
   }

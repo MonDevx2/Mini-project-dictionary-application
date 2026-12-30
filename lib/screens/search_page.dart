@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:math';
 
 import 'package:flutter/material.dart';
 
@@ -6,6 +7,7 @@ import '../core/app_state.dart';
 import '../core/strings.dart';
 import '../data/dictionary_db.dart';
 import '../data/models.dart';
+import '../games/game_fx.dart';
 import '../widgets/common.dart';
 
 class SearchPage extends StatefulWidget {
@@ -93,16 +95,31 @@ class _SearchPageState extends State<SearchPage> {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Text(s.appName,
-                            style: Theme.of(context)
-                                .textTheme
-                                .headlineMedium
-                                ?.copyWith(fontWeight: FontWeight.w700)),
-                        Text(s.appTagline,
-                            style: TextStyle(color: scheme.onSurfaceVariant)),
+                        FadeSlideIn(
+                          child: Text(s.greeting(DateTime.now().hour),
+                              style: TextStyle(color: scheme.onSurfaceVariant)),
+                        ),
+                        FadeSlideIn(
+                          delay: const Duration(milliseconds: 60),
+                          child: ShaderMask(
+                            shaderCallback: (r) => LinearGradient(colors: [
+                              scheme.primary,
+                              scheme.tertiary,
+                            ]).createShader(r),
+                            child: Text(s.appName,
+                                style: Theme.of(context)
+                                    .textTheme
+                                    .headlineLarge
+                                    ?.copyWith(
+                                        fontWeight: FontWeight.w800,
+                                        color: Colors.white)),
+                          ),
+                        ),
                       ],
                     ),
                   ),
+                  _LevelBadge(onTap: widget.onOpenPractice),
+                  const SizedBox(width: 8),
                   IconButton.filledTonal(
                     tooltip: s.randomWord,
                     onPressed: _openRandom,
@@ -178,20 +195,24 @@ class _SearchPageState extends State<SearchPage> {
           itemCount: _hits.length,
           itemBuilder: (context, i) {
             final h = _hits[i];
-            return ListTile(
-              leading: CircleAvatar(
-                backgroundColor: scheme.secondaryContainer,
-                foregroundColor: scheme.onSecondaryContainer,
-                child: Text(h.isEnglish ? 'EN' : 'TH',
-                    style: const TextStyle(
-                        fontSize: 12, fontWeight: FontWeight.w600)),
-              ),
-              title: _Highlighted(text: h.word, query: _query),
-              subtitle: Text(h.preview,
-                  maxLines: 1, overflow: TextOverflow.ellipsis),
-              trailing: const Icon(Icons.chevron_right),
-              onTap: () => _open(h.word),
-            );
+            return FadeSlideIn(
+                key: ValueKey('${_query}_${h.word}'),
+                delay: Duration(milliseconds: min(i, 10) * 25),
+                offset: const Offset(0, 12),
+                child: ListTile(
+                  leading: CircleAvatar(
+                    backgroundColor: scheme.secondaryContainer,
+                    foregroundColor: scheme.onSecondaryContainer,
+                    child: Text(h.isEnglish ? 'EN' : 'TH',
+                        style: const TextStyle(
+                            fontSize: 12, fontWeight: FontWeight.w600)),
+                  ),
+                  title: _Highlighted(text: h.word, query: _query),
+                  subtitle: Text(h.preview,
+                      maxLines: 1, overflow: TextOverflow.ellipsis),
+                  trailing: const Icon(Icons.chevron_right),
+                  onTap: () => _open(h.word),
+                ));
           },
         ),
       ),
@@ -206,31 +227,35 @@ class _SearchPageState extends State<SearchPage> {
       SliverPadding(
         padding: const EdgeInsets.fromLTRB(20, 8, 20, 0),
         sliver: SliverList.list(children: [
-          _WordOfDayCard(future: _wordOfDay, onOpen: _open),
+          FadeSlideIn(
+            delay: const Duration(milliseconds: 100),
+            child: _WordOfDayCard(future: _wordOfDay, onOpen: _open),
+          ),
           const SizedBox(height: 16),
-          Row(children: [
-            Expanded(
-                child: _StatTile(
-                    icon: Icons.star_rounded,
-                    value: '${app.favoriteCount}',
-                    label: s.statsSaved)),
-            const SizedBox(width: 12),
-            Expanded(
-                child: _StatTile(
-                    icon: Icons.history_rounded,
-                    value: '${app.historyCount}',
-                    label: s.statsSearched)),
-          ]),
+          FadeSlideIn(
+            delay: const Duration(milliseconds: 180),
+            child: Row(children: [
+              Expanded(
+                  child: _StatTile(
+                      icon: Icons.star_rounded,
+                      value: app.favoriteCount,
+                      label: s.statsSaved)),
+              const SizedBox(width: 12),
+              Expanded(
+                  child: _StatTile(
+                      icon: Icons.history_rounded,
+                      value: app.historyCount,
+                      label: s.statsSearched)),
+              const SizedBox(width: 12),
+              Expanded(
+                  child: _StatTile(
+                      icon: Icons.bolt_rounded, value: app.xp, label: 'XP')),
+            ]),
+          ),
           const SizedBox(height: 12),
-          Card(
-            child: ListTile(
-              contentPadding:
-                  const EdgeInsets.symmetric(horizontal: 20, vertical: 6),
-              leading: const Icon(Icons.school_rounded),
-              title: Text(s.startPractice),
-              trailing: const Icon(Icons.arrow_forward),
-              onTap: widget.onOpenPractice,
-            ),
+          FadeSlideIn(
+            delay: const Duration(milliseconds: 260),
+            child: _GamesBanner(onTap: widget.onOpenPractice),
           ),
           if (recent.isNotEmpty) ...[
             const SizedBox(height: 24),
@@ -247,12 +272,15 @@ class _SearchPageState extends State<SearchPage> {
               spacing: 8,
               runSpacing: 8,
               children: [
-                for (final w in recent)
-                  ActionChip(
-                    avatar: const Icon(Icons.history, size: 18),
-                    label: Text(w),
-                    onPressed: () => _open(w),
-                  ),
+                for (final (i, w) in recent.indexed)
+                  FadeSlideIn(
+                      delay: Duration(milliseconds: 300 + i * 30),
+                      offset: const Offset(0, 10),
+                      child: ActionChip(
+                        avatar: const Icon(Icons.history, size: 18),
+                        label: Text(w),
+                        onPressed: () => _open(w),
+                      )),
               ],
             ),
           ],
@@ -314,7 +342,7 @@ class _StatTile extends StatelessWidget {
   const _StatTile(
       {required this.icon, required this.value, required this.label});
   final IconData icon;
-  final String value;
+  final int value;
   final String label;
 
   @override
@@ -322,18 +350,19 @@ class _StatTile extends StatelessWidget {
     final scheme = Theme.of(context).colorScheme;
     return Card(
       child: Padding(
-        padding: const EdgeInsets.all(16),
-        child: Row(children: [
-          Icon(icon, color: scheme.primary),
-          const SizedBox(width: 12),
-          Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            Text(value,
-                style: Theme.of(context)
-                    .textTheme
-                    .titleLarge
-                    ?.copyWith(fontWeight: FontWeight.w700)),
-            Text(label, style: TextStyle(color: scheme.onSurfaceVariant)),
-          ]),
+        padding: const EdgeInsets.all(14),
+        child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          Icon(icon, color: scheme.primary, size: 22),
+          const SizedBox(height: 6),
+          AnimatedCount(value,
+              style: Theme.of(context)
+                  .textTheme
+                  .titleLarge
+                  ?.copyWith(fontWeight: FontWeight.w700)),
+          Text(label,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: TextStyle(color: scheme.onSurfaceVariant, fontSize: 12)),
         ]),
       ),
     );
@@ -415,7 +444,8 @@ class _WordOfDayCard extends StatelessWidget {
                                 .map((p) => posLabel(p, s.th))
                                 .join(' · '),
                             style: text.bodySmall?.copyWith(
-                                color: scheme.onPrimary.withValues(alpha: 0.8))),
+                                color:
+                                    scheme.onPrimary.withValues(alpha: 0.8))),
                       const SizedBox(height: 8),
                       Text(e.summary,
                           maxLines: 2,
@@ -430,6 +460,99 @@ class _WordOfDayCard extends StatelessWidget {
           ),
         );
       },
+    );
+  }
+}
+
+class _LevelBadge extends StatelessWidget {
+  const _LevelBadge({required this.onTap});
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final app = AppScope.of(context);
+    final scheme = Theme.of(context).colorScheme;
+    return Pressable(
+      onTap: onTap,
+      child: Container(
+        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+        decoration: BoxDecoration(
+          color: scheme.secondaryContainer,
+          borderRadius: BorderRadius.circular(20),
+        ),
+        child: Row(mainAxisSize: MainAxisSize.min, children: [
+          Icon(Icons.local_fire_department_rounded,
+              size: 18,
+              color: app.streak > 0 ? Colors.deepOrange : scheme.outline),
+          Text(' ${app.streak}  ',
+              style: const TextStyle(fontWeight: FontWeight.w700)),
+          Text('Lv ${app.level}',
+              style: TextStyle(
+                  fontWeight: FontWeight.w700,
+                  color: scheme.onSecondaryContainer)),
+        ]),
+      ),
+    );
+  }
+}
+
+class _GamesBanner extends StatefulWidget {
+  const _GamesBanner({required this.onTap});
+  final VoidCallback onTap;
+
+  @override
+  State<_GamesBanner> createState() => _GamesBannerState();
+}
+
+class _GamesBannerState extends State<_GamesBanner>
+    with SingleTickerProviderStateMixin {
+  late final _c =
+      AnimationController(vsync: this, duration: const Duration(seconds: 2))
+        ..repeat(reverse: true);
+
+  @override
+  void dispose() {
+    _c.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final s = S.of(context);
+    return Pressable(
+      onTap: widget.onTap,
+      child: Container(
+        padding: const EdgeInsets.fromLTRB(20, 16, 16, 16),
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(24),
+          gradient: const LinearGradient(
+              colors: [Color(0xFFFF7A59), Color(0xFFE63E8C)]),
+        ),
+        child: Row(children: [
+          AnimatedBuilder(
+            animation: _c,
+            builder: (context, child) =>
+                Transform.rotate(angle: (_c.value - 0.5) * 0.4, child: child),
+            child: const Icon(Icons.sports_esports_rounded,
+                color: Colors.white, size: 36),
+          ),
+          const SizedBox(width: 16),
+          Expanded(
+            child:
+                Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              Text(s.startPractice,
+                  style: const TextStyle(
+                      color: Colors.white,
+                      fontSize: 17,
+                      fontWeight: FontWeight.w700)),
+              Text(s.startPracticeSub,
+                  style:
+                      TextStyle(color: Colors.white.withValues(alpha: 0.85))),
+            ]),
+          ),
+          const Icon(Icons.arrow_forward_rounded, color: Colors.white),
+        ]),
+      ),
     );
   }
 }

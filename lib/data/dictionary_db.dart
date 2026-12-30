@@ -43,8 +43,8 @@ class DictionaryDb {
     // Indexes make prefix search and exact lookups fast.
     await db.execute(
         'CREATE INDEX IF NOT EXISTS idx_eng_search ON eng2th(esearch COLLATE NOCASE)');
-    await db.execute(
-        'CREATE INDEX IF NOT EXISTS idx_th_search ON th2eng(tsearch)');
+    await db
+        .execute('CREATE INDEX IF NOT EXISTS idx_th_search ON th2eng(tsearch)');
     return db;
   }
 
@@ -116,9 +116,9 @@ class DictionaryDb {
     final db = await _database;
     final table = english ? 'eng2th' : 'th2eng';
     final col = english ? 'esearch' : 'tsearch';
-    final maxId =
-        Sqflite.firstIntValue(await db.rawQuery('SELECT max(id) FROM $table')) ??
-            1;
+    final maxId = Sqflite.firstIntValue(
+            await db.rawQuery('SELECT max(id) FROM $table')) ??
+        1;
     final rnd = seed == null ? Random() : Random(seed);
     for (var attempt = 0; attempt < 10; attempt++) {
       final id = rnd.nextInt(maxId) + 1;
@@ -150,6 +150,55 @@ class DictionaryDb {
       final w = r['w'] as String;
       if (seen.add(w)) out.add(WordHit(w, r['t'] as String, true));
       if (out.length == count) break;
+    }
+    return out;
+  }
+
+  /// English words with a short Thai meaning, suitable for games.
+  /// Only lower-case a–z words between [minLen] and [maxLen] letters.
+  Future<List<WordHit>> gamePairs(int count,
+      {int minLen = 3, int maxLen = 7, int maxMeaning = 18}) async {
+    final db = await _database;
+    final rows = await db.rawQuery(
+      'SELECT esearch AS w, tentry AS t FROM eng2th '
+      'WHERE length(esearch) BETWEEN ? AND ? '
+      "AND esearch NOT GLOB '*[^a-z]*' "
+      'AND tentry IS NOT NULL AND length(tentry) BETWEEN 2 AND ? '
+      "AND tentry NOT LIKE '%(%' AND tentry NOT LIKE '%ของ %' "
+      "AND ecat IN ('N','ADJ','VT','VI','ADV','V') "
+      'ORDER BY random() LIMIT ?',
+      [minLen, maxLen, maxMeaning, count * 2],
+    );
+    final words = <String>{};
+    final meanings = <String>{};
+    final out = <WordHit>[];
+    for (final r in rows) {
+      final w = r['w'] as String;
+      final t = (r['t'] as String).trim();
+      if (words.add(w) && meanings.add(t)) out.add(WordHit(w, t, true));
+      if (out.length == count) break;
+    }
+    return out;
+  }
+
+  /// A short Thai meaning for each English word in [words] that is in the
+  /// dictionary (used to mix saved words into games).
+  Future<List<WordHit>> pairsFor(Iterable<String> words,
+      {int maxMeaning = 22}) async {
+    final db = await _database;
+    final out = <WordHit>[];
+    for (final w in words) {
+      final rows = await db.rawQuery(
+        'SELECT esearch AS w, tentry AS t FROM eng2th '
+        'WHERE esearch = ? COLLATE NOCASE AND tentry IS NOT NULL '
+        'ORDER BY length(tentry) LIMIT 1',
+        [w],
+      );
+      if (rows.isEmpty) continue;
+      final t = (rows.first['t'] as String).trim();
+      if (t.length <= maxMeaning) {
+        out.add(WordHit(rows.first['w'] as String, t, true));
+      }
     }
     return out;
   }
