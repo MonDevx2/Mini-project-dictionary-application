@@ -1,36 +1,38 @@
 # 📖 Mini Project Dictionary Application
 
-A bilingual **English ↔ Thai** dictionary mobile application built with Flutter. Search words, listen to pronunciations, save favorites, and review your search history — all in one clean, easy-to-use app.
+A bilingual **English ↔ Thai** dictionary app built with Flutter and the offline LEXiTRON word list (83,000+ English and 40,000+ Thai entries). Look up words, hear them read aloud, save the ones you want to remember, and practise them with a quiz.
 
 ---
 
 ## ✨ Features
 
-- 🔍 **Smart Search** — TypeAhead autocomplete for both English and Thai words
-- 🔊 **Text-to-Speech** — Hear correct pronunciation of any word
-- ⭐ **Favorites** — Save words you want to remember
-- 🕓 **History** — Review your past searches
-- 🌐 **Multi-language UI** — Interface available in English and Thai
-- 📋 **Copy to Clipboard** — Copy words with one tap
-- 🗑️ **Swipe to Delete** — Remove individual history/favorite items with a swipe
+- 🔍 **Instant search**: results appear as you type, with automatic English/Thai detection and highlighted matches
+- 📚 **Full word pages**: every meaning, grouped by part of speech, with definitions, example sentences, classifiers, synonyms and antonyms
+- 🔗 **Tap to explore**: tap any synonym, antonym or related word to open it
+- 🌟 **Word of the day** and 🎲 **random word**
+- 🔊 **Text-to-speech** for headwords, meanings and example sentences, with adjustable speed
+- ⭐ **Saved words** and 🕓 **history**: filter, sort A–Z, swipe to delete with undo
+- 🎓 **Practice quiz**: 10 multiple-choice questions from your saved words or random words, with best-score tracking and a review list
+- 📋 **Copy and share** a word with its meanings
+- 🌗 **Light / dark / system theme**, 6 accent colours, adjustable text size
+- 🌐 **Thai and English interface**
+- 📴 Works fully **offline**
 
 ---
 
 ## 📱 Screenshots
 
 <p align="left">
-  <img src="screenshot/สกรีนช็อต 2020-11-16 232853.png" width="150" height="auto">
-  <img src="screenshot/สกรีนช็อต 2020-11-16 234649.png" width="150" height="auto">
-  <img src="screenshot/สกรีนช็อต 2020-11-16 234720.png" width="150" height="auto">
-  <img src="screenshot/สกรีนช็อต 2020-11-16 234739.png" width="150" height="auto">
-  <img src="screenshot/สกรีนช็อต 2020-11-16 234755.png" width="150" height="auto">
+  <img src="screenshot/v2/light_home.png" width="180">
+  <img src="screenshot/v2/light_search.png" width="180">
+  <img src="screenshot/v2/light_detail_th.png" width="180">
+  <img src="screenshot/v2/light_quiz_q.png" width="180">
 </p>
 <p align="left">
-  <img src="screenshot/สกรีนช็อต 2020-11-16 234817.png" width="150" height="auto">
-  <img src="screenshot/สกรีนช็อต 2020-11-16 234834.png" width="150" height="auto">
-  <img src="screenshot/สกรีนช็อต 2020-11-16 234850.png" width="150" height="auto">
-  <img src="screenshot/สกรีนช็อต 2020-11-16 234919.png" width="150" height="auto">
-  <img src="screenshot/สกรีนช็อต 2020-11-16 234930.png" width="150" height="auto">
+  <img src="screenshot/v2/dark_home.png" width="180">
+  <img src="screenshot/v2/dark_detail_en.png" width="180">
+  <img src="screenshot/v2/dark_saved.png" width="180">
+  <img src="screenshot/v2/dark_settings.png" width="180">
 </p>
 
 ---
@@ -39,48 +41,44 @@ A bilingual **English ↔ Thai** dictionary mobile application built with Flutte
 
 | Category | Technology |
 |----------|-----------|
-| Framework | Flutter |
-| Language | Dart |
-| State Management | GetX |
-| Database | SQLite (sqflite) |
-| Local Storage | SharedPreferences + GetStorage |
-| Search | flutter_typeahead |
-| Text-to-Speech | flutter_tts |
-| Localization | flutter_sheet_localization |
+| Framework | Flutter 3 (Material 3, null-safe Dart 3) |
+| State | `ChangeNotifier` + `InheritedNotifier` (no extra packages) |
+| Database | SQLite (`sqflite`), LEXiTRON dictionary |
+| Storage | `shared_preferences` |
+| Speech | `flutter_tts` |
+| Sharing | `share_plus` |
 | Font | Prompt |
 
 ---
 
 ## 🚀 Getting Started
 
-### Prerequisites
-
-- [Flutter SDK](https://flutter.dev/docs/get-started/install) (>=2.7.0)
-- Android SDK or Xcode (for iOS builds)
-
-### Installation
-
 ```bash
-# 1. Clone the repository
 git clone https://github.com/MonDevx/Mini-project-dictionary-application.git
 cd Mini-project-dictionary-application
-
-# 2. Install dependencies
 flutter pub get
-
-# 3. Run the application
 flutter run
 ```
 
-### Build
+Requires Flutter 3.24 or newer (CI builds use 3.50.4) and the Android SDK.
+
+### Build an APK
 
 ```bash
-# Android APK
 flutter build apk --release
-
-# iOS
-flutter build ios --release
+# → build/app/outputs/flutter-apk/app-release.apk
 ```
+
+### Release builds on GitHub
+
+Pushing a version tag builds the APK in GitHub Actions and attaches it to a GitHub Release:
+
+```bash
+git tag -a v2.0.0 -m "v2.0.0"
+git push origin v2.0.0
+```
+
+See `.github/workflows/release-apk.yml`. The release APK is signed with the debug key; add your own keystore before publishing to Google Play.
 
 ---
 
@@ -88,27 +86,43 @@ flutter build ios --release
 
 ```
 lib/
-├── constants/       # App configuration and global settings
-├── controllers/     # GetX controllers (language switching)
-├── helpers/         # SQLite database helper
-├── localization/    # Multi-language support (English & Thai)
-├── models/          # Data models (Eng2th, Th2eng)
+├── core/
+│   ├── app_state.dart     # Settings, saved words, history (persisted)
+│   ├── strings.dart       # Thai / English UI text
+│   ├── theme.dart         # Material 3 theme
+│   └── tts.dart           # Text-to-speech service
+├── data/
+│   ├── dictionary_db.dart # Search, lookup, random words (SQLite)
+│   └── models.dart        # WordEntry, Sense, WordHit
 ├── screens/
-│   ├── home/        # Search screen
-│   ├── history/     # Search history screen
-│   ├── favorite/    # Favorites screen
-│   └── setting/     # Settings screen
-├── widgets/         # Reusable widgets (drawer, loading)
-└── main.dart        # App entry point
+│   ├── home_shell.dart    # Bottom navigation
+│   ├── search_page.dart   # Search, word of the day, recent searches
+│   ├── word_detail_page.dart
+│   ├── word_list_page.dart  # Saved words and history
+│   ├── quiz_page.dart
+│   └── settings_page.dart
+├── widgets/common.dart
+└── main.dart
 ```
 
 ---
 
 ## 📦 Version
 
-**Current version: 1.1.0+2**
+**Current version: 2.0.0+3**
 
 ### Changelog
+
+#### v2.0.0
+- Complete UI redesign with Material 3, bottom navigation, and dark mode
+- Migrated to Flutter 3 / Dart 3 with null safety; new Android Gradle project and adaptive launcher icon
+- New word detail page showing **all** meanings grouped by part of speech (v1 showed only the first)
+- Fixed search: v1 matched word *endings* (`LIKE '%text'`) and showed 5 results; v2 matches word beginnings, ranks exact matches first, and shows up to 30 with previews
+- Added database indexes for fast lookups
+- New: word of the day, random word, tappable synonyms/antonyms, share, practice quiz, filter/sort lists, undo on delete, theme and accent colour, text size, speech speed, history toggle, reset data
+- Removed GetX, GetStorage, clipboard, typeahead and sheet-localization dependencies
+- Saved words and history from v1 are kept
+- GitHub Actions workflow builds and releases the APK when a `v*` tag is pushed
 
 #### v1.1.0
 - Replace deprecated `FlatButton` / `RaisedButton` with `TextButton` / `ElevatedButton`
