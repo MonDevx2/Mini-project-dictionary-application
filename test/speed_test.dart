@@ -32,9 +32,21 @@ void main() {
     for (final (name, sql) in [
       (
         'a word being typed',
-        "SELECT esearch FROM eng2th WHERE esearch >= 'sma' COLLATE NOCASE "
-            "AND esearch < 'smb' COLLATE NOCASE GROUP BY esearch"
+        "SELECT DISTINCT esearch FROM eng2th WHERE esearch >= 'c' "
+            "COLLATE NOCASE AND esearch < 'd' COLLATE NOCASE"
       ),
+      (
+        'a Thai word being typed',
+        "SELECT DISTINCT tsearch FROM th2eng "
+            "WHERE tsearch >= 'ก' AND tsearch < 'ข'"
+      ),
+    ]) {
+      test('finds $name in the index alone', () async {
+        expect(await plan(sql), contains('COVERING INDEX idx_'));
+      });
+    }
+
+    for (final (name, sql) in [
       (
         'exact words',
         "SELECT esearch FROM eng2th WHERE esearch COLLATE NOCASE IN ('a', 'b') "
@@ -46,6 +58,26 @@ void main() {
         expect(await plan(sql), allOf(contains('SEARCH'), contains('idx_')));
       });
     }
+
+    test('lists the words that a misspelled one may be', () async {
+      for (final (english, table, col) in [
+        (1, 'eng2th', 'esearch'),
+        (0, 'th2eng', 'tsearch'),
+      ]) {
+        final listed = [
+          for (final r in await db
+              .query('spelling', where: 'english = ?', whereArgs: [english]))
+            ...(r['words'] as String).split('\n')
+        ];
+        final words = {
+          for (final r in await db.rawQuery('SELECT DISTINCT $col AS w '
+              "FROM $table WHERE $col IS NOT NULL AND $col NOT LIKE '% %'"))
+            if ((r['w'] as String).runes.length case >= 2 && <= 24) r['w']
+        };
+        expect(listed.length, words.length);
+        expect(listed.toSet(), words);
+      }
+    });
   });
 
   group('spelling', () {

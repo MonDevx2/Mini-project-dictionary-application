@@ -130,17 +130,15 @@ class DictionaryDb {
   Future<SpellingIndex> _headwords(bool english) async {
     final cached = _headwordCache[english];
     if (cached != null) return cached;
-    final db = await _database;
-    final (table, col) =
-        english ? ('eng2th', 'esearch') : ('th2eng', 'tsearch');
     // In a few long rows: handing over one row for each of the 36,000 words
     // would hold up the screen.
-    final rows = await db.rawQuery('SELECT group_concat(w, char(10)) AS part '
-        'FROM (SELECT $col AS w, min(id) AS id FROM $table '
-        "WHERE length($col) BETWEEN 2 AND 24 AND $col NOT LIKE '% %' "
-        'GROUP BY $col) GROUP BY id / 8192');
+    final rows = await (await _database).query('spelling',
+        columns: ['words'],
+        where: 'english = ?',
+        whereArgs: [english ? 1 : 0],
+        orderBy: 'rowid');
     return _headwordCache[english] =
-        SpellingIndex([for (final r in rows) r['part'] as String].join('\n'));
+        SpellingIndex([for (final r in rows) r['words'] as String].join('\n'));
   }
 
   /// Rows for exactly these [words], in the same order.
@@ -224,36 +222,34 @@ class DictionaryDb {
   /// Suggestions whose headword starts with [q]; exact match first.
   Future<List<WordHit>> _startingWith(String q, {int limit = 30}) async {
     if (q.isEmpty) return const [];
-    final db = await _database;
-    // A range and not LIKE, which would read the whole table.
-    final end = '$q\u{10FFFF}';
-    if (isThaiText(q)) {
-      final rows = await db.rawQuery(
-        "SELECT tsearch AS w, group_concat(eentry, ', ') AS t FROM th2eng "
-        'WHERE tsearch >= ? AND tsearch < ? GROUP BY tsearch '
-        'ORDER BY (tsearch = ?) DESC, length(tsearch), tsearch LIMIT ?',
-        [q, end, q, limit],
-      );
-      return rows.map((r) => _hit(r, false)).toList();
-    }
-    final rows = await db.rawQuery(
-      "SELECT esearch AS w, group_concat(tentry, ', ') AS t FROM eng2th "
-      'WHERE esearch >= ? COLLATE NOCASE AND esearch < ? COLLATE NOCASE '
-      'GROUP BY esearch '
-      'ORDER BY (lower(esearch) = lower(?)) DESC, length(esearch), esearch LIMIT ?',
-      [q, end, q, 300],
+    final english = !isThaiText(q);
+    // First only the words, which the index holds. The meanings of the 8,000
+    // words with a "c" would take much longer to read than to throw away.
+    // A range and not LIKE, which does not use the index.
+    final rows = await (await _database).rawQuery(
+      english
+          ? 'SELECT DISTINCT esearch AS w FROM eng2th '
+              'WHERE esearch >= ? COLLATE NOCASE AND esearch < ? COLLATE NOCASE '
+              'ORDER BY (lower(esearch) = lower(?)) DESC, length(esearch), '
+              'esearch LIMIT ?'
+          : 'SELECT DISTINCT tsearch AS w FROM th2eng '
+              'WHERE tsearch >= ? AND tsearch < ? '
+              'ORDER BY (tsearch = ?) DESC, length(tsearch), tsearch LIMIT ?',
+      [q, '$q\u{10FFFF}', q, english ? 300 : limit],
     );
-    // Common words first: "sma" suggests small and smart before smack.
-    final lists = await WordLists.load();
-    final hits = rows.map((r) => _hit(r, true)).toList();
-    final order = {for (final (i, h) in hits.indexed) h: i};
-    int rank(WordHit h) =>
-        h.word.toLowerCase() == q.toLowerCase() ? -1 : lists.rank(h.word);
-    hits.sort((a, b) {
-      final d = rank(a) - rank(b);
-      return d != 0 ? d : order[a]! - order[b]!;
-    });
-    return hits.take(limit).toList();
+    final words = [for (final r in rows) r['w'] as String];
+    if (english) {
+      // Common words first: "sma" suggests small and smart before smack.
+      final lists = await WordLists.load();
+      final lower = q.toLowerCase();
+      final order = {for (final (i, w) in words.indexed) w: i};
+      int rank(String w) => w.toLowerCase() == lower ? -1 : lists.rank(w);
+      words.sort((a, b) {
+        final d = rank(a) - rank(b);
+        return d != 0 ? d : order[a]! - order[b]!;
+      });
+    }
+    return _hitsFor(words.take(limit).toList(), english: english);
   }
 
   WordHit _hit(Map<String, Object?> r, bool english) {
