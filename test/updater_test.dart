@@ -430,7 +430,7 @@ void main() {
       for (final (code, why) in [
         ('otherKey', UpdateProblem.otherKey),
         ('failed', UpdateProblem.install),
-        ('cancelled', null),
+        ('cancelled', UpdateProblem.cancelled),
       ]) {
         install = () => throw PlatformException(code: code);
         await updater.update();
@@ -551,6 +551,24 @@ void main() {
       busy.completeError(PlatformException(code: 'failed'));
       await settle(tester);
       expect(find.textContaining('could not install'), findsOneWidget);
+      messenger.setMockMethodCallHandler(_channel, (call) async {
+        if (call.method == 'install') {
+          throw PlatformException(code: 'cancelled');
+        }
+        return call.method == 'allowed';
+      });
+      await tester.runAsync(updater.update);
+      await tester.pump();
+      expect(find.textContaining('was cancelled'), findsOneWidget);
+      expect(find.text('Try again'), findsOneWidget);
+      await tester.runAsync(() async {
+        messenger.setMockMethodCallHandler(_channel, (call) async {
+          if (call.method == 'install') throw PlatformException(code: 'failed');
+          return call.method == 'allowed';
+        });
+        await updater.update();
+      });
+      await tester.pump();
       expect(find.text('Open the download page'), findsOneWidget);
       await leave(tester);
     });

@@ -54,6 +54,11 @@ class UpdateCard extends StatelessWidget {
               s.tryAgain,
               updater.update
             ),
+          UpdateProblem.cancelled => (
+              s.updateCancelled,
+              s.tryAgain,
+              updater.update
+            ),
           UpdateProblem.install => (
               s.updateNoInstall,
               s.updatePage,

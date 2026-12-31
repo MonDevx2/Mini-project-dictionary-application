@@ -522,6 +522,10 @@ class S {
   String get updatePage => _('เปิดหน้าดาวน์โหลด', 'Open the download page');
   String get updateNoDownload => _('โหลดไม่สำเร็จ ลองเช็กเน็ตแล้วโหลดใหม่',
       'The download failed. Check your connection and try again');
+  String get updateCancelled => _(
+      'การติดตั้งถูกยกเลิก ลองอีกครั้ง แล้วแตะอัปเดตเมื่อ Android ถาม',
+      'The installation was cancelled. Try again, and tap Update when '
+          'Android asks');
   String get updateNoInstall => _(
       'ติดตั้งไม่สำเร็จ ลองโหลดมาลงเองจากหน้าดาวน์โหลด',
       'Android could not install it. Try it from the download page');

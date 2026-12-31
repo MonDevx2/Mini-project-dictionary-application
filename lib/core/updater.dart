@@ -74,6 +74,10 @@ enum UpdateProblem {
   /// The new version is signed with another key: it cannot go over this one.
   otherKey,
   download,
+
+  /// The user, or something that guards the phone, said no to Android's
+  /// question.
+  cancelled,
   install,
 }
 
@@ -209,7 +213,7 @@ class Updater extends ChangeNotifier {
       debugPrint('Updater error: $e');
       set(
           why: switch (e.code) {
-        'cancelled' => null,
+        'cancelled' => UpdateProblem.cancelled,
         'otherKey' => UpdateProblem.otherKey,
         _ => UpdateProblem.install,
       });
