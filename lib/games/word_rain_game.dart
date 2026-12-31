@@ -128,6 +128,7 @@ class _WordRainGameState extends State<WordRainGame>
     _pool =
         await WordPool.load(AppScope.read(context), maxLen: 10, maxMeaning: 16);
     await _nextRound();
+    await Tts.instance.prepare();
     if (mounted) setState(() => _phase = _Phase.countdown);
   }
 

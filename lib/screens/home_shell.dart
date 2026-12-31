@@ -25,6 +25,10 @@ class HomeShell extends StatefulWidget {
 class _HomeShellState extends State<HomeShell> {
   int _index = 0;
 
+  /// The tabs that were opened. The others are not built yet, so that the app
+  /// starts sooner.
+  final _opened = {0};
+
   /// The page with the last text from another app.
   Route<void>? _lookUp;
 
@@ -80,7 +84,10 @@ class _HomeShellState extends State<HomeShell> {
     if (visit.leave) await Outside.instance.leave();
   }
 
-  void _go(int i) => setState(() => _index = i);
+  void _go(int i) => setState(() {
+        _index = i;
+        _opened.add(i);
+      });
 
   /// The night-sky tabs: my words and games.
   bool get _night => _index == 1 || _index == 2;
@@ -123,7 +130,10 @@ class _HomeShellState extends State<HomeShell> {
                   duration: const Duration(milliseconds: 260),
                   curve: Curves.easeOutCubic,
                   // The games tab moves all the time; rest it when hidden.
-                  child: TickerMode(enabled: i == _index, child: p),
+                  child: TickerMode(
+                    enabled: i == _index,
+                    child: _opened.contains(i) ? p : const SizedBox.shrink(),
+                  ),
                 ),
               ),
           ],
