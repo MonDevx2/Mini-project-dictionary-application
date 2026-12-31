@@ -13,6 +13,7 @@ import '../data/dictionary_db.dart';
 import '../data/models.dart';
 import '../data/word_lists.dart';
 import '../widgets/common.dart';
+import '../widgets/found_words.dart';
 
 /// Asks for a picture and opens it with its words ready to tap.
 Future<void> openScan(BuildContext context) async {
@@ -225,67 +226,11 @@ class _ScanPageState extends State<ScanPage> {
       );
     }
     final picked = _picked;
-    return ListView(
-      padding: const EdgeInsets.fromLTRB(16, 12, 16, 24),
-      children: [
-        if (picked == null)
-          Padding(
-            padding: const EdgeInsets.fromLTRB(4, 4, 4, 8),
-            child: Text(s.tapAWord),
-          )
-        else if (_entries[picked.text] case final hit?)
-          Card(
-            color: Theme.of(context).colorScheme.surfaceContainerHighest,
-            child: _WordRow(hit, big: true),
-          )
-        else
-          Padding(
-            padding: const EdgeInsets.fromLTRB(4, 4, 4, 8),
-            child: Text(s.notInDictionary(picked.text)),
-          ),
-        if (_worthKnowing.isNotEmpty)
-          Padding(
-            padding: const EdgeInsets.fromLTRB(4, 12, 4, 0),
-            child: Text(s.worthKnowing(_worthKnowing.length),
-                style:
-                    const TextStyle(fontSize: 14, fontWeight: FontWeight.w700)),
-          ),
-        for (final hit in _worthKnowing) _WordRow(hit),
-      ],
-    );
-  }
-}
-
-/// A word with its meaning, a voice and a button to keep it.
-class _WordRow extends StatelessWidget {
-  const _WordRow(this.hit, {this.big = false});
-  final WordHit hit;
-  final bool big;
-
-  @override
-  Widget build(BuildContext context) {
-    final s = S.of(context);
-    final app = AppScope.of(context);
-    final kept = app.isFavorite(hit.word);
-    return ListTile(
-      contentPadding: EdgeInsets.fromLTRB(big ? 16 : 4, 0, big ? 8 : 0, 0),
-      title: Text(hit.word,
-          style: TextStyle(
-              fontSize: big ? 24 : 17,
-              fontWeight: big ? FontWeight.w800 : FontWeight.w700)),
-      subtitle: Text(hit.preview,
-          maxLines: big ? 2 : 1, overflow: TextOverflow.ellipsis),
-      trailing: Row(mainAxisSize: MainAxisSize.min, children: [
-        SpeakButton(hit.word, tooltip: s.listen),
-        IconButton(
-          tooltip: kept ? s.kept : s.keep,
-          isSelected: kept,
-          selectedIcon: const Icon(Icons.star_rounded, color: Night.star),
-          icon: const Icon(Icons.star_outline_rounded),
-          onPressed: () => app.toggleFavorite(hit.word),
-        ),
-      ]),
-      onTap: () => openWord(context, hit.word),
+    return FoundWords(
+      tip: s.tapAWord,
+      picked: picked?.text,
+      hit: _entries[picked?.text],
+      worthKnowing: _worthKnowing,
     );
   }
 }

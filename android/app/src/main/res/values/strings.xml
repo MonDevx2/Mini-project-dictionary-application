@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- What Android itself shows, in the language of the phone. The texts of the
+     app are in lib/core/strings.dart. -->
+<resources>
+    <string name="look_up">Look up in Dictionary</string>
+    <string name="widget_name">Word of the day</string>
+    <string name="widget_about">A new word each day, and how many of your words to review</string>
+    <string name="widget_empty">Open the app once to start</string>
+    <!-- A sample for the list of widgets -->
+    <string name="sample_word" translatable="false">journey</string>
+    <string name="sample_meaning" translatable="false">การเดินทาง</string>
+    <string name="sample_due">5 words to review</string>
+</resources>

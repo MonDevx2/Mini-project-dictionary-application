@@ -54,6 +54,11 @@ class GameLook {
       top: Color(0xFF0E1838),
       bottom: Color(0xFF2B5747),
       glow: Color(0xFF4E963F));
+  static const fill = GameLook(
+      accent: Color(0xFFF3DFBE),
+      top: Color(0xFF16122F),
+      bottom: Color(0xFF55424B),
+      glow: Color(0xFFAD7B3E));
 }
 
 /// The darker side of something in [color] that has some thickness.
@@ -166,7 +171,7 @@ void drawTail(Canvas canvas, Offset tip, Offset to, double width, Color color) {
             tip - Offset(width / 2, 0), to + Offset(width / 2, 0))));
 }
 
-enum GameArt { stars, rain, sound, letters, choices, voice }
+enum GameArt { stars, rain, sound, letters, choices, voice, gap }
 
 /// The picture of a game: a small scene on a 96 × 96 grid.
 class GamePicture extends StatelessWidget {
@@ -227,6 +232,8 @@ class _PicturePainter extends CustomPainter {
         _choices(canvas);
       case GameArt.voice:
         _voice(canvas);
+      case GameArt.gap:
+        _gap(canvas);
     }
   }
 
@@ -410,6 +417,49 @@ class _PicturePainter extends CustomPainter {
             ..strokeCap = StrokeCap.round
             ..strokeJoin = StrokeJoin.round);
     }
+  }
+
+  void _gap(Canvas canvas) {
+    canvas
+      ..save()
+      ..translate(48, 50)
+      ..rotate(-0.07)
+      ..translate(-48, -50);
+    final page = RRect.fromRectAndRadius(
+        const Rect.fromLTWH(15, 17, 66, 66), const Radius.circular(11));
+    canvas
+      ..drawRRect(
+          page.shift(const Offset(0, 4)), Paint()..color = sideOf(look.accent))
+      ..drawRRect(page, Paint()..color = const Color(0xFFFFF6E3));
+    // Lines of writing; the second lacks a word.
+    final line = Paint()
+      ..color = Night.ink.withValues(alpha: 0.4)
+      ..strokeWidth = 5
+      ..strokeCap = StrokeCap.round;
+    for (final (y, from, to) in const [
+      (31.0, 26.0, 70.0),
+      (49.0, 26.0, 32.0),
+      (49.0, 67.0, 70.0),
+      (69.0, 26.0, 56.0),
+    ]) {
+      canvas.drawLine(Offset(from, y), Offset(to, y), line);
+    }
+    drawGlow(
+        canvas, const Offset(49, 49), 26, Night.star.withValues(alpha: 0.7));
+    final word = RRect.fromRectAndRadius(
+        const Rect.fromLTWH(37, 40, 25, 17), const Radius.circular(6));
+    canvas
+      ..drawRRect(
+          word.shift(const Offset(0, 3)), Paint()..color = sideOf(Night.star))
+      ..drawRRect(word, Paint()..color = Night.star)
+      ..drawLine(
+          const Offset(43, 48.5),
+          const Offset(56, 48.5),
+          Paint()
+            ..color = Night.ink
+            ..strokeWidth = 3.5
+            ..strokeCap = StrokeCap.round)
+      ..restore();
   }
 
   @override

@@ -1,12 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
+import '../core/outside.dart';
 import '../core/reminders.dart';
 import '../core/strings.dart';
 import '../core/theme.dart';
 import '../games/game_art.dart';
 import '../games/games_hub_page.dart';
 import '../widgets/night.dart';
+import 'look_up_page.dart';
 import 'my_words_page.dart';
 import 'review_page.dart';
 import 'scan_page.dart';
@@ -23,12 +25,17 @@ class HomeShell extends StatefulWidget {
 class _HomeShellState extends State<HomeShell> {
   int _index = 0;
 
+  /// The page with the last text from another app.
+  Route<void>? _lookUp;
+
   @override
   void initState() {
     super.initState();
     Reminders.instance.tapped.addListener(_onReminder);
+    Outside.instance.listen(_onVisit);
     WidgetsBinding.instance.addPostFrameCallback((_) {
       _onReminder();
+      _onVisit();
       if (mounted) resumeScan(context);
     });
   }
@@ -36,6 +43,7 @@ class _HomeShellState extends State<HomeShell> {
   @override
   void dispose() {
     Reminders.instance.tapped.removeListener(_onReminder);
+    Outside.instance.listen(null);
     super.dispose();
   }
 
@@ -43,8 +51,33 @@ class _HomeShellState extends State<HomeShell> {
   Future<void> _onReminder() async {
     if (!mounted || !Reminders.instance.tapped.value) return;
     Reminders.instance.tapped.value = false;
+    await _review();
+  }
+
+  Future<void> _review() async {
     if (ReviewPage.isOpen) return;
     if (await openReview(context) && mounted) _go(2);
+  }
+
+  /// Someone came in with a text from another app, or from the widget.
+  Future<void> _onVisit() async {
+    final visit = await Outside.instance.take();
+    if (visit == null || !mounted) return;
+    if (visit.text.isEmpty) return _review();
+    final page = await pageFor(visit.text);
+    if (!mounted) return;
+    final navigator = Navigator.of(context);
+    // The text before it goes, with all that was opened from there.
+    if (_lookUp case final old? when old.isActive) {
+      navigator
+        ..popUntil((r) => r == old)
+        ..pop();
+    }
+    final route = _lookUp = MaterialPageRoute<void>(builder: (_) => page);
+    await navigator.push(route);
+    if (_lookUp != route) return;
+    _lookUp = null;
+    if (visit.leave) await Outside.instance.leave();
   }
 
   void _go(int i) => setState(() => _index = i);

@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -7,10 +9,11 @@ import 'core/app_state.dart';
 import 'core/reminders.dart';
 import 'core/theme.dart';
 import 'core/updater.dart';
+import 'core/word_widget.dart';
 import 'data/dictionary_db.dart';
 import 'screens/home_shell.dart';
 
-const appVersion = '3.4.2';
+const appVersion = '3.5.0';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -22,6 +25,7 @@ Future<void> main() async {
         await rootBundle.loadString('assets/words/WORDNET-LICENSE.txt'));
   });
   runApp(DictionaryApp(state: state));
+  unawaited(WordWidget.instance.start(state));
   await Reminders.instance.start(state);
   await Updater.instance.start(state, appVersion);
 }

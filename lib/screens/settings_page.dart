@@ -4,9 +4,11 @@ import 'package:share_plus/share_plus.dart';
 
 import '../core/app_state.dart';
 import '../core/backup.dart';
+import '../core/outside.dart';
 import '../core/strings.dart';
 import '../core/tts.dart';
 import '../core/updater.dart';
+import '../core/word_widget.dart';
 import '../main.dart' show appVersion;
 import '../widgets/common.dart';
 import '../widgets/update_card.dart';
@@ -74,6 +76,11 @@ class SettingsPage extends StatelessWidget {
     showToast(context, s.restored(app.restore(backup)));
   }
 
+  Future<void> _addWidget(BuildContext context, S s) async {
+    final asked = await WordWidget.instance.add();
+    if (!asked && context.mounted) showToast(context, s.widgetByHand);
+  }
+
   Future<void> _checkUpdate(BuildContext context, S s) async {
     final updater = Updater.instance;
     final answered = await updater.check();
@@ -137,6 +144,26 @@ class SettingsPage extends StatelessWidget {
                 ),
             ]),
           ),
+          if (Outside.isHere) ...[
+            const SizedBox(height: 12),
+            Card(
+              clipBehavior: Clip.antiAlias,
+              child: Column(children: [
+                ListTile(
+                  leading: const Icon(Icons.widgets_outlined),
+                  title: Text(s.widgetTitle),
+                  subtitle: Text(s.widgetSub),
+                  trailing: const Icon(Icons.add_rounded),
+                  onTap: () => _addWidget(context, s),
+                ),
+                ListTile(
+                  leading: const Icon(Icons.translate_rounded),
+                  title: Text(s.lookUpTitle),
+                  subtitle: Text(s.lookUpSub),
+                ),
+              ]),
+            ),
+          ],
           _Section(s.appearance),
           Card(
             child: Padding(

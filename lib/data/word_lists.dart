@@ -79,12 +79,14 @@ class WordLists {
 
   /// Those of [hits] that are worth learning, each once: words of [level] and
   /// above, the least common first, then words so rare that they have none.
-  /// Everyday words such as "which" are left out.
+  /// Everyday words such as "which" and "doesn't" are left out.
   List<WordHit> worthKnowing(Iterable<WordHit> hits, {int level = 1}) {
     final out = [
       for (final h in {for (final h in hits) h.word.toLowerCase(): h}.values)
         if ((this[h.word]?.level ?? 0) >= level ||
-            (h.word.length > 3 && rank(h.word) == _rank.length))
+            (h.word.length > 3 &&
+                !h.word.contains("'") &&
+                rank(h.word) == _rank.length))
           h
     ];
     int order(WordHit h) => this[h.word] == null ? -1 : rank(h.word);

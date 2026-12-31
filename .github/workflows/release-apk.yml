@@ -1,8 +1,8 @@
 name: Build & Release
 
-# - Push / merge to master: builds Android + iOS. If the version in
+# - Push / merge to master: builds the Android app. If the version in
 #   pubspec.yaml has no "v<version>" tag yet, creates that tag and a GitHub
-#   Release with the files. Bump `version:` in pubspec.yaml to release again.
+#   Release with the APK. Bump `version:` in pubspec.yaml to release again.
 # - Push of a v* tag: builds and releases that tag.
 # - Push to claude/** branches: builds only (files kept as artifacts).
 
@@ -118,43 +118,9 @@ jobs:
           name: android-apk
           path: dictionary-*.apk
 
-  ios:
-    needs: version
-    runs-on: macos-latest
-    steps:
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
-        with:
-          persist-credentials: false
-      - uses: subosito/flutter-action@65e5822761c45b7f5db6a348c78e39e77e3ff2dc # v2.24.0
-        with:
-          flutter-version: ${{ env.FLUTTER_VERSION }}
-          channel: stable
-          cache: true
-      - run: flutter pub get
-      - name: Build iOS app (unsigned)
-        run: flutter build ios --release --no-codesign
-      - name: Package unsigned IPA
-        env:
-          TAG: ${{ needs.version.outputs.tag }}
-          RELEASE: ${{ needs.version.outputs.release }}
-        run: |
-          NAME="$TAG"; [[ "$RELEASE" == true ]] || NAME="dev-${GITHUB_SHA::7}"
-          mkdir -p Payload
-          cp -R build/ios/iphoneos/Runner.app Payload/
-          zip -qry "dictionary-${NAME}-ios-unsigned.ipa" Payload
-      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
-        with:
-          name: ios-ipa
-          path: dictionary-*-ios-unsigned.ipa
-
-  # Publishes as soon as Android succeeds. If iOS fails (for example no macOS
-  # runner was free), the release goes out with the APK; re-running the
-  # failed iOS job later re-runs this job and adds the IPA.
   release:
-    needs: [version, android, ios]
-    if: >-
-      always() && needs.version.outputs.release == 'true' &&
-      needs.android.result == 'success'
+    needs: [version, android]
+    if: needs.version.outputs.release == 'true'
     runs-on: ubuntu-latest
     permissions:
       contents: write

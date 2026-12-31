@@ -151,7 +151,7 @@ void main() {
       await tester.pumpWidget(appWith(app, ScanPage(path)));
       await settle(tester);
       expect(find.text('แตะคำในรูปเพื่อดูความหมาย'), findsOneWidget);
-      expect(find.textContaining('คำน่ารู้ในรูป'), findsOneWidget);
+      expect(find.textContaining('คำน่ารู้ '), findsOneWidget);
       expect(File(path).existsSync(), isFalse, reason: 'nothing is left');
 
       final view = tester.getRect(find.byType(RawImage));
