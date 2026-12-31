@@ -6,6 +6,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:mini_project/core/app_state.dart';
 import 'package:mini_project/core/theme.dart';
 import 'package:mini_project/data/dictionary_db.dart';
+import 'package:mini_project/data/sentences.dart';
 import 'package:mini_project/data/word_lists.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:sqflite_common_ffi/sqflite_ffi.dart';
@@ -19,6 +20,7 @@ Future<void> openDictionary() async {
   await databaseFactory.setDatabasesPath(dir.path);
   await DictionaryDb.instance.warmUp();
   await WordLists.load();
+  await Sentences.load();
 }
 
 /// App state with these words saved.

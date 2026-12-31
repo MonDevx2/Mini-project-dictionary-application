@@ -51,6 +51,8 @@ class AppState extends ChangeNotifier {
   static const _kTodayWords = 'today_words';
   static const _kRemind = 'remind';
   static const _kRemindAt = 'remind_at';
+  static const _kCheckUpdates = 'check_updates';
+  static const _kSkippedVersion = 'skipped_version';
 
   /// Today's date; replaced in tests.
   static DateTime Function() clock = DateTime.now;
@@ -99,6 +101,8 @@ class AppState extends ChangeNotifier {
   late Set<String> _todayWords;
   late bool? _remind;
   late int _remindAt;
+  late bool _checkUpdates;
+  late String? _skippedVersion;
 
   /// Schedules of words that were just removed, so undo brings them back.
   final _removedCards = <String, ReviewCard>{};
@@ -132,6 +136,8 @@ class AppState extends ChangeNotifier {
     _todayWords = _words(_kTodayWords).toSet();
     _remind = _read<bool>(_kRemind);
     _remindAt = (_read<int>(_kRemindAt) ?? 19 * 60).clamp(0, 24 * 60 - 1);
+    _checkUpdates = _read<bool>(_kCheckUpdates) ?? true;
+    _skippedVersion = _read<String>(_kSkippedVersion);
     _removedCards.clear();
     _loadCards();
   }
@@ -232,6 +238,27 @@ class AppState extends ChangeNotifier {
   set keepHistory(bool v) {
     _keepHistory = v;
     _prefs.setBool(_kKeepHistory, v);
+    notifyListeners();
+  }
+
+  // ---------- new versions of the app ----------
+  /// Whether to look for a new version when the app opens.
+  bool get checkUpdates => _checkUpdates;
+
+  /// The version the user does not want to hear about on the first page.
+  String? get skippedVersion => _skippedVersion;
+
+  set checkUpdates(bool v) {
+    _checkUpdates = v;
+    _prefs.setBool(_kCheckUpdates, v);
+    notifyListeners();
+  }
+
+  set skippedVersion(String? v) {
+    _skippedVersion = v;
+    v == null
+        ? _prefs.remove(_kSkippedVersion)
+        : _prefs.setString(_kSkippedVersion, v);
     notifyListeners();
   }
 

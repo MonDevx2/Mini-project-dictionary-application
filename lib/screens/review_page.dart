@@ -11,6 +11,7 @@ import '../core/theme.dart';
 import '../core/tts.dart';
 import '../data/dictionary_db.dart';
 import '../data/models.dart';
+import '../data/sentences.dart';
 import '../data/word_lists.dart';
 import '../widgets/common.dart';
 import '../widgets/night.dart';
@@ -23,10 +24,11 @@ Future<bool> openReview(BuildContext context) async =>
     false;
 
 class _Card {
-  _Card(this.word, this.meaning, this.pos);
+  _Card(this.word, this.meaning, this.pos, this.example);
   final String word;
   final String meaning;
   final String? pos;
+  final Sentence? example;
   Recall? recall;
 }
 
@@ -75,15 +77,18 @@ class _ReviewPageState extends State<ReviewPage> {
   Future<void> _load() async {
     final app = AppScope.read(context);
     final lists = await WordLists.load();
+    final sentences = await Sentences.load();
     final cards = <_Card>[];
     for (final w in app.dueWords.take(AppState.reviewSize)) {
       final known = lists[w];
+      final example = sentences.of(w).firstOrNull;
       if (known != null) {
-        cards.add(_Card(w, known.meaning, known.pos));
+        cards.add(_Card(w, known.meaning, known.pos, example));
         continue;
       }
       final sense = (await DictionaryDb.instance.lookup(w))?.senses.firstOrNull;
-      cards.add(_Card(w, sense?.translation ?? '', sense?.partOfSpeech));
+      cards.add(
+          _Card(w, sense?.translation ?? '', sense?.partOfSpeech, example));
     }
     if (!mounted) return;
     setState(() {
@@ -234,9 +239,32 @@ class _ReviewPageState extends State<ReviewPage> {
                   )),
             ),
             const SizedBox(height: 12),
-            Visibility.maintain(
+            // Keeps its place, so that nothing moves when the word appears.
+            Visibility(
               visible: _open,
-              child: SpeakButton(w, tooltip: s.listen, filled: true),
+              maintainSize: true,
+              maintainAnimation: true,
+              maintainState: true,
+              child: Column(children: [
+                SpeakButton(w, tooltip: s.listen, filled: true),
+                if (card.example case final x?)
+                  Padding(
+                    padding: const EdgeInsets.only(top: 16),
+                    child: Text.rich(
+                      TextSpan(text: x.before, children: [
+                        TextSpan(
+                            text: x.word,
+                            style: const TextStyle(
+                                color: Night.star,
+                                fontWeight: FontWeight.w700)),
+                        TextSpan(text: x.after),
+                      ]),
+                      textAlign: TextAlign.center,
+                      style: const TextStyle(
+                          fontSize: 17, height: 1.5, color: Night.soft),
+                    ),
+                  ),
+              ]),
             ),
           ]),
         ),

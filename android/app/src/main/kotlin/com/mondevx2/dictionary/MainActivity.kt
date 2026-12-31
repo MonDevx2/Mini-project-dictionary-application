@@ -13,7 +13,9 @@ import java.io.IOException
 class MainActivity : FlutterActivity() {
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
         super.configureFlutterEngine(flutterEngine)
-        MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "dictionary/scan")
+        val messenger = flutterEngine.dartExecutor.binaryMessenger
+        MethodChannel(messenger, "dictionary/update").setMethodCallHandler(Updates(this))
+        MethodChannel(messenger, "dictionary/scan")
             .setMethodCallHandler { call, result ->
                 val path = call.arguments as? String
                 if (call.method == "read" && path != null) {

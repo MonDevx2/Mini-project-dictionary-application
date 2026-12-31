@@ -2,12 +2,13 @@ name: mini_project
 description: A bilingual English-Thai dictionary app with typo-tolerant search, spaced reviews, word games and text-to-speech.
 publish_to: 'none'
 
-version: 3.3.0+8
+version: 3.4.0+9
 
 environment:
   sdk: ">=3.4.0 <4.0.0"
 
 dependencies:
+  crypto: ^3.0.8
   flutter:
     sdk: flutter
   flutter_local_notifications: ^23.2.0
@@ -37,9 +38,11 @@ flutter:
   uses-material-design: true
   assets:
     - assets/db/lexitron.sqlite
-    # Built by tool/build_word_levels.py, see assets/words/LICENSE.md
+    # Built by the scripts in tool/, see assets/words/LICENSE.md
     - assets/words/words.tsv
     - assets/words/constellations.tsv
+    - assets/words/sentences.tsv
+    - assets/words/WORDNET-LICENSE.txt
   fonts:
     # LINE Seed Sans TH, © LY Corporation, SIL Open Font License 1.1
     # (see assets/fonts/LINESeedSansTH/OFL.txt)
