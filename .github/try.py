@@ -78,31 +78,30 @@ def cold():
     sh(f'am start -a android.intent.action.PROCESS_TEXT -t text/plain --es android.intent.extra.PROCESS_TEXT hesitated -n {APP}/.LookUpActivity')
     time.sleep(25); shot('cold-word')
     sh('input keyevent 4'); time.sleep(3); shot('back-from-cold-word')
-step('a word, with the app closed', cold)
 
 def home():
     sh(f'monkey -p {APP} -c android.intent.category.LAUNCHER 1'); time.sleep(6); shot('app-home')
-step('the app opens normally after that', home)
 
 def select():
     sh('echo "chrome --disable-fre --no-default-browser-check --no-first-run" > /data/local/tmp/chrome-command-line; chmod 644 /data/local/tmp/chrome-command-line')
     sh('am set-debug-app --persistent com.android.chrome')
     sh('am start -n com.android.chrome/com.google.android.apps.chrome.Main -a android.intent.action.VIEW -d https://example.com'); time.sleep(15)
     shot('chrome')
-    for t in ('ใช้โดยไม่มีบัญชี', 'Use without an account', 'ไม่ เ', 'No thanks', 'รับทราบ', 'Got it'):
+    for t in ('ใช้โดยไม่มีบัญชี', 'Use without an account', 'ไม่ ขอบคุณ', 'No thanks', 'รับทราบ', 'Got it'):
         if find(t): tap(t, 4)
     b = None
     for t, i, c, _ in nodes():
         if 'domain' in t.lower() and 'documentation' in t.lower() or 'illustrative' in t: b = c
     print('text', b)
     if not b: print([x[:2] for x in nodes() if x[0]][:60]); b = [60, 700, 1000, 800]
-    x, y = b[0] + 60, b[1] + 25
+    x, y = (b[0] + b[2]) // 2, b[1] + 25
     sh(f'input swipe {x} {y} {x} {y} 900'); time.sleep(4); shot('chrome-selected')
     if not find('แปลด้วย Dictionary'):
         for more in ('ตัวเลือกเพิ่มเติม', 'More options'):
             if find(more): tap(more, 3); shot('chrome-more'); break
     if tap('แปลด้วย Dictionary', 7): shot('from-chrome')
     sh('input keyevent 4'); time.sleep(3); shot('back-in-chrome')
+sh(f'monkey -p {APP} -c android.intent.category.LAUNCHER 1'); time.sleep(20)
 step('select a word in Chrome', select)
 
 def share():
@@ -113,7 +112,6 @@ def share():
     sh("am start -a android.intent.action.SEND -t text/plain --es android.intent.extra.TEXT 'A second text.' -n " + APP + '/.LookUpActivity'); time.sleep(4); shot('shared-second')
     sh('input keyevent 4'); time.sleep(3); shot('back-from-shared')
     sh("am start -a android.intent.action.SEND -t text/plain --es android.intent.extra.TEXT '   ' -n " + APP + '/.LookUpActivity'); time.sleep(3); shot('shared-nothing')
-step('share a text', share)
 
 def widget():
     sh(f'monkey -p {APP} -c android.intent.category.LAUNCHER 1'); time.sleep(5)
@@ -146,9 +144,15 @@ def midnight():
     if not find('widget_word'): sh('input swipe 900 1200 100 1200 200'); time.sleep(2)
     sh(f'am kill {APP}'); time.sleep(1); print('running:', sh('pidof ' + APP))
     now = datetime.datetime.strptime(sh('date "+%F %T"'), '%Y-%m-%d %H:%M:%S')
-    for days in (1, 2, 45):
+    before = [t for t, i, _, c in nodes() if 'widget_' in i]; print(before)
+    print(sh('dumpsys alarm | grep -B2 -A8 WordWidget | head -40')); print(sh('am get-standby-bucket ' + APP))
+    for days in (1, 2, 3, 45):
         d = now.replace(hour=0, minute=20) + datetime.timedelta(days=days)
-        sh(f'date {d:%m%d%H%M%Y}.00'); sh('am broadcast -a android.intent.action.TIME_SET'); time.sleep(12); shot(f'widget-day-{days}')
+        sh(f'date {d:%m%d%H%M%Y}.00'); sh('am broadcast -a android.intent.action.TIME_SET'); 
+        for wait in range(40):
+            time.sleep(5); now_there = [t for t, i, _, c in nodes() if 'widget_' in i]
+            if now_there != before: break
+        before = now_there; print('after', wait * 6, 's'); shot(f'widget-day-{days}')
         print(days, sh('date'), [t for t, i, _, c in nodes() if 'widget_' in i])
 step('the next days', midnight)
 
@@ -159,7 +163,6 @@ def game():
         if find('เติมคำในประโยค'): break
         sh('input swipe 500 1700 500 1000 300'); time.sleep(2)
     tap('เติมคำในประโยค', 6); shot('fill')
-step('the game', game)
 
 log = adb('logcat', '-d', t=120)
 open('shots/logcat.txt', 'w').write(log)
