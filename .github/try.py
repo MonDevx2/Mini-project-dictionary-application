@@ -140,15 +140,19 @@ def remind():
     print(sh(f'am get-standby-bucket {APP}'), sh(f'dumpsys alarm | grep -c "{APP}"'))
     adb('logcat', '-c')
     sh(f'date {tomorrow:%m%d}2030{tomorrow:%Y}.00'); print(sh('date'))
-    for i in range(10):
-        time.sleep(30)
+    for i in range(2):
+        time.sleep(20)
         x = sh(f'dumpsys notification --noredact')
         k = [l.strip()[:300] for l in x.splitlines() if APP in l]
         print(i, sh('date'), k[:4], flush=True)
         if any('NotificationRecord' in l for l in k): break
     sh('cmd statusbar expand-notifications'); time.sleep(3); shot('reminder'); sh('cmd statusbar collapse')
-    print(sh(f'dumpsys alarm | grep -B1 -A4 "{APP}" | head -60'))
-    print('\n'.join(l[:300] for l in adb('logcat', '-d', t=60).splitlines() if re.search(APP + r'|flutter |dexterous|NotificationService|Gson|gson', l))[-9000:])
+    print(sh('dumpsys dropbox --print data_app_crash')[-6000:])
+    print(sh(f'dumpsys activity exit-info {APP}')[:2500])
+    for s in ('-b crash', '-s AndroidRuntime:* flutter:* ScheduledNotifReceiver:* NotificationService:* NotificationManager:*', '-b events | grep -E "am_(crash|proc|kill|low)|notification_" | grep ' + APP):
+        print('LOG', s); print(sh('LC_ALL=C logcat -v epoch -d ' + s)[-5000:], flush=True)
+    print(sh(f'cat /data/data/{APP}/shared_prefs/scheduled_notifications.xml')[:1500])
+    print(sh(f'dumpsys package {APP} | grep -A3 POST_NOTI'))
 def info():
     print(sh(f'dumpsys package {APP} | grep -E "versionName|versionCode|installerPackageName|initiatingPackage|lastUpdateTime|primaryCpuAbi"'), flush=True)
 def texts():
