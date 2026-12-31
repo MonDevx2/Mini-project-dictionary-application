@@ -53,7 +53,7 @@ for _ in range(120):
     time.sleep(3)
 time.sleep(15)
 adb('root'); time.sleep(5); adb('wait-for-device', t=60)
-sh('settings put global window_animation_scale 0; settings put global transition_animation_scale 0')
+sh('wm size 540x1200; wm density 210')
 sh('settings put global auto_time 0')
 sh('settings put system screen_off_timeout 1800000'); sh('svc power stayon true'); sh('input keyevent 82')
 print(sh('getprop persist.sys.locale'), sh('date'))
@@ -70,21 +70,59 @@ def start():
     r = sh(f'am start -W -n {APP}/.MainActivity'); time.sleep(7)
     total = re.search(r'TotalTime: (\d+)', r); drawn = re.search(r'Fully drawn ' + APP + r'\S*: \+(\S+)', adb('logcat', '-d', '-s', 'ActivityTaskManager:I', t=60))
     return int(total[1]) if total else None, drawn and drawn[1]
+def trace(app):
+    sh('am force-stop ' + app); time.sleep(3)
+    sh(f'atrace --async_start -c -b 32768 -a {app} am wm view dalvik res')
+    t0 = float(sh('cat /proc/uptime').split()[0])
+    print(sh(f'am start -W -n {app}/.MainActivity --ez trace-systrace true').replace('\n', ' ')[-160:]); time.sleep(3)
+    sh('atrace --async_stop > /data/local/tmp/t.txt', t=120); adb('pull', '/data/local/tmp/t.txt', 't.txt', t=120)
+    stacks = {}; out = []; pid = None; names = {}
+    lines = open('t.txt', errors='replace').read().splitlines()
+    procs = {}
+    for l in lines:
+        m = re.match(r'\s*(.+?)-(\d+)\s+\(\s*([\d-]+)\).*?\s([\d.]+): tracing_mark_write: (\w)(?:\|(\d+)(?:\|(.*))?)?', l)
+        if not m: continue
+        name, tid, tg, at, kind, p, what = m.groups(); at = float(at)
+        if kind == 'B':
+            stacks.setdefault(tid, []).append((at, what or '', name, p))
+        elif kind == 'E' and stacks.get(tid):
+            s = stacks[tid].pop()
+            out.append((s[0], at, len(stacks[tid]), tid, s[2], s[3], s[1]))
+    apps = [p for *_, p, w in out if 'handleBindApplication' in w or 'bindApplication' in w]
+    pid = apps[-1] if apps else None
+    first = min((o[0] for o in out if o[5] == pid), default=0)
+    print('process', pid, 'first mark', round(first, 3), 'asked at', t0, 'marks', len(out))
+    for o in sorted(o for o in out if o[5] == pid and o[1] - o[0] > 0.02 and o[2] < 7)[:140]:
+        print(f'{(o[0]-first)*1000:7.0f} {(o[1]-o[0])*1000:6.0f} ms {o[4][:14]:14} ' + '  ' * o[2] + o[6][:90])
 apks = sorted(glob.glob('bench*.apk'))
-for round in range(2):
+if os.environ['ROUND'] == '2': apks.reverse()
+if os.path.exists('hello.apk'):
+    print('##### hello'); print(adb('install', '-r', 'hello.apk', t=240))
+    for _ in range(4):
+        sh('am force-stop com.example.hello'); time.sleep(3); print(re.findall(r'TotalTime: \d+', sh('am start -W -n com.example.hello/.MainActivity'))); time.sleep(4)
+    step('trace', lambda: trace('com.example.hello'))
+for apk in apks:
+    print(f'##### {apk}', flush=True)
+    adb('uninstall', APP); print(adb('install', '-r', '-g', apk, t=240))
+    seed(False)
+    print('first start (total, fully drawn):', start(), flush=True)
+starts = {a: [] for a in apks}
+for _ in range(3):
     for apk in apks:
-        print(f'##### {apk} round {round}', flush=True)
-        adb('uninstall', APP); print(adb('install', '-r', '-g', apk, t=240))
-        seed(False)
-        print('first start (total, fully drawn):', start())
-        print('later starts:', [start() for _ in range(6)], flush=True)
-        seed(True); sh('am force-stop ' + APP); time.sleep(3); adb('logcat', '-c')
-        log = open('flutter.log', 'w+'); p = subprocess.Popen([A, 'logcat', '-v', 'epoch', '-s', 'flutter:V'], stdout=log)
-        sh(f'am start -n {APP}/.MainActivity')
-        for _ in range(100):
-            time.sleep(5); text = open('flutter.log', errors='replace').read()
-            if 'BENCH DONE' in text: break
-        p.kill()
-        for l in text.splitlines():
-            if 'BENCH' in l or 'rror' in l: print(l.split('flutter :')[-1].strip().replace('BENCH ', ''))
-        sys.stdout.flush()
+        adb('install', '-r', '-g', apk, t=240)
+        for _ in range(2): starts[apk].append(start()[0])
+print('later starts', starts, flush=True)
+for apk in apks:
+    print(f'##### bench {apk}', flush=True)
+    adb('uninstall', APP); adb('install', '-r', '-g', apk, t=240)
+    seed(False); start(); step('trace', lambda: trace(APP))
+    seed(True); sh('am force-stop ' + APP); time.sleep(3); adb('logcat', '-c')
+    log = open('flutter.log', 'w+'); p = subprocess.Popen([A, 'logcat', '-v', 'epoch', '-s', 'flutter:V'], stdout=log)
+    sh(f'am start -n {APP}/.MainActivity')
+    for _ in range(80):
+        time.sleep(5); text = open('flutter.log', errors='replace').read()
+        if 'BENCH DONE' in text: break
+    p.kill()
+    for l in text.splitlines():
+        if 'BENCH' in l or 'rror' in l: print(l.split('flutter :')[-1].strip().replace('BENCH ', ''))
+    sys.stdout.flush()
