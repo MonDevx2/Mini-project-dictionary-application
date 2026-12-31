@@ -5,7 +5,9 @@ import '../core/strings.dart';
 import '../core/tts.dart';
 import '../main.dart' show appVersion;
 import '../widgets/common.dart';
+import 'history_page.dart';
 
+/// The "me" tab: progress, search history and settings.
 class SettingsPage extends StatelessWidget {
   const SettingsPage({super.key});
 
@@ -39,10 +41,22 @@ class SettingsPage extends StatelessWidget {
     final scheme = Theme.of(context).colorScheme;
 
     return Scaffold(
-      appBar: AppBar(title: Text(s.navSettings)),
+      appBar: AppBar(title: Text(s.navMe), toolbarHeight: 72),
       body: ListView(
         padding: const EdgeInsets.fromLTRB(16, 0, 16, 32),
         children: [
+          const ProgressCard(),
+          const SizedBox(height: 12),
+          Card(
+            clipBehavior: Clip.antiAlias,
+            child: ListTile(
+              leading: const Icon(Icons.history_rounded),
+              title: Text(s.historyTitle),
+              trailing: const Icon(Icons.chevron_right_rounded),
+              onTap: () => Navigator.of(context)
+                  .push(MaterialPageRoute(builder: (_) => const HistoryPage())),
+            ),
+          ),
           _Section(s.appearance),
           Card(
             child: Padding(
@@ -224,6 +238,61 @@ class _Section extends StatelessWidget {
           style: Theme.of(context).textTheme.titleSmall?.copyWith(
               color: Theme.of(context).colorScheme.primary,
               fontWeight: FontWeight.w600)),
+    );
+  }
+}
+
+/// Level, XP and what has been collected so far.
+class ProgressCard extends StatelessWidget {
+  const ProgressCard({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final s = S.of(context);
+    final app = AppScope.of(context);
+    final scheme = Theme.of(context).colorScheme;
+    final toNext = AppState.xpPerLevel - app.xp % AppState.xpPerLevel;
+    Widget stat(int value, String label) => Expanded(
+          child:
+              Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            Text('$value',
+                style: const TextStyle(
+                    fontSize: 24, height: 1.3, fontWeight: FontWeight.w800)),
+            Text(label,
+                style: TextStyle(fontSize: 13, color: scheme.onSurfaceVariant)),
+          ]),
+        );
+    return Card(
+      child: Padding(
+        padding: const EdgeInsets.all(20),
+        child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          Row(children: [
+            Expanded(
+              child: Text(s.levelLabel(app.level),
+                  style: const TextStyle(
+                      fontSize: 22, fontWeight: FontWeight.w800)),
+            ),
+            Text(s.xpToNext(toNext),
+                style: TextStyle(fontSize: 14, color: scheme.onSurfaceVariant)),
+          ]),
+          const SizedBox(height: 10),
+          ClipRRect(
+            borderRadius: BorderRadius.circular(5),
+            child: LinearProgressIndicator(
+              value: app.levelProgress,
+              minHeight: 10,
+              color: const Color(0xFFF2B21B),
+              backgroundColor: scheme.surfaceContainerHighest,
+            ),
+          ),
+          const SizedBox(height: 18),
+          Row(children: [
+            stat(app.streak, s.statStreak),
+            stat(app.favoriteCount, s.statKept),
+            stat(app.xp, s.xpLabel),
+          ]),
+        ]),
+      ),
     );
   }
 }

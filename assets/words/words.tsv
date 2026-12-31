@@ -1,0 +1,9252 @@
+the	0		
+and	0		
+for	0		
+that	0		
+with	0		
+this	0		
+was	0		
+are	0		
+have	0		
+not	0		
+but	0		
+from	0		
+your	0		
+all	0		
+his	0		
+they	0		
+one	0		
+can	0		
+will	0		
+just	0		
+like	1	VT	ชอบ
+about	0		
+out	0		
+what	0		
+has	0		
+when	0		
+more	0		
+were	0		
+who	0		
+had	0		
+their	0		
+there	0		
+her	0		
+which	0		
+time	1	N	เวลา
+get	1	VT	ได้
+been	0		
+would	0		
+she	0		
+new	1	ADJ	ใหม่
+people	1	N	คน
+how	0		
+some	0		
+also	0		
+them	0		
+now	0		
+other	0		
+its	0		
+our	0		
+than	0		
+good	1	ADJ	ดี
+only	0		
+after	0		
+first	0		
+him	0		
+into	0		
+know	1	VT	รู้จัก
+see	1	VT	ดู
+two	0		
+make	1	VT	ทำ
+over	0		
+think	1	VI	คิด
+any	0		
+then	0		
+could	0		
+back	0		
+these	1	ADJ	เหล่านี้
+want	0		
+because	0		
+well	0		
+said	0		
+way	1	N	ทิศทาง
+most	0		
+much	0		
+very	0		
+where	0		
+even	0		
+should	0		
+may	0		
+here	0		
+need	1	N	ความต้องการ
+really	1	ADV	โดยแท้จริง
+did	0		
+right	1	ADJ	ถูกต้อง
+work	1	N	งาน
+year	1	N	ปี
+years	0		
+being	0		
+day	1	N	วัน
+too	0		
+going	0		
+before	0		
+off	0		
+why	0		
+made	0		
+still	0		
+take	1	VI	ได้รับ
+got	0		
+many	0		
+never	0		
+those	0		
+life	1	N	ชีวิต
+say	1	VT	พูด
+world	1	N	โลก
+down	0		
+great	1	ADJ	ดีมาก
+through	0		
+last	0		
+while	0		
+best	0		
+such	0		
+love	1	N	ความรัก
+man	0		
+home	1	N	บ้าน
+long	1	ADJ	ยาวนาน
+look	1	VT	ดู
+something	0		
+use	1	N	ประโยชน์
+same	1	ADJ	เหมือนกัน
+used	0		
+both	0		
+every	0		
+come	1	VI	มา
+part	1	N	ส่วน
+state	1	N	รัฐ
+three	0		
+around	1	ADV	โดยประมาณ
+between	0		
+always	1	ADV	ตลอดเวลา
+better	0		
+find	1	VT	พบ
+help	1	VT	ช่วย
+high	1	ADJ	สูง
+little	1	ADJ	เล็กน้อย
+old	1	ADJ	แก่
+since	0		
+another	0		
+does	0		
+own	0		
+under	0		
+during	0		
+game	1	N	เกม
+thing	0		
+give	1	VT	ให้
+house	1	N	บ้าน
+place	1	N	สถานที่
+school	1	N	โรงเรียน
+again	1	ADV	เช่นเคย
+next	1	ADJ	ต่อไป
+each	0		
+without	0		
+against	0		
+end	1	N	ตอนจบ
+found	0		
+must	0		
+show	1	VT	แสดง
+big	0		
+feel	1	VI	รู้สึก
+sure	1	ADJ	แน่นอน
+team	0		
+ever	0		
+family	1	N	ครอบครัว
+keep	1	VT	เก็บ
+might	0		
+please	0		
+put	1	VT	วาง
+money	1	N	เงิน
+free	1	VT	อิสระ
+second	1	N	วินาที
+someone	0		
+away	0		
+left	0		
+number	1	N	ตัวเลข
+city	1	N	เมือง
+days	0		
+lot	0		
+name	1	N	ชื่อ
+night	1	N	กลางคืน
+play	1	N	เล่น
+until	0		
+company	1	N	บริษัท
+doing	0		
+few	0		
+let	0		
+real	1	ADJ	แท้จริง
+different	1	ADJ	ต่างกัน
+set	0		
+thought	0		
+done	0		
+however	0		
+god	1	N	พระเจ้า
+government	1	N	รัฐบาล
+group	1	N	กลุ่ม
+public	1	N	มหาชน
+top	1	N	ด้านบน
+women	0		
+business	1	N	ธุรกิจ
+care	1	N	ความห่วงใย
+start	0		
+system	1	N	ระบบ
+times	0		
+week	0		
+already	1	ADV	แล้ว
+anything	0		
+case	0		
+nothing	0		
+person	1	N	บุคคล
+today	1	N	วันนี้
+change	1	N	ความเปลี่ยนแปลง
+enough	1	ADJ	พอเพียง
+everything	0		
+full	1	ADJ	เต็ม
+live	1	ADJ	มีชีวิต
+making	0		
+point	1	N	จุด
+read	1	VT	อ่าน
+told	0		
+yet	0		
+bad	1	ADJ	เลว
+four	1	N	สี่
+hard	1	ADJ	แข็ง
+mean	1	N	หมายความ
+once	0		
+support	1	VT	สนับสนุน
+tell	1	VT	บอก
+including	0		
+music	1	N	ดนตรี
+power	1	N	พลัง
+seen	0		
+stop	1	VT	หยุด
+water	1	N	น้ำ
+based	0		
+believe	1	VT	เชื่อ
+call	1	VI	เรียก
+head	1	N	ศีรษะ
+men	0		
+national	1	ADJ	ประจำชาติ
+small	1	ADJ	เล็ก
+took	0		
+white	1	ADJ	ขาว
+came	0		
+far	1	ADV	ไกล
+job	1	N	งาน
+side	1	N	ข้าง
+though	0		
+try	1	VI	พยายาม
+went	0		
+yes	0		
+actually	0		
+later	0		
+less	1	ADV	น้อยกว่า
+line	1	N	เส้น
+order	1	VT	สั่ง
+party	1	N	งานเลี้ยง
+run	1	VI	วิ่ง
+service	1	N	การบริการ
+country	1	N	ประเทศ
+open	1	VT	เปิด
+season	1	N	ฤดูกาล
+shit	0		
+thank	0		
+children	0		
+everyone	0		
+general	1	ADJ	ทั่วไป
+trying	0		
+united	0		
+area	1	N	ย่าน
+black	1	ADJ	ดำ
+following	0		
+law	1	N	กฎหมาย
+together	1	ADV	รวมกัน
+war	1	N	สงคราม
+whole	1	ADJ	ทั้งหมด
+car	1	N	รถยนต์
+face	1	VT	ใบหน้า
+five	1	N	ห้า
+kind	1	ADJ	ใจดี
+maybe	0		
+per	0		
+president	1	N	ประธานาธิบดี
+story	1	N	เรื่องราว
+working	0		
+course	1	N	หลักสูตร
+health	1	N	สุขภาพ
+hope	1	N	ความหวัง
+important	1	ADJ	สำคัญ
+least	0		
+means	0		
+news	1	N	ข่าว
+within	0		
+able	0		
+book	1	VT	หนังสือ
+early	1	ADV	ก่อนเวลา
+information	1	N	ข่าวสาร
+local	1	N	ท้องถิ่น
+post	0		
+thanks	0		
+video	0		
+young	1	ADJ	อายุน้อย
+ago	0		
+social	0		
+talk	1	VT	พูดคุย
+court	1	VT	ศาล
+fact	1	N	ความจริง
+given	0		
+half	1	ADV	ครึ่งหนึ่ง
+hand	1	N	มือ
+level	1	N	ระดับ
+mind	1	N	จิตใจ
+often	0		
+single	1	ADJ	โสด
+become	1	VI	กลายเป็น
+body	1	N	ร่างกาย
+coming	0		
+control	1	N	ควบคุม
+death	1	N	การตาย
+food	1	N	อาหาร
+guy	1	VT	ผู้ชาย
+office	1	N	สำนักงาน
+pay	1	VT	จ่าย
+problem	1	ADJ	ยากจะแก้ไข
+south	1	N	ทิศใต้
+true	1	ADV	จริง
+almost	0		
+fuck	0		
+history	1	N	ประวัติศาสตร์
+known	0		
+large	1	ADJ	ใหญ่
+lost	1	ADJ	สูญหาย
+research	1	VI	วิจัย
+room	1	N	ห้อง
+several	1	ADJ	หลาย
+taking	0		
+university	1	N	มหาวิทยาลัย
+win	1	N	ชัยชนะ
+wrong	1	ADJ	ผิด
+along	0		
+anyone	0		
+else	1	ADJ	แตกต่าง
+girl	1	N	เด็กผู้หญิง
+john	0		
+matter	0		
+pretty	1	ADJ	งดงาม
+remember	1	VI	จำได้
+air	1	N	อากาศ
+bit	0		
+friend	1	N	มิตร
+hit	1	VT	ตี
+nice	1	ADJ	ดี
+probably	0		
+saying	0		
+understand	1	VT	เข้าใจ
+yeah	0		
+class	1	N	ชนชั้น
+close	1	ADJ	ปิด
+idea	1	N	ความคิด
+international	1	ADJ	ระหว่างประเทศ
+looks	0		
+past	1	N	อดีต
+possible	1	ADJ	เป็นไปได้
+cause	1	VT	ทำให้เกิด
+due	1	ADJ	ถึงกำหนด
+happy	1	ADJ	มีความสุข
+human	1	N	มนุษย์
+move	1	VI	เคลื่อน
+question	1	VT	คำถาม
+series	1	N	อนุกรม
+wait	1	VI	รอคอย
+woman	1	N	ผู้หญิง
+ask	1	VI	ถาม
+community	1	N	ชุมชน
+data	1	N	ข้อมูล
+late	1	ADJ	สาย
+leave	1	VT	ออกจาก
+north	1	N	ทิศเหนือ
+saw	0		
+special	1	ADJ	เฉพาะ
+watch	1	N	นาฬิกาข้อมือ
+either	0		
+future	1	ADJ	อนาคต
+light	1	VT	แสงสว่าง
+low	1	ADJ	ต่ำ
+million	0		
+morning	1	N	ตอนเช้า
+police	1	VT	ตำรวจ
+short	1	ADJ	สั้น
+stay	0		
+age	1	N	อายุ
+buy	1	VT	ซื้อ
+deal	0		
+rather	0		
+reason	1	N	เหตุผล
+red	1	ADJ	แดง
+report	1	VI	รายงาน
+soon	1	ADV	ในไม่ช้า
+third	1	ADV	ที่สาม
+turn	1	VT	เลี้ยว
+whether	0		
+among	0		
+check	1	VT	ตรวจสอบ
+development	1	N	การพัฒนา
+form	1	N	รูปแบบ
+further	0		
+heart	1	N	หัวใจ
+minutes	0		
+myself	0		
+yourself	0		
+act	1	VT	แสดง
+although	0		
+child	1	N	เด็ก
+fire	1	N	ไฟ
+fun	1	ADJ	สนุกสนาน
+living	0		
+major	1	ADJ	ส่วนใหญ่
+media	1	N	สื่อมวลชน
+phone	1	VI	โทรศัพท์
+art	1	N	ศิลป์
+behind	0		
+building	1	N	อาคาร
+easy	1	ADJ	ง่าย
+gonna	0		
+market	1	N	ตลาด
+near	1	ADJ	ใกล้
+non	0		
+plan	1	N	แผนการ
+political	1	ADJ	ทางการเมือง
+quite	0		
+six	1	N	หก
+west	1	N	ทิศตะวันตก
+according	0		
+available	0		
+education	1	N	การศึกษา
+final	1	ADJ	สุดท้าย
+former	0		
+front	1	N	ด้านหน้า
+list	1	N	รายการ
+ready	1	ADJ	พร้อม
+sometimes	0		
+son	0		
+street	1	N	ถนน
+bring	1	VT	นำมา
+college	1	N	วิทยาลัย
+current	1	N	ปัจจุบัน
+example	1	N	ตัวอย่าง
+experience	1	N	ประสบการณ์
+meet	1	VI	พบ
+program	1	N	รายการ
+type	1	N	ชนิด
+baby	1	N	เด็กทารก
+chance	1	N	โอกาส
+father	1	N	บิดา
+march	0		
+process	1	N	กระบวนการ
+song	1	N	เพลง
+study	1	VI	ศึกษา
+word	1	VT	คำ
+across	0		
+action	1	N	การกระทำ
+clear	1	ADJ	เข้าใจง่าย
+gave	0		
+himself	0		
+month	1	N	เดือน
+outside	1	N	ข้างนอก
+self	0		
+words	0		
+board	1	N	กระดาน
+cost	1	N	ต้นทุน
+cut	1	VT	ตัด
+field	1	N	ทุ่งนา
+held	0		
+instead	0		
+main	1	N	หลัก
+moment	1	N	ชั่วขณะ
+mother	1	N	แม่
+road	1	N	ถนน
+thinking	0		
+town	1	N	เมือง
+department	1	N	แผนก
+energy	1	N	พลังงาน
+fight	1	VI	ต่อสู้
+fine	1	ADJ	ดี
+force	1	N	กำลัง
+hear	1	VI	ได้ยิน
+issue	1	N	ประเด็น
+price	1	N	ราคา
+rest	1	VI	พักผ่อน
+running	0		
+space	1	N	ที่ว่าง
+summer	1	N	ฤดูร้อน
+term	1	N	ภาคเรียน
+wife	1	N	ภรรยา
+beautiful	1	ADJ	สวยงาม
+date	1	VT	นัดพบ
+land	1	N	พื้นดิน
+miss	1	VT	คิดถึง
+project	1	N	โครงการ
+shot	0		
+site	1	N	สถานที่
+strong	1	ADJ	แข็งแรง
+account	1	N	บัญชี
+especially	1	ADV	โดยเฉพาะอย่างยิ่ง
+include	1	VT	รวม
+parents	0		
+period	1	N	จุด
+position	1	N	ตำแหน่ง
+record	1	VT	บันทึก
+similar	1	ADJ	เหมือนกัน
+total	1	ADJ	ทั้งหมด
+above	0		
+club	1	N	สโมสร
+common	1	ADJ	ร่วมกัน
+film	1	VT	ภาพยนตร์
+knew	0		
+lead	1	VT	นำ
+likely	1	ADV	เป็นไปได้
+military	1	N	ทหาร
+perfect	1	ADJ	สมบูรณ์
+personal	0		
+security	1	N	ความปลอดภัย
+share	1	N	ส่วน
+won	0		
+center	1	ADJ	กลาง
+county	0		
+couple	1	N	คู่
+dead	1	N	ตาย
+happen	1	VI	ปรากฏ
+hold	1	VT	ถือ
+industry	1	N	อุตสาหกรรม
+inside	1	ADV	ภายใน
+online	1	N	ออนไลน์
+player	1	N	ผู้เล่น
+private	1	N	ส่วนตัว
+return	1	VI	กลับคืน
+sense	1	N	ความรู้สึก
+star	1	N	ดวงดาว
+test	1	N	แบบทดสอบ
+view	1	N	ทิวทัศน์
+break	1	VT	แตก
+event	1	N	ผลลัพธ์
+hour	1	N	ชั่วโมง
+member	1	N	สมาชิก
+middle	1	ADJ	ตรงกลาง
+present	1	N	ของขวัญ
+result	1	N	ผลลัพธ์
+sorry	1	ADJ	ขอโทษ
+training	0		
+wish	1	VT	ปรารถนา
+answer	1	VI	ตอบ
+boy	1	N	เด็กชาย
+design	1	VT	ออกแบบ
+finally	1	ADV	ในที่สุด
+gold	1	N	ทอง
+gone	0		
+guess	1	VT	เดา
+interest	1	N	ความสนใจ
+king	1	N	กษัตริย์
+learn	1	VI	เรียนรู้
+policy	1	N	นโยบาย
+society	1	N	สังคม
+alone	1	ADV	โดยลำพัง
+average	1	N	ค่าเฉลี่ย
+bank	1	N	ธนาคาร
+brought	0		
+certain	1	ADJ	แน่นอน
+church	1	N	โบสถ์
+east	1	N	ทิศตะวันออก
+hot	1	ADJ	ร้อน
+medical	1	ADJ	ทางการแพทย์
+movie	1	N	ภาพยนตร์
+original	1	ADJ	ดั้งเดิม
+park	1	N	สวนสาธารณะ
+performance	1	N	การแสดง
+press	1	VI	กด
+received	0		
+role	1	N	บทบาท
+sent	0		
+themselves	0		
+tried	0		
+worth	1	N	มูลค่า
+bill	1	N	ร่างกฎหมาย
+cool	1	ADJ	เย็น
+director	1	N	ผู้อำนวยการ
+exactly	1	ADV	อย่างถูกต้อง
+ground	1	N	พื้นดิน
+meeting	1	N	การประชุม
+provide	1	VT	จัดหา
+relationship	1	N	ความสัมพันธ์
+sound	1	N	เสียง
+source	1	N	แหล่งข้อมูล
+usually	1	ADV	โดยปกติ
+value	1	N	มูลค่า
+evidence	1	N	หลักฐาน
+follow	1	VT	ตาม
+lives	0		
+official	1	N	เจ้าหน้าที่
+production	1	N	การผลิต
+rate	1	N	อัตราความเร็ว
+reading	0		
+round	1	ADJ	กลม
+save	1	VT	ประหยัด
+stand	1	VI	ยืน
+stuff	1	VT	สิ่งของ
+tax	1	N	ภาษี
+whatever	0		
+amount	1	N	จำนวน
+blue	1	N	สีน้ำเงิน
+drive	1	VI	ขับรถ
+eat	1	VT	กิน
+fall	1	N	ตก
+fast	1	ADJ	เร็ว
+federal	1	N	สหพันธรัฐ
+feeling	1	N	ความรู้สึก
+felt	0		
+green	1	N	สีเขียว
+league	1	N	สหพันธ์
+management	1	N	การจัดการ
+match	1	N	การแข่งขัน
+model	1	N	แบบจำลอง
+picture	1	N	ภาพวาด
+size	1	N	ขนาด
+step	1	N	ขั้นตอน
+trust	1	VI	วางใจ
+central	1	ADJ	ตรงกลาง
+forward	1	ADV	ก้าวหน้า
+hey	0		
+key	1	N	กุญแจ
+mom	1	N	แม่
+page	1	VT	หน้า
+paid	0		
+range	1	N	แถว
+review	1	N	การทบทวน
+science	1	N	วิทยาศาสตร์
+trade	1	N	การค้าขาย
+upon	0		
+various	0		
+attention	1	N	ความสนใจ
+brother	1	N	พี่ชายหรือน้องชาย
+character	1	N	ตัวละคร
+chief	1	N	ผู้นำ
+cup	1	N	ถ้วย
+football	0		
+hate	1	VT	เกลียด
+led	0		
+lower	0		
+natural	1	ADJ	เป็นธรรมชาติ
+property	1	N	คุณสมบัติ
+quality	1	N	คุณภาพ
+send	1	VI	ส่ง
+style	1	N	รูปแบบ
+vote	1	VT	ลงคะแนน
+amazing	1	ADJ	น่าอัศจรรย์
+august	0		
+blood	1	N	เลือด
+china	0		
+complete	1	VT	สมบูรณ์
+dog	1	N	สุนัข
+economic	1	ADJ	ทางเศรษฐกิจ
+hell	1	N	ขุมนรก
+involved	1	ADJ	เกี่ยวข้อง
+itself	0		
+language	1	N	ภาษา
+lord	1	N	ขุนนาง
+oil	1	N	น้ำมัน
+related	0		
+serious	1	ADJ	จริงจัง
+stage	1	N	เวที
+terms	0		
+title	1	N	ชื่อเรื่อง
+add	1	VI	เพิ่ม
+article	1	N	บทความ
+attack	1	VT	บุก
+born	0		
+decided	0		
+decision	1	N	การตัดสินใจ
+enjoy	0		
+entire	1	ADJ	ทั้งหมด
+kill	1	VT	ฆ่า
+met	0		
+perhaps	0		
+poor	1	N	ยากจน
+release	1	VT	ปล่อย
+situation	1	N	สถานการณ์
+technology	1	N	เทคโนโลยี
+website	0		
+written	0		
+choice	1	N	ทางเลือก
+code	1	N	รหัส
+considered	0		
+continue	1	VI	ดำเนินต่อไป
+council	1	N	สภา
+cover	1	VT	คลุม
+currently	0		
+door	1	N	ประตู
+election	1	N	การเลือกตั้ง
+financial	1	ADJ	ทางการเงิน
+foreign	1	ADJ	ต่างประเทศ
+hair	1	N	ผม
+increase	1	VI	เพิ่มขึ้น
+legal	1	ADJ	ถูกต้องตามกฎหมาย
+lose	1	VT	พ่ายแพ้
+pick	1	VT	เด็ด
+race	1	VI	การแข่งขัน
+seem	1	VT	ดูเหมือนว่า
+seven	1	N	เจ็ด
+sign	1	VI	ลงนาม
+simple	1	ADJ	ง่าย
+simply	1	ADV	อย่างแท้จริง
+staff	1	N	พนักงาน
+super	1	ADV	สุดขีด
+union	1	N	สหภาพ
+walk	1	VI	เดิน
+bed	1	N	เตียง
+began	0		
+built	0		
+career	1	N	อาชีพ
+changed	0		
+crazy	1	ADJ	บ้า
+daily	1	ADJ	ทุกวัน
+daughter	1	N	ลูกสาว
+die	1	VI	ตาย
+difficult	1	ADJ	ยาก
+figure	1	N	ตัวเลข
+hospital	1	N	โรงพยาบาล
+loss	1	N	การสูญเสีย
+modern	1	ADJ	สมัยใหม่
+paper	1	N	กระดาษ
+popular	1	ADJ	เป็นที่นิยม
+safe	1	N	ปลอดภัย
+version	1	N	ฉบับ
+voice	1	N	เสียงพูด
+whose	0		
+writing	0		
+army	1	N	กองทัพ
+earth	1	N	โลก
+forget	1	VT	ลืม
+goal	1	N	เป้าหมาย
+huge	1	ADJ	ใหญ่โต
+listen	1	VI	ฟัง
+okay	0		
+practice	1	VI	ฝึกซ้อม
+sea	1	N	ทะเล
+sir	0		
+success	1	N	ความสำเร็จ
+waiting	0		
+ways	0		
+access	1	VT	เข้า
+base	1	N	พื้นฐาน
+below	0		
+deep	1	ADJ	ลึก
+mark	1	N	เครื่องหมาย
+missing	0		
+offer	1	N	เสนอ
+pass	0		
+professional	1	N	มืออาชีพ
+risk	1	VT	เสี่ยงภัย
+sleep	1	VI	นอนหลับ
+table	1	N	โต๊ะ
+ten	1	N	สิบ
+truth	1	N	ความจริง
+ball	1	N	ลูกบอล
+box	1	N	กล่อง
+build	1	VT	สร้าง
+card	1	N	ไพ่
+dark	1	ADJ	มืด
+district	1	N	เขต
+george	0		
+mine	1	N	เหมืองแร่
+minister	1	N	รัฐมนตรี
+note	1	N	โน้ตเพลง
+percent	1	N	เปอร์เซ็นต์
+piece	1	N	ชิ้น
+recent	0		
+seeing	0		
+straight	1	ADJ	ตรง
+visit	1	VT	เยี่ยม
+wall	1	N	กำแพง
+wrote	0		
+culture	1	N	วัฒนธรรม
+growth	1	N	การเจริญเติบโต
+married	0		
+officer	1	N	นายทหาร
+pain	1	N	ความเจ็บปวด
+respect	1	VT	เคารพ
+response	1	N	การตอบสนอง
+river	1	N	แม่น้ำ
+rock	1	N	หิน
+shall	0		
+speak	1	VI	พูด
+specific	0		
+standard	1	N	มาตรฐาน
+tonight	1	N	คืนนี้
+write	1	VI	เขียน
+album	1	N	แผ่นเสียง
+century	1	N	ศตวรรษ
+charge	1	VT	กล่าวหา
+cold	1	ADJ	หนาว
+create	1	VT	สร้าง
+effect	1	N	ผลกระทบ
+eight	1	N	แปด
+except	0		
+eye	1	N	ดวงตา
+funny	1	ADV	น่าขบขัน
+limited	0		
+moving	0		
+network	1	N	ระบบเครือข่าย
+peace	1	N	ความสงบเรียบร้อย
+provided	0		
+recently	0		
+sales	0		
+spent	0		
+store	1	N	ร้านค้า
+student	1	N	นักศึกษา
+tomorrow	1	N	พรุ่งนี้
+track	1	N	ลู่
+via	0		
+weight	1	VT	น้ำหนัก
+addition	1	N	การเพิ่มเติม
+ahead	1	ADV	ในอนาคต
+allow	1	VT	อนุญาต
+anti	0		
+association	1	N	กลุ่ม
+beat	1	VT	ตี
+brown	1	N	สีน้ำตาล
+capital	1	N	เมืองหลวง
+committee	1	N	คณะกรรมการ
+conference	0		
+difference	1	N	ความแตกต่าง
+double	1	ADJ	สองเท่า
+expect	0		
+gas	1	N	ก๊าซ
+island	1	N	เกาะ
+normal	1	ADJ	ปกติ
+population	1	N	ประชากร
+potential	1	N	ศักยภาพ
+pressure	1	N	ความกดดัน
+radio	1	N	วิทยุ
+station	1	N	สถานี
+text	1	N	ข้อความ
+treatment	1	N	การรักษา
+western	0		
+beginning	1	N	จุดเริ่มต้น
+campaign	1	N	การรณรงค์
+certainly	1	ADV	อย่างแน่นอน
+completely	0		
+content	1	N	เนื้อหา
+credit	1	N	สินเชื่อ
+cross	1	N	กากบาท
+despite	0		
+female	0		
+focus	1	N	จุดสนใจ
+husband	1	N	สามี
+ice	1	N	น้ำแข็ง
+individual	1	ADJ	แต่ละบุคคล
+interesting	1	ADJ	น่าสนใจ
+join	1	VT	เข้าร่วม
+kept	0		
+leading	0		
+message	1	N	ข่าวสาร
+nearly	1	ADV	เกือบ
+particular	0		
+previous	1	ADJ	แต่ก่อน
+quickly	1	ADV	อย่างรวดเร็ว
+region	1	N	ภูมิภาค
+section	1	N	หมวด
+sort	1	N	ชนิด
+speed	0		
+travel	1	VI	เดินทาง
+consider	1	VT	พิจารณา
+contact	1	N	ติดต่อ
+drop	1	N	หยดน้ำ
+fair	1	ADJ	ยุติธรรม
+feet	0		
+kid	1	N	เด็ก
+link	1	N	เชื่อมโยง
+positive	1	ADJ	ทางบวก
+sale	1	N	การขาย
+throughout	0		
+tour	0		
+welcome	1	VT	ต้อนรับ
+absolutely	1	ADV	อย่างแน่นอน
+additional	1	ADJ	เพิ่มเติม
+beyond	0		
+extra	1	ADJ	เป็นพิเศษ
+immediately	1	ADV	โดยทันทีทันใด
+minute	1	N	นาที
+nature	1	N	ธรรมชาติ
+quick	1	ADJ	รวดเร็ว
+sell	1	VT	ขาย
+significant	1	ADJ	มีความหมาย
+unless	0		
+winning	0		
+agree	1	VI	ตกลง
+clean	1	ADJ	สะอาด
+computer	1	N	คอมพิวเตอร์
+construction	1	N	โครงสร้าง
+episode	1	N	ตอน
+favorite	0		
+income	1	N	รายได้
+justice	1	N	ความยุติธรรม
+manager	1	N	ผู้จัดการ
+movement	1	N	การเคลื่อนไหว
+photo	1	N	รูปถ่าย
+safety	1	N	ความปลอดภัย
+scene	1	N	ฉาก
+sold	0		
+spend	0		
+statement	1	N	แถลงการณ์
+sun	1	N	ดวงอาทิตย์
+ability	1	N	ความสามารถ
+calling	0		
+coach	1	N	ผู้ฝึกสอน
+collection	0		
+continued	0		
+definitely	1	ADV	อย่างแน่นอน
+expected	0		
+gun	1	N	ปืน
+heavy	1	ADJ	หนัก
+knowledge	1	N	ความรู้
+particularly	0		
+search	1	VT	ค้นหา
+subject	1	N	หัวข้อ
+train	1	N	รถไฟ
+wide	1	ADJ	กว้าง
+wow	0		
+author	1	VT	ผู้แต่ง
+centre	1	N	ศูนย์กลาง
+claim	1	VT	เรียกร้อง
+dad	1	N	พ่อ
+developed	0		
+fear	1	VI	กลัว
+fit	1	VI	พอดี
+generally	1	ADV	โดยทั่วไป
+global	1	ADJ	โดยรวม
+gotta	0		
+hotel	1	N	โรงแรม
+interested	0		
+judge	1	VT	ตัดสิน
+lady	1	N	ท่านผู้หญิง
+leader	1	N	ผู้นำ
+letter	1	N	จดหมาย
+material	1	N	วัตถุ
+nobody	0		
+opportunity	1	N	โอกาส
+plus	0		
+pre	0		
+product	1	N	ผลิตผล
+regular	1	ADJ	เป็นประจำ
+secretary	1	N	เลขานุการ
+sister	1	N	พี่สาวหรือน้องสาว
+unit	1	N	หน่วย
+annual	1	ADJ	ประจำปี
+anymore	0		
+bar	1	N	ลูกกรง
+battle	0		
+brain	1	N	สมอง
+contract	1	VI	ทำสัญญา
+degree	1	N	ปริญญา
+finished	0		
+floor	1	N	พื้น
+growing	0		
+hurt	1	ADJ	เจ็บปวด
+image	1	N	รูปภาพ
+insurance	0		
+majority	1	N	ส่วนใหญ่
+meant	0		
+opening	0		
+opinion	1	N	ความเห็น
+physical	0		
+pro	1	ADJ	เห็นด้วย
+reach	1	VI	เอื้อม
+rule	1	VT	กฎ
+seriously	1	ADV	อย่างจริงจัง
+stupid	1	ADJ	โง่
+successful	1	ADJ	ประสบความสำเร็จ
+active	1	ADJ	คล่องแคล่ว
+administration	1	N	การบริหาร
+approach	1	VI	เข้าใกล้
+cancer	1	N	มะเร็ง
+civil	0		
+dance	1	VI	เต้นรำ
+defense	1	N	การป้องกัน
+direction	1	N	ทิศทาง
+independent	1	ADJ	เป็นอิสระ
+master	1	N	เจ้านาย
+none	0		
+ship	1	N	เรือ
+stock	1	N	คลังพัสดุ
+trump	0		
+weekend	1	N	วันสุดสัปดาห์
+wonder	1	VT	สงสัย
+worst	0		
+awesome	0		
+band	1	N	วงดนตรี
+beach	1	N	ชายหาด
+cash	1	N	เงินสด
+clearly	1	ADV	อย่างชัดเจน
+commercial	0		
+effort	1	N	ความพยายาม
+fan	1	VT	พัด
+imagine	1	VT	จินตนาการ
+impact	1	VT	ผลกระทบ
+lack	1	N	ความขาดแคลน
+latest	1	ADJ	ล่าสุด
+learning	0		
+multiple	1	ADJ	หลายอย่าง
+operation	0		
+organization	1	N	องค์กร
+passed	0		
+pictures	0		
+protect	1	VT	ป้องกัน
+secret	1	N	ความลับ
+senior	1	ADJ	อาวุโส
+spring	1	N	ฤดูใบไม้ผลิ
+telling	0		
+wear	1	VT	สวมใส่
+address	1	VT	ที่อยู่
+analysis	1	N	การวิเคราะห์
+anyway	1	ADV	นอกจากนั้น
+bought	0		
+choose	1	VT	เลือก
+color	1	N	สี
+commission	0		
+competition	1	N	การแข่งขัน
+direct	1	VT	โดยตรง
+dream	1	N	ความฝัน
+easily	1	ADV	อย่างง่ายดาย
+finish	1	VT	จบ
+grand	1	ADJ	ใหญ่โต
+literally	1	ADV	อย่างแท้จริง
+luck	1	N	โชค
+marriage	1	N	การแต่งงาน
+necessary	1	ADJ	จำเป็น
+resources	0		
+rich	1	ADJ	รวย
+skin	1	N	ผิวหนัง
+speaking	0		
+supposed	0		
+sweet	1	ADJ	หวาน
+thus	0		
+touch	1	VT	สัมผัส
+yesterday	1	ADV	เมื่อวาน
+caught	0		
+closed	0		
+congress	0		
+damage	1	N	ความเสียหาย
+directly	1	ADV	โดยตรง
+disease	1	N	โรคภัยไข้เจ็บ
+doctor	1	N	แพทย์
+doubt	1	VT	สงสัย
+drink	1	VT	ดื่ม
+established	0		
+fish	1	N	ปลา
+glad	1	ADJ	ดีใจ
+grow	1	VI	เติบโต
+machine	1	N	เครื่องจักร
+notice	1	N	สังเกตเห็น
+overall	1	ADJ	ทั้งหมด
+professor	1	N	ศาสตราจารย์
+shown	0		
+sit	1	VI	นั่ง
+trip	1	N	การเดินทาง
+associated	0		
+basic	1	ADJ	พื้นฐาน
+captain	1	N	กัปตัน
+carry	1	VT	พก
+crime	1	N	อาชญากรรม
+effective	1	ADJ	มีประสิทธิภาพ
+explain	1	VT	อธิบาย
+fully	1	ADV	อย่างเต็มที่
+highly	1	ADV	อย่างมาก
+holding	0		
+male	0		
+plant	1	N	พืช
+reality	1	N	ความเป็นจริง
+smith	0		
+spot	1	N	จุด
+winter	1	N	ฤดูหนาว
+worse	0		
+advice	1	N	คำแนะนำ
+agreement	1	N	ข้อตกลง
+award	1	N	รางวัล
+block	1	VT	กีดขวาง
+broken	0		
+challenge	1	VT	ท้าทาย
+comment	1	N	ข้อคิดเห็น
+equipment	1	N	อุปกรณ์
+eventually	1	ADV	ในที่สุด
+holy	1	ADJ	ศักดิ์สิทธิ์
+killing	0		
+lots	0		
+nation	1	N	ประเทศ
+otherwise	0		
+peter	0		
+primary	0		
+purpose	1	N	จุดประสงค์
+responsible	1	ADJ	รับผิดชอบ
+shop	1	N	ร้าน
+showing	0		
+sick	1	ADJ	ป่วย
+teacher	1	N	ครู
+theory	1	N	ทฤษฎี
+agency	1	N	บริษัทตัวแทน
+avoid	1	VT	หลีกเลี่ยง
+camera	1	N	กล้องถ่ายภาพ
+catch	1	VT	จับ
+cell	1	N	เซลล์
+coast	1	N	ชายฝั่ง
+drug	1	N	ยา
+economy	1	N	เศรษฐกิจ
+environment	1	N	สภาพแวดล้อม
+executive	1	N	ผู้บริหาร
+foot	1	N	เท้า
+hall	1	N	หอประชุม
+mass	0		
+meaning	1	N	ความหมาย
+mission	1	N	ภารกิจ
+nine	1	ADJ	เก้า
+politics	1	N	การเมือง
+pop	0		
+ran	0		
+status	1	N	สถานภาพ
+therefore	0		
+trial	1	VT	การทดลอง
+truly	1	ADV	อย่างแท้จริง
+weather	1	N	สภาพอากาศ
+activity	1	N	กิจกรรม
+app	0		
+application	0		
+coffee	1	N	กาแฟ
+complex	1	ADJ	ซับซ้อน
+condition	1	N	เงื่อนไข
+division	1	N	แผนก
+evening	1	N	ตอนเย็น
+flight	1	N	เที่ยวบิน
+freedom	1	N	ความเป็นอิสระ
+heat	1	N	ความร้อน
+interview	1	VT	สัมภาษณ์
+library	1	N	ห้องสมุด
+location	1	N	ตำแหน่งที่ตั้ง
+murder	1	VT	ฆาตกรรม
+queen	1	N	ราชินี
+sitting	0		
+standing	0		
+walking	0		
+accept	1	VT	รับ
+actual	1	ADJ	แท้จริง
+appear	1	VI	ปรากฏ
+attempt	1	N	ความพยายาม
+channel	1	N	ช่องทาง
+distance	1	N	ระยะทาง
+eating	0		
+exchange	1	VT	แลกเปลี่ยน
+fat	1	ADJ	อ้วน
+fell	0		
+finding	0		
+glass	1	N	แก้ว
+learned	0		
+losing	0		
+mobile	0		
+northern	1	N	ทางเหนือ
+powerful	1	ADJ	มีอิทธิพล
+prior	0		
+protection	1	N	การป้องกัน
+receive	1	VT	รับ
+religious	1	ADJ	ทางศาสนา
+ride	1	VI	ขี่
+royal	0		
+screen	1	N	จอ
+serve	1	VI	รับใช้
+slow	1	ADJ	ช้า
+species	1	N	ประเภท
+speech	1	N	สุนทรพจน์
+traffic	1	N	การจราจร
+tree	1	N	ต้นไม้
+wearing	0		
+whom	0		
+wonderful	0		
+airport	1	N	สนามบิน
+begin	1	VI	ขึ้นต้น
+bottom	1	N	ด้านล่าง
+demand	1	N	ความต้องการ
+engine	1	N	เครื่องยนต์
+everybody	0		
+famous	1	ADJ	มีชื่อเสียง
+investment	1	N	การลงทุน
+keeping	0		
+lie	1	VI	โกหก
+notes	0		
+partner	1	N	หุ้นส่วน
+raised	0		
+runs	0		
+sad	1	ADJ	เศร้า
+solution	1	N	วิธีแก้ปัญหา
+southern	0		
+square	1	N	สี่เหลี่ยมจัตุรัส
+structure	1	N	โครงสร้าง
+traditional	1	ADJ	ดั้งเดิม
+twice	1	ADV	สองเท่า
+wind	1	N	ลม
+worry	1	VI	วิตกกังวล
+brand	1	N	ตรา
+bus	1	N	รถโดยสารประจำทาง
+cent	0		
+count	1	VT	นับ
+covered	0		
+critical	1	ADJ	วิกฤต
+digital	0		
+forced	0		
+fourth	0		
+fresh	1	ADJ	สด
+lake	1	N	ทะเลสาบ
+mental	1	ADJ	บ้า
+mentioned	0		
+missed	0		
+mostly	0		
+mouth	1	N	ปาก
+owner	1	N	เจ้าของ
+previously	1	ADV	แต่ก่อน
+realize	1	VT	ตระหนัก
+remain	0		
+scale	0		
+score	1	N	คะแนน
+separate	1	VT	แยก
+smart	1	ADJ	ฉลาด
+surface	1	N	พื้นผิว
+throw	1	VT	ขว้าง
+tom	0		
+totally	1	ADV	โดยสิ้นเชิง
+twitter	0		
+wedding	1	N	งานแต่งงาน
+acting	0		
+arms	0		
+benefit	1	N	ผลประโยชน์
+budget	1	N	งบประมาณ
+click	0		
+estate	1	N	มรดก
+faith	1	N	ศรัทธา
+fashion	0		
+feature	1	VT	ลักษณะเด่น
+fund	1	N	ทุน
+generation	1	N	ยุค
+hearing	0		
+hill	1	N	เนินเขา
+jack	0		
+metal	1	N	โลหะ
+mid	0		
+profile	0		
+pull	1	VI	ดึง
+push	1	VI	ดัน
+rose	1	N	ดอกกุหลาบ
+seat	1	N	ที่นั่ง
+sexual	0		
+target	1	N	เป้า
+understanding	0		
+village	1	N	หมู่บ้าน
+agent	1	N	ตัวแทน
+animal	1	N	สัตว์
+apply	1	VT	สมัคร
+authority	1	N	ผู้มีอำนาจ
+basis	1	N	รากฐาน
+becoming	0		
+draw	1	VT	วาดรูป
+dude	0		
+enter	1	VI	เข้า
+foundation	1	N	รากฐาน
+gain	1	VT	ได้รับ
+memory	1	N	ความจำ
+prime	0		
+ring	1	N	แหวน
+rise	1	VI	ลุกขึ้น
+silver	1	N	เหรียญเงิน
+soul	1	N	วิญญาณ
+spread	1	VI	แพร่กระจาย
+supply	1	VT	ชดเชย
+waste	1	N	ของเสีย
+weird	1	ADJ	แปลกประหลาด
+adult	1	ADJ	เป็นผู้ใหญ่
+apparently	1	ADV	ชัดเจน
+artist	1	N	ศิลปิน
+chairman	1	N	ประธาน
+edition	0		
+engineering	1	N	วิศวกรรม
+grade	1	N	ระดับ
+happening	0		
+healthy	1	ADJ	สุขภาพดี
+method	1	N	วิธี
+mike	1	N	ไมโครโฟน
+obviously	0		
+option	1	N	ทางเลือก
+prison	1	N	คุก
+remains	0		
+senate	1	N	วุฒิสภา
+somebody	0		
+stone	1	N	ก้อนหิน
+strength	1	N	ความแข็งแรง
+wild	0		
+window	1	N	หน้าต่าง
+winner	1	N	ผู้ชนะ
+bag	1	N	กระเป๋า
+bet	1	VI	พนัน
+camp	1	N	ค่าย
+cast	1	VT	โยน
+correct	1	VT	ถูกต้อง
+dangerous	1	ADJ	เป็นอันตราย
+extremely	0		
+firm	1	ADJ	แข็ง
+handle	1	N	ที่จับ
+improve	1	VT	ปรับปรุง
+indeed	1	ADV	อย่างแท้จริง
+negative	1	VT	ทางลบ
+prevent	1	VT	ขัดขวาง
+removed	0		
+spirit	1	N	วิญญาณ
+television	1	N	โทรทัศน์
+till	0		
+trouble	1	N	ปัญหา
+advantage	1	N	ความได้เปรียบ
+apart	1	ADV	แยกจาก
+aware	1	ADJ	ตระหนัก
+cat	1	N	แมว
+decide	1	VT	ตัดสินใจ
+dinner	1	N	อาหารเย็น
+eastern	0		
+fifth	0		
+function	1	N	หน้าที่
+gift	1	N	ของขวัญ
+helping	0		
+herself	0		
+impossible	1	ADJ	เป็นไปไม่ได้
+influence	1	N	อำนาจ
+marketing	1	N	การตลาด
+materials	0		
+nor	0		
+produce	1	VT	สร้าง
+progress	1	VI	ก้าวหน้า
+proud	1	ADJ	ภูมิใจ
+require	1	VT	ต้องการ
+shut	0		
+van	1	N	รถตู้
+wood	1	N	เนื้อไม้
+background	1	N	ภูมิหลัง
+birth	1	N	การเกิด
+bridge	1	N	สะพาน
+carried	0		
+concept	1	N	ความคิด
+copy	1	N	สำเนา
+dear	1	N	ที่รัก
+dogs	0		
+garden	1	N	สวน
+host	0		
+housing	0		
+journal	1	N	นิตยสาร
+labor	1	VI	แรงงาน
+leadership	0		
+length	1	N	ความยาว
+lucky	1	ADJ	โชคดี
+neither	0		
+onto	0		
+patient	1	N	คนป่วย
+possibly	0		
+prove	1	VI	พิสูจน์
+rare	1	ADJ	มีค่า
+setting	0		
+software	1	N	ซอฟต์แวร์
+tough	1	ADJ	ยาก
+alive	1	ADJ	มีชีวิต
+apple	1	N	แอปเปิล
+balance	1	N	สมดุล
+birthday	1	N	วันเกิด
+boss	1	N	นายจ้าง
+changing	0		
+connection	1	N	ความสัมพันธ์
+dress	1	N	เครื่องแต่งกาย
+fellow	1	N	เพื่อน
+horse	1	N	ม้า
+knowing	0		
+magic	1	N	มายากล
+managed	0		
+map	1	N	แผนที่
+net	1	ADJ	สุทธิ
+request	1	VT	ขอร้อง
+stick	1	N	ไม้เท้า
+vehicle	1	N	ยานพาหนะ
+volume	1	N	ปริมาณ
+wake	1	VI	ตื่นนอน
+aid	1	N	ความช่วยเหลือ
+beauty	1	N	ความงาม
+billion	0		
+busy	1	ADJ	ยุ่ง
+concerned	0		
+conversation	1	N	การสนทนา
+corner	1	N	มุม
+criminal	1	ADJ	ทำผิด
+cultural	1	ADJ	ทางวัฒนธรรม
+develop	1	VT	พัฒนา
+driver	1	N	คนขับรถ
+existing	0		
+farm	1	VT	ฟาร์ม
+file	1	N	แฟ้ม
+fix	1	VT	กำหนด
+fly	1	VI	บิน
+frank	0		
+guide	1	N	มัคคุเทศก์
+investigation	1	N	การสืบสวน
+presented	0		
+raise	1	VT	ยกขึ้น
+responsibility	1	N	ความรับผิดชอบ
+roll	0		
+slightly	1	ADV	เล็กน้อย
+suggest	1	VT	แนะนำ
+surprise	1	N	ความประหลาดใจ
+technical	0		
+treat	1	VT	ปฏิบัติ
+unique	1	ADJ	เป็นหนึ่งเดียว
+variety	1	N	ความหลากหลาย
+violence	1	N	ความรุนแรง
+yours	0		
+youth	1	N	วัยหนุ่มสาว
+appreciate	1	VI	ซาบซึ้ง
+dry	1	ADJ	แห้ง
+edge	1	N	ขอบ
+evil	1	ADJ	ชั่วร้าย
+excited	1	ADJ	ตื่นเต้น
+forever	1	ADV	ตลอดไป
+henry	0		
+injury	1	N	การบาดเจ็บ
+iron	1	N	เหล็ก
+lovely	1	ADJ	น่ารัก
+mad	1	ADJ	วิกลจริต
+magazine	1	N	นิตยสาร
+martin	0		
+ordered	0		
+parliament	1	N	รัฐสภา
+prepared	0		
+reference	1	N	หนังสือรับรอง
+religion	1	N	ศาสนา
+somewhere	1	ADV	บางแห่ง
+strategy	1	N	ยุทธวิธี
+web	0		
+wine	1	N	เหล้าไวน์
+arm	1	N	แขน
+audience	1	N	ผู้ชม
+bay	1	N	อ่าว
+core	1	N	ใจความสำคัญ
+democratic	0		
+description	1	N	คำอธิบาย
+dropped	0		
+excellent	1	ADJ	ยอดเยี่ยม
+exist	1	VI	มีชีวิต
+guard	1	VT	คุ้มกัน
+honest	1	ADJ	ซื่อตรง
+jones	0		
+lee	0		
+medicine	1	N	ยา
+mention	1	VI	กล่าวถึง
+mountain	1	N	ภูเขา
+nuclear	0		
+port	1	VT	ท่าเรือ
+presence	0		
+reaction	1	N	ปฏิกิริยา
+reduce	1	VT	ลดราคา
+shoot	1	VI	ยิง
+solid	1	N	ของแข็ง
+sport	1	N	กีฬา
+stress	1	N	ความตึงเครียด
+taste	1	N	รสชาติ
+tea	1	N	ชา
+victory	1	N	ชัยชนะ
+afternoon	1	N	ตอนบ่าย
+assistant	1	ADJ	ช่วยเหลือ
+classic	0		
+clothes	1	N	เสื้อผ้า
+electric	1	N	ไฟฟ้า
+emergency	1	N	เหตุฉุกเฉิน
+entirely	1	ADV	โดยสิ้นเชิง
+failure	1	N	ความล้มเหลว
+festival	1	N	เทศกาล
+flat	1	ADJ	แบน
+fuel	1	N	เชื้อเพลิง
+harry	0		
+hello	1	INT	สวัสดี
+ill	1	ADJ	ป่วย
+initial	1	ADJ	ชั้นต้น
+johnson	0		
+kick	1	VI	เตะ
+links	0		
+mail	1	N	จดหมาย
+massive	0		
+matters	0		
+pair	1	N	คู่
+picked	0		
+plane	1	N	เครื่องบิน
+plenty	0		
+prince	1	N	เจ้าชาย
+proper	1	ADJ	เหมาะสม
+quarter	1	N	หนึ่งในสี่
+regional	0		
+session	1	N	การประชุม
+shape	1	N	รูปร่าง
+sky	1	N	ท้องฟ้า
+teaching	0		
+toward	0		
+transfer	0		
+upper	1	ADJ	ระดับสูง
+useful	1	ADJ	มีประโยชน์
+valley	1	N	หุบเขา
+willing	1	ADJ	เต็มใจ
+zone	1	N	พื้นที่
+accident	1	N	อุบัติเหตุ
+advanced	0		
+alternative	1	N	ทางเลือก
+anywhere	1	ADV	ทุกแห่ง
+bear	1	VT	หมี
+boat	1	N	เรือ
+capacity	1	N	ความจุ
+cheap	1	ADJ	ราคาถูก
+climate	1	N	สภาพอากาศ
+discussion	1	N	การอภิปราย
+drinking	0		
+duty	1	N	หน้าที่
+fantastic	1	ADJ	มหัศจรรย์
+flying	0		
+governor	0		
+hundred	1	N	หนึ่งร้อย
+industrial	0		
+joint	1	N	ข้อต่อ
+mix	1	VI	ผสม
+museum	1	N	พิพิธภัณฑ์
+path	1	N	ทางเดิน
+promise	1	VI	สัญญา
+proposed	0		
+purchase	1	VT	ซื้อ
+rain	1	N	ฝน
+remove	1	VI	เอาออก
+steel	1	N	เหล็ก
+supporting	0		
+terrible	1	ADJ	น่ากลัว
+tired	1	ADJ	เหนื่อย
+turning	0		
+vice	0		
+warm	1	ADJ	อบอุ่น
+afraid	1	ADJ	กลัว
+beer	1	N	เบียร์
+border	1	N	ขอบเขต
+command	1	VI	สั่งการ
+crew	1	N	ลูกเรือ
+crowd	1	VT	ฝูงชน
+elements	0		
+enemy	1	N	ศัตรู
+ensure	0		
+fixed	0		
+forest	1	N	ป่าไม้
+intelligence	1	N	ข่าวกรอง
+intended	0		
+labour	1	N	แรงงาน
+limit	1	VT	จำกัด
+moon	1	N	ดวงจันทร์
+ocean	1	N	มหาสมุทร
+profit	1	N	กำไร
+proof	1	N	การพิสูจน์
+republican	0		
+suit	1	N	การเกี้ยวพาราสี
+appearance	1	N	รูปร่างหน้าตา
+attorney	1	N	ทนาย
+behavior	1	N	พฤติกรรม
+chair	1	N	เก้าอี้
+debt	1	N	หนี้สิน
+domestic	1	ADJ	ภายในประเทศ
+expensive	1	ADJ	แพง
+grew	0		
+historical	0		
+honestly	1	ADV	อย่างจริงใจ
+honor	1	N	เกียรติ
+jump	1	VI	กระโดด
+launch	1	VT	ปล่อย
+minimum	0		
+native	1	N	ชาวพื้นเมือง
+noted	0		
+originally	0		
+ray	0		
+suddenly	1	ADV	อย่างกะทันหัน
+supreme	1	ADJ	สุด
+survey	1	VT	สำรวจ
+update	0		
+user	0		
+writer	1	N	นักเขียน
+yellow	1	N	สีเหลือง
+younger	0		
+ancient	1	ADJ	เก่า
+communication	1	N	การสื่อสาร
+connected	0		
+ending	0		
+exercise	1	N	แบบฝึกหัด
+express	1	N	รถด่วน
+flow	1	VI	ไหล
+girlfriend	0		
+hero	1	N	วีรบุรุษ
+illegal	1	ADJ	ผิดกฎหมาย
+joke	1	VI	พูดตลก
+loan	1	N	เงินกู้
+planet	1	N	ดาวเคราะห์
+restaurant	1	N	ร้านอาหาร
+soft	1	ADJ	นุ่ม
+stuck	0		
+sugar	1	N	น้ำตาล
+surprised	1	ADJ	ประหลาดใจ
+taught	0		
+transport	1	VT	ขนย้าย
+accepted	0		
+appeal	1	VT	ดึงดูด
+applied	0		
+appropriate	1	ADJ	เหมาะสม
+confirmed	0		
+device	1	N	อุปกรณ์
+drama	1	N	บทละคร
+entry	0		
+era	1	N	ยุค
+factor	1	N	ปัจจัย
+feed	0		
+golden	0		
+grant	1	VT	ยินยอม
+grown	0		
+heads	0		
+lawyer	1	N	ทนายความ
+lying	0		
+measures	0		
+mistake	1	N	ความผิดพลาด
+platform	1	N	ชานชาลา
+pool	1	N	สระน้ำ
+regarding	0		
+route	1	N	เส้นทาง
+saved	0		
+schedule	1	N	กำหนดการ
+scientific	1	ADJ	เป็นระบบ
+smoke	1	VI	สูบบุหรี่
+squad	1	N	กลุ่มคน
+teach	1	VT	สอน
+abuse	0		
+angry	1	ADJ	โกรธ
+candidate	1	N	ผู้สมัคร
+comfortable	1	ADJ	สะดวกสบาย
+concern	1	N	ความกังวล
+developing	0		
+discuss	1	VT	สนทนา
+emotional	1	ADJ	ทางอารมณ์
+everywhere	0		
+falling	0		
+fox	1	N	สุนัขจิ้งจอก
+hole	1	N	รู
+holiday	1	N	วันหยุด
+internal	1	ADJ	ภายใน
+laugh	1	VI	หัวเราะ
+leg	1	N	ขา
+liberal	0		
+lunch	1	N	อาหารกลางวัน
+max	0		
+milk	1	N	นม
+pack	0		
+payment	1	N	ค่าตอบแทน
+perform	1	VT	แสดง
+relatively	0		
+sector	1	N	ภาค
+snow	1	N	หิมะ
+storm	1	N	พายุ
+strike	1	VT	ตี
+studio	0		
+sub	0		
+weak	1	ADJ	อ่อนแอ
+actor	1	N	นักแสดงชาย
+advance	1	VI	คืบหน้า
+apartment	1	N	ห้องชุด
+chain	1	N	โซ่
+chapter	1	N	บท
+confidence	1	N	ความมั่นใจ
+cook	1	VT	ทำอาหาร
+cute	1	ADJ	น่ารัก
+equal	1	ADJ	เท่ากัน
+fake	1	N	ของปลอม
+finance	1	N	การคลัง
+identity	1	N	บุคลิกลักษณะ
+journey	1	VI	เดินทาง
+kitchen	1	N	ครัว
+maintain	1	VT	รักษา
+measure	1	N	ขนาด
+numerous	1	ADJ	มากมาย
+quiet	1	ADJ	เงียบ
+split	1	VT	ผ่า
+task	1	N	งาน
+twenty	1	N	ยี่สิบ
+urban	0		
+affected	0		
+aircraft	1	N	เครื่องบิน
+approved	0		
+approximately	1	ADV	โดยประมาณ
+argument	1	N	การโต้เถียง
+conflict	1	N	ความขัดแย้ง
+considering	0		
+corporate	1	ADJ	ร่วมกัน
+debate	1	VT	โต้แย้ง
+determined	0		
+distribution	1	N	การแจกจ่าย
+escape	1	VT	หนี
+extended	0		
+fault	1	N	ข้อผิดพลาด
+fill	1	VT	เติม
+friendly	1	ADJ	เป็นมิตร
+lay	0		
+lights	0		
+millions	0		
+mixed	0		
+phase	1	N	ขั้นตอน
+properly	1	ADV	อย่างเหมาะสม
+pure	1	ADJ	บริสุทธิ์
+reduced	0		
+revenue	0		
+sat	0		
+secure	1	VI	รับประกัน
+smile	1	N	รอยยิ้ม
+strange	1	ADJ	แปลก
+talent	1	N	ความสามารถพิเศษ
+temperature	1	N	อุณหภูมิ
+thousand	1	N	หนึ่งพัน
+tony	0		
+troops	1	N	กองทหาร
+truck	1	N	รถบรรทุก
+basically	0		
+besides	0		
+bird	1	N	นก
+blame	1	VT	ตำหนิ
+bob	0		
+bowl	1	N	ชาม
+chicken	1	N	ไก่
+collected	0		
+context	1	N	สภาพแวดล้อม
+coverage	0		
+determine	1	VT	กำหนด
+display	1	VT	แสดง
+dying	0		
+experienced	0		
+false	1	ADJ	ปลอม
+fired	0		
+forgot	1	VT	ลืม
+incredible	1	ADJ	ไม่น่าเชื่อ
+inspired	0		
+meat	1	N	เนื้อสัตว์
+ministry	1	N	กระทรวง
+mode	0		
+neck	1	N	คอ
+novel	1	N	นวนิยาย
+obvious	1	ADJ	ชัดเจน
+passing	0		
+shirt	1	N	เสื้อเชิ้ต
+slowly	1	ADV	อย่างช้าๆ
+stadium	1	N	สนามกีฬา
+stores	0		
+surgery	1	N	ศัลยกรรม
+vision	1	N	จินตนาการ
+whenever	0		
+worried	0		
+zero	1	N	ศูนย์
+champion	1	N	ผู้ชนะเลิศ
+cream	1	N	ครีม
+crisis	1	N	วิกฤต
+editor	1	N	ผู้เรียบเรียง
+giant	1	ADJ	มหึมา
+jail	1	VT	คุก
+kingdom	1	N	ราชอาณาจักร
+literature	1	N	วรรณคดี
+mayor	1	N	นายกเทศมนตรี
+minor	1	ADJ	เล็กน้อย
+opposite	1	ADJ	ตรงข้าม
+orange	1	N	ส้ม
+ourselves	0		
+selection	1	N	การคัดเลือก
+serving	0		
+signal	1	N	สัญญาณ
+stream	1	N	ลำธาร
+struggle	1	VI	ต่อสู้
+suicide	0		
+theme	0		
+tiny	1	ADJ	เล็กมาก
+typically	0		
+unfortunately	1	ADV	น่าเสียดาย
+usual	1	ADJ	เป็นปกติ
+voting	0		
+wave	1	VI	คลื่น
+alcohol	1	N	เหล้า
+assembly	1	N	กลุ่มคน
+breakfast	1	N	อาหารเช้า
+bright	1	ADJ	สว่าง
+capable	1	ADJ	มีความสามารถ
+chosen	0		
+combination	1	N	การรวมกัน
+conservative	1	ADJ	ระมัดระวัง
+customer	1	N	ลูกค้า
+cutting	0		
+desire	1	VT	ปรารถนา
+draft	1	VT	ร่าง
+drunk	1	N	เมา
+essential	1	ADJ	จำเป็น
+fail	0		
+familiar	1	ADJ	คุ้นเคย
+guilty	1	ADJ	มีความผิด
+largely	0		
+laughing	0		
+medium	1	N	สื่อกลาง
+papers	0		
+perfectly	1	ADV	อย่างเต็มที่
+recommend	1	VT	แนะนำ
+relevant	1	ADJ	สำคัญ
+seek	1	VT	ค้นหา
+solo	0		
+spoke	0		
+ticket	1	N	ตั๋ว
+unable	0		
+upset	1	VT	คว่ำ
+wing	1	N	ปีก
+bomb	1	N	ระเบิด
+creative	1	ADJ	สร้างสรรค์
+cycle	1	N	วัฏจักร
+don	1	VT	สวมใส่
+educational	0		
+entertainment	1	N	ความบันเทิง
+extreme	1	ADJ	สุด
+facility	1	N	สิ่งอำนวยความสะดวก
+goods	1	N	สินค้า
+hang	1	VT	แขวน
+mainly	1	ADV	โดยส่วนใหญ่
+maximum	1	ADJ	สูงสุด
+newspaper	1	N	หนังสือพิมพ์
+offering	0		
+painting	1	N	ภาพวาด
+republic	1	N	สาธารณรัฐ
+reserve	1	VT	สำรอง
+returns	0		
+row	1	N	แถว
+salt	1	N	เกลือแกง
+statistics	1	N	สถิติ
+switch	1	VT	เปลี่ยน
+territory	1	N	อาณาเขต
+threat	1	N	ภัยคุกคาม
+affect	2	VT	กระทบ
+appointed	2	ADJ	ได้รับแต่งตั้ง
+armed	0		
+aside	2	ADV	ข้างๆ
+assistance	2	N	ความช่วยเหลือ
+bell	2	N	ระฆัง
+blow	2	VT	พัด
+bond	2	N	ข้อผูกมัด
+boyfriend	2	N	เพื่อนชาย
+careful	2	ADJ	ระมัดระวัง
+controlled	0		
+corporation	0		
+cry	2	VT	ตะโกน
+danger	2	N	อันตราย
+delivery	2	N	การจัดส่ง
+deserve	2	VT	สมควรได้รับ
+dollar	2	N	ดอลลาร์
+empty	2	ADJ	ไม่จริงใจ
+folks	0		
+gender	0		
+instance	2	N	กรณี
+mile	2	N	ไมล์
+motion	2	N	ญัตติ
+nick	0		
+pacific	0		
+prize	2	N	รางวัล
+reasonable	2	ADJ	มีเหตุผล
+register	2	N	ทะเบียน
+resolution	2	N	มติ
+rural	0		
+saving	0		
+typical	0		
+universe	2	N	จักรวาล
+warning	0		
+admit	2	VI	ยอมรับ
+attitude	2	N	ทัศนคติ
+branch	2	N	สาขา
+dedicated	0		
+definition	2	N	คำจำกัดความ
+drawing	0		
+favor	2	N	ความช่วยเหลือ
+flag	2	N	ธง
+frame	2	N	กรอบ
+guest	2	N	แขก
+heaven	2	N	สวรรค์
+independence	2	N	ความเป็นอิสระ
+kiss	2	VT	จูบ
+load	2	VT	บรรจุ
+plot	2	N	เค้าโครงเรื่อง
+possibility	2	N	ความเป็นไปได้
+random	2	ADJ	สุ่ม
+recovery	2	N	การฟื้นตัว
+rent	2	N	ค่าเช่า
+replace	2	VT	แทนที่
+represent	2	VT	ทำหน้าที่แทน
+senator	2	N	วุฒิสมาชิก
+sentence	2	VT	พิพากษา
+teeth	2	N	ฟัน
+trained	0		
+understood	0		
+academic	2	ADJ	ด้านวิชาการ
+academy	2	N	โรงเรียน
+accurate	2	ADJ	ถูกต้อง
+achieve	2	VT	สำเร็จ
+afford	2	VT	ให้
+assume	2	VT	รับ
+bottle	2	N	ขวด
+bunch	2	VT	มัด
+category	2	N	หมวด
+chat	2	VI	พูดคุย
+cheese	2	N	เนยแข็ง
+chemical	2	N	สารเคมี
+competitive	0		
+detail	2	N	รายละเอียด
+diet	2	N	อาหาร
+fruit	2	N	ผลไม้
+index	2	N	ดัชนี
+item	2	N	ของ
+lane	2	N	ซอย
+mess	2	N	ความยุ่งเหยิง
+navy	2	N	กองทัพเรือ
+normally	2	ADV	โดยปกติ
+opposition	2	N	ฝ่ายค้าน
+parent	2	N	พ่อแม่
+permanent	2	ADJ	ถาวร
+personally	2	ADV	โดยส่วนตัว
+pleasure	2	N	ความปิติยินดี
+prefer	2	VT	เลื่อนตำแหน่ง
+programme	2	N	รายการ
+representative	2	N	ตัวแทน
+scheme	2	N	รายการ
+shift	2	VI	เคลื่อนย้าย
+stood	0		
+storage	2	N	ที่เก็บ
+tank	2	N	รถถัง
+tend	2	VI	โน้มเอียง
+tight	2	ADJ	แน่น
+transportation	2	N	การคมนาคม
+ultimately	2	ADV	ท้ายที่สุด
+unlike	2	ADJ	แตกต่าง
+weekly	2	ADJ	รายสัปดาห์
+yard	2	N	สนาม
+anybody	0		
+basketball	2	N	บาสเกตบอล
+button	2	N	กระดุม
+combat	2	VT	ต่อสู้
+constitution	2	N	รัฐธรรมนูญ
+consumer	2	N	ผู้บริโภค
+counter	2	N	เคาน์เตอร์
+creation	2	N	สรรพสิ่ง
+crown	2	N	มงกุฎ
+crying	0		
+depression	2	N	ความสะเทือนใจ
+describe	2	VT	บรรยาย
+employment	2	N	การงาน
+excuse	2	N	ข้อแก้ตัว
+expert	2	ADJ	เชี่ยวชาญ
+frequently	2	ADV	บ่อยๆ
+golf	0		
+grace	2	N	มารยาท
+hopefully	0		
+identify	2	VT	ระบุชื่อ
+importance	2	N	ความสำคัญ
+laid	0		
+latter	2	ADJ	ต่อมา
+manufacturing	0		
+mining	0		
+object	2	N	วัตถุ
+pattern	2	N	แบบ
+personnel	0		
+perspective	2	N	ทัศนคติ
+pregnant	2	ADJ	มีครรภ์
+premier	0		
+promote	2	VT	เลื่อนตำแหน่ง
+revolution	2	N	การปฏิวัติ
+severe	2	ADJ	รุนแรง
+suppose	2	VT	สมมุติ
+tool	2	N	เครื่องมือ
+tournament	2	N	การแข่งขัน
+turkey	0		
+victim	2	N	เหยื่อ
+arrest	2	VT	จับกุม
+attend	2	VI	เข้าร่วม
+ban	2	VT	ห้าม
+brilliant	2	ADJ	งดงาม
+carbon	2	N	คาร์บอน
+catholic	2	ADJ	ใจกว้าง
+chose	0		
+circle	2	N	วงกลม
+concert	2	N	คอนเสิร์ต
+crash	0		
+declared	0		
+deliver	2	VI	ส่ง
+depth	2	N	ความลึก
+deputy	2	N	ผู้รักษาการแทน
+dirty	2	ADJ	สกปรก
+electronic	0		
+error	2	N	ข้อผิดพลาด
+existence	2	N	การดำรงอยู่
+expression	2	N	สำนวน
+factory	2	N	โรงงาน
+headed	0		
+interior	2	ADJ	ภายใน
+joy	2	N	ความสุข
+legislation	2	N	การออกกฎหมาย
+maintenance	2	N	การบำรุงรักษา
+manner	2	N	รูปแบบ
+mate	2	N	เพื่อน
+matt	0		
+nearby	2	ADV	ใกล้เคียง
+noise	2	N	เสียงดัง
+origin	2	N	ที่มา
+panel	0		
+personality	2	N	บุคลิกลักษณะ
+plate	2	N	จาน
+prepare	2	VT	จัดเตรียม
+relief	2	N	การผ่อนคลาย
+resistance	2	N	แรงต้านทาน
+retail	2	VI	ขายปลีก
+rice	2	VT	ตำ
+roof	2	N	หลังคา
+shame	2	N	ความอับอาย
+somewhat	2	ADV	ค่อนข้าง
+surely	2	ADV	อย่างแน่นอน
+tip	0		
+absolute	2	ADJ	เต็มที่
+advertising	0		
+baseball	2	N	เบสบอล
+bathroom	2	N	ห้องน้ำ
+cable	2	N	โทรเลข
+calm	2	ADJ	สงบเงียบ
+championship	0		
+checked	0		
+client	2	N	ลูกค้า
+constant	2	ADJ	ไม่เปลี่ยนแปลง
+dumb	2	ADJ	โง่
+empire	2	N	อาณาจักร
+exciting	2	ADJ	น่าตื่นเต้น
+expansion	2	N	การขยายตัว
+heavily	2	ADV	อย่างหนัก
+hide	2	VT	ซ่อน
+incident	2	N	เหตุการณ์
+linked	0		
+manage	2	VT	จัดการ
+multi	0		
+print	2	VT	พิมพ์
+quit	2	VT	ลาออก
+reporting	0		
+sight	2	N	ภาพ
+significantly	0		
+sing	2	VI	ร้องเพลง
+weapon	2	N	อาวุธ
+wet	2	ADJ	เปียก
+widely	2	ADV	อย่างกว้างขวาง
+worldwide	2	ADJ	ทั่วโลก
+anniversary	2	N	วันครบรอบ
+attractive	2	ADJ	มีเสน่ห์
+bike	2	N	จักรยาน
+broad	2	ADJ	กว้าง
+burn	2	VT	ไหม้
+cake	2	N	เค้ก
+contest	2	N	การแข่งขัน
+drawn	0		
+hardly	0		
+hat	2	N	หมวก
+height	2	N	ความสูง
+hidden	2	ADJ	ปกปิด
+loud	2	ADJ	ดัง
+marine	0		
+motor	2	N	เครื่องยนต์
+officially	2	ADV	อย่างเป็นทางการ
+peak	2	N	จุดสูงสุด
+portion	2	N	ชะตา
+princess	2	N	เจ้าหญิง
+protein	2	N	โปรตีน
+raw	2	ADJ	ดิบ
+reform	2	VT	ปฏิรูป
+respond	2	VI	ตอบ
+retirement	2	N	การเกษียณ
+sample	2	N	ตัวอย่าง
+secondary	2	ADJ	ทุติยภูมิ
+solar	0		
+somehow	0		
+suffering	0		
+ultimate	2	ADJ	สุดท้าย
+unknown	2	ADJ	ไม่รู้
+wondering	0		
+automatically	0		
+battery	2	N	การทำร้ายร่างกาย
+blind	2	N	ที่ซ่อน
+breath	2	N	ลมหายใจ
+brief	2	ADJ	โดยย่อ
+chest	0		
+conduct	2	VT	ประพฤติ
+debut	0		
+decade	2	N	ทศวรรษ
+destroy	2	VT	ทำลาย
+engaged	0		
+external	2	ADJ	ภายนอก
+fantasy	2	N	จินตนาการ
+grab	2	VT	คว้า
+immediate	2	ADJ	ทันทีทันใด
+introduction	2	N	การแนะนำ
+license	2	N	ใบอนุญาต
+paint	2	VI	วาดรูป
+pilot	2	N	นักบิน
+pink	2	VT	แทง
+presidential	0		
+principal	2	N	ต้นทุน
+recognize	2	VT	จำได้
+registered	0		
+regularly	2	ADV	โดยปกติ
+rising	0		
+shipping	0		
+singer	2	N	นักร้อง
+steam	2	N	ไอน้ำ
+survive	2	VI	ดำรงอยู่
+tall	2	ADJ	สูง
+theatre	2	N	โรงภาพยนตร์
+therapy	2	N	การบำบัด
+witness	2	N	พยาน
+aim	2	VI	ตั้งใจ
+campus	2	N	วิทยาเขต
+cap	2	N	หมวก
+childhood	2	N	วัยเด็ก
+clinical	0		
+comedy	2	N	ความตลกขบขัน
+commander	2	N	ผู้บังคับบัญชา
+comparison	2	N	การเปรียบเทียบ
+dan	0		
+defeat	2	N	ความพ่ายแพ้
+defence	2	N	การป้องกัน
+democracy	2	N	ประชาธิปไตย
+detailed	0		
+exact	2	VT	ต้องการ
+exposed	0		
+fee	2	N	ค่าธรรมเนียม
+injured	0		
+lock	2	VT	ใส่กุญแจ
+musical	2	ADJ	ไพเราะ
+nose	2	N	จมูก
+opposed	0		
+organized	0		
+plastic	2	ADJ	เสแสร้ง
+quote	0		
+recording	0		
+semi	0		
+suspect	2	VT	สงสัย
+swear	2	VI	สาบาน
+tie	2	N	เชือก
+trend	2	N	แนวทาง
+valuable	2	ADJ	มีราคา
+wealth	2	N	ความมั่งคั่ง
+wise	2	N	ท่าทาง
+aged	0		
+approval	2	N	การอนุมัติ
+bread	2	N	ขนมปัง
+burning	0		
+contain	2	VT	จุ
+convention	2	N	การประชุม
+dancing	0		
+document	2	N	เอกสาร
+employee	2	N	ลูกจ้าง
+engineer	2	N	วิศวกร
+equivalent	2	ADJ	เท่ากับ
+facing	0		
+fairly	2	ADV	อย่างยุติธรรม
+ford	0		
+gang	2	N	แก๊ง
+graduate	0		
+hanging	0		
+inner	2	ADJ	ข้างใน
+lift	2	VT	ยกขึ้น
+marked	0		
+miller	0		
+monthly	2	ADJ	รายเดือน
+neighborhood	0		
+operate	2	VT	ปฏิบัติ
+outstanding	2	ADJ	ค้างชำระ
+permission	2	N	ความยินยอม
+racing	0		
+reply	2	VI	ตอบ
+rid	2	VT	ขจัด
+shoulder	2	N	บ่า
+shower	2	VT	สาด
+tower	2	N	ตึกสูง
+tradition	2	N	ประเพณี
+visual	0		
+wheel	2	N	ล้อ
+admitted	0		
+appointment	2	N	ตำแหน่ง
+barely	0		
+bush	2	N	พุ่มไม้
+cabinet	2	N	คณะรัฐมนตรี
+celebrate	2	VT	เฉลิมฉลอง
+chocolate	2	N	ช็อกโกแลต
+coal	2	N	ถ่านหิน
+colour	2	N	สี
+contemporary	2	ADJ	ทันสมัย
+criticism	2	N	บทวิจารณ์
+effectively	0		
+extensive	2	ADJ	กว้างขวาง
+faced	0		
+formation	2	N	การพัฒนา
+fought	2	VT	ต่อสู้
+gallery	2	N	คนดู
+highway	2	N	ทางหลวง
+historic	0		
+hunt	2	VT	ค้นหา
+improvement	2	N	การปรับปรุง
+inch	2	N	นิ้ว
+initially	2	ADV	ในขั้นต้น
+junior	0		
+jury	2	N	คณะลูกขุน
+monster	2	N	สัตว์ประหลาด
+philosophy	2	N	ปรัชญา
+pride	2	N	ความภาคภูมิใจ
+repeat	0		
+riding	0		
+rough	2	ADJ	ขรุขระ
+settlement	2	N	การชำระหนี้
+smell	2	VI	ดมกลิ่น
+sought	0		
+speaker	2	N	ผู้พูด
+studied	0		
+surrounding	0		
+tone	2	N	ระดับเสียง
+topic	0		
+universal	2	ADJ	สากล
+vast	2	ADJ	ใหญ่โต
+wanting	0		
+auto	2	N	รถ
+consistent	2	ADJ	สอดคล้องกัน
+continuing	0		
+earn	2	VT	ได้รับ
+finger	2	N	นิ้วมือ
+grey	2	ADJ	หงอก
+guitar	2	N	กีตาร์
+heading	0		
+ignore	2	VT	เพิกเฉย
+meal	2	N	มื้อ
+meanwhile	2	ADV	ขณะที่
+naturally	2	ADV	โดยกำเนิด
+necessarily	0		
+pants	2	N	กางเกงขายาว
+partnership	2	N	ห้างหุ้นส่วน
+percentage	2	N	อัตราร้อยละ
+pocket	2	N	กระเป๋า
+practical	0		
+primarily	2	ADV	แรกเริ่ม
+proved	0		
+regardless	0		
+relative	2	N	เครือญาติ
+rescue	2	VT	ช่วยชีวิต
+rush	2	VT	รีบเร่ง
+sharp	2	ADJ	แหลมคม
+soccer	2	N	ฟุตบอล
+stable	2	N	คอกม้า
+supplies	0		
+temporary	2	ADJ	ชั่วคราว
+trick	2	N	กลอุบาย
+audio	0		
+bone	2	N	กระดูก
+bullshit	0		
+chamber	2	N	ห้อง
+chart	2	N	ตาราง
+circuit	0		
+clothing	0		
+complicated	2	ADJ	ซับซ้อน
+confused	2	ADJ	สับสน
+defend	2	VT	ปกป้อง
+everyday	2	N	ชีวิตประจำวัน
+extent	2	N	ขอบเขต
+fishing	0		
+format	2	N	รูปแบบ
+gap	2	N	ช่องว่าง
+gate	2	N	ประตูรั้ว
+gotten	0		
+harm	2	VT	ทำร้าย
+household	2	N	ครอบครัว
+immigration	2	N	การอพยพ
+impressive	2	ADJ	น่าประทับใจ
+killer	2	N	ผู้ฆ่า
+lesson	2	N	บทเรียน
+loving	0		
+membership	0		
+mirror	2	N	กระจก
+mount	2	N	ภูเขา
+nights	0		
+occur	2	VI	เกิดขึ้น
+parking	0		
+proposal	2	N	ข้อเสนอ
+province	2	N	จังหวัด
+reputation	2	N	ชื่อเสียง
+rolling	0		
+shortly	0		
+strongly	0		
+technique	2	N	เทคนิค
+thin	2	ADJ	บาง
+accused	0		
+adventure	2	N	การผจญภัย
+argue	2	VI	โต้เถียง
+assessment	2	N	การประเมิน
+atmosphere	2	N	อากาศ
+awful	2	ADJ	น่ากลัว
+bedroom	2	N	ห้องนอน
+belief	2	N	ความเชื่อ
+bound	2	VI	กระโดด
+carefully	2	ADV	อย่างระมัดระวัง
+cloud	2	N	เมฆ
+colors	0		
+contrast	2	N	ความแตกต่าง
+drew	0		
+egg	2	N	ไข่
+element	2	N	ธาตุ
+elsewhere	2	ADV	ที่อื่น
+establish	2	VT	สร้าง
+extension	0		
+founder	2	N	ผู้ก่อตั้ง
+gear	2	N	อุปกรณ์
+hip	2	N	สะโพก
+infrastructure	2	N	โครงสร้างพื้นฐาน
+loose	2	VI	หลวม
+moral	2	ADJ	ทางศีลธรรม
+offensive	2	ADJ	ก้าวร้าว
+package	2	N	หีบห่อ
+pointed	0		
+poverty	2	N	ความจน
+processing	0		
+qualified	0		
+railway	2	N	รางรถไฟ
+ridiculous	2	ADJ	น่าขัน
+sensitive	2	ADJ	อ่อนไหว
+server	2	N	ผู้รับใช้
+shock	0		
+silence	2	N	ความเงียบ
+soldier	2	N	ทหาร
+superior	2	ADJ	หยิ่งยโส
+thick	2	ADJ	หนา
+threw	0		
+transition	0		
+violent	2	ADJ	รุนแรง
+wash	0		
+acid	2	N	กรด
+actress	2	N	นักแสดงหญิง
+administrative	0		
+alongside	0		
+angel	2	N	เทพธิดา
+anxiety	2	N	ความวิตกกังวล
+bonus	2	N	สินน้ำใจ
+castle	2	N	ปราสาท
+charity	2	N	มูลนิธิ
+compare	2	VI	เปรียบเทียบ
+cooking	0		
+covering	0		
+curious	2	ADJ	อยากรู้อยากเห็น
+discovery	2	N	การค้นพบ
+duke	0		
+encourage	2	VT	ปลุกใจ
+enforcement	2	N	การบังคับใช้
+finals	0		
+flash	0		
+formal	2	ADJ	เป็นทางการ
+formula	2	N	สูตร
+fort	2	N	ป้อมปราการ
+gray	2	ADJ	ทึม
+gross	0		
+hungry	2	ADJ	ว่าง
+informed	0		
+innocent	2	ADJ	ไร้เดียงสา
+math	2	N	คณิตศาสตร์
+mystery	2	N	ความลึกลับ
+palace	2	N	พระราชวัง
+penalty	2	N	โทษ
+pet	2	N	สัตว์เลี้ยง
+photography	2	N	การถ่ายภาพ
+protest	2	VT	คัดค้าน
+publication	2	N	สิ่งตีพิมพ์
+rating	0		
+refer	2	VT	อ้างอิง
+respectively	2	ADV	ตามลำดับ
+select	2	VT	คัดเลือก
+silent	2	ADJ	เงียบ
+spoken	0		
+successfully	0		
+suffer	2	VI	ทนทุกข์ทรมาน
+temple	2	N	วัด
+trail	2	VT	ตามรอย
+uncle	2	N	ลุง
+unusual	2	ADJ	ประหลาด
+waters	0		
+woods	0		
+arrival	2	N	การมาถึง
+assault	0		
+awareness	0		
+badly	2	ADV	เลว
+bath	2	N	อ่างอาบน้ำ
+chase	2	VI	ไล่ตาม
+concrete	2	N	คอนกรีต
+deeply	0		
+explanation	2	N	คำอธิบาย
+featured	0		
+fiction	2	N	นิยาย
+guarantee	2	VT	รับประกัน
+happiness	2	N	ความสุข
+horrible	2	ADJ	น่าเกลียดน่ากลัว
+ideal	2	N	อุดมคติ
+jimmy	0		
+legend	2	N	ตำนาน
+lieutenant	0		
+mini	0		
+mood	2	N	อารมณ์
+muscle	2	N	กล้ามเนื้อ
+passion	2	N	กิเลส
+pleased	0		
+procedure	2	N	ขั้นตอน
+producer	2	N	ผู้ผลิต
+pushing	0		
+rank	2	N	ยศ
+replacement	0		
+retired	0		
+sand	2	N	ทราย
+savings	0		
+shadow	2	N	เงา
+tag	2	VT	ติดป้าย
+tape	2	N	เส้นชัย
+thread	2	N	ด้าย
+visiting	0		
+wage	2	N	ค่าจ้าง
+wings	0		
+avenue	2	N	ถนนใหญ่
+bags	0		
+beating	0		
+boring	0		
+clock	2	N	นาฬิกา
+commitment	2	N	ความรับผิดชอบ
+confident	2	ADJ	มั่นใจ
+custom	2	N	กิจวัตร
+desk	2	N	แผนก
+ear	2	N	หู
+electricity	2	N	กระแสไฟฟ้า
+grounds	0		
+gym	0		
+helpful	2	ADJ	ช่วยเหลือ
+horror	2	N	ความหวาดกลัว
+label	2	VT	ติดป้าย
+output	2	N	ผลผลิต
+pitch	2	VT	ขว้าง
+pizza	0		
+plain	2	N	ที่ราบ
+raising	0		
+rear	2	N	ส่วนหลัง
+reveal	2	VT	เปิดเผย
+romantic	2	ADJ	เพ้อฝัน
+strategic	0		
+swimming	0		
+welfare	2	N	ความสุข
+wire	2	N	ลวด
+worker	2	N	ลูกจ้าง
+afterwards	0		
+alright	2	ADV	ดี
+anger	2	N	ความโกรธ
+architecture	2	N	สถาปัตยกรรม
+assist	2	VT	ช่วย
+behalf	2	N	ในนามของ
+belt	2	N	เข็มขัด
+capture	2	VT	จับกุม
+ceremony	2	N	พิธีการ
+comic	2	ADJ	ตลกขบขัน
+designer	2	N	นักออกแบบ
+diamond	2	N	เพชร
+disappointed	2	ADJ	ผิดหวัง
+economics	2	N	เศรษฐศาสตร์
+efficient	2	ADJ	มีประสิทธิภาพ
+electrical	0		
+essentially	0		
+establishment	0		
+flower	2	N	ดอกไม้
+ghost	0		
+hockey	0		
+hunting	0		
+kit	0		
+lab	2	N	ห้องทดลอง
+min	0		
+nervous	2	ADJ	กระวนกระวาย
+newly	2	ADV	สดๆ ร้อนๆ
+odd	2	ADJ	แปลก
+ordinary	2	ADJ	ปกติ
+participate	2	VI	มีส่วน
+prayer	2	N	การสวดมนต์
+racist	0		
+rarely	2	ADV	นานๆ ครั้ง
+skill	2	N	ฝีมือ
+soil	2	N	ดิน
+solve	2	VT	แก้ปัญหา
+stomach	2	N	กระเพาะ
+struck	0		
+suck	2	VT	ดูด
+trash	2	VT	ทิ้ง
+ugly	2	ADJ	น่าเกลียด
+virus	2	N	ไวรัส
+walker	0		
+whoever	0		
+aspect	2	N	มุมมอง
+boost	2	VT	ส่งเสริม
+bureau	2	N	สำนักงาน
+colonel	2	N	พันเอก
+comfort	2	VT	ปลอบประโลม
+cousin	2	N	ลูกพี่ลูกน้อง
+crack	0		
+deck	2	N	ดาดฟ้า
+dragon	2	N	มังกร
+dramatic	0		
+dust	2	VT	ปัดฝุ่น
+evolution	2	N	วิวัฒนาการ
+hired	0		
+illness	2	N	ความเจ็บป่วย
+inspiration	2	N	ความบันดาลใจ
+institution	2	N	สถาบัน
+knife	2	N	มีด
+lately	2	ADV	เมื่อไม่นานนี้
+memorial	0		
+minority	2	N	คนกลุ่มน้อย
+mum	2	N	แม่
+presents	0		
+priority	0		
+promotion	0		
+rail	2	N	ราว
+remote	2	ADJ	ห่างไกล
+repair	2	VT	ซ่อมแซม
+root	2	VI	หยั่งราก
+saint	2	N	นักบุญ
+steal	2	VI	ขโมย
+stolen	0		
+telephone	2	N	โทรศัพท์
+tho	2	ADV	ถึงแม้ว่า
+titles	0		
+trans	0		
+whereas	0		
+acquired	0		
+alliance	2	N	สหพันธ์
+annoying	2	ADJ	น่ารำคาญ
+bid	2	VI	เชื้อเชิญ
+bro	0		
+buddy	2	N	เพื่อนรัก
+butter	2	N	เนย
+conclusion	2	N	ข้อสรุป
+confirm	2	VT	ยืนยัน
+convinced	0		
+crap	0		
+crystal	0		
+dean	2	N	คณบดี
+decent	2	ADJ	เหมาะสม
+decline	2	VT	ปฏิเสธ
+delay	2	VI	ล่าช้า
+desert	2	N	ทะเลทราย
+downtown	2	ADV	ตัวเมือง
+elite	0		
+forgotten	2	VT	ลืม
+forth	0		
+hire	2	VT	จ้าง
+hop	0		
+insane	2	ADJ	ขาดสติ
+landing	0		
+layer	2	N	ชั้น
+managing	0		
+marry	2	VT	แต่งงาน
+nah	0		
+nowhere	0		
+nurse	2	N	พยาบาล
+obtain	2	VT	ได้รับ
+organic	0		
+ownership	2	N	ความเป็นเจ้าของ
+poetry	2	N	บทกวี
+pot	0		
+pray	2	VI	ภาวนา
+printed	0		
+recall	2	VI	ระลึก
+rugby	0		
+sake	2	N	เหล้าสาเก
+sheet	2	N	หนังสือพิมพ์
+smooth	2	ADJ	เรียบ
+spiritual	2	N	เพลงสวด
+string	2	N	เชือก
+sudden	2	ADV	ทันทีทันใด
+thrown	0		
+vacation	2	N	วันหยุดพักผ่อน
+abroad	2	ADV	แพร่หลาย
+associate	0		
+assumed	0		
+bench	2	N	ม้านั่ง
+bother	0		
+broadcast	2	VT	กระจาย
+bye	0		
+citizen	2	N	ประชาชน
+compete	2	VI	แข่งขัน
+cricket	2	N	จิ้งหรีด
+disaster	2	N	ความพินาศ
+discover	2	VT	ค้นพบ
+entrance	2	N	ทางเข้า
+equally	0		
+fallen	0		
+figured	0		
+fitness	2	N	สมรรถภาพทางกาย
+friendship	2	N	มิตรภาพ
+idiot	0		
+intense	2	ADJ	แรงกล้า
+lifetime	0		
+liquid	2	N	ของเหลว
+makeup	2	N	เครื่องสำอาง
+medal	2	N	เหรียญรางวัล
+mortgage	2	VT	จำนอง
+narrative	2	N	เรื่องเล่า
+narrow	2	ADJ	แคบ
+occasionally	2	ADV	บางครั้งบางคราว
+pan	0		
+physics	2	N	ฟิสิกส์
+reduction	2	N	การลดลง
+reflect	2	VI	ไตร่ตรอง
+refuse	2	VT	ปฏิเสธ
+resource	2	N	ทรัพยากร
+roger	0		
+shell	2	N	เปลือกหอย
+silly	2	ADJ	โง่
+subsequent	0		
+translation	2	N	การแทนที่
+visible	2	ADJ	เด่น
+amendment	0		
+angle	2	N	มุม
+arrive	2	VI	เกิด
+belong	0		
+bishop	0		
+commonly	0		
+connect	2	VT	เชื่อมต่อ
+defensive	2	N	การป้องกัน
+efficiency	2	N	ประสิทธิภาพ
+enterprise	0		
+experiment	2	VI	ทดลอง
+forum	2	N	ศาล
+grass	2	N	หญ้า
+hence	2	ADV	จากนี้ไป
+increasingly	0		
+jay	0		
+journalist	2	N	นักข่าว
+maintained	0		
+mill	2	VT	บด
+occasion	2	N	โอกาส
+oxford	0		
+pace	2	N	ฝีเท้า
+passenger	2	N	ผู้โดยสาร
+pen	2	N	ปากกา
+pope	2	N	สันตะปาปา
+possession	2	N	ความเป็นเจ้าของ
+rapid	2	ADJ	รวดเร็ว
+regulation	2	N	กฎข้อบังคับ
+resident	2	N	ผู้อยู่อาศัย
+sixth	0		
+spin	2	VI	ปั่น
+suitable	2	ADJ	เหมาะสม
+thirty	2	N	สามสิบ
+valid	2	ADJ	มีเหตุผล
+vital	2	ADJ	มีชีวิตชีวา
+whilst	0		
+agriculture	2	N	เกษตรกรรม
+alleged	0		
+collect	2	VT	สะสม
+commerce	2	N	การค้า
+cop	2	N	ตำรวจ
+creek	0		
+currency	2	N	เงินตรา
+exhibition	2	N	งานแสดง
+fraud	2	N	การโกง
+funeral	2	N	งานศพ
+genuine	2	ADJ	แท้
+honey	2	N	น้ำผึ้ง
+honour	2	N	เกียรติยศ
+hook	2	N	ตะขอ
+hunter	2	N	พราน
+introduce	2	VT	แนะนำ
+legacy	2	N	มรดก
+log	2	N	ไม้ซุง
+merely	0		
+monitor	0		
+phil	0		
+programming	0		
+publishing	0		
+ratio	2	N	อัตราส่วน
+regret	2	VT	เสียดาย
+remind	2	VT	เตือน
+resort	0		
+reverse	2	VT	กลับกัน
+routine	2	ADJ	ซ้ำซาก
+scary	0		
+seed	2	N	เมล็ด
+settle	2	VI	จ่ายหนี้
+sin	2	N	บาป
+spell	2	N	ช่วงเวลา
+summary	2	ADJ	รวดเร็ว
+survival	2	N	การอยู่รอด
+sword	2	N	ดาบ
+tongue	2	N	ลิ้น
+ward	2	VT	ป้องกัน
+achievement	2	N	ความสำเร็จ
+asleep	2	ADJ	ชา
+automatic	2	ADJ	อัตโนมัติ
+begun	0		
+behaviour	2	N	พฤติกรรม
+coat	2	N	เสื้อนอก
+comprehensive	2	ADJ	ครอบคลุม
+consent	0		
+daddy	2	N	พ่อ
+destruction	2	N	การทำลาย
+divorce	2	N	การหย่า
+doc	0		
+drove	0		
+engage	2	VT	ว่าจ้าง
+extraordinary	0		
+fate	2	N	โชคชะตา
+frequency	2	N	ความถี่
+gene	0		
+glory	2	N	ความรุ่งโรจน์
+headquarters	2	N	กองบัญชาการ
+heritage	2	N	มรดก
+initiative	2	N	ความริเริ่ม
+jean	0		
+juice	2	N	น้ำผลไม้
+landscape	2	N	ภูมิประเทศ
+logic	2	N	ตรรกศาสตร์
+objective	2	N	เป้าหมาย
+privacy	2	N	ความเป็นส่วนตัว
+regard	2	VT	พิจารณา
+residence	2	N	การอยู่อาศัย
+roughly	0		
+salary	2	N	เงินเดือน
+script	2	N	ลายมือ
+searching	0		
+strip	0		
+tube	2	N	ท่อ
+ambassador	2	N	ตัวแทน
+banking	0		
+breast	0		
+cant	0		
+carter	0		
+chemistry	2	N	เคมี
+consumption	0		
+corruption	2	N	ความเสื่อมทราม
+cotton	2	N	ฝ้าย
+crossed	0		
+discount	2	VT	ลดราคา
+dozen	0		
+epic	2	N	มหากาพย์
+exception	2	N	ข้อยกเว้น
+exit	2	N	ทางออก
+expand	2	VI	แผ่ขยาย
+fancy	2	VT	จินตนาการ
+gorgeous	2	ADJ	โอ่อ่า
+grateful	0		
+impression	2	N	ความประทับใจ
+indicate	2	VT	แสดง
+input	2	N	ข้อมูล
+josh	2	VI	พูดเล่น
+knock	2	VT	เคาะ
+leather	2	N	หนัง
+luxury	2	N	ความฟุ่มเฟือย
+lyrics	0		
+manufacturers	0		
+masters	0		
+oct	0		
+ought	0		
+outcome	2	N	ผล
+poll	0		
+preferred	0		
+ranked	0		
+removal	0		
+rep	0		
+reporter	2	N	ผู้สื่อข่าว
+rob	2	VT	ปล้น
+sept	0		
+sequence	2	N	ลำดับ
+stretch	2	VT	ยืด
+tear	2	N	น้ำตา
+tennis	2	N	เทนนิส
+terrorist	0		
+theater	2	N	โรงละคร
+twelve	2	N	สิบสอง
+virgin	0		
+wolf	2	N	หมาป่า
+absence	0		
+agricultural	0		
+asshole	2	N	คนโง่
+ate	0		
+blues	0		
+bull	2	N	วัวตัวผู้
+commonwealth	0		
+contribute	2	VT	ให้
+contribution	0		
+delicious	2	ADJ	อร่อย
+deny	2	VT	ปฏิเสธ
+ease	2	VI	บรรเทา
+extend	2	VT	ขยาย
+fame	2	N	ชื่อเสียง
+flood	2	N	น้ำท่วม
+glasses	2	N	แว่นตา
+instant	0		
+liberty	2	N	อิสรภาพ
+maria	0		
+principle	2	N	กฎ
+progressive	0		
+punishment	2	N	การลงโทษ
+rally	2	VT	ชุมนุม
+rapidly	2	ADV	อย่างรวดเร็ว
+reader	2	N	ผู้อ่าน
+representation	0		
+sum	2	N	สาระสำคัญ
+swing	2	VI	แกว่ง
+tail	0		
+twin	2	N	แฝด
+upcoming	0		
+alert	2	VT	เตือน
+arena	2	N	สนามกีฬา
+billy	0		
+boom	2	VI	เปล่งเสียง
+brave	2	ADJ	กล้า
+column	2	N	แถว
+commit	0		
+compensation	2	N	ค่าชดเชย
+composition	0		
+conservation	2	N	การอนุรักษ์
+constitutional	0		
+crossing	0		
+density	2	N	ความหนาแน่น
+difficulty	2	N	ความยากลำบาก
+elementary	2	ADJ	ง่าย
+ethnic	0		
+fleet	2	N	กองเรือรบ
+foster	0		
+fundamental	0		
+genius	2	N	อัจฉริยะ
+greatly	2	ADV	อย่างมาก
+guidance	2	N	การแนะแนว
+infection	2	N	การติดเชื้อ
+intention	2	N	ความตั้งใจ
+knee	2	N	หัวเข่า
+mechanical	0		
+participation	2	N	การมีส่วนร่วม
+precious	2	ADJ	มีค่า
+pregnancy	2	N	การตั้งครรภ์
+premium	2	N	รางวัล
+pretend	2	VT	แสร้งทำ
+priest	2	N	พระ
+prominent	2	ADJ	มีชื่อเสียง
+proven	0		
+radical	2	ADJ	ทั่วถึง
+residential	0		
+reward	2	N	รางวัล
+robin	0		
+satellite	2	N	ดาวเทียม
+shake	2	VI	เขย่า
+shore	2	N	ชายฝั่ง
+substantial	2	ADJ	มากมาย
+teen	2	N	ความทุกข์
+trap	2	N	กับดัก
+uniform	2	N	เครื่องแบบ
+wildlife	2	N	สัตว์ป่า
+wooden	2	ADJ	ทำด้วยไม้
+aggressive	2	ADJ	ก้าวร้าว
+apparent	2	ADJ	ชัดเจน
+bang	2	N	ผมม้า
+blast	2	VT	ระเบิด
+communist	0		
+complaint	2	N	การร้องเรียน
+component	2	N	ส่วนประกอบ
+courage	2	N	ความกล้าหาญ
+cure	2	VT	รักษา
+desperate	2	ADJ	รุนแรง
+diversity	2	N	ความหลากหลาย
+eve	0		
+faculty	2	N	คณะ
+feedback	2	N	ผลตอบรับ
+fighter	0		
+frozen	2	ADJ	แช่แข็ง
+hiding	0		
+humanity	2	N	มนุษยธรรม
+innovation	2	N	นวัตกรรม
+invest	2	VT	ลงทุน
+jacket	2	N	เปลือก
+legislative	0		
+listing	0		
+manual	2	N	คู่มือการใช้
+nursing	0		
+occupied	0		
+ongoing	2	ADJ	ไม่หยุดยั้ง
+operator	0		
+painful	2	ADJ	เจ็บปวด
+pound	2	VT	ตำ
+preparation	2	N	การตระเตรียม
+punch	2	VT	ชก
+purple	2	N	สีม่วง
+railroad	2	N	ทางรถไฟ
+registration	2	N	การลงทะเบียน
+rick	0		
+romance	2	N	การผจญภัย
+sufficient	2	ADJ	พอเพียง
+suspended	0		
+tissue	0		
+trailer	0		
+underground	2	ADJ	ลับ
+versus	0		
+virtual	2	ADJ	โดยแท้จริง
+wounded	0		
+amongst	0		
+announcement	0		
+arsenal	2	N	คลังแสงสรรพาวุธ
+biological	2	ADJ	ทางชีววิทยา
+bite	2	VT	กัด
+burned	0		
+chip	2	VI	แตก
+concerning	0		
+dare	2	VI	กล้า
+database	2	N	ฐานข้อมูล
+define	2	VT	กำหนด
+discrimination	2	N	การเลือกปฏิบัติ
+disorder	2	N	ความวุ่นวาย
+documentary	2	N	สารคดี
+domain	2	N	อาณาเขต
+dynamic	0		
+engagement	0		
+explore	2	VI	สำรวจ
+favour	2	N	ความช่วยเหลือ
+fewer	2	ADJ	น้อยกว่า
+grave	2	N	หลุมศพ
+investigate	2	VT	สืบสวน
+jazz	0		
+laboratory	2	N	ห้องปฏิบัติการ
+literary	0		
+mask	2	N	หน้ากาก
+midnight	2	ADJ	ตอนกลางคืน
+mouse	2	N	หนู
+packed	0		
+piano	2	N	เปียโน
+praise	2	N	การสรรเสริญ
+presentation	2	N	การแสดง
+psychology	2	N	จิตวิทยา
+relation	2	N	ความเกี่ยวข้องกัน
+rocket	2	N	จรวด
+ruin	2	N	ซากปรักหักพัง
+sec	2	N	วินาที
+slave	2	N	ทาส
+stability	2	N	เสถียรภาพ
+steady	2	ADJ	มั่นคง
+symbol	2	N	สัญลักษณ์
+terminal	2	N	สถานีปลายทาง
+toilet	2	N	โถส้วม
+treaty	2	N	สนธิสัญญา
+triple	0		
+unlikely	0		
+affair	0		
+agenda	2	N	กำหนดการ
+bat	2	N	กระบอง
+bow	2	N	คันธนู
+calendar	2	N	ปฏิทิน
+cape	2	N	แหลม
+collective	2	N	กลุ่ม
+cooperation	2	N	ความร่วมมือ
+craft	2	N	ทักษะ
+devil	2	N	ภูต
+edit	2	VT	แก้ไข
+enable	0		
+equity	2	N	ความถูกต้อง
+failing	0		
+fortune	2	N	โชคลาภ
+goodbye	0		
+graham	0		
+hardware	0		
+intellectual	0		
+invite	2	VT	เชิญ
+involvement	0		
+nuts	0		
+partly	2	ADV	บางส่วน
+petition	2	VT	อ้อนวอน
+phrase	2	N	วลี
+protecting	0		
+racial	0		
+regime	0		
+sauce	0		
+seal	2	N	ตราประทับ
+shield	2	N	โล่
+similarly	0		
+slide	2	VI	ลื่น
+stem	2	N	ลำต้น
+summit	2	ADJ	สุดยอด
+talented	2	ADJ	มีพรสวรรค์
+throat	2	N	ช่องคอ
+tiger	2	N	เสือ
+touched	0		
+toy	2	N	ของเล่น
+wisdom	2	N	ปัญญา
+accounting	0		
+alien	2	N	คนต่างด้าว
+awkward	2	ADJ	งุ่มง่าม
+beast	2	N	สัตว์
+beef	2	VI	บ่น
+candy	0		
+carrier	2	N	บุรุษไปรษณีย์
+celebration	2	N	งานเฉลิมฉลอง
+celebrity	2	N	ผู้มีชื่อเสียง
+certificate	2	N	ประกาศนียบัตร
+clay	2	N	ดิน
+coaching	0		
+dated	0		
+default	0		
+dialogue	0		
+disabled	2	N	คนพิการ
+distinct	0		
+drag	2	VT	ลาก
+educated	0		
+eligible	0		
+estimate	2	VT	ประมาณ
+execution	0		
+fifty	0		
+fool	2	N	คนโง่
+framework	0		
+franchise	0		
+furniture	2	N	เครื่องเรือน
+integrated	0		
+intelligent	2	ADJ	มีไหวพริบ
+interaction	2	N	ปฏิกิริยา
+jet	2	N	เครื่องบินไอพ่น
+lifestyle	0		
+lighting	0		
+loop	2	N	ห่วง
+mall	2	N	ทางเดินเท้า
+overseas	2	ADV	โพ้นทะเล
+polish	0		
+recover	2	VT	ได้คืน
+relax	2	VI	ผ่อนคลาย
+reliable	0		
+rely	2	VI	อาศัย
+remarkable	2	ADJ	น่าสังเกต
+ruling	0		
+sacrifice	2	N	การบวงสรวง
+sole	2	ADJ	โดดเดี่ยว
+succeed	2	VI	สำเร็จ
+tale	2	N	เรื่องเล่า
+timing	0		
+ton	0		
+wore	0		
+worship	2	VI	สักการะ
+worthy	2	ADJ	คุ้มค่า
+alarm	2	N	ความกลัว
+bass	0		
+bloody	2	ADJ	กระหายเลือด
+breathing	0		
+butt	0		
+collaboration	0		
+con	2	N	นักโทษ
+consideration	0		
+crucial	0		
+dual	0		
+equipped	2	ADJ	ครบครัน
+expanded	0		
+experimental	0		
+feeding	0		
+filter	2	N	เครื่องกรอง
+galaxy	0		
+globe	2	N	โลก
+gulf	2	N	อ่าว
+intent	2	N	เจตนา
+involve	2	VT	เกี่ยวพัน
+judgment	2	N	การประเมิน
+knight	2	N	อัศวิน
+logo	0		
+mature	2	ADJ	สุก
+odds	0		
+peaceful	0		
+photographer	2	N	ช่างภาพ
+pin	2	N	เข็มหมุด
+prevention	2	N	การป้องกัน
+publicly	0		
+pump	2	VT	คาดคั้น
+repeated	0		
+revenge	2	VT	แก้แค้น
+satisfied	0		
+slip	2	VI	ลื่นไถล
+spare	2	ADJ	ว่าง
+specialist	0		
+stocks	0		
+stranger	2	N	คนแปลกหน้า
+submit	2	VI	ยอม
+surprising	0		
+tap	2	VT	เคาะ
+tourism	2	N	การท่องเที่ยว
+volunteer	2	N	อาสาสมัคร
+acceptable	0		
+auction	0		
+bonds	0		
+challenging	0		
+chaos	2	N	ความยุ่งเหยิง
+composed	0		
+concentration	0		
+copper	2	N	ทองแดง
+corps	0		
+counting	0		
+dawn	2	N	รุ่งอรุณ
+dispute	2	N	การโต้เถียง
+earnings	2	N	กำไร
+frequent	2	ADJ	เป็นประจำ
+hilarious	2	ADJ	ตลกขบขัน
+margin	2	N	ขอบ
+mechanism	2	N	กลไก
+moderate	2	ADJ	ปานกลาง
+opera	2	N	อุปรากร
+overcome	2	VT	เอาชนะ
+parallel	2	N	เส้นขนาน
+passage	2	N	ตอน
+pit	2	N	หลุม
+psychological	2	ADJ	ทางจิตวิทยา
+quest	0		
+radiation	2	N	รังสี
+sized	0		
+stroke	2	VT	ลูบ
+stunning	0		
+tune	2	N	ทำนอง
+utility	0		
+vessel	0		
+weed	0		
+wherever	0		
+acquisition	0		
+announce	2	VT	ป่าวประกาศ
+autumn	2	N	ฤดูใบไม้ร่วง
+bold	2	ADJ	กล้าหาญ
+breathe	2	VI	หายใจ
+classical	0		
+classified	0		
+clip	2	N	คลิป
+conspiracy	2	N	แผนการ
+controversy	0		
+convince	2	VT	โน้มน้าว
+cooper	0		
+encounter	2	VT	เผชิญหน้า
+equality	2	N	ความเท่าเทียม
+exam	0		
+examination	0		
+federation	2	N	สหพันธรัฐ
+fiscal	0		
+guardian	2	N	ผู้ปกครอง
+homeless	0		
+instrument	2	N	อุปกรณ์
+intervention	0		
+lover	2	N	คนรัก
+menu	2	N	รายการอาหาร
+mounted	0		
+mutual	2	ADJ	กันและกัน
+nope	2	ADV	ไม่
+offense	2	N	ความโกรธเคือง
+oral	2	N	การสอบปากเปล่า
+panic	0		
+pursue	2	VI	ไล่ตาม
+realise	2	VT	เข้าใจ
+requirement	2	N	ความต้องการ
+rip	2	VI	ฉีก
+scope	2	N	ขอบเขต
+segment	2	N	กลุ่ม
+spectrum	0		
+ted	0		
+terror	2	N	ความหวาดกลัว
+venture	2	VT	เสี่ยงภัย
+virtually	0		
+warren	0		
+worn	0		
+yea	0		
+alpha	2	N	จุดเริ่ม
+arrangement	2	N	การจัดเตรียม
+boundaries	0		
+brick	2	N	อิฐ
+considerable	2	ADJ	สำคัญ
+conventional	2	ADJ	ธรรมดา
+emperor	0		
+enormous	2	ADJ	ชั่วร้าย
+forgive	2	VI	ยกโทษให้
+garage	2	N	โรงรถ
+gathering	0		
+inquiry	0		
+inspector	2	N	ผู้ตรวจสอบ
+khan	0		
+lion	2	N	สิงโต
+loaded	0		
+lonely	2	ADJ	เปล่าเปลี่ยว
+maintaining	0		
+measured	0		
+mercy	0		
+nevertheless	0		
+outer	0		
+oxygen	0		
+pipe	2	N	ท่อ
+pissed	0		
+poem	2	N	บทกวี
+powder	2	N	ผง
+powered	0		
+racism	0		
+rude	0		
+screw	2	N	ตะปูควง
+seventh	2	ADJ	เจ็ด
+shelter	0		
+signature	2	N	ลายเซ็น
+sooner	2	ADV	ในไม่ช้า
+spider	2	N	แมงมุม
+tribute	2	N	เครื่องบรรณาการ
+trigger	2	N	ไกปืน
+vary	2	VI	ปรวนแปร
+venue	0		
+abortion	2	N	ความล้มเหลว
+accuracy	2	N	ความแม่นยำ
+artificial	2	ADJ	เทียม
+beneath	0		
+bullet	2	N	กระสุนปืน
+celebrated	0		
+conversion	0		
+copyright	2	N	ลิขสิทธิ์
+democrat	0		
+deposit	0		
+destination	2	N	จุดหมายปลายทาง
+dirt	2	N	ดิน
+diverse	0		
+divine	2	VT	คาดการณ์
+export	2	VT	ส่งออก
+formerly	2	ADV	ก่อนหน้านี้
+functional	0		
+gather	2	VI	ชุมนุม
+grandfather	0		
+habit	0		
+isolated	0		
+jealous	0		
+landed	0		
+lazy	2	ADJ	เกียจคร้าน
+mama	2	N	แม่
+municipal	0		
+naval	0		
+neutral	2	ADJ	เป็นกลาง
+noble	2	ADJ	ชั้นสูง
+pat	2	VT	ทอย
+popularity	0		
+pussy	2	N	แมว
+relate	2	VI	เกี่ยวข้อง
+robot	2	N	หุ่นยนต์
+sacred	0		
+securities	0		
+shoe	2	N	เกือกม้า
+spy	2	N	นักสืบ
+suspension	0		
+terrorism	0		
+toxic	2	ADJ	มีพิษ
+treasury	2	N	ท้องพระคลัง
+tunnel	2	N	อุโมงค์
+upgrade	2	VI	ยกระดับ
+warrant	2	VT	รับรอง
+wound	2	N	บาดแผล
+actively	0		
+asset	2	N	สินทรัพย์
+assuming	0		
+backing	0		
+baker	0		
+blessed	0		
+brush	2	VT	กวาด
+burden	2	N	ภาระ
+casual	2	ADJ	โดยบังเอิญ
+certified	0		
+charter	2	N	กฎบัตร
+chef	0		
+coalition	2	N	รัฐบาลผสม
+complain	2	VI	ร้องทุกข์
+controversial	0		
+differently	0		
+discipline	2	N	การฝึกฝน
+disgusting	0		
+dominant	0		
+essay	2	N	ความเรียง
+expense	2	N	ค่าใช้จ่าย
+furthermore	2	ADV	นอกจากนี้
+graphic	0		
+instantly	2	ADV	โดยทันที
+invasion	0		
+laptop	0		
+maker	2	N	ผู้ผลิต
+outdoor	0		
+palm	2	N	ฝ่ามือ
+photograph	2	N	ภาพถ่าย
+pole	0		
+pub	2	N	ร้านเหล้า
+quarters	0		
+reception	0		
+recipe	2	N	สูตร
+regulatory	0		
+rubber	2	N	ยาง
+serial	0		
+shed	0		
+snake	2	N	งู
+strict	2	ADJ	เข้มงวด
+subsequently	2	ADV	ตามลำดับ
+substance	2	N	เนื้อหาสาระ
+suggestion	2	N	ข้อเสนอ
+syndrome	0		
+ultra	2	ADJ	สุด
+unexpected	0		
+usage	0		
+accidentally	2	ADV	โดยบังเอิญ
+amateur	2	ADJ	สมัครเล่น
+batman	0		
+bearing	0		
+bin	2	N	กล่อง
+biology	2	N	ชีววิทยา
+bobby	2	N	เจ้าหน้าที่ตำรวจ
+briefly	2	ADV	ชั่วครู่
+canal	2	N	คลอง
+climb	2	VT	ปีน
+com	0		
+completion	0		
+cruise	2	VT	เดินเรือ
+custody	0		
+delete	2	VT	ตัดออก
+departure	0		
+dig	2	VT	ขุด
+employer	2	N	นายจ้าง
+explosion	2	N	การระเบิด
+fever	0		
+fluid	2	N	ของเหลว
+folk	2	N	ประชาชน
+generate	0		
+handsome	2	ADJ	รูปหล่อ
+imagination	2	N	จินตนาการ
+integration	0		
+integrity	0		
+interpretation	2	N	การแปลความหมาย
+leaf	2	N	ใบไม้
+legitimate	2	ADJ	ถูกต้องตามกฎหมาย
+lightning	2	N	สายฟ้า
+magical	2	ADJ	วิเศษ
+motivation	2	N	แรงจูงใจ
+nasty	2	ADJ	อันตราย
+outfit	0		
+pension	2	N	บำนาญ
+permit	2	VT	อนุญาต
+plates	0		
+pleasant	2	ADJ	น่ายินดี
+portrait	2	N	รูปคน
+productive	2	ADJ	อุดมสมบูรณ์
+safely	2	ADV	อย่างปลอดภัย
+slight	2	VT	มองข้าม
+socialist	2	N	นักสังคมนิยม
+sue	2	VT	ฟ้องร้อง
+tension	2	N	ความเครียด
+touching	0		
+transactions	0		
+twist	0		
+ugh	0		
+unemployment	0		
+unity	0		
+useless	2	ADJ	ไม่ได้ผล
+woke	0		
+advocate	2	N	ทนาย
+arc	2	N	ส่วนโค้ง
+backup	2	N	สนับสนุน
+beaten	0		
+bitter	2	ADJ	ขม
+blown	0		
+clever	2	ADJ	เฉลียวฉลาด
+clinic	2	N	คลินิก
+continuous	2	ADJ	ติดต่อกัน
+converted	0		
+correctly	2	ADV	อย่างถูกต้อง
+creator	2	N	ผู้ประดิษฐ์
+detective	0		
+disability	0		
+dish	2	N	จาน
+duck	2	N	เป็ด
+excess	0		
+farming	0		
+fence	2	N	รั้ว
+gradually	0		
+gravity	0		
+highlight	2	VT	เน้น
+holder	2	N	ด้าม
+hood	0		
+hung	2	VI	แขวน
+identical	2	ADJ	เหมือนกัน
+imperial	2	ADJ	เลิศเลอ
+ken	2	VI	รู้
+legally	0		
+males	0		
+manufacturer	2	N	ผู้ผลิต
+nail	2	N	เล็บ
+nonsense	2	N	เรื่องไร้สาระ
+operational	0		
+phoenix	0		
+poet	2	N	กวี
+repeatedly	0		
+scientist	2	N	นักวิทยาศาสตร์
+sink	2	VI	จม
+skip	2	VI	กระโดด
+slavery	2	N	ความเป็นทาส
+snap	2	N	รูปถ่าย
+stole	0		
+swim	2	VI	ว่ายน้ำ
+transaction	0		
+transformation	0		
+veteran	2	N	ทหารผ่านศึก
+vulnerable	0		
+wealthy	2	ADJ	ร่ำรวย
+attract	0		
+beta	0		
+bored	0		
+bronze	0		
+bug	2	N	แมลง
+caring	0		
+catching	0		
+cave	2	N	ถ้ำ
+chronic	2	ADJ	เรื้อรัง
+communicate	2	VI	ติดต่อสื่อสาร
+demonstrate	2	VT	สาธิต
+depend	2	VI	ขึ้นอยู่กับ
+developer	2	N	ผู้พัฒนา
+diagnosis	2	N	การวินิจฉัยโรค
+distinguished	0		
+dose	2	VT	ให้ยา
+flesh	0		
+flip	2	VT	โยน
+forty	0		
+generous	2	ADJ	ใจกว้าง
+implement	2	N	อุปกรณ์เครื่องใช้
+incorporated	0		
+laser	2	N	แสงเลเซอร์
+loyal	2	ADJ	ซื่อสัตย์
+marijuana	2	N	กัญชา
+mentally	0		
+occupation	0		
+opponent	2	N	คู่ต่อสู้
+patch	2	VT	ปะ
+patience	2	N	ความอดทน
+pic	2	N	รูปถ่าย
+pollution	0		
+prisoner	2	N	นักโทษ
+privilege	2	N	ข้อได้เปรียบ
+punk	0		
+radar	2	N	เรดาร์
+resist	2	VI	ต่อต้าน
+solely	2	ADV	โดยลำพัง
+striking	0		
+tourist	2	N	นักท่องเที่ยว
+transit	0		
+villa	2	N	บ้านพักตากอากาศ
+wireless	2	N	วิทยุ
+wrap	2	VT	ห่อ
+wright	2	N	ช่างก่อสร้าง
+yoga	0		
+adopt	0		
+anytime	2	ADV	ทุกเวลา
+bacteria	0		
+beside	0		
+blade	2	N	ดาบ
+boot	2	N	รองเท้าบูท
+bulk	2	N	ความจุ
+cargo	0		
+census	0		
+coastal	0		
+coin	2	N	เหรียญ
+colored	0		
+commentary	0		
+confusion	0		
+corn	2	N	ตาปลา
+customs	0		
+destiny	2	N	ชะตากรรม
+distant	2	ADJ	ห่างไกล
+electronics	0		
+emotion	2	N	อารมณ์
+emphasis	2	N	ความสำคัญ
+ethics	0		
+excitement	2	N	ความตื่นเต้น
+exploration	0		
+filling	0		
+graphics	0		
+humor	2	N	อารมณ์ขัน
+insight	0		
+lit	0		
+mar	0		
+meals	0		
+nerve	2	N	เส้นประสาท
+nightmare	2	N	ฝันร้าย
+overnight	2	ADV	ตลอดคืน
+partially	2	ADV	บางส่วน
+pie	0		
+poster	2	N	ป้าย
+practically	2	ADV	เกือบ
+preserve	2	VT	ถนอมอาหาร
+qualify	2	VT	ดัดแปลง
+raid	2	VT	ปล้น
+ram	0		
+ranging	0		
+ranking	0		
+respective	0		
+restricted	0		
+sandy	0		
+scenario	2	N	บทภาพยนตร์
+sheep	2	N	แกะ
+taxi	2	N	รถแท็กซี่
+tobacco	2	N	ยาสูบ
+trace	2	N	รอยเท้า
+trapped	0		
+turner	0		
+uncomfortable	2	ADJ	อึดอัด
+wasted	0		
+weakness	2	N	ความอ่อนแอ
+widespread	2	ADJ	แพร่หลาย
+accessible	0		
+acknowledge	2	VI	ตอบรับ
+advised	0		
+advisory	0		
+animation	2	N	ความมีชีวิต
+assignment	2	N	การมอบหมาย
+balanced	0		
+bare	2	ADJ	เปลือยเปล่า
+basement	2	N	ห้องใต้ดิน
+bases	0		
+bias	2	N	อคติ
+cancel	2	VT	ยกเลิก
+carpet	2	N	พรม
+ceiling	2	N	เพดาน
+cherry	2	N	เชอร์รี่
+chill	2	N	ความกลัว
+classification	0		
+clue	0		
+collapse	2	VI	พังทลาย
+compound	2	VT	ผสม
+conscious	2	ADJ	รู้สึกตัว
+consecutive	0		
+costume	2	N	เครื่องแต่งกาย
+devoted	0		
+earl	0		
+endless	0		
+examine	2	VT	ไต่สวน
+floating	0		
+garbage	0		
+gospel	0		
+grain	2	N	เมล็ดข้าว
+grid	2	N	ตะแกรง
+identification	2	N	การแสดงตัว
+lap	2	N	หน้าตัก
+liver	2	N	ตับ
+metro	2	N	รถไฟใต้ดิน
+metropolitan	0		
+mixture	2	N	ส่วนผสม
+oak	0		
+parliamentary	0		
+patent	2	N	สิทธิบัตร
+perception	2	N	ความเข้าใจ
+physician	2	N	หมอ
+proceed	2	VI	ดำเนินการ
+proceedings	0		
+reserved	0		
+restore	2	VT	ฟื้นฟู
+rifle	2	VI	ปล้น
+rival	2	N	คู่แข่ง
+runner	0		
+sadly	0		
+significance	2	N	ความสำคัญ
+slept	0		
+soap	2	N	สบู่
+spray	2	VT	พ่น
+structural	0		
+suite	2	N	ห้องชุด
+tropical	0		
+unnecessary	0		
+verse	2	N	ร้อยกรอง
+victor	0		
+vintage	2	N	เหล้าองุ่น
+adoption	0		
+anonymous	2	ADJ	นิรนาม
+artistic	0		
+attendance	0		
+aviation	0		
+barrel	0		
+beloved	2	N	ที่รัก
+bless	2	VT	อวยพร
+boxing	0		
+chemicals	0		
+chuck	2	VT	กำจัด
+cinema	0		
+colonial	0		
+compliance	0		
+contrary	2	ADJ	ตรงกันข้าม
+controlling	0		
+couch	2	N	เก้าอี้ยาว
+crush	2	VT	กด
+dam	2	N	เขื่อน
+decrease	2	VI	ลดลง
+diabetes	2	N	โรคเบาหวาน
+dressing	0		
+genre	2	N	ชนิด
+gentle	2	ADJ	อ่อนโยน
+grammar	2	N	ไวยากรณ์
+jake	0		
+jam	2	VT	กด
+lease	2	N	สัญญาเช่า
+lens	2	N	เลนส์
+loyalty	0		
+magnetic	0		
+mysterious	2	ADJ	ลี้ลับ
+notion	2	N	ความคิด
+partial	0		
+piss	0		
+propaganda	0		
+rat	2	N	หนู
+reflection	2	N	ภาพสะท้อน
+resolve	2	VT	มีมติ
+revolutionary	0		
+scandal	0		
+shine	2	VI	ส่องแสง
+simultaneously	0		
+substitute	2	ADJ	เป็นตัวแทน
+surveillance	2	N	การตรวจตรา
+tactics	0		
+testimony	0		
+treasure	2	N	สมบัติ
+trophy	2	N	รางวัล
+tweet	0		
+underlying	2	ADJ	จำเป็น
+unfair	0		
+von	0		
+acceptance	2	N	การตอบรับ
+apologize	2	VT	ขอโทษ
+ash	2	N	เถ้าถ่าน
+aunt	0		
+bubble	2	N	ฟอง
+casino	0		
+charts	0		
+connecting	0		
+counsel	2	N	ข้อเสนอแนะ
+creature	2	N	สิ่งมีชีวิต
+deadly	2	ADV	สุดขีด
+determination	2	N	ความมุ่งมั่น
+embrace	2	VT	โอบกอด
+exhibit	2	VI	จัดแสดง
+flew	2	VI	บิน
+gentleman	2	N	สุภาพบุรุษ
+hammer	2	N	ค้อน
+icon	2	N	รูปบูชา
+indigenous	2	ADJ	โดยธรรมชาติ
+infinite	0		
+installation	2	N	ค่ายทหาร
+inter	2	VT	ฝังศพ
+legislature	0		
+liability	2	N	หนี้สิน
+marathon	0		
+marvel	0		
+moreover	2	ADV	ยิ่งกว่านั้น
+ours	0		
+parade	2	N	ขบวนแห่
+paradise	2	N	สวรรค์
+politician	2	N	นักการเมือง
+preliminary	2	N	ขั้นต้น
+premiere	0		
+presidency	0		
+react	2	VI	ตอบสนอง
+realistic	0		
+retain	2	VT	จดจำ
+rocky	0		
+satisfaction	2	N	ความพอใจ
+scratch	0		
+shade	2	N	ร่ม
+sheriff	2	N	นายอำเภอ
+shy	0		
+sometime	2	ADV	บางเวลา
+spirits	0		
+sporting	0		
+strictly	2	ADV	อย่างเคร่งครัด
+sunshine	2	N	แสงอาทิตย์
+teens	0		
+thou	0		
+tier	0		
+tommy	0		
+vocal	0		
+warrior	0		
+yield	2	VT	ยอม
+admission	0		
+bacon	0		
+barrier	0		
+burst	2	VI	ระเบิด
+casting	0		
+cattle	2	N	วัวควาย
+classroom	2	N	ห้องเรียน
+compromise	2	VI	ประนีประนอม
+convenient	2	ADJ	สะดวก
+costa	2	N	กระดูกซี่โครง
+crop	2	N	แส้
+earthquake	0		
+elderly	2	ADJ	สูงวัย
+eliminate	2	VT	ขจัด
+farmer	2	N	ชาวนา
+harbor	2	N	ท่าเรือ
+inform	2	VT	แจ้งให้ทราบ
+ion	2	N	อิออน
+mathematics	2	N	คณิตศาสตร์
+medication	0		
+minded	0		
+par	0		
+portfolio	0		
+productivity	2	N	ความอุดมสมบูรณ์
+protocol	2	N	ระเบียบการ
+quietly	0		
+salad	2	N	สลัด
+scholarship	2	N	ทุนการศึกษา
+screening	0		
+soup	2	N	น้ำแกง
+southeast	0		
+stake	2	VT	วางเดิมพัน
+strain	2	N	ความตึงเครียด
+swift	2	ADJ	ว่องไว
+tackle	0		
+torture	2	N	ความเจ็บปวด
+twins	0		
+urgent	0		
+vertical	2	ADJ	ตั้งตรง
+violation	2	N	การฝ่าฝืน
+wallet	0		
+welsh	0		
+workshop	2	N	ห้องทำงาน
+wrapped	0		
+aboard	0		
+abstract	2	VT	สรุป
+accent	2	N	สำเนียง
+awake	2	VT	ปลุก
+beam	2	N	ลำแสง
+binding	0		
+blank	2	ADJ	ว่าง
+buffalo	2	N	กระบือ
+conviction	2	N	ความเชื่อมั่น
+corrupt	2	ADJ	ทุจริต
+cow	2	N	วัวตัวเมีย
+curve	2	N	เส้นโค้ง
+depressed	2	ADJ	เศร้าสลด
+deserved	0		
+duration	2	N	เวลา
+fifteen	0		
+graduated	0		
+grandmother	0		
+harsh	0		
+horn	2	N	เขา
+hurry	2	N	ความรีบร้อน
+immune	0		
+inflation	2	N	เงินเฟ้อ
+inspection	2	N	การตรวจจับ
+install	2	VT	ติดตั้ง
+instruction	2	N	วิธีใช้
+intensity	2	N	ความรุนแรง
+inventory	0		
+invitation	0		
+judicial	0		
+justify	0		
+lean	2	ADJ	ผอม
+lecture	2	N	การบรรยาย
+logical	2	ADJ	มีเหตุผล
+mason	0		
+meaningful	2	ADJ	มีความหมาย
+migration	0		
+missile	2	N	ขีปนาวุธ
+motivated	0		
+northwest	2	N	ทิศตะวันตกเฉียงเหนือ
+organ	2	N	อวัยวะ
+patrol	2	VT	ตรวจตรา
+pearl	2	N	ไข่มุก
+peer	2	VT	มองหา
+pepper	0		
+pig	2	N	หมู
+pile	0		
+plug	2	N	หัวเทียน
+provision	2	N	เงื่อนไข
+rod	2	N	ไม้เรียว
+scream	2	VT	กรีดร้อง
+stairs	0		
+statistical	0		
+sweat	2	N	เหงื่อ
+tattoo	2	N	รอยสัก
+teenage	0		
+thunder	2	N	ฟ้าร้อง
+tragedy	0		
+trauma	0		
+wrestling	0		
+zoo	2	N	สวนสัตว์
+accordance	0		
+acquire	2	VT	ได้รับ
+activist	0		
+alike	2	ADJ	เหมือนกัน
+applicable	0		
+arrow	2	N	ลูกธนู
+bend	2	VI	โค้ง
+boundary	2	N	ขอบเขต
+breach	2	N	รอยแตก
+cage	2	N	กรง
+cheers	0		
+closet	2	N	ชั้น
+combine	2	VI	รวมกัน
+companion	2	N	เพื่อน
+consciousness	0		
+consultant	2	N	ผู้ให้คำปรึกษา
+controller	0		
+corresponding	0		
+courtesy	0		
+damages	0		
+disc	0		
+eagle	0		
+eaten	0		
+embassy	2	N	สถานเอกอัครราชทูต
+engaging	0		
+fascinating	0		
+fitted	0		
+flexible	0		
+goodness	2	N	ความดีงาม
+guilt	2	N	ความรู้สึกผิด
+haven	2	N	ที่หลบภัย
+helicopter	2	N	เฮลิคอปเตอร์
+homework	2	N	การบ้าน
+infected	2	ADJ	ติดโรค
+keen	2	ADJ	คม
+lesser	0		
+lip	0		
+mandatory	0		
+mere	0		
+miracle	0		
+mud	2	N	โคลน
+murphy	0		
+observation	2	N	ความเห็น
+owe	2	VT	เป็นหนี้
+phenomenon	2	N	ปรากฏการณ์
+playoff	0		
+precise	2	ADJ	แม่นยำ
+profession	0		
+prospect	2	N	โอกาส
+protective	2	ADJ	ปกป้อง
+publisher	2	N	ผู้พิมพ์
+reportedly	0		
+retreat	2	VI	ถอย
+rookie	0		
+sandwich	0		
+separation	2	N	การอำลา
+ski	0		
+skilled	0		
+sterling	0		
+surgeon	2	N	ศัลยแพทย์
+theft	2	N	การขโมย
+valve	0		
+visa	2	N	วีซ่า
+washing	0		
+adjacent	2	ADJ	ติดกัน
+appreciation	0		
+athletic	0		
+authorized	0		
+banner	2	N	ธง
+blew	0		
+charm	2	N	เสน่ห์
+colony	2	N	กลุ่ม
+cruel	2	ADJ	โหดร้าย
+curriculum	2	N	หลักสูตร
+deadline	0		
+deer	2	N	กวาง
+delta	0		
+dive	2	VI	ดำน้ำ
+divide	2	VI	หาร
+electoral	0		
+eleven	0		
+entity	2	N	เอกลักษณ์
+excessive	0		
+feminist	0		
+governing	0		
+ham	0		
+heal	2	VT	รักษา
+interface	0		
+jewelry	0		
+journalism	2	N	วารสารศาสตร์
+jungle	2	N	ป่าทึบ
+linear	2	ADJ	โดยตรง
+occasional	2	ADJ	เป็นครั้งคราว
+pressed	0		
+prof	0		
+pursuit	0		
+rap	2	VT	ด่าว่า
+reminder	0		
+resume	0		
+rev	0		
+ridge	2	N	สันเขา
+tribe	2	N	เผ่า
+unfortunate	0		
+variable	2	N	ตัวแปร
+ace	2	ADJ	ยอดเยี่ยม
+alternate	2	VI	ผลัด
+athlete	2	N	นักกีฬา
+attraction	0		
+babe	2	N	เด็กทารก
+bankruptcy	2	N	การล้มละลาย
+canon	0		
+closure	0		
+cognitive	0		
+convert	2	VT	เปลี่ยน
+dental	0		
+diplomatic	0		
+drum	2	N	กลอง
+editorial	2	N	บทบรรณาธิการ
+entertaining	0		
+eternal	2	ADJ	ไม่เปลี่ยนแปลง
+freeze	0		
+generic	2	ADJ	โดยทั่วไป
+grandma	0		
+grip	2	VT	ยึด
+handful	0		
+happily	0		
+harmony	2	N	ความสามัคคี
+humble	2	ADJ	ยากจน
+hurting	0		
+hybrid	0		
+keyboard	2	N	แป้นพิมพ์
+lasting	0		
+locally	0		
+mild	2	ADJ	เบา
+minimal	2	ADJ	น้อยที่สุด
+molecular	0		
+nearest	0		
+neighbor	2	N	เพื่อนบ้าน
+noon	2	N	เที่ยง
+nowadays	2	ADV	ทุกวันนี้
+openly	2	ADV	อย่างเปิดเผย
+overview	0		
+palestinian	0		
+parish	0		
+pathetic	2	ADJ	น่าสงสาร
+possibilities	0		
+potato	2	N	มันฝรั่ง
+potter	0		
+preference	2	N	ความพึงใจ
+promising	0		
+proportion	2	N	สัดส่วน
+rage	0		
+restoration	0		
+selfish	0		
+sergeant	2	N	จ่า
+silk	0		
+stamp	2	N	ดวงตราไปรษณียากร
+throne	0		
+thy	0		
+urge	2	VT	กระตุ้น
+voter	0		
+warner	0		
+wasting	0		
+witch	2	N	แม่มด
+ally	0		
+array	2	N	เครื่องแต่งกาย
+belly	2	N	ท้อง
+booth	0		
+breakdown	0		
+brutal	2	ADJ	โหดร้าย
+calculated	0		
+cam	0		
+citizenship	0		
+cliff	2	N	หน้าผา
+consensus	0		
+declaration	0		
+derby	0		
+distinction	2	N	ความแตกต่าง
+facial	0		
+faithful	0		
+fatal	0		
+fig	0		
+fitting	0		
+hunger	2	N	ความหิว
+hurricane	0		
+import	2	VT	นำเข้า
+jurisdiction	0		
+laughter	2	N	การหัวเราะ
+lemon	0		
+lung	2	N	ปอด
+mighty	2	ADV	อย่างมากมาย
+monetary	0		
+nutrition	2	N	โภชนาการ
+ore	2	N	แร่
+outta	0		
+pine	2	N	ต้นสน
+polls	0		
+poorly	0		
+pose	2	VI	วางท่า
+pour	2	VT	เท
+provider	0		
+publish	2	VI	จัดพิมพ์
+purely	0		
+rental	2	N	ค่าเช่า
+resolved	0		
+sang	0		
+seemingly	0		
+severely	2	ADV	อย่างรุนแรง
+shark	0		
+shocking	0		
+southwest	2	N	ทิศตะวันตกเฉียงใต้
+titled	0		
+unlimited	0		
+advise	2	VT	แจ้ง
+anxious	2	ADJ	วิตกกังวล
+bee	0		
+bombing	0		
+cafe	2	N	ร้านกาแฟ
+cult	2	N	ศาสนา
+dairy	0		
+darling	0		
+delighted	0		
+diary	2	N	สมุดบันทึก
+disagree	2	VT	ไม่เห็นด้วย
+disappear	0		
+drill	2	N	การฝึกฝน
+forecast	2	N	การคาดการณ์
+heated	0		
+hug	2	VI	กอด
+importantly	0		
+indoor	0		
+influential	0		
+intend	2	VT	ตั้งใจ
+invisible	2	ADJ	มองไม่เห็น
+jeans	0		
+lawsuit	2	N	คดีความ
+leak	2	VT	รั่วไหล
+lighter	2	N	ไฟแช็ก
+meter	0		
+mice	0		
+olive	0		
+passionate	2	ADJ	ตัณหาจัด
+prevented	0		
+receiver	2	N	ผู้รับ
+recommendation	0		
+riot	2	N	การจลาจล
+roster	2	N	บัญชีรายชื่อ
+servant	2	N	คนรับใช้
+setup	0		
+skull	0		
+slot	0		
+smash	2	N	ความพ่ายแพ้
+statue	2	N	รูปปั้น
+surprisingly	2	ADV	อย่างแปลกใจ
+surrender	2	VI	ยอมแพ้
+suspicious	2	ADJ	น่าสงสัย
+teenager	0		
+tender	2	ADJ	อ่อนโยน
+thoroughly	0		
+vacuum	2	N	สุญญากาศ
+wont	0		
+acknowledged	0		
+approve	2	VT	อนุมัติ
+architect	2	N	สถาปนิก
+basin	0		
+beneficial	2	ADJ	เป็นประโยชน์
+bleeding	0		
+breed	2	VI	ผสมพันธุ์
+breeding	0		
+bride	2	N	เจ้าสาว
+bud	2	N	เพื่อนยาก
+butler	0		
+cartoon	2	N	ภาพล้อ
+chick	2	N	สาวน้อย
+coke	2	N	โคเคน
+comparable	0		
+confirmation	0		
+console	0		
+contractor	0		
+diameter	2	N	เส้นผ่าศูนย์กลาง
+dump	2	VT	ทิ้ง
+duo	0		
+dynamics	0		
+elephant	2	N	ช้าง
+exhausted	0		
+fabric	2	N	โครงสร้าง
+fabulous	2	ADJ	เหลือเชื่อ
+fairy	0		
+fold	2	VT	พับ
+freak	2	ADJ	ประหลาด
+frustrated	2	ADJ	ท้อแท้
+gambling	0		
+gently	2	ADV	อ่อนโยน
+glorious	2	ADJ	รุ่งเรือง
+grief	0		
+hub	2	N	จุดศูนย์กลาง
+inevitable	0		
+lacking	0		
+layout	2	N	โครงงาน
+lodge	2	N	กระท่อม
+merchant	2	N	พ่อค้า
+merit	2	N	คุณความดี
+micro	0		
+myth	0		
+overwhelming	0		
+pale	2	VI	ซีด
+pastor	2	N	พระ
+poison	2	N	ยาพิษ
+predict	2	VI	ทำนาย
+pressing	0		
+provincial	2	ADJ	ประจำจังหวัด
+rebel	0		
+rotation	0		
+separately	0		
+shaw	0		
+subtle	2	ADJ	บาง
+toll	0		
+tooth	0		
+torn	0		
+tragic	2	ADJ	น่าสลดใจ
+trainer	2	N	ครูฝึก
+unbelievable	0		
+underneath	0		
+variation	0		
+viral	0		
+warehouse	0		
+widow	0		
+wives	0		
+adjust	2	VT	ปรับเปลี่ยน
+administrator	2	N	ผู้บริหาร
+affecting	0		
+allied	0		
+altogether	2	ADV	ด้วยประการทั้งปวง
+animated	0		
+answering	0		
+assess	2	VT	ประเมิน
+assumption	2	N	การสมมติ
+assured	0		
+basket	2	N	ตะกร้า
+beard	2	N	เครา
+bio	0		
+blanket	2	VT	ปกคลุม
+bucket	2	N	ถัง
+burger	2	N	แฮมเบอร์เกอร์
+capability	2	N	ความสามารถ
+charming	0		
+concentrate	0		
+consequence	2	N	ผล
+continent	0		
+cookie	2	N	คุกกี้
+curse	2	VT	สาปแช่ง
+drain	2	N	ท่อระบายน้ำ
+ethical	0		
+excellence	2	N	ความเป็นเลิศ
+flame	2	N	เปลวไฟ
+freely	0		
+graduation	0		
+hint	2	VI	เกริ่น
+horizon	2	N	ขอบฟ้า
+hostile	0		
+ink	2	N	น้ำหมึก
+inn	0		
+matrix	0		
+miserable	0		
+momentum	2	N	แรงผลักดัน
+monkey	2	N	ลิง
+motorcycle	2	N	รถจักรยานยนต์
+nationwide	2	ADJ	ทั่วประเทศ
+nest	2	N	รังนก
+nicely	2	ADV	อย่างดี
+ninth	0		
+nomination	0		
+notable	0		
+obligation	0		
+optical	0		
+outlook	2	N	ทัศนคติ
+penny	0		
+petty	2	ADJ	เล็กน้อย
+preserved	0		
+quantity	2	N	ปริมาณ
+quantum	0		
+rainbow	2	N	รุ้ง
+reed	0		
+reign	2	N	รัชกาล
+scan	2	VT	อ่านผ่านๆ
+scare	2	N	ความหวาดกลัว
+shorts	0		
+span	2	N	ระยะเวลา
+spencer	0		
+sunny	0		
+supporter	2	N	ผู้สนับสนุน
+testament	2	N	พินัยกรรม
+toe	0		
+tops	0		
+tremendous	2	ADJ	ดีมาก
+valued	0		
+accommodation	2	N	การอำนวยความสะดวก
+adorable	2	ADJ	น่ารัก
+allegedly	0		
+ambulance	2	N	รถพยาบาล
+ashamed	2	ADJ	ละอายใจ
+assure	0		
+bailey	2	N	สวนหย่อม
+ballot	2	VI	ลงคะแนน
+blessing	0		
+btw	0		
+cemetery	2	N	สุสาน
+cheat	2	VI	ทุจริต
+cheer	0		
+cigarette	2	N	บุหรี่
+compact	2	ADJ	กระชับ
+consulting	0		
+deficit	0		
+demo	0		
+demon	0		
+demonstration	2	N	การสาธิต
+detection	0		
+doll	2	N	ตุ๊กตา
+elaborate	2	ADJ	ซับซ้อน
+elder	2	N	ผู้อาวุโส
+expertise	0		
+fiber	0		
+fried	0		
+grocery	2	N	ร้านขายของชำ
+guided	0		
+guinea	0		
+halfway	2	ADJ	ครึ่งทาง
+hull	2	VI	ปอกเปลือก
+independently	0		
+indication	2	N	สัญญาณ
+intensive	2	ADJ	เข้มข้น
+interactive	0		
+intimate	0		
+laundry	0		
+martial	0		
+northeast	2	N	ทิศตะวันออกเฉียงเหนือ
+observe	2	VT	สังเกต
+packing	0		
+password	2	N	รหัสผ่าน
+presumably	0		
+pretending	0		
+pronounced	0		
+prosecution	2	N	การฟ้องร้อง
+pulse	2	N	ชีพจร
+rational	2	ADJ	มีเหตุผล
+realm	2	N	ขอบเขต
+ripped	0		
+rope	2	N	เชือก
+shout	2	VT	ตะโกน
+sierra	2	N	เทือกเขา
+specified	0		
+spectacular	2	ADJ	น่าตื่นเต้น
+streak	2	N	สายฟ้า
+subscription	0		
+technological	2	ADJ	ทางเทคโนโลยี
+temporarily	0		
+tolerance	2	N	ความอดกลั้น
+unhappy	0		
+accomplish	0		
+adequate	2	ADJ	พอ
+alter	2	VT	ปรับเปลี่ยน
+apology	0		
+beg	2	VT	ขอร้อง
+bout	2	N	การแข่งขัน
+bowling	0		
+brass	0		
+buzz	0		
+comeback	0		
+cos	0		
+declare	2	VT	ประกาศ
+detect	2	VT	ค้นหา
+diesel	0		
+dip	2	VT	จุ่ม
+dot	2	N	จุด
+embarrassed	0		
+exceptional	2	ADJ	ยอดเยี่ยม
+fled	2	VI	หนี
+foul	2	ADJ	สกปรก
+frankly	2	ADV	อย่างตรงไปตรงมา
+graph	0		
+hack	2	VT	ตัด
+hatred	2	N	ความเกลียดชัง
+ignorant	0		
+interact	0		
+lamp	2	N	โคมไฟ
+majesty	0		
+measurement	2	N	ขนาด
+median	2	N	ค่ากลาง
+medieval	2	ADJ	ล้าสมัย
+mobility	0		
+orientation	0		
+oven	2	N	เตาอบ
+passport	2	N	หนังสือเดินทาง
+proceeds	0		
+rabbit	2	N	กระต่าย
+retire	2	VI	เกษียณ
+rhythm	2	N	จังหวะ
+ruth	2	N	ความสงสาร
+savage	2	ADJ	โหดร้าย
+shook	0		
+slim	0		
+someday	0		
+sophisticated	0		
+spam	0		
+stack	0		
+stance	0		
+static	0		
+subway	2	N	รถไฟใต้ดิน
+supportive	2	ADJ	สนับสนุน
+surgical	0		
+tablet	2	N	สมุดฉีก
+tent	2	N	เต็นท์
+thesis	2	N	วิทยานิพนธ์
+tide	2	N	กระแสน้ำ
+warfare	2	N	ความขัดแย้ง
+warming	0		
+weekends	0		
+withdraw	2	VI	ถอนทหาร
+withdrawal	0		
+airline	2	N	สายการบิน
+audit	0		
+authentic	2	ADJ	ของแท้
+backwards	0		
+blonde	0		
+bolt	0		
+bust	0		
+clearing	0		
+collar	2	N	ปลอกคอ
+comply	0		
+cope	0		
+crashed	0		
+creepy	2	ADJ	น่าขยะแขยง
+donate	0		
+echo	2	N	เสียงสะท้อน
+emotionally	0		
+enhance	0		
+finale	0		
+freaking	0		
+hart	0		
+ignorance	2	N	ความไม่รู้
+immigrant	2	N	ผู้อพยพ
+inspiring	0		
+intermediate	2	N	คนกลาง
+invention	2	N	การประดิษฐ์
+likewise	2	ADV	นอกจากนั้น
+lineup	0		
+magnificent	2	ADJ	งดงาม
+mathematical	0		
+meantime	0		
+nonetheless	2	ADV	ถึงอย่างไรก็ตาม
+nut	2	N	คนบ้า
+opposing	0		
+pipeline	0		
+recreation	2	N	สันทนาการ
+renewed	0		
+resigned	0		
+shallow	2	ADJ	ตื้น
+sketch	2	N	ภาพร่าง
+soda	2	N	โซดา
+spite	2	VT	มุ่งร้าย
+sponsor	2	N	ผู้อุปถัมภ์
+strengthen	0		
+sunset	0		
+thanksgiving	0		
+thee	0		
+thermal	0		
+trades	0		
+transform	2	VI	เปลี่ยนแปลง
+workplace	2	N	สถานที่ทำงาน
+analyst	2	N	นักวิเคราะห์
+arabic	0		
+arctic	0		
+burnt	2	ADJ	เผาไหม้
+buyer	0		
+cannabis	2	N	กัญชา
+cease	2	VI	จบ
+chapel	0		
+cloth	2	N	ผ้า
+container	0		
+differ	2	VI	แตกต่าง
+dimensional	0		
+eager	2	ADJ	กระตือรือร้น
+elect	2	VT	คัดเลือก
+elevated	0		
+essence	2	N	แก่น
+fork	2	N	ส้อม
+fur	2	N	ขนสัตว์
+harvest	2	VI	เก็บเกี่ยว
+headline	2	N	ข่าวพาดหัว
+hype	0		
+insist	2	VI	ยืนยัน
+junk	2	N	เรือสำเภา
+kidney	2	N	ไต
+ladder	0		
+lobby	2	N	ห้องโถง
+mineral	2	N	แร่
+mob	2	VT	รุมล้อม
+modest	2	ADJ	ถ่อมตัว
+navigation	2	N	การเดินเรือ
+orbit	2	VI	โคจร
+paragraph	2	N	ย่อหน้า
+passive	0		
+peninsula	2	N	คาบสมุทร
+pill	2	N	ยาเม็ด
+pork	0		
+profitable	0		
+ranch	0		
+reasonably	0		
+reject	2	VT	ปฏิเสธ
+remainder	0		
+semester	0		
+sentiment	2	N	อารมณ์
+supplement	2	N	ภาคผนวก
+surviving	0		
+thereby	0		
+threshold	2	N	ธรณีประตู
+til	0		
+tin	2	N	ดีบุก
+tribal	0		
+trunk	2	N	ลำต้น
+uncertainty	2	N	ความไม่แน่นอน
+vampire	0		
+varied	0		
+verdict	0		
+abandon	2	VT	ทิ้ง
+accommodate	0		
+accordingly	2	ADV	ตามนั้น
+aesthetic	2	ADJ	งาม
+algorithm	0		
+anchor	2	N	สมอ
+arch	2	ADJ	สำคัญ
+axis	2	N	แกน
+badge	2	N	เข็ม
+bizarre	0		
+bounce	2	VI	เด้ง
+broadcasting	0		
+cannon	2	N	ปืนใหญ่
+carol	0		
+complexity	0		
+confusing	0		
+consultation	2	N	การปรึกษาหารือ
+continental	0		
+convenience	2	N	ความสะดวก
+deliberately	0		
+dictionary	2	N	พจนานุกรม
+dignity	0		
+dimension	2	N	ขอบเขต
+disappointing	0		
+diving	0		
+ego	2	N	อัตตา
+enthusiasm	0		
+equation	2	N	ความเท่าเทียมกัน
+extract	0		
+ferry	2	N	เรือข้ามฟาก
+flexibility	0		
+flowing	0		
+fridge	0		
+fusion	0		
+gauge	2	N	มาตรวัด
+goat	2	N	แพะ
+gut	2	N	ความกล้าหาญ
+heck	0		
+helmet	2	N	หมวกกันน็อก
+ideology	0		
+inclusion	2	N	การผนวก
+instructor	2	N	ครูผู้สอน
+isolation	2	N	ความโดดเดี่ยว
+keeper	0		
+lamb	0		
+liar	0		
+machinery	2	N	เครื่องจักร
+mansion	2	N	คฤหาสน์
+mega	2	ADJ	ยิ่งใหญ่
+mercury	2	N	ปรอท
+namely	2	ADV	กล่าวคือ
+nerves	0		
+ordering	0		
+palmer	0		
+pending	0		
+platinum	2	N	ทองคำขาว
+possess	2	VT	เป็นเจ้าของ
+premises	0		
+probability	0		
+resignation	2	N	การยอมจำนน
+rider	0		
+ritual	2	N	พิธีกรรม
+shelf	2	N	หิ้ง
+slam	0		
+stakes	0		
+starter	2	N	ผู้เริ่มต้น
+subscribe	2	VT	ลงนาม
+superman	0		
+tire	2	VI	เบื่อ
+utterly	0		
+voltage	0		
+warn	2	VT	เตือน
+width	0		
+workout	0		
+adaptation	2	N	การปรับตัว
+aluminum	0		
+bail	2	VT	วิดน้ำ
+buck	2	VI	ต่อต้าน
+civilization	0		
+creativity	0		
+delicate	2	ADJ	ละเอียดอ่อน
+den	2	N	ซ่องโจร
+disappointment	2	N	ความผิดหวัง
+disk	2	N	แผ่นเสียง
+evaluate	2	VT	ประเมินผล
+formally	0		
+goddess	2	N	เทพธิดา
+insert	2	N	ใบแทรก
+liquor	2	VI	ดื่มเหล้า
+loser	0		
+massage	2	VT	นวด
+musician	2	N	นักดนตรี
+nephew	2	N	หลานชาย
+notably	0		
+orchestra	0		
+pad	2	N	เบาะ
+precision	2	N	ความแม่นยำ
+preservation	2	N	การสงวน
+qualifying	0		
+reasoning	0		
+relaxed	0		
+sail	2	VI	เดินเรือ
+salmon	0		
+secretly	0		
+seller	2	N	สินค้า
+sen	0		
+sheer	0		
+stark	2	ADJ	ตายตัว
+sympathy	2	N	ความเห็นใจ
+tan	2	VT	ฟอกหนัง
+theoretical	0		
+thumb	0		
+timber	2	N	ไม้ซุง
+transparent	2	ADJ	โปร่งใส
+upside	2	N	ด้านบน
+visitor	0		
+vitamin	2	N	วิตามิน
+void	0		
+voluntary	2	ADJ	โดยสมัครใจ
+wheat	2	N	ข้าวสาลี
+whip	2	VT	หวด
+wipe	2	VT	เช็ด
+wolves	0		
+wrist	2	N	ข้อมือ
+acute	2	ADJ	แหลม
+admiral	2	N	พลเรือเอก
+arrange	2	VI	จัดเตรียม
+banana	2	N	กล้วย
+behave	0		
+betting	0		
+borrow	2	VT	ยืม
+capitol	0		
+chin	2	N	คาง
+civic	0		
+clerk	2	N	เสมียน
+cottage	2	N	กระท่อม
+coup	2	N	รัฐประหาร
+crude	0		
+dash	2	VT	ทำลาย
+disclosure	0		
+disposal	0		
+distinctive	2	ADJ	เด่น
+donation	0		
+drone	0		
+escort	2	VT	คุ้มกัน
+firmly	0		
+flour	0		
+indirect	2	ADJ	โดยอ้อม
+inspire	2	VT	ดลใจ
+institutional	0		
+interim	2	ADJ	ชั่วคราว
+java	0		
+jerk	2	VT	กระตุก
+kindly	2	ADJ	อ่อนโยน
+kindness	2	N	ความสงสาร
+lottery	2	N	สลากกินแบ่ง
+magnitude	2	N	ขนาดใหญ่
+minus	2	N	ข้อเสีย
+outlet	0		
+pause	0		
+pledge	2	VT	ให้สัญญา
+portal	2	N	ประตู
+prescription	2	N	ใบสั่งยา
+publicity	0		
+puppy	0		
+recruitment	0		
+shades	0		
+silicon	0		
+slice	2	N	ส่วนแบ่ง
+spelling	0		
+survivor	0		
+telegraph	0		
+vaccine	2	N	วัคซีน
+vinyl	0		
+accurately	2	ADV	อย่างแม่นยำ
+affiliate	0		
+asylum	2	N	ที่หลบภัย
+barn	0		
+bent	0		
+cathedral	0		
+clause	0		
+cluster	2	N	กลุ่ม
+consistency	2	N	ความสอดคล้อง
+cracked	0		
+cylinder	2	N	กระบอกสูบ
+dancer	0		
+deaf	2	ADJ	หูหนวก
+denial	0		
+dock	2	N	อู่เรือ
+entrepreneur	0		
+evident	2	ADJ	ชัดแจ้ง
+expectation	0		
+expedition	2	N	การเตรียมพร้อม
+facilitate	0		
+fossil	0		
+freight	2	N	ค่าขนส่ง
+goddamn	2	ADJ	ประณาม
+honesty	2	N	ความจริงใจ
+inappropriate	0		
+infant	2	N	ทารก
+injection	2	N	ยาฉีด
+instrumental	0		
+insult	0		
+interference	2	N	สิ่งรบกวน
+interstate	0		
+liking	0		
+neat	2	ADJ	เรียบร้อย
+negotiate	0		
+neo	0		
+offset	2	VT	ชดเชย
+outbreak	0		
+pal	2	N	เพื่อนฝูง
+perfection	0		
+probe	2	VT	สืบสวน
+propose	2	VT	วางแผน
+quarterly	0		
+rehabilitation	0		
+remix	0		
+resistant	2	ADJ	ต่อต้าน
+roller	0		
+sailing	0		
+skinny	0		
+sneak	0		
+sore	2	ADJ	เจ็บปวด
+spark	2	N	ประกายไฟ
+speculation	0		
+steep	2	ADJ	สูงชัน
+straw	2	N	ฟางข้าว
+successor	0		
+uncertain	2	ADJ	ไม่แน่ใจ
+upload	0		
+vector	0		
+weigh	2	VT	ชั่งน้ำหนัก
+whatsoever	2	ADJ	อะไรก็ตาม
+wicked	0		
+absent	2	ADJ	ขาด
+acoustic	0		
+adapt	0		
+archive	2	N	เอกสารสำคัญ
+atomic	0		
+bean	2	N	ถั่ว
+bicycle	0		
+bump	2	VI	ชน
+cart	2	N	เกวียน
+circus	0		
+cocaine	0		
+colleague	2	N	เพื่อนร่วมงาน
+compelling	0		
+construct	2	VT	สร้าง
+cord	2	N	เชือก
+crowded	0		
+cyber	0		
+defendant	2	N	จำเลย
+dense	0		
+desperately	2	ADV	อย่างเต็มที่
+doctrine	2	N	ทฤษฎี
+expose	0		
+freshman	2	N	น้องใหม่
+furious	2	ADJ	โกรธจัด
+geography	2	N	ภูมิศาสตร์
+gig	0		
+habitat	2	N	สิ่งแวดล้อม
+harbour	2	N	ท่าเรือ
+hazard	2	VT	เสี่ยง
+hydrogen	0		
+intact	0		
+intake	0		
+irrelevant	0		
+jaw	2	N	ขากรรไกร
+kitty	2	N	แมว
+lawn	2	N	สนามหญ้า
+manufacture	0		
+mistaken	2	ADJ	เข้าใจผิด
+needle	2	N	เข็ม
+organize	2	VT	จัดตั้ง
+oval	2	N	รูปไข่
+pity	2	VT	สงสาร
+pond	2	N	สระน้ำ
+porter	2	N	พนักงานยกกระเป๋า
+prey	2	N	เหยื่อ
+prophet	2	N	ศาสดา
+referendum	2	N	ประชามติ
+refugee	2	N	ผู้ลี้ภัย
+rounded	0		
+ruby	2	N	ทับทิม
+satisfy	2	VT	ชดเชย
+seasonal	2	ADJ	ตามฤดูกาล
+sensible	2	ADJ	มีเหตุผล
+sequel	0		
+shining	0		
+spinning	0		
+township	0		
+twisted	0		
+wade	0		
+whale	2	N	ปลาวาฬ
+admire	2	VT	นับถือ
+amber	2	N	อำพัน
+ankle	2	N	ข้อเท้า
+armor	2	N	เปลือก
+autism	0		
+bachelor	2	N	ชายโสด
+berry	0		
+capitalism	2	N	ระบบทุนนิยม
+caution	2	N	การตักเตือน
+certification	0		
+characteristic	2	N	ลักษณะนิสัย
+clan	0		
+clash	2	VT	ขัดแย้ง
+compatible	0		
+configuration	0		
+continuously	2	ADV	อย่างต่อเนื่อง
+convincing	0		
+curiosity	2	N	ความอยากรู้
+delight	2	N	ความยินดี
+explosive	0		
+fortunate	0		
+fortunately	0		
+frontier	2	N	ชายแดน
+frustration	2	N	ความไม่พอใจ
+grasp	2	VT	จับ
+handy	2	ADJ	สะดวก
+harmful	2	ADJ	ให้โทษ
+headache	0		
+hers	0		
+incentive	2	N	สิ่งกระตุ้น
+inclusive	0		
+licence	2	VT	อนุญาต
+madness	2	N	ความวิกลจริต
+mandate	2	VT	สั่งการ
+memorable	0		
+merger	0		
+poker	0		
+portable	0		
+randomly	0		
+resign	2	VI	ลาออก
+revealing	0		
+robbery	0		
+rub	2	VI	ขัดถู
+sally	0		
+scattered	0		
+scout	0		
+sexuality	0		
+slap	2	VT	ตบ
+steak	0		
+succession	0		
+superintendent	0		
+suspicion	0		
+sweep	2	VT	กวาด
+tactical	0		
+therapist	0		
+thereafter	2	ADV	หลังจากนั้น
+thorough	2	ADJ	ละเอียดถี่ถ้วน
+tuition	2	N	ค่าเล่าเรียน
+tumor	2	N	เนื้องอก
+wholesale	2	ADJ	ขายส่ง
+artillery	2	N	ปืนใหญ่
+boarding	0		
+bothered	0		
+canvas	0		
+canyon	0		
+cheek	0		
+circular	0		
+circulation	0		
+clearance	0		
+coincidence	0		
+comedian	0		
+commissioned	0		
+conscience	0		
+cooler	0		
+countless	0		
+curry	2	N	แกงเผ็ด
+dame	2	N	นาง
+deceased	0		
+dedication	0		
+drake	0		
+employ	2	VT	ว่าจ้าง
+enforce	0		
+explicit	2	ADJ	ชัดเจน
+explicitly	0		
+flu	2	N	ไข้หวัดใหญ่
+forbidden	0		
+fraction	2	N	ชิ้นส่วน
+infantry	2	N	ทหารราบ
+integral	2	ADJ	ครบถ้วน
+investor	2	N	นักลงทุน
+lightly	0		
+marble	2	N	หินอ่อน
+maritime	2	ADJ	ทางทะเล
+melt	2	VI	ละลาย
+nominee	0		
+oath	0		
+offence	0		
+pee	0		
+pillow	2	N	หมอน
+pirate	2	N	โจรสลัด
+polar	0		
+prediction	0		
+preview	0		
+puzzle	0		
+reconstruction	0		
+renowned	2	ADJ	มีชื่อเสียง
+revelation	0		
+scholar	2	N	นักวิชาการ
+skirt	0		
+spa	0		
+spike	0		
+sprint	0		
+stir	2	N	คุก
+stuffed	0		
+superb	0		
+tab	0		
+tendency	2	N	แนวโน้ม
+theirs	0		
+toast	0		
+touchdown	0		
+trek	0		
+tricky	2	ADJ	เจ้าเล่ห์
+triumph	2	N	ชัยชนะ
+underwear	2	N	ชุดชั้นใน
+unto	0		
+viable	0		
+waist	2	N	เอว
+wit	0		
+wreck	0		
+absurd	2	ADJ	ไร้สาระ
+ambitious	2	ADJ	ทะเยอทะยาน
+amid	0		
+annoyed	0		
+appealing	0		
+ballet	0		
+bargain	2	VI	ต่อรอง
+binary	2	N	ทวิภาค
+blend	2	VT	ผสม
+brake	2	VT	ห้ามล้อ
+businessman	2	N	นักธุรกิจ
+cab	2	N	รถรับจ้าง
+chi	0		
+col	2	N	ช่องเขา
+collision	0		
+compassion	2	N	ความเห็นใจ
+correction	0		
+cough	2	VI	ไอ
+critic	2	N	นักวิจารณ์
+depot	2	N	คลังพัสดุ
+distress	2	N	ความกังวลใจ
+documentation	0		
+dramatically	0		
+drank	2	V	ดื่ม
+eats	0		
+elegant	2	ADJ	สวยงาม
+elevator	0		
+execute	2	VT	ดำเนินการ
+feast	2	N	งานฉลอง
+frost	2	N	น้ำค้างแข็ง
+herald	2	VT	ป่าวประกาศ
+hike	2	VT	ไต่เขา
+hollow	2	ADJ	ไม่จริงใจ
+homeland	2	N	บ้านเกิด
+internationally	2	ADV	ระหว่างประเทศ
+lame	2	ADJ	พิการ
+lily	2	ADJ	สวย
+limiting	0		
+locker	2	N	ตู้
+mainland	2	N	แผ่นดินใหญ่
+marking	0		
+meditation	2	N	การทำสมาธิ
+messenger	0		
+pencil	2	N	ดินสอ
+philosophical	0		
+plasma	0		
+plea	2	N	การขอร้อง
+punish	2	VI	ทำโทษ
+purse	0		
+quarterback	2	VT	สั่ง
+ref	0		
+relieved	0		
+reservation	2	N	เขตสงวน
+rhetoric	0		
+salvation	0		
+secular	0		
+sensitivity	0		
+sigh	2	VI	ถอนหายใจ
+sixteen	0		
+sovereign	0		
+spouse	2	N	คู่สามีภรรยา
+supervisor	0		
+synthetic	0		
+tense	2	ADJ	ตึง
+troy	0		
+vegan	0		
+waking	0		
+wang	0		
+wilderness	0		
+adviser	2	N	ที่ปรึกษา
+aggregate	2	N	ผลรวม
+anal	0		
+anatomy	2	N	กายวิภาคศาสตร์
+automobile	2	N	รถยนต์
+cement	2	N	ปูนซีเมนต์
+chess	2	N	หมากรุก
+composite	0		
+consequently	2	ADV	ดังนั้น
+consist	2	VI	ประกอบด้วย
+cox	0		
+dull	2	ADJ	ทื่อ
+fare	2	N	ค่าโดยสาร
+float	2	N	ชูชีพ
+generator	2	N	เครื่องกำเนิดไฟฟ้า
+grind	2	VT	บด
+grove	2	N	ป่าละเมาะ
+gum	2	N	กาว
+hobby	2	N	งานอดิเรก
+idol	0		
+illusion	2	N	ภาพหลอน
+incorrect	0		
+junction	2	N	ชุมทาง
+lance	2	N	หลาว
+leap	2	VI	กระโดด
+locate	2	VT	ก่อตั้ง
+lynch	0		
+masses	0		
+modeling	0		
+motive	2	N	แรงจูงใจ
+oppose	2	VT	ต่อต้าน
+optimal	0		
+overtime	0		
+pops	0		
+postal	0		
+prep	2	VT	เตรียมตัว
+profound	2	ADJ	ลึก
+prosecutor	2	N	โจทก์
+rebellion	0		
+recipient	2	N	ผู้รับ
+refund	0		
+risky	2	ADJ	เป็นอันตราย
+robust	2	ADJ	แข็งแรง
+scam	0		
+sided	0		
+simulation	0		
+sober	2	ADJ	เอาจริงเอาจัง
+spice	2	N	เครื่องเทศ
+squeeze	2	VT	คั้น
+supervision	0		
+swap	2	VI	แลกเปลี่ยน
+swept	0		
+terrain	2	N	ภูมิประเทศ
+threaten	2	VT	คุกคาม
+towel	2	N	ผ้าขนหนู
+trio	0		
+unconscious	0		
+vegetable	2	N	ผัก
+vibe	0		
+virtue	2	N	คุณงามความดี
+workforce	2	N	แรงงาน
+zombie	0		
+acre	0		
+amen	0		
+arise	2	VI	เกิดขึ้น
+automotive	0		
+battlefield	0		
+bloom	2	N	ดอกไม้
+bore	2	VT	ทะลุ
+bundle	0		
+butterfly	0		
+clown	2	N	คนโง่
+conjunction	0		
+costly	2	ADJ	แพง
+descent	0		
+desktop	0		
+dial	2	N	หน้าปัด
+directory	0		
+discharge	2	VI	ปลดออก
+dodge	2	VT	หลบหลีก
+ginger	2	N	ขิง
+guild	2	N	สมาคม
+halt	2	VI	ลังเล
+implied	0		
+impress	2	VI	ประทับใจ
+inability	0		
+incoming	0		
+jar	2	N	โอ่ง
+litigation	2	N	การฟ้องร้อง
+mentor	2	N	ผู้ให้คำปรึกษา
+merchandise	2	N	สินค้า
+minerals	0		
+monk	2	N	พระสงฆ์
+norm	2	N	มาตรฐาน
+occupy	2	VT	ยึดครอง
+offended	0		
+orthodox	2	ADJ	ดั้งเดิม
+overhead	0		
+painter	2	N	จิตรกร
+pierce	2	VT	แทง
+pistol	2	N	ปืนพก
+printer	2	N	เครื่องพิมพ์
+prone	2	ADJ	มีแนวโน้ม
+readily	0		
+regiment	0		
+reunion	0		
+revival	0		
+sanctuary	2	N	สถานที่ศักดิ์สิทธิ์
+satisfying	0		
+siege	0		
+sixty	0		
+sleeve	0		
+sonic	0		
+soundtrack	2	N	เสียงในฟิล์ม
+spine	2	N	กระดูกสันหลัง
+sustain	2	VT	ประสบ
+tenure	2	N	การครอบครอง
+texture	2	N	เนื้อผ้า
+thankful	0		
+translate	2	VT	แปล
+treasurer	2	N	เหรัญญิก
+triangle	2	N	รูปสามเหลี่ยม
+unclear	2	ADJ	ไม่แน่ใจ
+wizard	0		
+absorbed	0		
+affection	2	N	ความรัก
+airplane	2	N	เครื่องบิน
+altitude	2	N	ความสูง
+baking	0		
+beautifully	2	ADV	อย่างสวยงาม
+biblical	0		
+boo	0		
+coloured	0		
+competent	2	ADJ	เพียงพอ
+countryside	2	N	ชนบท
+cracking	0		
+crane	2	VI	ชะเง้อ
+debris	0		
+delegation	2	N	คณะผู้แทน
+demographic	0		
+donor	2	N	ผู้บริจาค
+educate	0		
+exceed	0		
+fierce	0		
+garlic	2	N	กระเทียม
+gratitude	0		
+hail	0		
+heroin	2	N	เฮโรอีน
+hooked	0		
+illustration	2	N	ภาพประกอบ
+impose	2	VT	กำหนด
+indicator	0		
+inequality	2	N	ความไม่เสมอภาค
+leisure	2	N	เวลาว่าง
+lend	2	VI	ให้ยืม
+lounge	2	VI	เดินทอดน่อง
+luckily	0		
+manuscript	0		
+mint	0		
+notification	0		
+nova	0		
+outline	2	N	ภาพร่าง
+pasta	0		
+polite	2	ADJ	สุภาพ
+randy	0		
+receipt	2	N	ใบเสร็จรับเงิน
+recognise	2	VT	จำได้
+reliability	2	N	ความน่าเชื่อถือ
+researcher	2	N	นักวิจัย
+runway	0		
+sculpture	2	N	รูปแกะสลัก
+sensor	0		
+showcase	2	VT	แสดง
+subsidiary	2	ADJ	เป็นรอง
+tenth	0		
+theology	0		
+underwater	0		
+velocity	2	N	ความเร็ว
+wax	0		
+aerial	2	ADJ	เบาหวิว
+albeit	0		
+alcoholic	2	ADJ	ติดเหล้า
+amazed	2	ADJ	น่าทึ่ง
+ambition	2	N	ความทะเยอทะยาน
+ammunition	2	N	อาวุธยุทธภัณฑ์
+anthem	0		
+bake	2	VT	อบ
+batch	2	N	หมู่
+catalog	2	N	บัญชีรายชื่อ
+catalogue	2	N	บัญชีรายชื่อ
+charitable	2	ADJ	ใจบุญ
+collector	0		
+compliment	0		
+continually	2	ADV	เป็นประจำ
+damaging	0		
+def	0		
+deployment	0		
+enjoyable	2	ADJ	พอใจ
+exotic	0		
+exterior	0		
+feminine	0		
+fountain	0		
+fury	0		
+genocide	0		
+glance	2	VI	ชำเลือง
+glow	0		
+hay	0		
+hometown	2	N	บ้านเดิม
+humanitarian	0		
+immunity	0		
+liberation	0		
+likelihood	2	N	ความเป็นไปได้
+lone	2	ADJ	โดดเดี่ยว
+massacre	0		
+mod	0		
+nationalist	2	N	ผู้รักชาติ
+necessity	2	N	สิ่งจำเป็น
+nickname	2	N	ชื่อเล่น
+observer	2	N	ผู้สังเกตการณ์
+offshore	0		
+optional	0		
+papa	2	N	คุณพ่อ
+paste	0		
+pioneer	2	VT	บุกเบิก
+plaza	0		
+prosperity	0		
+recreational	0		
+refuge	2	N	ที่หลบภัย
+renewable	0		
+rode	0		
+sack	2	N	กระสอบ
+shortage	2	N	ความขาดแคลน
+sphere	2	N	โลก
+stare	2	VI	จ้องมอง
+suburban	2	ADJ	นอกเมือง
+sung	0		
+terribly	0		
+territorial	0		
+thriller	0		
+toss	2	VT	โยน
+turtle	2	N	เต่า
+verbal	0		
+wool	0		
+yang	0		
+accountable	0		
+aftermath	0		
+aggression	0		
+balloon	0		
+blunt	2	ADJ	ทื่อ
+brigade	2	N	กองพลน้อย
+burial	2	N	งานศพ
+cardinal	0		
+champ	2	VT	บด
+champagne	0		
+chorus	0		
+clarity	0		
+cleaner	0		
+conclude	2	VI	จบ
+confidential	2	ADJ	เป็นความลับ
+coordination	0		
+discretion	0		
+ditch	2	N	คูน้ำ
+dome	0		
+dope	0		
+drought	0		
+elevation	0		
+esteem	2	N	ความเคารพ
+finances	0		
+fog	2	N	หมอก
+gesture	0		
+gosh	0		
+griffin	0		
+historian	2	N	นักประวัติศาสตร์
+horizontal	0		
+hospitality	0		
+hostage	2	N	ตัวประกัน
+individually	0		
+inevitably	2	ADV	อย่างหลีกเลี่ยงไม่ได้
+lad	2	N	เด็กหนุ่ม
+literacy	0		
+misleading	0		
+moisture	2	N	ความชื้น
+monument	2	N	อนุสาวรีย์
+mortality	2	N	อัตราการตาย
+obsession	0		
+opt	2	VT	เลือก
+particle	2	N	อนุภาค
+peanut	2	N	ถั่วลิสง
+persistent	2	ADJ	เรื่อยไป
+petroleum	0		
+pharmaceutical	0		
+progression	0		
+rack	2	N	ชั้น
+rebuild	0		
+rejection	0		
+relaxing	0		
+reservoir	2	N	อ่างเก็บน้ำ
+scrap	0		
+sensation	0		
+shaft	2	N	ด้าม
+shepherd	2	VT	ชี้นำ
+shuttle	2	N	กระสวย
+slope	2	VI	ลาดเอียง
+snack	2	N	อาหารว่าง
+sounding	0		
+spotlight	0		
+stern	2	ADJ	เข้มงวด
+stiff	0		
+striker	0		
+sworn	0		
+terrific	2	ADJ	อย่างมาก
+transparency	0		
+trinity	0		
+unemployed	2	ADJ	ว่างงาน
+unite	2	VI	ติดกัน
+unlock	2	VI	เปิด
+vault	0		
+vet	2	N	สัตวแพทย์
+withdrawn	0		
+adverse	2	ADJ	เป็นอันตราย
+ana	0		
+awhile	2	ADV	ชั่วครู่
+biography	2	N	อัตชีวประวัติ
+broker	2	N	นายหน้า
+browser	0		
+bury	2	VT	ฝัง
+cellular	0		
+cocktail	0		
+cod	2	N	ถุง
+consuming	0		
+contracted	0		
+cuz	0		
+designing	0		
+destructive	0		
+dislike	0		
+emerge	0		
+farewell	0		
+fist	2	N	กำปั้น
+fond	2	ADJ	ลมๆ แล้งๆ
+foolish	2	ADJ	โง่
+frog	2	N	กบ
+fry	2	VI	ทอด
+gifted	0		
+heir	2	N	ทายาท
+holocaust	2	N	ความหายนะ
+imprisonment	0		
+jenny	0		
+landlord	0		
+landmark	2	N	หลักเขต
+liable	2	ADJ	มีแนวโน้ม
+midst	2	N	ตรงกลาง
+misery	2	N	ความทุกข์ยาก
+module	0		
+mommy	2	N	แม่
+mosque	2	N	สุเหร่า
+moss	0		
+nursery	0		
+onion	0		
+plague	0		
+positively	0		
+recruit	2	VI	ฟื้นฟู
+resting	0		
+rogue	2	VT	โกง
+sincerely	2	ADV	อย่างจริงใจ
+solidarity	2	N	ความสามัคคี
+supernatural	2	ADJ	เหนือธรรมชาติ
+thirteen	0		
+tomb	2	N	หลุมฝังศพ
+touring	0		
+trademark	2	N	เครื่องหมายการค้า
+trim	2	VT	ตัดแต่ง
+umbrella	2	N	ร่ม
+voyage	0		
+abbey	2	N	วัด
+adjustment	0		
+attachment	0		
+baron	0		
+blah	0		
+bomber	0		
+bunny	0		
+candle	2	N	เทียน
+choir	0		
+clutch	2	N	คลัตช์
+coconut	0		
+confession	0		
+consume	0		
+corridor	0		
+critically	0		
+distracted	0		
+fourteen	0		
+geometry	2	N	เรขาคณิต
+gossip	2	N	การนินทา
+grandparents	0		
+haul	2	VT	ลาก
+header	0		
+headphones	0		
+holly	0		
+immense	2	ADJ	มโหฬาร
+interfere	2	VI	ก้าวก่าย
+intersection	0		
+juvenile	0		
+karma	2	N	กรรม
+leverage	0		
+lining	0		
+mankind	2	N	มนุษยชาติ
+mapping	0		
+med	2	ADJ	ทางการแพทย์
+metric	0		
+militia	0		
+naming	0		
+node	2	N	ต่อม
+opener	0		
+pointless	0		
+proximity	2	N	ความใกล้ชิด
+qualification	2	N	คุณสมบัติ
+ranger	0		
+rented	0		
+sadness	0		
+selective	2	ADJ	เลือกเฟ้น
+shiny	0		
+socialism	0		
+sour	2	ADJ	เปรี้ยว
+spoon	2	N	ช้อน
+stressful	2	ADJ	ตึงเครียด
+teddy	0		
+terrace	2	N	ระเบียง
+thief	2	N	ขโมย
+tribunal	2	N	ศาลยุติธรรม
+undoubtedly	0		
+verify	0		
+villain	0		
+whistle	0		
+yale	0		
+yearly	2	ADJ	ประจำปี
+abusive	2	ADJ	เป็นอันตราย
+alley	2	N	ตรอก
+appetite	2	N	ความอยาก
+backyard	0		
+billboard	0		
+blades	0		
+bully	2	VT	ระราน
+calculate	0		
+consult	2	VT	ปรึกษา
+cunt	0		
+damned	0		
+distinguish	0		
+dominate	2	VT	ปกครอง
+dynasty	2	N	ราชวงศ์
+economist	2	N	นักเศรษฐศาสตร์
+extensively	2	ADV	อย่างกว้างขวาง
+forehead	2	N	หน้าผาก
+forgiveness	2	N	การให้อภัย
+gem	2	N	อัญมณี
+glen	2	N	หุบเขา
+haunted	0		
+heather	0		
+hypothesis	2	N	ข้อสันนิษฐาน
+inclined	0		
+informal	2	ADJ	เป็นกันเอง
+marker	2	N	เครื่องหมาย
+marsh	2	N	บึง
+marshal	2	N	จอมพล
+maturity	0		
+maya	2	N	สิ่งลวงตา
+messy	0		
+molly	0		
+neighboring	0		
+optimistic	0		
+owl	2	N	นกฮูก
+pharmacy	2	N	ร้านขายยา
+problematic	0		
+processor	2	N	ผู้ดำเนินการ
+prospective	0		
+psychiatric	0		
+regulate	2	VT	ควบคุม
+renaissance	0		
+repeal	2	VT	ยกเลิก
+roast	2	VT	ย่าง
+rubbish	0		
+saga	0		
+salon	2	N	ห้องโถง
+seventeen	0		
+sodium	2	N	โซเดียม
+surplus	2	ADJ	เกิน
+swallow	2	VT	กลืน
+systematic	2	ADJ	เป็นระบบ
+unacceptable	0		
+unaware	0		
+uncommon	0		
+unified	0		
+unstable	2	ADJ	เปลี่ยนแปลง
+upstairs	2	ADJ	ข้างบน
+vague	2	ADJ	คลุมเครือ
+wee	0		
+woo	0		
+zip	2	N	ซิป
+abs	0		
+abundance	2	N	ความอุดมสมบูรณ์
+ant	2	N	มด
+antique	2	N	โบราณวัตถุ
+autonomy	0		
+behavioral	0		
+booking	0		
+breeze	0		
+carnival	0		
+commodity	2	N	สินค้า
+cooperative	0		
+coral	0		
+correlation	0		
+correspondent	2	N	นักข่าว
+coupon	2	N	คูปอง
+curtain	0		
+dentist	2	N	ทันตแพทย์
+dough	0		
+dug	0		
+envelope	2	N	ซอง
+fade	2	VI	ร่วงโรย
+fatigue	2	VI	เหนื่อยล้า
+fellowship	2	N	สัมพันธภาพ
+fragile	2	ADJ	บอบบาง
+fringe	2	N	ตะเข็บ
+fulfill	2	VT	สมหวัง
+granite	0		
+handbook	2	N	หนังสือคู่มือ
+hardy	2	ADJ	ทรหด
+instinct	2	N	สัญชาตญาณ
+inviting	0		
+irony	0		
+judgement	2	N	พิพากษา
+judiciary	0		
+legion	0		
+lethal	0		
+lime	0		
+lively	2	ADJ	กระตือรือร้น
+maid	2	N	สาวใช้
+maple	0		
+mickey	0		
+midfielder	0		
+mindset	0		
+mistress	0		
+mon	0		
+morality	2	N	จรรยา
+mortal	0		
+mounting	0		
+nonprofit	0		
+operative	2	N	คนงาน
+prestigious	0		
+prompt	2	VT	กระตุ้น
+radius	2	N	รัศมี
+referee	0		
+relay	2	VT	ถ่ายทอด
+rig	0		
+scroll	2	N	รายการ
+sovereignty	0		
+stunt	0		
+sunlight	2	N	แสงแดด
+surf	0		
+symbolic	0		
+taxpayer	0		
+thrust	2	VI	ผลัก
+trilogy	0		
+wheelchair	0		
+accompanying	0		
+allowance	2	N	เบี้ยเลี้ยง
+arbitrary	2	ADJ	ตามอำเภอใจ
+autonomous	0		
+bait	2	N	เหยื่อ
+bark	2	VI	เห่า
+bra	0		
+brotherhood	0		
+builder	2	N	ช่างก่อสร้าง
+carriage	2	N	รถม้า
+censorship	0		
+clarify	0		
+compilation	0		
+composer	2	N	นักแต่งเพลง
+constitute	2	VT	ก่อตั้ง
+correspondence	2	N	ความสอดคล้อง
+cowboy	2	N	โคบาล
+desirable	0		
+devastating	0		
+diagram	2	N	แผนภาพ
+dismiss	0		
+farther	0		
+favorable	2	ADJ	เป็นที่ชื่นชอบ
+feminism	0		
+gasoline	0		
+genesis	2	N	แหล่งกำเนิด
+geographical	0		
+governmental	0		
+grandson	2	N	หลานชาย
+incomplete	2	ADJ	ไม่สมบูรณ์
+incorporate	0		
+interrupted	0		
+kirk	2	N	โบสถ์
+lengthy	0		
+levy	2	N	การเกณฑ์ทหาร
+manipulation	0		
+mock	2	VI	เยาะเย้ย
+necklace	2	N	สร้อยคอ
+niche	0		
+obscure	2	ADJ	คลุมเครือ
+para	0		
+popped	0		
+porch	2	N	ชานบ้าน
+possessed	0		
+proposition	2	N	ข้อเสนอ
+recession	0		
+rim	2	N	ขอบ
+secondly	0		
+sherman	0		
+spinal	0		
+spiral	0		
+spit	2	VI	ถ่มน้ำลาย
+splash	0		
+successive	0		
+superhero	2	N	ฮีโร่
+therapeutic	0		
+threads	0		
+timely	0		
+tomato	0		
+tub	2	N	ถังน้ำ
+undergraduate	0		
+undertaken	0		
+uranium	0		
+utter	2	VT	เปล่งเสียง
+volleyball	0		
+advertisement	0		
+analyze	2	VT	วิเคราะห์
+atmospheric	0		
+bracket	2	N	วงเล็บ
+branded	0		
+cardiac	0		
+commanding	0		
+crashing	0		
+creep	2	VI	คลาน
+daylight	2	N	กลางวัน
+disclose	2	VT	เปิดเผย
+doe	0		
+elbow	2	N	ข้อศอก
+enthusiastic	2	ADJ	กระตือรือร้น
+envy	2	VT	ริษยา
+exile	2	VT	เนรเทศ
+exploitation	0		
+gel	0		
+genetics	2	N	พันธุศาสตร์
+goose	2	N	ห่าน
+grill	2	VT	ย่าง
+heel	2	N	ส้นเท้า
+heroic	2	ADJ	กล้าหาญ
+hut	2	N	กระท่อม
+knives	2	N	มีด
+marina	2	N	ท่าจอดเรือ
+mat	2	N	เสื่อ
+monopoly	0		
+nationally	2	ADV	ประจำชาติ
+outrage	0		
+pains	0		
+paperwork	0		
+poisoning	0		
+promptly	0		
+renewal	0		
+ruler	2	N	ผู้ปกครอง
+sincere	2	ADJ	จริงใจ
+skiing	0		
+slaughter	0		
+sox	2	N	ถุงเท้าสั้น
+sperm	0		
+spill	2	VI	หก
+supplier	0		
+swamp	2	N	หนองน้ำ
+swan	2	VI	เที่ยวเตร่
+synthesis	0		
+tasty	2	ADJ	อร่อย
+teammate	0		
+testify	0		
+tolerate	0		
+treason	2	N	การกบฏ
+urine	0		
+vanilla	0		
+violet	0		
+afterward	2	ADV	ภายหลัง
+applause	0		
+bald	2	ADJ	ล้าน
+boil	2	N	เดือด
+borough	0		
+breakthrough	0		
+cone	2	N	กรวย
+convey	2	VT	ขนส่ง
+critique	2	N	บทวิจารณ์
+curved	0		
+decay	0		
+depressing	0		
+dessert	2	N	ของหวาน
+diagnostic	0		
+differential	0		
+discourse	0		
+dominance	2	N	การปกครอง
+economically	0		
+entertain	0		
+exploit	2	VT	เอาเปรียบ
+flown	0		
+freeman	2	N	เสรีชน
+gateway	2	N	ทางเข้าออก
+humidity	2	N	ความชุ่มชื้น
+humour	2	N	ความตลกขบขัน
+imagery	0		
+imply	0		
+inherent	0		
+inland	0		
+inning	0		
+innocence	2	N	ความไร้เดียงสา
+investigator	0		
+isle	2	N	เกาะ
+justification	0		
+livestock	2	N	ปศุสัตว์
+mafia	0		
+manners	0		
+merry	2	ADJ	รื่นเริง
+missionary	2	N	หมอสอนศาสนา
+nationalism	2	N	ชาตินิยม
+naughty	2	ADJ	ซุกซน
+notorious	0		
+obey	0		
+organizational	0		
+outright	0		
+overly	0		
+oversight	0		
+prototype	0		
+pumpkin	2	N	ฟักทอง
+ramp	2	N	ทางลาด
+rand	2	N	ขอบ
+reactor	0		
+reef	0		
+refined	0		
+refreshing	0		
+refusal	0		
+reset	0		
+sage	0		
+shave	2	VI	โกน
+sickness	2	N	ความเจ็บป่วย
+statute	2	N	กฎ
+straightforward	2	ADJ	ตรงไปตรงมา
+superstar	0		
+thoughtful	2	ADJ	ครุ่นคิด
+thru	2	ADV	ผ่าน
+toddler	0		
+vicious	2	ADJ	เลวทราม
+vodka	0		
+wholly	2	ADV	ทั้งหมด
+zoom	0		
+accidental	2	ADJ	โดยบังเอิญ
+archbishop	0		
+assassination	2	N	การลอบสังหาร
+athletics	0		
+basics	0		
+bats	0		
+bibliography	0		
+bot	0		
+broadly	2	ADV	อย่างกว้างขวาง
+calcium	0		
+certainty	2	N	ความแน่นอน
+citation	2	N	การกล่าวอ้าง
+collectively	0		
+compression	0		
+confess	2	VI	สารภาพผิด
+congregation	0		
+coordinate	0		
+coordinates	0		
+cube	2	N	ลูกบาศก์
+decoration	2	N	เครื่องตกแต่ง
+decree	2	N	พระราชกฤษฎีกา
+deliberate	0		
+despair	0		
+dividend	2	N	เงินปันผล
+drift	2	VI	ลอย
+dye	2	VT	ย้อม
+electron	2	N	อิเล็กตรอน
+endure	2	VI	อดทน
+enzyme	2	N	เอนไซม์
+geological	0		
+guru	2	N	ครู
+hatch	0		
+hormone	2	N	ฮอร์โมน
+inadequate	0		
+infinity	0		
+intentionally	2	ADV	โดยตั้งใจ
+lace	2	N	ลูกไม้
+maiden	0		
+marketplace	0		
+membrane	0		
+metallic	0		
+methodology	0		
+murderer	2	N	ฆาตกร
+nap	2	VI	งีบ
+nickel	0		
+niece	2	N	หลานสาว
+numbered	0		
+pardon	2	VT	ยกโทษ
+persuade	2	VT	ชักชวน
+pier	2	N	ตอม่อ
+practiced	0		
+predecessor	0		
+premise	0		
+quiz	2	VT	สอบ
+rainfall	0		
+reckless	2	ADJ	สะเพร่า
+redemption	0		
+remedy	2	VT	รักษา
+replay	0		
+revision	0		
+rooted	0		
+scent	2	N	กลิ่น
+slate	2	N	หินชนวน
+stimulus	2	N	ตัวกระตุ้น
+sunrise	0		
+surge	0		
+tee	0		
+timothy	0		
+token	2	N	ของที่ระลึก
+tornado	0		
+twilight	0		
+unprecedented	0		
+vocabulary	0		
+whoa	0		
+willingness	2	N	ความเต็มใจ
+woody	0		
+worthless	2	ADJ	ไร้ค่า
+yacht	0		
+absorb	2	VT	ดูดซึม
+accompany	0		
+accord	2	N	ความกลมกลืน
+advancement	2	N	การพัฒนา
+alt	2	ADJ	สูง
+archer	0		
+assurance	2	N	การรับประกัน
+barber	2	N	ช่างตัดผม
+bash	0		
+battalion	2	N	กองทหาร
+bidding	0		
+boycott	2	VT	คว่ำบาตร
+carpenter	2	N	ช่างไม้
+competitor	2	N	คู่แข่ง
+cuisine	0		
+doom	2	VT	กำหนด
+eclipse	0		
+eighteen	0		
+elephants	0		
+enjoyment	0		
+exhaust	0		
+expired	0		
+flee	2	VI	หนี
+gal	2	N	ผู้หญิง
+glimpse	2	VI	เหลือบมอง
+hawk	0		
+homemade	0		
+honorable	2	ADJ	มีเกียรติ
+infectious	2	ADJ	ติดเชื้อ
+inferior	2	N	ผู้น้อย
+injustice	2	N	ความอยุติธรรม
+insulin	2	N	อินซูลิน
+interpret	2	VT	แปล
+intro	0		
+kindle	2	VT	จุดไฟ
+lid	2	N	เปลือกตา
+manor	0		
+masterpiece	0		
+melody	2	N	ทำนองเพลง
+memo	0		
+mic	0		
+narrator	2	N	ผู้บรรยาย
+obesity	0		
+partisan	2	N	พรรคพวก
+pony	0		
+possessions	0		
+privileged	0		
+promo	0		
+protestant	2	N	ผู้คัดค้าน
+pupil	2	N	นักเรียน
+reliance	2	N	ความไว้วางใจ
+reluctant	2	ADJ	ต่อต้าน
+respiratory	0		
+retention	0		
+ribbon	2	N	สายสะพาย
+roommate	2	N	เพื่อนร่วมห้อง
+rotten	2	ADJ	เน่าเปื่อย
+shotgun	0		
+sofa	2	N	โซฟา
+spoil	2	VT	แย่งชิง
+submarine	0		
+suburb	2	N	ชานเมือง
+sympathetic	2	ADJ	เห็นอกเห็นใจ
+taxation	2	N	ภาษีอากร
+temper	2	N	อารมณ์
+undergo	2	VT	ประสบ
+altar	2	N	แท่นบูชา
+amp	2	N	แอมป์
+atlas	0		
+automation	0		
+awe	0		
+banning	0		
+burton	0		
+cans	0		
+cavalry	2	N	ทหารม้า
+coffin	2	N	โลงศพ
+colorful	2	ADJ	มีชีวิตชีวา
+combo	0		
+communism	2	N	คอมมิวนิสต์
+conductor	0		
+confront	2	VT	เผชิญหน้า
+crow	2	VT	ขัน
+decisive	2	ADJ	เด็ดเดี่ยว
+decorative	0		
+definitive	0		
+displaced	0		
+epidemic	2	N	โรคระบาด
+eternity	0		
+evolve	0		
+explode	2	VI	ระเบิด
+extraction	0		
+fatty	0		
+filthy	0		
+flush	2	N	หน้าแดง
+font	0		
+glue	2	N	กาว
+grandpa	0		
+hairy	0		
+homicide	2	N	ฆาตกรรม
+inheritance	0		
+ironic	0		
+luggage	2	N	กระเป๋าเดินทาง
+madame	2	N	คุณนาย
+melting	0		
+microwave	0		
+minimize	0		
+ounce	2	N	ออนซ์
+peel	2	VT	ปอกเปลือก
+performer	0		
+picnic	0		
+primitive	0		
+providence	2	N	พรหมลิขิต
+psychic	0		
+psychologist	2	N	นักจิตวิทยา
+puppet	2	N	หุ่นกระบอก
+reproductive	0		
+restrict	2	VT	จำกัด
+retiring	0		
+righteous	2	ADJ	ชอบธรรม
+rivalry	0		
+royalty	0		
+sausage	2	N	ไส้กรอก
+seize	2	VT	ฉกฉวย
+skeleton	2	N	โครงกระดูก
+spicy	2	ADJ	เผ็ดร้อน
+sticky	2	ADJ	เหนียว
+sting	2	VI	ต่อย
+sufficiently	2	ADV	อย่างเพียงพอ
+tick	0		
+tutorial	0		
+twentieth	0		
+unpleasant	0		
+vacant	2	ADJ	ว่าง
+vent	2	N	ช่องลม
+vicinity	0		
+wan	0		
+wandering	0		
+wardrobe	2	N	ตู้เสื้อผ้า
+warmth	2	N	ความอบอุ่น
+wired	0		
+axe	2	N	ขวาน
+belle	0		
+bulletin	2	N	แถลงการณ์
+capitalist	0		
+cautious	2	ADJ	รอบคอบ
+constable	2	N	ตำรวจ
+cooperate	2	VI	ร่วมมือ
+counselor	2	N	ทนายความ
+curb	2	VT	ควบคุม
+destined	0		
+detached	0		
+distribute	2	VT	แจกจ่าย
+dong	0		
+efficiently	2	ADV	อย่างมีประสิทธิภาพ
+encouragement	0		
+faction	0		
+gamble	2	VI	เสี่ยงโชค
+goalkeeper	0		
+harmless	2	ADJ	ไม่เป็นอันตราย
+hesitate	2	VI	ลังเล
+hid	0		
+hopeful	2	ADJ	มีความหวัง
+horny	0		
+hygiene	2	N	สุขลักษณะ
+imaginary	0		
+inconsistent	0		
+kindergarten	2	N	โรงเรียนอนุบาล
+loudly	0		
+mechanic	2	N	ช่างเครื่อง
+modify	2	VI	เปลี่ยนแปลง
+neglect	2	VT	พลาด
+northwestern	2	N	ทิศตะวันตกเฉียงเหนือ
+oppression	0		
+pitcher	2	N	เหยือก
+playground	2	N	สนามเด็กเล่น
+prejudice	2	N	ความลำเอียง
+probable	0		
+probation	2	N	การพิสูจน์
+projection	0		
+raven	2	N	ปล้น
+receptor	2	N	ผู้รับ
+rehab	0		
+remake	0		
+rendering	0		
+reproduction	0		
+shrimp	2	N	กุ้ง
+spokesman	2	N	โฆษก
+stained	0		
+stall	2	N	คอก
+strap	0		
+subjective	0		
+surround	2	VT	ล้อมรอบ
+surroundings	0		
+sweeping	0		
+swinging	0		
+tearing	0		
+traumatic	0		
+trillion	0		
+tucker	0		
+vendor	0		
+aboriginal	0		
+alignment	2	N	แนวร่วม
+allergic	2	ADJ	แพ้
+amended	0		
+apparatus	2	N	เครื่องมือ
+backpack	0		
+balcony	2	N	ระเบียง
+banker	2	N	นายธนาคาร
+bliss	0		
+bodily	0		
+buffer	0		
+chapman	2	N	บทกวี
+compensate	2	VI	ชดเชย
+constructive	0		
+cosmic	0		
+daisy	0		
+definite	2	ADJ	แน่นอน
+departed	0		
+distraction	0		
+dom	0		
+drawer	2	N	ลิ้นชัก
+ecosystem	0		
+exclude	0		
+exempt	2	VT	ยกเว้น
+faint	2	VI	เป็นลม
+fertility	2	N	ความอุดมสมบูรณ์
+foam	2	N	ฟอง
+foremost	0		
+forge	2	VT	ปลอมแปลง
+greenhouse	0		
+hierarchy	0		
+invalid	2	N	คนไข้
+jade	0		
+jointly	0		
+lightweight	2	ADJ	เบา
+lowering	0		
+metabolism	0		
+negotiation	2	N	การเจรจาต่อรอง
+newborn	2	ADJ	แรกเกิด
+notch	0		
+omega	0		
+parental	0		
+parody	2	VT	ล้อเลียน
+parole	0		
+participant	2	N	ผู้มีส่วนร่วม
+penguin	2	N	เพนกวิน
+phantom	2	ADJ	ลวงตา
+precedent	0		
+prevalent	0		
+prom	0		
+python	0		
+questionable	2	ADJ	น่าสงสัย
+queue	2	N	คิว
+render	2	VT	ส่งคืน
+retaining	0		
+sailor	2	N	ทหารเรือ
+seventy	2	N	เจ็ดสิบ
+sociology	2	N	สังคมวิทยา
+somerset	0		
+specify	2	VT	กำหนด
+splitting	0		
+stab	2	VT	แทง
+supermarket	0		
+sweater	0		
+tenant	0		
+traction	2	N	การลาก
+tractor	0		
+trout	0		
+turnover	0		
+variant	2	ADJ	เปลี่ยนแปลง
+vegetarian	0		
+visibility	0		
+wherein	0		
+whiskey	0		
+abundant	2	ADJ	มากมาย
+algebra	2	N	พีชคณิต
+analytics	0		
+antenna	2	N	สายอากาศ
+attribute	2	N	คุณลักษณะ
+audition	0		
+biting	0		
+bravo	0		
+busted	0		
+chop	2	VT	สับ
+comparative	0		
+complement	0		
+conquer	2	VT	ชนะ
+conquest	2	N	ชัยชนะ
+continuity	0		
+crawl	2	VI	คลาน
+credible	2	ADJ	น่าเชื่อถือ
+cursed	0		
+delightful	0		
+digit	2	N	ตัวเลข
+dinosaur	0		
+doomed	0		
+drainage	0		
+drowning	0		
+embarrassment	0		
+fairness	2	N	ความยุติธรรม
+favored	0		
+felony	2	N	อาชญากรรม
+flats	0		
+flint	2	N	หินเหล็กไฟ
+floral	0		
+fortress	2	N	ป้อมปราการ
+fundamentally	0		
+guts	0		
+herb	2	N	สมุนไพร
+herd	2	VT	ต้อน
+ideological	0		
+immortal	0		
+incumbent	0		
+insider	0		
+insufficient	2	ADJ	ขาดแคลน
+interval	2	N	ช่วงเวลา
+jelly	0		
+lick	2	VT	ตี
+literal	0		
+lunar	0		
+maternal	0		
+memoir	0		
+modification	0		
+mold	2	N	รา
+nailed	0		
+napoleon	0		
+neighbouring	0		
+objection	0		
+obliged	0		
+occurrence	0		
+offspring	2	N	ลูกหลาน
+outrageous	2	ADJ	ฝ่าฝืน
+packet	0		
+pathway	2	N	ทาง
+peach	0		
+polo	0		
+presenter	0		
+prohibition	2	N	ข้อห้าม
+prop	0		
+registry	0		
+relieve	2	VT	ผ่อนคลาย
+remarkably	0		
+scar	2	N	แผลเป็น
+seating	0		
+seminar	0		
+silva	0		
+simplicity	2	N	ความเรียบง่าย
+softly	0		
+stereo	0		
+symphony	0		
+textbook	2	N	หนังสือเรียน
+theological	0		
+trader	0		
+undercover	0		
+vegetation	2	N	พืช
+vein	0		
+velvet	0		
+viewer	0		
+wheeler	0		
+worm	2	N	หนอน
+accountant	0		
+activate	2	VT	กระตุ้น
+amusing	0		
+behold	0		
+biased	0		
+billionaire	0		
+bypass	2	N	ทางอ้อม
+calculation	2	N	การคำนวณ
+cancellation	0		
+cane	2	N	ไม้เท้า
+catalyst	0		
+corpse	2	N	ซากศพ
+crab	2	N	ปู
+cruelty	2	N	ความโหดร้าย
+dementia	0		
+designation	2	N	ชื่อ
+dice	2	N	ลูกเต๋า
+diploma	2	N	อนุปริญญา
+dispatch	0		
+duchess	0		
+extinction	2	N	การสูญพันธุ์
+foil	2	VT	ขัดขวาง
+geology	2	N	ธรณีวิทยา
+gram	0		
+heath	0		
+heavenly	2	ADJ	วิเศษ
+horrific	2	ADJ	น่ากลัว
+insect	2	N	แมลง
+iris	2	N	ม่านตา
+logging	0		
+mentality	0		
+metre	2	N	เมตร
+neural	0		
+newsletter	0		
+nineteenth	0		
+nitrogen	0		
+payroll	0		
+phenomenal	2	ADJ	มหัศจรรย์
+photographic	0		
+pinch	2	VT	หยิก
+ping	0		
+polished	0		
+professionally	0		
+reckon	2	VT	นับ
+restriction	0		
+resurrection	0		
+rover	0		
+shipment	0		
+spatial	0		
+stainless	0		
+statutory	2	ADJ	ตามกฎหมาย
+stellar	0		
+stubborn	0		
+syrup	2	N	น้ำเชื่อม
+tapping	0		
+tightly	0		
+transplant	2	VT	ย้าย
+turf	2	N	สนามหญ้า
+twitch	2	VI	กระตุก
+unusually	2	ADV	เป็นพิเศษ
+voiced	0		
+volcano	2	N	ภูเขาไฟ
+warmer	0		
+webster	0		
+ark	0		
+armour	2	N	เปลือก
+attach	2	VI	ติดกัน
+bind	2	VT	รัด
+borrowing	0		
+bum	0		
+butcher	0		
+chandler	0		
+conception	2	N	ความคิด
+cue	2	N	แถว
+deed	2	N	โฉนด
+disciplinary	0		
+dwarf	0		
+eighty	0		
+finite	0		
+flagship	0		
+forensic	0		
+forthcoming	0		
+gallon	0		
+glowing	0		
+glucose	0		
+gore	2	VT	แทง
+govt	0		
+gown	2	N	เสื้อคลุม
+greedy	0		
+halo	2	N	รัศมี
+ideally	2	ADV	ตามหลักการ
+infamous	2	ADJ	น่าอับอาย
+inspirational	0		
+internally	2	ADV	ภายใน
+lateral	0		
+lent	0		
+lib	0		
+lifelong	2	ADJ	ตลอดชีวิต
+limestone	2	N	หินปูน
+liner	0		
+maths	0		
+merge	2	VT	กลืน
+mesh	2	N	ตาข่าย
+migrant	2	N	ผู้อพยพ
+moron	0		
+mortar	2	N	ครก
+naive	2	ADJ	ซื่อ
+noticeable	2	ADJ	โดดเด่น
+observing	0		
+perfume	2	N	กลิ่นหอม
+pleasing	0		
+prestige	0		
+pyramid	2	N	พีระมิด
+relevance	0		
+remotely	2	ADV	ห่างไกล
+retailer	0		
+rigid	2	ADJ	แข็ง
+sampling	0		
+spacecraft	0		
+specification	2	N	ข้อจำกัด
+splendid	2	ADJ	วิเศษ
+telescope	2	N	กล้องโทรทรรศน์
+textile	2	N	สิ่งทอ
+thickness	0		
+tray	2	N	ถาด
+unreasonable	2	ADJ	ไม่มีเหตุผล
+upwards	0		
+utilize	0		
+valuation	0		
+veterinary	2	N	สัตวแพทย์
+violate	2	VT	ฝ่าฝืน
+vivid	2	ADJ	เจิดจ้า
+amusement	3	N	ความขบขัน
+appropriately	3	ADV	อย่างเหมาะสม
+arrogant	3	ADJ	หยิ่ง
+auxiliary	3	ADJ	สำรอง
+baggage	3	N	กระเป๋าเดินทาง
+bounty	3	N	ปริมาณมาก
+boxer	3	N	นักมวย
+brook	3	VI	ทน
+challenger	3	N	คู่แข่ง
+comfortably	3	ADV	อย่างเพียงพอ
+compass	3	N	ขอบ
+endurance	3	N	ความอดกลั้น
+groove	3	N	ร่อง
+ingredient	3	N	ส่วนผสม
+initiate	3	VT	ริเริ่ม
+notebook	3	N	สมุด
+phenomena	3	N	ปรากฏการณ์
+pneumonia	3	N	ปอดบวม
+policeman	3	N	ตำรวจ
+preceding	3	ADJ	เมื่อปีก่อน
+psycho	3	N	บ้า
+reverend	3	ADJ	น่าเคารพนับถือ
+rust	3	N	สนิม
+seizure	3	N	การจับกุม
+stray	3	VI	หันเห
+sweetheart	3	N	คู่รัก
+thirsty	3	ADJ	กระหายน้ำ
+torch	3	N	คบไฟ
+unchanged	3	ADJ	ไม่เปลี่ยนแปลง
+upright	3	ADJ	ตั้งขึ้น
+uprising	3	N	การปฏิวัติ
+vain	3	ADJ	ไร้ประโยชน์
+violin	3	N	ไวโอลิน
+whisper	3	VT	กระซิบ
+acceleration	3	N	ความเร่ง
+aluminium	3	N	อลูมิเนียม
+anticipate	3	VT	คาดหวัง
+bankrupt	3	ADJ	ล้มละลาย
+blink	3	VI	กะพริบตา
+childish	3	ADJ	อ่อนต่อโลก
+chili	3	N	พริก
+coil	3	N	ขด
+contention	3	N	การแข่งขัน
+covenant	3	VI	ทำสัญญา
+disgrace	3	N	ความเสื่อมเสีย
+firstly	3	ADV	เริ่มแรก
+flavour	3	N	รสชาติ
+flex	3	VT	งอ
+glove	3	N	ถุงมือ
+greed	3	N	ความโลภ
+greet	3	VT	ทักทาย
+hank	3	N	ขด
+hose	3	N	ท่อยาง
+magnet	3	N	แม่เหล็ก
+millionaire	3	N	เศรษฐี
+notify	3	VT	แจ้งความ
+null	3	ADJ	ไม่มีค่า
+ole	3	ADJ	แก่
+patriot	3	N	ผู้รักชาติ
+patron	3	N	ผู้อุปถัมภ์
+popcorn	3	N	ข้าวโพดคั่ว
+proxy	3	N	ตัวแทน
+regain	3	VT	ได้คืน
+renew	3	VT	ต่อสัญญา
+resemble	3	VT	คล้าย
+revolt	3	VI	ปฏิวัติ
+rightly	3	ADV	อย่างถูกต้อง
+rumor	3	N	ข่าวลือ
+shrine	3	N	ศาลเจ้า
+shrink	3	VI	หด
+solitary	3	ADJ	โดดเดี่ยว
+thigh	3	N	ต้นขา
+undertake	3	VI	รับภาระ
+vest	3	N	เสื้อกล้าม
+warranty	3	N	การรับประกัน
+yen	3	N	ความต้องการ
+almighty	3	ADJ	รุนแรง
+apparel	3	N	เครื่องนุ่งห่ม
+atom	3	N	อะตอม
+brace	3	VT	รัด
+choke	3	VI	สำลัก
+cholesterol	3	N	คอเลสเตอรอล
+classy	3	ADJ	ยอดเยี่ยม
+contributor	3	N	ผู้บริจาค
+disguise	3	VT	ปลอมตัว
+downstairs	3	ADV	ข้างล่าง
+feasible	3	ADJ	เป็นไปได้
+grease	3	N	จาระบี
+impulse	3	N	แรงกระตุ้น
+insanity	3	N	ความวิกลจริต
+integrate	3	VI	ผสมผสาน
+knot	3	N	นอต
+lecturer	3	N	ผู้บรรยาย
+microphone	3	N	เครื่องขยายเสียง
+motto	3	N	ภาษิต
+nationality	3	N	สัญชาติ
+perceive	3	VT	รับรู้
+philosopher	3	N	นักปราชญ์
+plantation	3	N	สวน
+presently	3	ADV	ในไม่ช้า
+prose	3	N	ร้อยแก้ว
+razor	3	N	มีดโกน
+rug	3	N	พรม
+specimen	3	N	ตัวอย่าง
+steer	3	VI	นำทาง
+strive	3	VI	ต่อสู้
+sunglasses	3	N	แว่นตากันแดด
+temptation	3	N	การล่อ
+thrill	3	VI	ตื่นเต้น
+tow	3	VT	พ่วง
+accuse	3	VT	กล่าวหา
+ample	3	ADJ	เพียงพอ
+apex	3	N	จุดสูงสุด
+backward	3	ADV	ถอยกลับ
+beck	3	N	ลำธาร
+cosmetic	3	N	เครื่องสำอาง
+digest	3	VT	เข้าใจ
+diplomacy	3	N	การทูต
+disadvantage	3	N	ข้อเสีย
+disruption	3	N	การขัดขวาง
+fest	3	N	เทศกาล
+hazardous	3	ADJ	เป็นอันตราย
+induction	3	N	อุปนัย
+infrared	3	N	แสงอินฟราเรด
+limitation	3	N	ข้อจำกัด
+litter	3	N	แคร่
+magistrate	3	N	ผู้พิพากษา
+mug	3	N	เหยือก
+municipality	3	N	เทศบาล
+pedestrian	3	N	คนเดินถนน
+predator	3	N	ผู้ล่า
+preferably	3	ADV	โดยเฉพาะอย่างยิ่ง
+recorder	3	N	ผู้บันทึก
+relaxation	3	N	การผ่อนคลาย
+respectable	3	ADJ	น่านับถือ
+respectful	3	ADJ	น่านับถือ
+salute	3	VI	สดุดี
+severity	3	N	ความรุนแรง
+shady	3	ADJ	น่าสงสัย
+slack	3	ADJ	หย่อน
+stove	3	N	เตาไฟ
+tactic	3	N	ยุทธวิธี
+tract	3	N	พื้นที่
+vista	3	N	ทิวทัศน์
+vogue	3	N	สมัยนิยม
+adore	3	VT	บูชา
+akin	3	ADJ	เหมือนกัน
+alphabet	3	N	ตัวอักษร
+appoint	3	VI	จัด
+beware	3	VT	ระวัง
+boulevard	3	N	ถนน
+bracelet	3	N	ทองกร
+captive	3	N	นักโทษ
+chronicle	3	N	เหตุการณ์ในอดีต
+comprehend	3	VT	รวมถึง
+crisp	3	ADJ	กรอบ
+delegate	3	N	ตัวแทน
+fin	3	N	ครีบ
+fracture	3	N	รอยแตก
+gaze	3	VI	เพ่ง
+grape	3	N	องุ่น
+gravel	3	N	ก้อนกรวด
+haircut	3	N	ทรงผม
+hustle	3	VT	เร่ง
+idle	3	ADJ	เกียจคร้าน
+indictment	3	N	ข้อกล่าวหา
+irregular	3	ADJ	ไม่เป็นระเบียบ
+juicy	3	ADJ	ฉ่ำ
+limb	3	N	กิ่ง
+manually	3	ADV	ด้วยมือ
+moody	3	ADJ	หงุดหงิด
+oracle	3	N	ผู้ให้คำปรึกษา
+overlap	3	VT	คาบเกี่ยวกัน
+peek	3	VT	แอบดู
+pentagon	3	N	รูปห้าเหลี่ยม
+pottery	3	N	เครื่องปั้นดินเผา
+prairie	3	N	ทุ่งหญ้า
+psychiatrist	3	N	จิตแพทย์
+quad	3	N	สี่เหลี่ยมจัตุรัส
+responsive	3	ADJ	ตอบสนอง
+roar	3	N	เสียงคำราม
+songwriter	3	N	นักแต่งเพลง
+spear	3	N	หอก
+stain	3	N	คราบ
+stylish	3	ADJ	นำสมัย
+technician	3	N	นายช่าง
+trench	3	N	คู
+trousers	3	N	กางเกง
+unwilling	3	ADJ	ฝืนใจ
+vulnerability	3	N	ความอ่อนแอ
+wrath	3	N	ความโกรธเคือง
+accomplishment	3	N	การบรรลุเป้าหมาย
+allegiance	3	N	ความจงรักภักดี
+apt	3	ADJ	เฉลียวฉลาด
+beverage	3	N	เครื่องดื่ม
+blaze	3	N	เปลวไฟ
+chalk	3	N	ชอล์ก
+councillor	3	N	สมาชิกสภา
+diplomat	3	N	นักการทูต
+emphasize	3	VT	ให้ความสำคัญ
+feather	3	N	ขนนก
+flock	3	N	ฝูงชน
+footballer	3	N	นักฟุตบอล
+grim	3	ADJ	ร้ายกาจ
+helpless	3	ADJ	หมดหนทาง
+hemisphere	3	N	ซีกโลก
+hyper	3	ADJ	คลั่ง
+inconvenience	3	N	ความไม่สะดวก
+irrigation	3	N	การชลประทาน
+lastly	3	ADV	สุดท้าย
+lipstick	3	N	ลิปสติก
+manipulate	3	VT	จัดการ
+mart	3	N	ศูนย์การค้า
+midway	3	ADJ	กลางทาง
+monarch	3	N	พระมหากษัตริย์
+neighbour	3	N	เพื่อนบ้าน
+preach	3	VI	เทศนา
+purity	3	N	ความบริสุทธิ์
+scoop	3	VT	ตัก
+scrub	3	N	พุ่มไม้
+shin	3	N	หน้าแข้ง
+solicitor	3	N	ทนาย
+squadron	3	N	กองเรือรบ
+squirrel	3	N	กระรอก
+stigma	3	N	รอยด่าง
+trait	3	N	คุณสมบัติ
+troop	3	N	กลุ่ม
+chic	3	ADJ	ทันสมัย
+defect	3	N	ข้อบกพร่อง
+drown	3	VT	จมน้ำ
+durable	3	ADJ	ทนทาน
+impaired	3	ADJ	บกพร่อง
+jewel	3	N	เพชรพลอย
+manifest	3	VT	แสดงให้เห็น
+mutually	3	ADV	ร่วมกัน
+navigate	3	VI	เดินเรือ
+perimeter	3	N	เส้นรอบวง
+pike	3	N	หอก
+preacher	3	N	นักเทศน์
+ransom	3	VT	ไถ่ตัว
+reel	3	VI	โซเซ
+rehearsal	3	N	การฝึกซ้อม
+restart	3	VT	เริ่มใหม่
+rigorous	3	ADJ	อย่างแม่นยำ
+scenery	3	N	ทิวทัศน์
+sidewalk	3	N	ทางเท้า
+sleepy	3	ADJ	ง่วงนอน
+staple	3	ADJ	สำคัญ
+strand	3	N	ชายฝั่ง
+suspend	3	VT	แขวน
+turnout	3	N	ผลิตภัณฑ์
+unanimous	3	ADJ	เป็นเอกฉันท์
+vengeance	3	N	การแก้แค้น
+astonishing	3	ADJ	น่าแปลกใจ
+bunker	3	N	หลุมหลบภัย
+caffeine	3	N	คาเฟอีน
+chaotic	3	ADJ	ยุ่งเหยิง
+confuse	3	VT	สับสน
+dent	3	N	แอ่ง
+depart	3	VT	จากไป
+dolphin	3	N	ปลาโลมา
+enlightenment	3	N	การตรัสรู้
+gala	3	N	งานรื่นเริง
+govern	3	VT	ปกครอง
+harness	3	VT	ควบคุม
+intern	3	VT	กักตัว
+lag	3	VI	ล้าหลัง
+locality	3	N	สถานที่
+lure	3	VT	ล่อใจ
+malicious	3	ADJ	มุ่งร้าย
+mattress	3	N	ที่นอน
+mist	3	N	หมอก
+mole	3	N	ไฝ
+neutrality	3	N	ความเป็นกลาง
+noisy	3	ADJ	อึกทึก
+panties	3	N	กางเกงใน
+parcel	3	N	พัสดุ
+peculiar	3	ADJ	ประหลาด
+proprietary	3	N	เจ้าของ
+protagonist	3	N	ตัวเอก
+rash	3	ADJ	หุนหันพลันแล่น
+replica	3	N	สำเนา
+reside	3	VI	อยู่อาศัย
+ripe	3	ADJ	สุก
+riverside	3	N	ริมแม่น้ำ
+sip	3	VT	จิบ
+stimulate	3	VT	กระตุ้น
+strangely	3	ADV	น่าแปลก
+translator	3	N	นักแปล
+transmit	3	VT	ถ่ายทอด
+tutor	3	VI	สอนพิเศษ
+verge	3	N	ริม
+vibrant	3	ADJ	มีชีวิตชีวา
+wander	3	VI	เดินเล่น
+yeast	3	N	ฟอง
+acne	3	N	สิว
+apologise	3	VT	แก้ต่าง
+assign	3	VT	มอบหมาย
+bulb	3	N	หลอดไฟฟ้า
+cardboard	3	N	กระดาษแข็ง
+casually	3	ADV	โดยบังเอิญ
+circumstance	3	N	เหตุการณ์
+congestion	3	N	ความแออัด
+demise	3	N	การตาย
+dictator	3	N	ผู้เผด็จการ
+distributor	3	N	ผู้ค้าส่ง
+drunken	3	ADJ	มึนเมา
+earnest	3	ADJ	เอาจริงเอาจัง
+erase	3	VT	ลบ
+extinct	3	ADJ	สูญพันธุ์
+forbid	3	VT	ห้าม
+imperative	3	ADJ	จำเป็น
+knit	3	VT	ถัก
+morale	3	N	กำลังใจ
+mute	3	ADJ	ใบ้
+novelty	3	N	ความใหม่
+outdated	3	ADJ	ล้าสมัย
+pronounce	3	VI	ออกเสียง
+remark	3	N	ความเห็น
+repay	3	VT	ตอบแทน
+saturated	3	ADJ	อิ่มตัว
+shove	3	VI	ดัน
+suppress	3	VT	อดกลั้น
+tangible	3	ADJ	ชัดเจน
+tilt	3	N	ประทุน
+trivial	3	ADJ	ธรรมดา
+veil	3	VT	คลุม
+wed	3	VT	สมรส
+anthropology	3	N	มานุษยวิทยา
+caliber	3	N	ความสามารถ
+cellphone	3	N	โทรศัพท์มือถือ
+chord	3	VT	ผสมผสาน
+crest	3	N	ยอด
+drastically	3	ADV	อย่างรุนแรง
+elf	3	N	เทพยดา
+fashionable	3	ADJ	ทันสมัย
+incompetent	3	ADJ	ไร้ความสามารถ
+intervene	3	VI	เกิดขึ้น
+kin	3	N	ญาติ
+kris	3	N	กริช
+malaria	3	N	ไข้มาลาเรีย
+manifesto	3	N	แถลงการณ์
+monastery	3	N	วัด
+obsolete	3	ADJ	ล้าสมัย
+panther	3	N	เสือดำ
+posture	3	N	ท่าทาง
+resonance	3	N	เสียงก้อง
+salvage	3	VT	กอบกู้
+seafood	3	N	อาหารทะเล
+slash	3	VI	ฟัน
+speedy	3	ADJ	รวดเร็ว
+standpoint	3	N	ทัศนคติ
+sway	3	VT	ครอบงำ
+terminate	3	VI	สิ้นสุด
+vacancy	3	N	ตำแหน่งว่าง
+veto	3	VT	ห้าม
+woodland	3	N	ป่าไม้
+accustomed	3	ADJ	คุ้นเคย
+applicant	3	N	ผู้สมัคร
+approximate	3	VT	ประมาณ
+assemble	3	VI	รวมตัว
+brew	3	VT	ชง
+comet	3	N	ดาวหาง
+corpus	3	N	ส่วนสำคัญ
+cozy	3	ADJ	เป็นกันเอง
+deficiency	3	N	ความขาดแคลน
+dub	3	VT	พากย์
+dummy	3	N	หุ่นจำลอง
+flank	3	N	สีข้าง
+flare	3	VI	ระเบิด
+incidence	3	N	อัตราการเกิด
+lever	3	VT	งัด
+mutant	3	ADJ	เปลี่ยนแปลง
+mythology	3	N	ตำนาน
+neon	3	N	ก๊าซเฉื่อย
+pedal	3	VT	ถีบจักรยาน
+pillar	3	N	เสาหลัก
+plausible	3	ADJ	คล่อง
+query	3	VT	ถามถึง
+rift	3	N	ความแตกร้าว
+salesman	3	N	พนักงานขาย
+smack	3	VI	ตบ
+spokesperson	3	N	โฆษก
+supremacy	3	N	ความยิ่งใหญ่
+swell	3	VI	ป่อง
+symptom	3	N	อาการ
+thirst	3	VI	ปรารถนา
+viewpoint	3	N	ทัศนคติ
+wig	3	N	ผมปลอม
+accessory	3	N	ผู้สมรู้ร่วมคิด
+amnesty	3	N	นิรโทษกรรม
+astronomy	3	N	ดาราศาสตร์
+attic	3	N	ห้องใต้หลังคา
+autobiography	3	N	อัตชีวประวัติ
+await	3	VT	รอคอย
+coherent	3	ADJ	สอดคล้อง
+comfy	3	ADJ	สะดวกสบาย
+cultivation	3	N	การพัฒนา
+edible	3	N	อาหาร
+fax	3	N	โทรสาร
+flick	3	VT	สะบัด
+gag	3	N	มุขตลก
+gigantic	3	ADJ	มหึมา
+groom	3	N	เจ้าบ่าว
+hash	3	VT	สับ
+inactive	3	ADJ	เกียจคร้าน
+inspect	3	VT	ตรวจสอบ
+morally	3	ADV	ทางศีลธรรม
+mushroom	3	N	เห็ด
+paradox	3	N	สิ่งผิดปกติ
+peacefully	3	ADV	อย่างสงบ
+periodic	3	ADJ	บางครั้งบางคราว
+plead	3	VI	ร้องขอ
+portray	3	VT	วาดภาพ
+refrain	3	VI	งดเว้น
+reproduce	3	VI	สืบพันธุ์
+rite	3	N	พิธีกรรม
+rum	3	N	แปลกประหลาด
+soy	3	N	ถั่วเหลือง
+squash	3	VT	บด
+stationary	3	ADJ	หยุดนิ่ง
+subdivision	3	N	ส่วนย่อย
+tar	3	N	น้ำมันดิน
+temporal	3	ADJ	ชั่วคราว
+turbine	3	N	กังหัน
+unlucky	3	ADJ	โชคไม่ดี
+womb	3	N	มดลูก
+ambient	3	ADJ	ล้อมรอบ
+assert	3	VT	ถือสิทธิ์
+beforehand	3	ADV	ก่อนเวลา
+blossom	3	N	ดอกไม้
+comprise	3	VT	รวมถึง
+damp	3	N	ความชื้น
+debit	3	VT	หักบัญชี
+dim	3	VI	สลัว
+donkey	3	N	ลา
+fertile	3	ADJ	กว้างไกล
+feud	3	N	ความอาฆาต
+fuse	3	N	ฟิวส์
+gale	3	N	ลมแรง
+gorilla	3	N	กอริลลา
+lawful	3	ADJ	ถูกต้องตามกฎหมาย
+loosely	3	ADV	หลวม
+lotus	3	N	ดอกบัว
+mantle	3	VT	ปกคลุม
+paddy	3	N	ข้าวเปลือก
+paperback	3	N	หนังสือปกอ่อน
+pavilion	3	N	กระโจม
+pointer	3	N	เครื่องชี้
+ridden	3	VT	ขี่
+sabotage	3	N	การก่อวินาศกรรม
+tally	3	VI	ตรงกัน
+vale	3	N	หุบเขา
+vile	3	ADJ	เลวทราม
+violently	3	ADV	อย่างรุนแรง
+affinity	3	N	ความใกล้ชิด
+alloy	3	N	โลหะผสม
+bale	3	N	หีบห่อ
+caller	3	N	ผู้ประกาศ
+cavity	3	N	หลุม
+chap	3	VI	แตก
+crank	3	ADJ	แปลก
+darn	3	VI	ชุน
+dissolution	3	N	การสลายตัว
+exquisite	3	ADJ	สวยงาม
+fraudulent	3	ADJ	ฉ้อโกง
+gazette	3	N	หนังสือพิมพ์
+hymn	3	N	กลอนสวด
+infringement	3	N	การฝ่าฝืน
+interrupt	3	VI	ขัดจังหวะ
+invade	3	VT	บุกรุก
+lantern	3	N	โคมไฟ
+lookout	3	N	การระมัดระวัง
+moonlight	3	N	แสงจันทร์
+mosquito	3	N	ยุง
+noun	3	N	นาม
+paradigm	3	N	ตัวอย่าง
+pavement	3	N	บาทวิถี
+pigeon	3	N	พิราบ
+plateau	3	N	ที่ราบสูง
+precinct	3	N	เขต
+refrigerator	3	N	ตู้เย็น
+regeneration	3	N	การปฏิรูป
+remembrance	3	N	ความทรงจำ
+resentment	3	N	ความไม่พอใจ
+rotary	3	ADJ	หมุนรอบ
+rusty	3	ADJ	เป็นสนิม
+scarce	3	ADJ	ขาดแคลน
+sibling	3	N	พี่น้อง
+slippery	3	ADJ	ลื่น
+soak	3	VI	จุ่ม
+sock	3	N	ถุงเท้า
+stint	3	VI	ประหยัด
+tailor	3	N	ช่างตัดเสื้อ
+trajectory	3	N	วิถีกระสุน
+utmost	3	ADJ	สุดขีด
+weary	3	ADJ	เหนื่อยอ่อน
+accusation	3	N	การกล่าวหา
+agony	3	N	การดิ้นรน
+allergy	3	N	ความไม่พอใจ
+astronaut	3	N	มนุษย์อวกาศ
+attain	3	VT	บรรลุเป้าหมาย
+backstage	3	ADJ	เป็นความลับ
+brutality	3	N	ความโหด
+calculus	3	N	นิ่ว
+cellar	3	N	ห้องใต้ดิน
+chant	3	VI	ร้องเพลง
+colon	3	N	เครื่องหมาย
+condom	3	N	ถุงยาง
+consul	3	N	กงสุล
+contender	3	N	คู่ต่อสู้
+curly	3	ADJ	ขดงอ
+dexter	3	ADJ	ขวามือ
+emerald	3	N	มรกต
+evidently	3	ADV	อย่างชัดเจน
+fetus	3	N	ทารกในครรภ์
+flaw	3	N	ตำหนิ
+grad	3	N	ผู้สำเร็จการศึกษา
+granddaughter	3	N	หลานสาว
+hale	3	ADJ	กระชุ่มกระชวย
+humorous	3	ADJ	น่าขบขัน
+isolate	3	VT	แยก
+mare	3	N	ฝันร้าย
+meadow	3	N	ทุ่งหญ้า
+motivate	3	VT	กระตุ้น
+muddy	3	ADJ	ยุ่งเหยิง
+ordinance	3	N	กฎหมาย
+poke	3	VT	แหย่
+quarry	3	N	เหยื่อ
+restless	3	ADJ	กระสับกระส่าย
+scholarly	3	ADJ	คงแก่เรียน
+sinister	3	ADJ	เป็นลางร้าย
+strait	3	N	ช่องแคบ
+yankee	3	N	ชาวอเมริกัน
+abide	3	VT	ทน
+authoritarian	3	ADJ	เผด็จการ
+avail	3	VI	เป็นประโยชน์
+banquet	3	N	งานเลี้ยง
+bravery	3	N	ความกล้าหาญ
+buff	3	N	ควาย
+claw	3	N	กรงเล็บ
+commence	3	VT	ตั้งต้น
+congratulate	3	VT	แสดงความยินดี
+cortex	3	N	เปลือกนอก
+courageous	3	ADJ	กล้าหาญ
+crusade	3	N	สงครามศาสนา
+duplicate	3	N	สำเนา
+dynamite	3	VT	ระเบิด
+economical	3	ADJ	ประหยัด
+elastic	3	ADJ	ยืดหยุ่น
+gaga	3	ADJ	คลั่งไคล้
+garment	3	VT	แต่งตัว
+heap	3	N	กอง
+inventor	3	N	นักประดิษฐ์
+leopard	3	N	เสือดาว
+madam	3	N	คุณผู้หญิง
+muse	3	VI	ตรึกตรอง
+nucleus	3	N	ใจกลาง
+organism	3	N	สิ่งมีชีวิต
+overhaul	3	VT	ยกเครื่อง
+patriotism	3	N	ความรักชาติ
+readiness	3	N	ความพร้อม
+redundant	3	ADJ	มากเกินไป
+resemblance	3	N	ความคล้ายคลึง
+rib	3	N	ซี่โครง
+sloppy	3	ADJ	ยุ่งเหยิง
+sponge	3	N	ฟองน้ำ
+titanic	3	ADJ	ใหญ่โต
+transmitter	3	N	เครื่องส่ง
+typhoon	3	N	พายุไต้ฝุ่น
+vibration	3	N	การสั่น
+adolescent	3	N	วัยรุ่น
+announcer	3	N	ผู้ประกาศ
+backdrop	3	N	ฉากหลัง
+charcoal	3	N	ถ่าน
+cheesy	3	ADJ	ยากจน
+clad	3	ADJ	แต่งตัว
+competence	3	N	ความสามารถ
+cushion	3	N	เบาะ
+dictate	3	VI	ควบคุม
+drip	3	N	หยดน้ำ
+duct	3	N	ท่อ
+emblem	3	N	สัญลักษณ์
+flyer	3	N	ใบปลิว
+foreman	3	N	หัวหน้าคนงาน
+installment	3	N	ค่างวด
+needy	3	ADJ	ขัดสน
+orphan	3	N	เด็กกำพร้า
+pineapple	3	N	สับปะรด
+resilience	3	N	ความยืดหยุ่น
+rotate	3	VI	หมุน
+seaside	3	N	ชายทะเล
+shampoo	3	VT	สระผม
+similarity	3	N	ความเหมือน
+swipe	3	VT	ขโมย
+trumpet	3	N	แตร
+tuberculosis	3	N	วัณโรค
+adhere	3	VI	ติด
+ambiguous	3	ADJ	กำกวม
+archaeology	3	N	โบราณคดี
+brightness	3	N	ความสว่าง
+cashier	3	VT	ไล่ออก
+cigar	3	N	ซิการ์
+combustion	3	N	ความวุ่นวาย
+comprehension	3	N	ความเข้าใจ
+defective	3	ADJ	มีข้อบกพร่อง
+dwell	3	VI	อาศัย
+fiery	3	ADJ	ลุกเป็นไฟ
+flux	3	VI	ไหล
+goofy	3	ADJ	น่าหัวเราะ
+hassle	3	N	การทะเลาะ
+hector	3	VT	ข่มขู่
+indicative	3	ADJ	บ่งบอก
+inexpensive	3	ADJ	ย่อมเยา
+intercept	3	VT	สกัด
+intuitive	3	ADJ	โดยสัญชาตญาณ
+invent	3	VT	สร้างสรรค์
+jockey	3	VT	โกง
+jolly	3	ADJ	ร่าเริง
+lea	3	N	ทุ่งหญ้า
+majestic	3	ADJ	สูงส่ง
+mastery	3	N	ความชำนาญ
+metropolis	3	N	มหานคร
+mummy	3	N	มัมมี่
+orchard	3	N	สวนผลไม้
+parameter	3	N	ตัวแปร
+pathology	3	N	พยาธิวิทยา
+poisonous	3	ADJ	เป็นพิษ
+purge	3	VT	กำจัด
+sandstone	3	N	หินทราย
+sanitation	3	N	สุขอนามัย
+satisfactory	3	ADJ	เพียงพอ
+secrecy	3	N	ความลับ
+sweetie	3	N	คนรัก
+undo	3	VI	เปิด
+venom	3	N	ความโกรธ
+wary	3	ADJ	ระมัดระวัง
+abdomen	3	N	ท้อง
+aquarium	3	N	ตู้ปลา
+barbie	3	N	บาร์บีคิว
+belongings	3	N	สมบัติส่วนตัว
+calculator	3	N	เครื่องคิดเลข
+catastrophe	3	N	ความหายนะ
+commute	3	VI	ชดเชย
+consulate	3	N	สถานกงสุล
+contend	3	VI	ต่อสู้
+convict	3	N	นักโทษ
+dissent	3	VI	ขัดแย้ง
+eminent	3	ADJ	มีชื่อเสียง
+endeavor	3	N	ความพยายาม
+flop	3	N	ความล้มเหลว
+fraternity	3	N	สมาคม
+graveyard	3	N	สุสาน
+hardship	3	N	ความทุกข์ยาก
+induce	3	VT	ชักชวน
+irrational	3	ADJ	ไม่มีเหตุผล
+mango	3	N	มะม่วง
+mister	3	N	นาย
+planetary	3	ADJ	พเนจร
+promoter	3	N	ผู้สนับสนุน
+psalm	3	N	เพลงสวด
+psychiatry	3	N	จิตเวช
+rhyme	3	N	บทกวี
+savvy	3	N	ปัญญา
+schizophrenia	3	N	โรคจิตเภท
+seriousness	3	N	ความร้ายแรง
+subsidy	3	N	เงินสนับสนุน
+superficial	3	ADJ	ตื้นๆ
+vapor	3	N	ไอน้ำ
+vow	3	VT	สาบาน
+acquaintance	3	N	ความรู้
+bloke	3	N	คน
+bowel	3	N	ลำไส้
+brow	3	N	คิ้ว
+chimney	3	N	ปล่อง
+cloudy	3	ADJ	กำกวม
+colourful	3	ADJ	มีชีวิตชีวา
+comrade	3	N	เพื่อนสนิท
+crater	3	N	ปล่องภูเขาไฟ
+cumulative	3	ADJ	เพิ่มมากขึ้น
+deity	3	N	พระเจ้า
+desperation	3	N	ความสิ้นหวัง
+diarrhea	3	N	ท้องเสีย
+educator	3	N	นักการศึกษา
+fearless	3	ADJ	กล้าหาญ
+gangster	3	N	เหล่าร้าย
+garner	3	VT	รวบรวม
+heater	3	N	เครื่องทำความร้อน
+hesitation	3	N	ความลังเล
+impatient	3	ADJ	ใจร้อน
+intricate	3	ADJ	ซับซ้อน
+karate	3	N	คาราเต้
+kite	3	N	ว่าว
+lighthouse	3	N	ประภาคาร
+luxurious	3	ADJ	มากมาย
+meteor	3	N	ดาวตก
+obstruction	3	N	การขัดขวาง
+outsider	3	N	บุคคลภายนอก
+plaintiff	3	N	โจทก์
+prevail	3	VI	ชนะ
+rampant	3	ADJ	รุนแรง
+retaliation	3	N	การแก้แค้น
+safeguard	3	VT	ปกป้อง
+sedan	3	N	รถเก๋ง
+sewage	3	N	สิ่งปฏิกูล
+spoiler	3	N	โจร
+suitcase	3	N	กระเป๋าเดินทาง
+summon	3	VT	ขอร้อง
+tavern	3	N	โรงเหล้า
+telegram	3	N	โทรเลข
+titanium	3	N	ไทเทเนียม
+turbulence	3	N	ความวุ่นวาย
+uneven	3	ADJ	คี่
+ware	3	VI	ระมัดระวัง
+administer	3	VI	จัดการ
+algae	3	N	สาหร่าย
+articulate	3	VI	สื่อสาร
+avoidance	3	N	การเลี่ยง
+clap	3	VI	ปรบมือ
+covert	3	ADJ	ซ่อนเร้น
+cringe	3	VI	นอบน้อม
+dagger	3	N	กริช
+dialect	3	N	ภาษาถิ่น
+dolly	3	N	ตุ๊กตา
+downfall	3	N	ความหายนะ
+expire	3	VI	ตาย
+fireplace	3	N	เตาผิง
+flair	3	N	เก๋
+haunt	3	VT	หลอกหลอน
+interpreter	3	N	ล่าม
+kettle	3	N	กาน้ำ
+lax	3	ADJ	หลวม
+menace	3	VT	คุกคาม
+mitigate	3	VI	บรรเทา
+oyster	3	N	หอยนางรม
+pea	3	N	ถั่ว
+poultry	3	N	สัตว์ปีก
+prosecute	3	VI	ดำเนินคดี
+screenplay	3	N	บทภาพยนตร์
+sect	3	N	นิกาย
+seismic	3	ADJ	ใหญ่โต
+specs	3	N	แว่นตา
+stroll	3	VI	เดินเล่น
+swiftly	3	ADV	อย่างรวดเร็ว
+vase	3	N	แจกัน
+waterfall	3	N	น้ำตก
+asphalt	3	N	แอสฟัลต์
+backbone	3	N	กระดูกสันหลัง
+brawl	3	N	การวิวาท
+devote	3	VT	มอบให้
+distinctly	3	ADV	อย่างชัดแจ้ง
+evacuate	3	VI	อพยพ
+flourish	3	VI	เจริญรุ่งเรือง
+fragrance	3	N	กลิ่นหอม
+insurer	3	N	ผู้รับประกัน
+knowledgeable	3	ADJ	รู้มาก
+madden	3	VI	บ้า
+maneuver	3	N	กลยุทธ์
+marrow	3	N	ไขกระดูก
+numb	3	ADJ	ชา
+overlook	3	VT	เมินเฉย
+pawn	3	VT	จำนำ
+plaster	3	N	ปูนปลาสเตอร์
+quota	3	N	โควตา
+reap	3	VT	เก็บเกี่ยว
+redeem	3	VT	ไถ่บาป
+reformation	3	N	การปฏิรูป
+residue	3	N	ส่วนที่เหลือ
+simultaneous	3	ADJ	พร้อมกัน
+snatch	3	VI	คว้า
+spooky	3	ADJ	น่ากลัว
+suspense	3	N	ความวิตกกังวล
+syntax	3	N	วากยสัมพันธ์
+thyroid	3	N	ต่อมไทรอยด์
+tidy	3	ADJ	มีความสำคัญ
+timeless	3	ADJ	ถาวร
+upbeat	3	ADJ	มีความหวัง
+usable	3	ADJ	มีประโยชน์
+vomit	3	VT	อาเจียน
+anarchy	3	N	อนาธิปไตย
+canopy	3	N	ท้องฟ้า
+comb	3	N	หวี
+conceal	3	VT	ปกปิด
+curl	3	VT	ดัดผม
+dart	3	N	ลูกดอก
+dependency	3	N	เมืองขึ้น
+dew	3	N	น้ำค้าง
+doubtful	3	ADJ	สงสัย
+encyclopedia	3	N	สารานุกรม
+endowment	3	N	ความสามารถ
+erect	3	ADJ	ตั้งตรง
+eruption	3	N	การระเบิด
+fidelity	3	N	ความจงรักภักดี
+finely	3	ADV	อย่างประณีต
+flute	3	VI	เป่าขลุ่ย
+footprint	3	N	รอยเท้า
+hepatitis	3	N	โรคตับอักเสบ
+inherit	3	VI	รับมรดก
+intensely	3	ADV	อย่างแรง
+listener	3	N	ผู้ฟัง
+mandarin	3	N	ข้าราชการพลเรือน
+matte	3	ADJ	ด้าน
+mediocre	3	ADJ	ธรรมดา
+platoon	3	N	หมวด
+practise	3	VI	ฝึกซ้อม
+rave	3	VI	พูดเพ้อเจ้อ
+recreate	3	VI	พักผ่อนหย่อนใจ
+residual	3	ADJ	เหลืออยู่
+robe	3	N	เสื้อคลุมอาบน้ำ
+sensational	3	ADJ	ยิ่งใหญ่
+sneaky	3	ADJ	ลับๆ ล่อๆ
+starve	3	VI	อดอาหาร
+stricken	3	ADJ	บาดเจ็บ
+subscriber	3	N	ผู้บริจาค
+tread	3	VI	ย่ำ
+uphold	3	VT	สนับสนุน
+acquainted	3	ADJ	คุ้นเคย
+anterior	3	ADJ	ก่อน
+appendix	3	N	ภาคผนวก
+auditorium	3	N	หอประชุม
+benign	3	N	เนื้องอก
+bleach	3	VI	ฟอก
+boast	3	VT	คุยโว
+brethren	3	N	พี่น้อง
+chemist	3	N	นักเคมี
+cobra	3	N	งูเห่า
+collaborate	3	VI	ร่วมมือ
+cuff	3	N	กุญแจมือ
+dedicate	3	VT	อุทิศ
+descend	3	VI	ลงมา
+discriminate	3	VI	แยกแยะ
+doorway	3	N	ทางเข้าออก
+empower	3	VT	ให้อำนาจ
+foe	3	N	ศัตรู
+incidentally	3	ADV	โดยบังเอิญ
+influenza	3	N	โรคไข้หวัดใหญ่
+nutrient	3	N	ธาตุอาหาร
+oversee	3	VT	ตรวจสอบ
+pageant	3	N	การประกวด
+parachute	3	N	ร่มชูชีพ
+parasite	3	N	ปรสิต
+perennial	3	ADJ	ยาวนาน
+persistence	3	N	การยืนกราน
+postage	3	N	ดวงตราไปรษณียากร
+prohibit	3	VT	ห้าม
+repression	3	N	ความอดกลั้น
+stripe	3	N	ริ้ว
+syndicate	3	N	สมาคม
+trustworthy	3	ADJ	น่าไว้วางใจ
+usher	3	VT	นำทาง
+wholesome	3	ADJ	เป็นประโยชน์
+allegation	3	N	ข้อหา
+annex	3	N	ภาคผนวก
+antibiotic	3	N	ยาปฏิชีวนะ
+avid	3	ADJ	ปรารถนา
+bartender	3	N	บาร์เทนเดอร์
+bribe	3	N	สินบน
+buckle	3	N	หัวเข็มขัด
+correspond	3	VI	เหมือนกัน
+cradle	3	VT	เลี้ยงดู
+destroyer	3	N	ผู้ทำลาย
+doorstep	3	N	ธรณีประตู
+glamorous	3	ADJ	น่าดู
+havoc	3	N	ความหายนะ
+hind	3	ADJ	ด้านหลัง
+hive	3	N	รังผึ้ง
+humid	3	ADJ	ชื้น
+imam	3	N	โต๊ะอิหม่าม
+kangaroo	3	N	จิงโจ้
+liberalism	3	N	ลัทธิเสรีนิยม
+litre	3	N	ลิตร
+locomotive	3	N	หัวรถจักร
+microscope	3	N	กล้องจุลทรรศน์
+monumental	3	ADJ	ยิ่งใหญ่
+multiply	3	VT	คูณ
+overdue	3	ADJ	พ้นกำหนด
+picturesque	3	ADJ	สวย
+pilgrimage	3	VI	เดินทาง
+profitability	3	N	ความได้เปรียบ
+resilient	3	ADJ	ยืดหยุ่น
+surname	3	N	นามสกุล
+tedious	3	ADJ	น่าเบื่อหน่าย
+tug	3	VT	ดึง
+astronomical	3	ADJ	มหึมา
+attire	3	N	เครื่องแต่งกาย
+autograph	3	N	ลายเซ็น
+axle	3	N	แกน
+catchy	3	ADJ	โกง
+cheque	3	N	เช็ค
+coincide	3	VI	พ้องกัน
+commemorate	3	VT	ฉลอง
+concurrent	3	ADJ	เห็นพ้องต้องกัน
+crocodile	3	N	จระเข้
+dine	3	VI	รับประทาน
+dissolve	3	VI	ละลาย
+dubious	3	ADJ	สงสัย
+expectancy	3	N	ความคาดหมาย
+fingerprint	3	N	ลายนิ้วมือ
+fisherman	3	N	ชาวประมง
+flap	3	VT	กระพือปีก
+gardener	3	N	ชาวสวน
+glee	3	N	ความปิติยินดี
+grassroots	3	N	สามัญชน
+gunshot	3	N	กระสุนปืน
+homestead	3	VI	ตั้งรกราก
+horsepower	3	N	แรงม้า
+intellect	3	N	ปัญญา
+loot	3	VT	ปล้นสะดม
+mimic	3	VT	ล้อเลียน
+mindful	3	ADJ	ให้ความสนใจ
+mural	3	N	จิตรกรรมฝาผนัง
+nautical	3	ADJ	ทางทะเล
+neatly	3	ADV	อย่างเรียบร้อย
+noteworthy	3	ADJ	น่าสังเกต
+odor	3	N	กลิ่น
+paddle	3	VT	พาย
+parrot	3	N	นกแก้ว
+powerless	3	ADJ	อ่อนแอ
+radiant	3	ADJ	ส่องสว่าง
+refinery	3	N	โรงกลั่น
+remorse	3	N	ความสงสาร
+shuffle	3	VI	สับไพ่
+trance	3	N	ทางผ่าน
+traveller	3	N	นักท่องเที่ยว
+admirable	3	ADJ	น่าชมเชย
+auditor	3	N	ผู้สอบบัญชี
+avalanche	3	N	ปริมาณมาก
+banter	3	VI	ล้อเล่น
+blueprint	3	N	พิมพ์เขียว
+chromosome	3	N	โครโมโซม
+converse	3	VI	สนทนา
+crib	3	VT	กักขัง
+deter	3	VT	ขัดขวาง
+disposition	3	N	พินัยกรรม
+ecstasy	3	N	ความปิติยินดี
+envoy	3	N	ทูต
+foreigner	3	N	คนต่างชาติ
+implant	3	VT	ปลูกฝัง
+incompatible	3	ADJ	ไม่ลงรอยกัน
+innate	3	ADJ	โดยกำเนิด
+keynote	3	N	จุดสำคัญ
+nightly	3	ADJ	ทุกคืน
+paralysis	3	N	อัมพาต
+paw	3	N	มือ
+punt	3	VI	เตะ
+repetition	3	N	สำเนา
+retrospective	3	ADJ	มีผลย้อนหลัง
+revise	3	VT	แก้ไข
+righteousness	3	N	ความชอบธรรม
+rinse	3	VT	ชำระล้าง
+sal	3	N	เกลือ
+scalp	3	VT	ชักชวน
+sparrow	3	N	นกกระจอก
+speculate	3	VI	พิจารณา
+spinach	3	N	ผักขม
+squat	3	VI	หมอบ
+stew	3	VT	เคี่ยว
+sublime	3	ADJ	สูงส่ง
+thorn	3	N	หนาม
+urgently	3	ADV	โดยด่วน
+virginity	3	N	ความบริสุทธิ์
+wharf	3	N	ท่าเรือ
+wrestle	3	VI	ปล้ำ
+analyse	3	VT	วิเคราะห์
+anomaly	3	N	ความผิดปกติ
+aperture	3	N	ช่อง
+cascade	3	N	น้ำตก
+char	3	ADJ	เกรียม
+crave	3	VT	ปรารถนา
+espionage	3	N	จารกรรม
+funnel	3	N	กรวย
+gloss	3	VT	ฉาบ
+graft	3	VT	ติดสินบน
+grumpy	3	ADJ	อารมณ์เสีย
+guise	3	VI	ปลอมตัว
+hush	3	ADJ	เงียบ
+immersion	3	N	การหมกมุ่น
+intrinsic	3	ADJ	เนื้อแท้
+leash	3	N	บังเหียน
+mater	3	N	แม่
+notation	3	N	หมายเหตุ
+trendy	3	ADJ	เป็นที่นิยม
+turbulent	3	ADJ	รุนแรง
+unbearable	3	ADJ	เหลือทน
+voucher	3	N	ผู้รับรอง
+advert	3	N	โฆษณา
+alias	3	N	ฉายา
+applaud	3	VT	ปรบมือ
+bondage	3	N	ความเป็นทาส
+boredom	3	N	ความเหนื่อยหน่าย
+chestnut	3	N	เกาลัด
+compose	3	VT	ประกอบด้วย
+criterion	3	N	เกณฑ์
+despicable	3	ADJ	เลวทราม
+dialog	3	N	บทพูด
+disconnect	3	VI	ตัดออก
+disruptive	3	ADJ	แตกแยก
+estimation	3	N	การประเมิน
+feeder	3	N	อาหาร
+flashlight	3	N	ไฟฉาย
+garland	3	N	พวงมาลา
+globalization	3	N	โลกาภิวัตน์
+imbalance	3	N	ความไม่สมดุล
+liter	3	N	ลิตร
+manpower	3	N	กำลังคน
+mitigation	3	N	การผ่อนคลาย
+motorway	3	N	ทางด่วน
+octopus	3	N	ปลาหมึกยักษ์
+opium	3	N	ฝิ่น
+ovarian	3	N	รังไข่
+peck	3	VT	จิก
+privy	3	N	ห้องส้วม
+serpent	3	N	ซาตาน
+sesame	3	N	งา
+smear	3	VI	ละเลง
+stabilize	3	VI	มั่นคง
+stalk	3	N	ลำต้น
+statesman	3	N	รัฐบุรุษ
+stink	3	N	เรื่องอื้อฉาว
+stormy	3	ADJ	รุนแรง
+suffice	3	VT	เพียงพอ
+swat	3	N	ความพยายาม
+swine	3	N	สุกร
+tram	3	N	รถราง
+vigorous	3	ADJ	กระฉับกระเฉง
+alcoholism	3	N	โรคพิษสุราเรื้อรัง
+amplifier	3	N	เครื่องขยายเสียง
+bathtub	3	N	อ่างอาบน้ำ
+bitterness	3	N	ความเคียดแค้น
+blatant	3	ADJ	ชัดแจ้ง
+brat	3	N	คนเลว
+candid	3	ADJ	ตรงไปตรงมา
+checklist	3	N	รายชื่อ
+contradiction	3	N	ความแตกต่าง
+cunning	3	ADJ	เจ้าเล่ห์
+depiction	3	N	การพรรณนา
+discord	3	VI	ไม่ลงรอยกัน
+durability	3	N	ความทนทาน
+empress	3	N	พระราชินี
+endeavour	3	VI	พยายาม
+enroll	3	VT	สมัคร
+gasp	3	VI	อ้าปากค้าง
+gong	3	N	ฆ้อง
+hideous	3	ADJ	น่ากลัว
+imaginative	3	ADJ	เพ้อฝัน
+imperfect	3	ADJ	ไม่สมบูรณ์
+inlet	3	N	ช่อง
+keystone	3	N	หลัก
+kudos	3	N	การสรรเสริญ
+liquidity	3	N	สภาพคล่อง
+mayhem	3	N	ความโกลาหล
+mould	3	N	แม่พิมพ์
+nostalgic	3	ADJ	คิดถึงบ้าน
+patronage	3	N	การอุปถัมภ์
+pinnacle	3	N	จุดสุดยอด
+prosper	3	VI	เจริญก้าวหน้า
+rendition	3	N	การแปลความหมาย
+scientifically	3	ADV	ทางวิทยาศาสตร์
+shaky	3	ADJ	สั่น
+sham	3	ADJ	ปลอม
+stature	3	N	ความสูง
+stout	3	ADJ	กล้าหาญ
+uneasy	3	ADJ	ไม่สบายใจ
+unfold	3	VT	คลี่
+wally	3	N	คนโง่
+blackmail	3	VT	หักหลัง
+brightly	3	ADV	เจิดจ้า
+contingency	3	N	ความบังเอิญ
+cupboard	3	N	ตู้
+daft	3	ADJ	โง่
+everlasting	3	ADJ	ตลอดกาล
+fulfillment	3	N	การบรรลุเป้าหมาย
+groundwater	3	N	น้ำใต้ดิน
+indifferent	3	ADJ	เป็นกลาง
+inject	3	VT	ฉีด
+insistence	3	N	การยืนกราน
+medically	3	ADV	ทางการแพทย์
+mule	3	N	ล่อ
+orderly	3	ADJ	เป็นระเบียบเรียบร้อย
+patio	3	N	นอกชาน
+peacock	3	N	นกยูง
+postcard	3	N	โปสการ์ด
+powerhouse	3	N	โรงไฟฟ้า
+preferable	3	ADJ	ดีกว่า
+prism	3	N	ปริซึม
+reclaim	3	VT	หักร้างถางพง
+roach	3	N	แมลงสาบ
+roe	3	N	ไข่ปลา
+seam	3	N	ตะเข็บ
+simulate	3	VT	เลียนแบบ
+solvent	3	N	ตัวทำละลาย
+squid	3	N	ปลาหมึก
+sturdy	3	ADJ	แข็งแกร่ง
+terra	3	N	แผ่นดิน
+torpedo	3	VT	ทำลาย
+trolley	3	N	รถเข็น
+abbot	3	N	เจ้าอาวาส
+ache	3	N	ความปวดร้าว
+appraisal	3	N	การประเมิน
+aqua	3	N	น้ำ
+chlorine	3	N	คลอรีน
+chow	3	N	อาหาร
+chubby	3	ADJ	กลม
+deterioration	3	N	ความตกต่ำ
+dizzy	3	ADJ	โง่
+enact	3	VT	ออกกฎหมาย
+grit	3	N	กรวด
+horrendous	3	ADJ	น่ากลัว
+horrified	3	ADJ	น่าหวาดกลัว
+hound	3	N	คนเลว
+illegitimate	3	ADJ	ผิดกฎหมาย
+illicit	3	ADJ	ผิดกฎหมาย
+lagoon	3	N	ทะเลสาบ
+limp	3	ADJ	เหนื่อยอ่อน
+lunatic	3	ADJ	บ้า
+manifestation	3	N	ข้อบ่งชี้
+mead	3	N	ทุ่งหญ้า
+migrate	3	VI	อพยพ
+miraculous	3	ADJ	น่าอัศจรรย์
+mourn	3	VI	เศร้าโศก
+pendant	3	N	โคมระย้า
+posterior	3	ADJ	ภายหลัง
+relegation	3	N	การขับไล่
+repository	3	N	โกดัง
+sanction	3	N	การอนุมัติ
+shack	3	N	กระท่อม
+sire	3	N	บิดา
+stride	3	N	การก้าวหน้า
+stringent	3	ADJ	เข้มงวด
+trey	3	N	แต้ม
+trough	3	N	รางน้ำ
+tummy	3	N	ท้อง
+unjust	3	ADJ	ไม่มีเหตุผล
+wager	3	N	การพนัน
+accelerator	3	N	คันเร่ง
+betray	3	VT	ทรยศ
+biotechnology	3	N	เทคโนโลยีชีวภาพ
+bookstore	3	N	ร้านหนังสือ
+broom	3	N	ไม้กวาด
+brute	3	N	สัตว์ป่า
+camouflage	3	VT	อำพราง
+childbirth	3	N	การคลอดบุตร
+corona	3	N	ทรงกลด
+cultivate	3	VT	เพาะปลูก
+defy	3	VT	ฝ่าฝืน
+farmhouse	3	N	บ้านไร่
+fertilizer	3	N	ปุ๋ย
+haze	3	N	เมฆหมอก
+hemp	3	N	กัญชา
+hitch	3	VT	เทียม
+inverse	3	ADJ	ตรงกันข้าม
+irritation	3	N	การระคายเคือง
+lavish	3	ADJ	ฟุ่มเฟือย
+livelihood	3	N	ความเป็นอยู่
+medic	3	N	แพทย์
+miscellaneous	3	ADJ	เบ็ดเตล็ด
+morrow	3	N	พรุ่งนี้
+muster	3	VT	ชุมนุม
+noodle	3	N	ก๋วยเตี๋ยว
+override	3	VT	ยกเลิก
+physicist	3	N	นักฟิสิกส์
+proton	3	N	โปรตอน
+psyche	3	N	จิตวิญญาณ
+reopen	3	VT	เริ่มใหม่
+sediment	3	N	ตะกอน
+stronghold	3	N	ป้อมปราการ
+stumble	3	VI	สะดุด
+therein	3	ADV	ในที่นี้
+trooper	3	N	ทหารม้า
+truthful	3	ADJ	ซื่อสัตย์
+turret	3	N	หอคอย
+visionary	3	ADJ	เพ้อฝัน
+agile	3	ADJ	กระฉับกระเฉง
+artifact	3	N	วัตถุ
+austerity	3	N	ความเคร่งครัด
+bouquet	3	N	ช่อดอกไม้
+carve	3	VT	แกะสลัก
+clubhouse	3	N	สโมสร
+commonplace	3	ADJ	น่าเบื่อ
+compute	3	N	การคำนวณ
+contemplate	3	VT	พิจารณา
+coop	3	N	กรง
+crook	3	VT	ขโมย
+cucumber	3	N	แตงกวา
+depict	3	VT	พรรณนา
+diagnose	3	VT	วินิจฉัยโรค
+evasion	3	N	ข้ออ้าง
+expulsion	3	N	การขับไล่
+foliage	3	N	ใบไม้
+fortnight	3	N	รายปักษ์
+heartbroken	3	ADJ	ช้ำใจ
+hesitant	3	ADJ	ลังเลใจ
+hoop	3	N	ห่วง
+hurdle	3	N	เครื่องกีดขวาง
+indices	3	N	ดัชนี
+momma	3	N	แม่
+monstrous	3	ADJ	ชั่วร้าย
+mustache	3	N	หนวด
+novice	3	N	ผู้เริ่มต้น
+parity	3	N	ความเท่าเทียมกัน
+prudent	3	ADJ	รอบคอบ
+reliant	3	ADJ	น่าเชื่อถือ
+reputable	3	ADJ	มีชื่อเสียง
+ripple	3	VI	กระเพื่อม
+solemn	3	ADJ	เอาจริงเอาจัง
+spacious	3	ADJ	กว้างใหญ่
+substantive	3	ADJ	สำคัญ
+substitution	3	N	การแทนที่
+torso	3	N	ลำตัว
+tumble	3	VI	ล้ม
+unleash	3	VT	ปล่อย
+untrue	3	ADJ	ไม่จริงใจ
+abandonment	3	N	การทอดทิ้ง
+abyss	3	N	นรก
+arithmetic	3	N	คณิตศาสตร์
+barren	3	ADJ	เป็นหมัน
+basal	3	ADJ	พื้นฐาน
+bourgeois	3	N	ชนชั้นกลาง
+buzzer	3	N	กริ่ง
+cohort	3	N	เพื่อนร่วมงาน
+conceive	3	VT	คิด
+deviation	3	N	ความคลาดเคลื่อน
+distrust	3	VT	คลางแคลงใจ
+embark	3	VI	ลงเรือ
+ether	3	N	อากาศ
+etiquette	3	N	มารยาท
+extravagant	3	ADJ	ฟุ่มเฟือย
+familiarity	3	N	ความคุ้นเคย
+gorge	3	N	ช่องเขา
+harp	3	N	พิณ
+housewife	3	N	แม่บ้าน
+insure	3	VT	ประกันภัย
+leftover	3	ADJ	เหลือ
+marvellous	3	ADJ	ยอดเยี่ยม
+ominous	3	ADJ	เป็นลางร้าย
+peril	3	N	ภัยอันตราย
+posh	3	ADJ	เก๋ไก๋
+rampage	3	N	ความโมโห
+rebirth	3	N	การเกิดใหม่
+scrape	3	VT	ขูด
+shear	3	VI	ตัด
+skepticism	3	N	ความสงสัย
+strife	3	N	ความบากบั่น
+stylist	3	N	นักออกแบบ
+tenor	3	N	แนวโน้ม
+thrift	3	N	ความประหยัด
+traverse	3	ADJ	กีดขวาง
+uterus	3	N	มดลูก
+zebra	3	N	ม้าลาย
+aria	3	N	ทำนอง
+barefoot	3	ADJ	เท้าเปล่า
+barrage	3	N	เขื่อนกั้นน้ำ
+chloride	3	N	คลอไรด์
+classify	3	VT	จัดกลุ่ม
+cocky	3	ADJ	หยิ่งยโส
+coefficient	3	N	ค่าสัมประสิทธิ์
+correctness	3	N	ความถูกต้อง
+counterfeit	3	VT	ปลอมแปลง
+dentistry	3	N	ทันตกรรม
+edgy	3	ADJ	กระสับกระส่าย
+enormously	3	ADV	อย่างมากมาย
+err	3	VI	ทำผิด
+evade	3	VT	หลบเลี่ยง
+fab	3	ADJ	ดีมาก
+futile	3	ADJ	ไร้ประโยชน์
+gloomy	3	ADJ	มืดมัว
+graceful	3	ADJ	นุ่มนวล
+gritty	3	ADJ	กล้าหาญ
+heist	3	VT	ปล้น
+hinder	3	VI	ขัดขวาง
+inhibition	3	N	การขัดขวาง
+integer	3	N	จำนวนเต็ม
+intermittent	3	ADJ	เป็นพักๆ
+intimidation	3	N	การขู่
+melancholy	3	ADJ	เศร้า
+monsieur	3	N	นาย
+mop	3	N	ไม้ถูพื้น
+peep	3	VT	แอบมอง
+pickle	3	VT	ดอง
+prescribe	3	VT	กำหนด
+reprint	3	N	สำเนา
+restroom	3	N	ห้องน้ำ
+rhythmic	3	ADJ	เป็นจังหวะ
+robber	3	N	โจร
+scatter	3	VI	กระจาย
+scramble	3	VI	ปีน
+spherical	3	ADJ	กลม
+sprinkle	3	VT	โปรย
+subconscious	3	N	จิตใต้สำนึก
+thinker	3	N	นักคิด
+tonic	3	N	ยาบำรุง
+troublesome	3	ADJ	ยากลำบาก
+tumour	3	N	เนื้องอก
+visibly	3	ADV	อย่างชัดแจ้ง
+abrupt	3	ADJ	ชัน
+acronym	3	N	ตัวย่อ
+adversity	3	N	เคราะห์กรรม
+advertiser	3	N	นักโฆษณา
+astrology	3	N	โหราศาสตร์
+authorize	3	VT	ให้อำนาจ
+bodyguard	3	N	องครักษ์
+botany	3	N	พฤกษศาสตร์
+bulldog	3	VT	จู่โจม
+chatter	3	VT	พูดพล่าม
+comedic	3	ADJ	ตลกขบขัน
+compile	3	VT	รวบรวม
+disciple	3	N	ลูกศิษย์
+doctorate	3	N	ปริญญาเอก
+downright	3	ADV	โดยสิ้นเชิง
+gland	3	N	ต่อม
+guerrilla	3	N	กองโจร
+gutter	3	N	รางน้ำ
+impartial	3	ADJ	ยุติธรรม
+imperialism	3	N	ลัทธิจักรวรรดินิยม
+imprint	3	VT	ประทับตรา
+infancy	3	N	วัยทารก
+inhibitor	3	N	ตัวยับยั้ง
+inquire	3	VT	ไต่ถาม
+jumbo	3	ADJ	ขนาดใหญ่
+lash	3	VT	เฆี่ยน
+meridian	3	N	เที่ยงวัน
+obnoxious	3	ADJ	น่ารังเกียจ
+pilgrim	3	N	ผู้เดินทาง
+rake	3	N	คราด
+resent	3	VT	โกรธเคือง
+rightful	3	ADJ	ยุติธรรม
+rumour	3	N	ข่าวลือ
+semen	3	N	น้ำอสุจิ
+sparkle	3	N	ความมีชีวิตชีวา
+spawn	3	VI	วางไข่
+surrogate	3	ADJ	เป็นตัวแทน
+synopsis	3	N	สาระสำคัญ
+toothbrush	3	N	แปรงสีฟัน
+uphill	3	ADJ	ยากลำบาก
+variability	3	N	ความผันแปร
+affluent	3	ADJ	ร่ำรวย
+ambiguity	3	N	ความกำกวม
+anguish	3	N	ความรวดร้าว
+annals	3	N	จดหมายเหตุ
+arid	3	ADJ	แห้ง
+bandit	3	N	ผู้ร้าย
+barrister	3	N	ทนายความ
+brokerage	3	N	ค่านายหน้า
+cobalt	3	N	โคบอลต์
+colossal	3	ADJ	มหึมา
+compiler	3	N	ผู้แปล
+conserve	3	VT	ถนอมอาหาร
+constellation	3	N	กลุ่ม
+crispy	3	ADJ	กรอบ
+designate	3	VT	กำหนด
+discard	3	VT	ละทิ้ง
+discontent	3	N	ความไม่พอใจ
+dyke	3	N	เขื่อนกั้นน้ำ
+enlist	3	VT	ขอความช่วยเหลือ
+eyebrow	3	N	คิ้ว
+fluorescent	3	ADJ	เรืองแสง
+haste	3	N	ความรีบเร่ง
+inclination	3	N	ความโน้มเอียง
+lessen	3	VI	ลดลง
+longitudinal	3	ADJ	ตามยาว
+loosen	3	VI	คลาย
+masculinity	3	N	ความเป็นชาย
+midday	3	N	เที่ยงวัน
+moan	3	VI	คราง
+nirvana	3	N	สวรรค์
+opaque	3	ADJ	คลุมเครือ
+originate	3	VT	ประดิษฐ์
+otter	3	N	นาก
+pigment	3	N	สีย้อม
+registrar	3	N	นายทะเบียน
+rein	3	VT	ควบคุม
+relic	3	N	อนุสรณ์สถาน
+roadway	3	N	ถนน
+scarcity	3	N	ความขาดแคลน
+scorpion	3	N	แมงป่อง
+toothpaste	3	N	ยาสีฟัน
+transient	3	ADJ	ชั่วคราว
+umpire	3	N	กรรมการตัดสิน
+unheard	3	ADJ	แปลกหู
+wrench	3	N	ประแจ
+apron	3	N	ผ้ากันเปื้อน
+archaic	3	ADJ	โบราณ
+biochemistry	3	N	ชีวเคมี
+censor	3	VT	ตรวจสอบ
+cookbook	3	N	ตำราอาหาร
+decorate	3	VT	ประดับ
+diagonal	3	ADJ	ทแยงมุม
+discredit	3	N	ความเสื่อมเสีย
+equitable	3	ADJ	ยุติธรรม
+fleece	3	VT	ปอกลอก
+fumble	3	VI	เงอะงะ
+git	3	N	คนโง่
+glare	3	VI	เปล่งแสง
+hefty	3	ADJ	แข็งแรง
+infect	3	VI	ติดโรค
+insertion	3	N	การแทรก
+itch	3	VI	ปรารถนา
+mischief	3	N	ความเสียหาย
+occupancy	3	N	การครอบครอง
+overrun	3	VT	บุกรุก
+pasture	3	N	ทุ่งเลี้ยงสัตว์
+pertinent	3	ADJ	เข้าเรื่อง
+plentiful	3	ADJ	มากมาย
+plumber	3	N	ช่างประปา
+realty	3	N	อสังหาริมทรัพย์
+slump	3	VI	ตกฮวบ
+souvenir	3	N	ของที่ระลึก
+sparse	3	ADJ	หร็อมแหร็ม
+sunflower	3	N	ดอกทานตะวัน
+surveyor	3	N	ผู้ตรวจสอบ
+temperament	3	N	อารมณ์
+unfairly	3	ADV	โดยมิชอบ
+weaponry	3	N	อาวุธยุทโธปกรณ์
+wreath	3	N	พวงหรีด
+afar	3	ADV	ห่างไกล
+affectionate	3	ADJ	รักใคร่
+agitated	3	ADJ	ปั่นป่วน
+annuity	3	N	เงินรายปี
+appliance	3	N	เครื่องใช้
+awaken	3	VT	กระตุ้น
+biologist	3	N	นักชีววิทยา
+complimentary	3	ADJ	ชื่นชม
+computation	3	N	การคำนวณ
+conjecture	3	VT	คาดเดา
+continual	3	ADJ	ต่อเนื่อง
+contradict	3	VT	โต้แย้ง
+craze	3	N	ความนิยม
+cupcake	3	N	เค้ก
+enamel	3	VT	เคลือบ
+exceedingly	3	ADV	อย่างมากมาย
+geese	3	N	ห่าน
+iceberg	3	N	ภูเขาน้ำแข็ง
+ignite	3	VT	ก่อไฟ
+impoverished	3	ADJ	ยากแค้น
+ingenious	3	ADJ	ชาญฉลาด
+jab	3	VT	แทง
+masonry	3	N	งานก่อสร้าง
+moor	3	N	ทุ่งโล่ง
+palate	3	N	เพดานปาก
+phony	3	ADJ	ปลอม
+ponder	3	VI	ครุ่นคิด
+prowess	3	N	ความกล้าหาญ
+repent	3	VI	สำนึกผิด
+saliva	3	N	น้ำลาย
+senseless	3	ADJ	โง่
+shortcut	3	N	ทางลัด
+takeoff	3	N	จุดเริ่มต้น
+vie	3	VI	แข่งขัน
+watermelon	3	N	แตงโม
+adherence	3	N	การยึดมั่น
+aspirin	3	N	แอสไพริน
+bard	3	N	กวี
+benevolent	3	ADJ	กุศล
+bog	3	N	ห้วย
+charisma	3	N	เสน่ห์
+devastation	3	N	การทำลายล้าง
+devout	3	ADJ	จริงใจ
+fiesta	3	N	งานรื่นเริง
+folly	3	N	ความเขลา
+hardwood	3	N	ไม้เนื้อแข็ง
+indispensable	3	ADJ	ขาดไม่ได้
+infirmary	3	N	โรงพยาบาล
+inhibit	3	VT	ยับยั้ง
+intoxicated	3	ADJ	มึนเมา
+itchy	3	ADJ	คัน
+latch	3	VT	ใส่กลอน
+libel	3	VT	กล่าวโจมตี
+ligament	3	N	เครื่องพันธนาการ
+likeness	3	N	ภาพเหมือน
+lofty	3	ADJ	สูงตระหง่าน
+maize	3	N	ข้าวโพด
+munitions	3	N	อาวุธ
+parlor	3	N	ห้องรับแขก
+pebble	3	N	กรวด
+perseverance	3	N	ความพยายาม
+pharmacist	3	N	เภสัชกร
+populace	3	N	ประชาชน
+pricey	3	ADJ	แพง
+relativity	3	N	ความสัมพันธ์
+ridicule	3	VT	เยาะเย้ย
+sculptor	3	N	ช่างแกะสลัก
+sincerity	3	N	ความจริงใจ
+sinful	3	ADJ	ชั่วร้าย
+sleek	3	ADJ	นุ่มนวล
+syllabus	3	N	หลักสูตร
+toad	3	N	คางคก
+vigilant	3	ADJ	ระแวดระวัง
+visitation	3	N	การเยี่ยม
+washer	3	N	เครื่องซักผ้า
+wick	3	VT	ดูด
+adept	3	ADJ	ชำนาญ
+advantageous	3	ADJ	เป็นประโยชน์
+afloat	3	ADV	ลอย
+agility	3	N	ความคล่องแคล่ว
+annoyance	3	N	ความรำคาญ
+anon	3	ADV	ในไม่ช้า
+archipelago	3	N	หมู่เกาะ
+bonfire	3	N	กองไฟ
+carver	3	N	ช่างแกะสลัก
+citadel	3	N	ป้อมปราการ
+deficient	3	ADJ	ขาด
+deterrent	3	ADJ	ขัดขวาง
+disgraceful	3	ADJ	น่าอับอาย
+doggy	3	N	สุนัข
+eerie	3	ADJ	น่ากลัว
+flung	3	VT	ขว้าง
+glide	3	VI	แล่น
+grieve	3	VI	เศร้าโศก
+grudge	3	N	ความไม่พอใจ
+hairstyle	3	N	ทรงผม
+harmonic	3	ADJ	ประสานกัน
+inhabit	3	VT	อยู่อาศัย
+intrusive	3	ADJ	ก้าวก่าย
+invoke	3	VT	ก่อให้เกิด
+joyous	3	ADJ	สนุกสนาน
+malignant	3	ADJ	เป็นอันตราย
+mend	3	VT	แก้ไข
+molten	3	ADJ	หลอมละลาย
+monsoon	3	N	ลมมรสุม
+persuasion	3	N	ความเชื่อ
+precedence	3	N	ฐานันดร
+propeller	3	N	ใบพัด
+racket	3	N	ธุรกิจ
+roundabout	3	ADJ	อ้อม
+saline	3	N	น้ำเกลือ
+temperate	3	ADJ	พอควร
+treble	3	ADJ	แหลม
+uncanny	3	ADJ	แปลก
+ungrateful	3	ADJ	อกตัญญู
+usefulness	3	N	ผลดี
+alligator	3	N	จระเข้
+approximation	3	N	ความคล้ายคลึง
+canonical	3	ADJ	เป็นที่ยอมรับ
+counsellor	3	N	ทนายความ
+dab	3	VT	ป้าย
+dissatisfaction	3	N	ความไม่พอใจ
+earthly	3	ADJ	เป็นไปได้
+elective	3	ADJ	โดยสมัครใจ
+eyewitness	3	N	ผู้เห็นเหตุการณ์
+foundry	3	N	โรงหล่อ
+gunman	3	N	มือปืน
+hardcover	3	N	หนังสือปกแข็ง
+hinge	3	N	บานพับ
+manifold	3	ADJ	หลากหลาย
+meek	3	ADJ	นอบน้อม
+mellow	3	VI	สุก
+miscarriage	3	N	ความล้มเหลว
+nip	3	VT	หนีบ
+ornament	3	VT	ประดับ
+outpatient	3	N	คนไข้นอก
+perish	3	VI	ตาย
+philanthropy	3	N	มูลนิธิ
+preparedness	3	N	ความพร้อม
+redundancy	3	N	ความซ้ำซ้อน
+relapse	3	VI	ทรุด
+relish	3	VT	เพลิดเพลิน
+rendezvous	3	VI	นัดพบ
+sideline	3	N	งานพิเศษ
+simplistic	3	ADJ	ง่าย
+supervise	3	VI	ตรวจตรา
+syllable	3	N	พยางค์
+treacherous	3	ADJ	ทรยศ
+untold	3	ADJ	มากมาย
+volt	3	N	โวลต์
+allocate	3	VT	จัดสรร
+barb	3	N	เงี่ยงปลา
+bolster	3	VT	สนับสนุน
+digestion	3	N	การย่อยอาหาร
+dissatisfied	3	ADJ	ไม่พอใจ
+garth	3	N	ลานบ้าน
+gloom	3	N	ความมืด
+gunner	3	N	มือปืน
+hypocritical	3	ADJ	เจ้าเล่ห์
+instruct	3	VI	สั่งสอน
+insurgency	3	N	การจลาจล
+intimidate	3	VT	ขู่
+labyrinth	3	N	ความยุ่งยาก
+linger	3	VI	อ้อยอิ่ง
+lousy	3	ADJ	น่ารังเกียจ
+mailbox	3	N	ตู้ไปรษณีย์
+ode	3	N	บทกวี
+overt	3	ADJ	ชัดเจน
+pajamas	3	N	ชุดนอน
+patriarch	3	N	หัวหน้าครอบครัว
+prematurely	3	ADV	ก่อนกำหนด
+proprietor	3	N	เจ้าของ
+quarrel	3	N	การทะเลาะ
+shoreline	3	N	ชายฝั่ง
+silhouette	3	N	โครงร่าง
+smug	3	ADJ	สบายใจ
+stagnant	3	ADJ	นิ่ง
+toughness	3	N	ความเหนียว
+valiant	3	ADJ	กล้าหาญ
+vigilante	3	N	ศาลเตี้ย
+abstraction	3	N	นามธรรม
+aspiration	3	N	ความทะเยอทะยาน
+attentive	3	ADJ	ใส่ใจ
+bulky	3	ADJ	เทอะทะ
+cameraman	3	N	ช่างภาพ
+coo	3	VI	ขัน
+descendant	3	N	ลูกหลาน
+disperse	3	VI	กระจาย
+enrich	3	VT	ประดับ
+epidemiology	3	N	ระบาดวิทยา
+exhaustive	3	ADJ	ละเอียดถี่ถ้วน
+hurtful	3	ADJ	น้อยใจ
+illuminate	3	VT	ชี้แจง
+inferno	3	N	นรก
+jog	3	VI	วิ่งเหยาะๆ
+jug	3	N	เหยือก
+loo	3	N	ห้องน้ำ
+orchid	3	N	กล้วยไม้
+overtake	3	VI	ตามทัน
+periphery	3	N	เส้นรอบวง
+piggy	3	ADJ	มูมมาม
+priesthood	3	N	การอุปสมบท
+punishable	3	ADJ	เป็นโทษ
+remnant	3	N	ส่วนที่เหลือ
+serenity	3	N	ความสงบเงียบ
+starch	3	N	แป้ง
+teaspoon	3	N	ช้อนชา
+toxin	3	N	พิษ
+veg	3	N	ผัก
+writ	3	N	ข้อเขียน
+zipper	3	N	ซิป
+acclaim	3	VT	โห่ร้อง
+adversary	3	N	คู่ต่อสู้
+believable	3	ADJ	น่าเชื่อถือ
+bloodshed	3	N	การฆ่าฟัน
+chariot	3	N	รถม้า
+chilli	3	N	พริก
+cholera	3	N	อหิวาตกโรค
+clinch	3	VT	ตัดสินใจ
+crumble	3	VI	พังทลาย
+excite	3	VT	กระตุ้น
+fay	3	N	ความเชื่อถือ
+hasty	3	ADJ	รีบเร่ง
+housekeeper	3	N	แม่บ้าน
+husky	3	ADJ	แหบ
+imitate	3	VT	เลียนแบบ
+markedly	3	ADV	อย่างชัดเจน
+mirage	3	N	ภาพลวงตา
+occult	3	VT	ซ่อน
+pediatrics	3	N	กุมารเวชศาสตร์
+perpendicular	3	ADJ	ชัน
+physique	3	N	เรือนร่าง
+plywood	3	N	ไม้อัด
+proficient	3	ADJ	ช่ำชอง
+regimen	3	N	กฎเกณฑ์
+roundup	3	N	บทสรุป
+sporadic	3	ADJ	กระจัดกระจาย
+stationery	3	N	เครื่องเขียน
+tempest	3	N	พายุ
+tofu	3	N	เต้าหู้
+truss	3	VT	มัด
+wacky	3	ADJ	ประหลาด
+wreckage	3	N	ซากปรักหักพัง
+adamant	3	ADJ	แน่วแน่
+airspace	3	N	น่านฟ้า
+amplitude	3	N	ความกว้างขวาง
+ardent	3	ADJ	กระตือรือร้น
+assay	3	VT	วิเคราะห์
+assorted	3	ADJ	หลากหลาย
+badminton	3	N	แบดมินตัน
+compel	3	VT	บังคับ
+conduit	3	N	ท่อ
+constraint	3	N	ข้อจำกัด
+defunct	3	ADJ	ตาย
+degrade	3	VT	ปลด
+diffuse	3	VI	กระจาย
+fishy	3	ADJ	น่าสงสัย
+frail	3	ADJ	แบบบาง
+glaze	3	VT	ขัดเงา
+goldfish	3	N	ปลาทอง
+grotesque	3	ADJ	พิสดาร
+horrid	3	ADJ	น่ากลัว
+lawless	3	ADJ	ผิดกฎหมาย
+objectively	3	ADV	อย่างยุติธรรม
+pore	3	N	รูขุมขน
+puke	3	VT	อาเจียน
+recital	3	N	การบรรยาย
+recite	3	VT	ท่อง
+recollection	3	N	ความทรงจำ
+refine	3	VT	กลั่น
+rosy	3	ADJ	มีความหวัง
+rupture	3	N	การแตกแยก
+shabby	3	ADJ	โกโรโกโส
+skid	3	VI	ลื่น
+solace	3	VT	ปลอบใจ
+tinker	3	N	ช่างบัดกรี
+topography	3	N	ภูมิประเทศ
+uptake	3	N	ปล่องควัน
+vantage	3	N	ความได้เปรียบ
+whine	3	VI	ครวญคราง
+withhold	3	VI	ระงับ
+abort	3	VI	แท้ง
+abound	3	VI	มากมาย
+astonished	3	ADJ	ประหลาดใจ
+banjo	3	N	แบนโจ
+barbaric	3	ADJ	ป่าเถื่อน
+blurry	3	ADJ	พร่ามัว
+competency	3	N	ความสามารถ
+crotch	3	N	เป้ากางเกง
+divisional	3	ADJ	แบ่งแยก
+dogma	3	N	หลักศาสนา
+emptiness	3	N	ความว่างเปล่า
+encompass	3	VT	ล้อมรอบ
+ensign	3	N	นายธง
+flatter	3	VT	ยกยอ
+fret	3	VI	กลัดกลุ้ม
+granger	3	N	ชาวนา
+gratification	3	N	ความพึงพอใจ
+gruesome	3	ADJ	น่ากลัว
+impetus	3	N	แรงกระตุ้น
+impulsive	3	ADJ	หุนหันพลันแล่น
+incense	3	N	กำยาน
+inhuman	3	ADJ	โหดร้าย
+injure	3	VT	ทำร้าย
+latent	3	ADJ	ซ่อนเร้น
+literate	3	ADJ	รู้หนังสือ
+lowly	3	ADJ	ต่ำ
+lucid	3	ADJ	สว่าง
+mutiny	3	N	การจลาจล
+outweigh	3	VT	ครอบงำ
+picket	3	N	ยาม
+poignant	3	ADJ	ฉุน
+polio	3	N	โปลิโอ
+potency	3	N	ศักยภาพ
+pretext	3	N	ข้ออ้าง
+restrain	3	VT	ยับยั้ง
+richly	3	ADV	มั่งคั่ง
+serene	3	ADJ	สงบนิ่ง
+simmer	3	VI	ตุ๋น
+sob	3	N	เสียงสะอื้น
+transverse	3	ADJ	ตามขวาง
+tweak	3	VT	หยิก
+unison	3	N	ความพร้อมเพรียงกัน
+uplift	3	VI	ยกขึ้น
+venerable	3	ADJ	น่าเคารพนับถือ
+wasteful	3	ADJ	ฟุ่มเฟือย
+advisable	3	ADJ	คู่ควร
+artisan	3	N	ช่างฝีมือ
+assortment	3	N	การจัดประเภท
+bison	3	N	กระทิง
+brothel	3	N	ซ่อง
+cartilage	3	N	กระดูกอ่อน
+casket	3	N	หีบศพ
+contraception	3	N	การคุมกำเนิด
+convex	3	ADJ	นูน
+crouch	3	VT	หมอบ
+detriment	3	N	ความเสียหาย
+dismal	3	ADJ	หดหู่
+electrician	3	N	ช่างไฟฟ้า
+equator	3	N	เส้นศูนย์สูตร
+estuary	3	N	ปากแม่น้ำ
+excise	3	VT	ตัดออก
+expel	3	VT	ไล่ออก
+gunpowder	3	N	ดินปืน
+heroism	3	N	วีรกรรม
+knack	3	N	ความสามารถพิเศษ
+liquidation	3	N	การชำระหนี้
+longitude	3	N	เส้นแวง
+meditate	3	VI	ครุ่นคิด
+mercenary	3	ADJ	รับจ้าง
+multiplication	3	N	การคูณ
+ordinarily	3	ADV	โดยปกติ
+pelvis	3	N	กระดูกเชิงกราน
+potty	3	N	ห้องน้ำ
+projectile	3	N	จรวด
+protracted	3	ADJ	ยืดเยื้อ
+quay	3	N	ท่าเรือ
+receptionist	3	N	พนักงานต้อนรับ
+remuneration	3	N	ค่าจ้าง
+revoke	3	VT	เพิกถอน
+richness	3	N	ความมั่งคั่ง
+secretive	3	ADJ	ปิดปาก
+smallpox	3	N	ไข้ทรพิษ
+sociological	3	ADJ	ทางสังคมวิทยา
+stair	3	N	ขั้นบันได
+tortoise	3	N	เต่า
+typewriter	3	N	เครื่องพิมพ์ดีด
+veggie	3	N	ผัก
+vividly	3	ADV	อย่างชัดเจน
+wiggle	3	VI	แกว่งไปแกว่งมา
+alum	3	N	สารส้ม
+avenge	3	VI	แก้เผ็ด
+brood	3	VT	กก
+cessation	3	N	การชะงัก
+commend	3	VT	แนะนำ
+dandy	3	ADJ	สำรวย
+fathom	3	VT	เข้าใจ
+flashy	3	ADJ	ฉูดฉาด
+floppy	3	ADJ	ห้อย
+fluoride	3	N	ฟลูออไรด์
+guideline	3	N	ตัวชี้นำ
+headmaster	3	N	ครูใหญ่
+heinous	3	ADJ	เลวร้าย
+hoe	3	N	จอบ
+impeccable	3	ADJ	สมบูรณ์แบบ
+inbound	3	ADJ	ขาเข้า
+infiltrate	3	VT	แทรกซึม
+inhale	3	VT	หายใจเข้า
+jellyfish	3	N	แมงกะพรุน
+lament	3	VI	โศกเศร้า
+leach	3	VI	กรอง
+manipulative	3	ADJ	จัดการ
+microbiology	3	N	จุลชีววิทยา
+modernity	3	N	ความทันสมัย
+nectar	3	N	น้ำผลไม้
+pastel	3	ADJ	สีซีด
+payoff	3	N	เงินสินบน
+phosphorus	3	N	ฟอสฟอรัส
+prod	3	VT	แหย่
+prodigy	3	ADJ	สิ่งมหัศจรรย์
+psychotherapy	3	N	จิตบำบัด
+quilt	3	N	ฟูก
+reptile	3	N	สัตว์เลื้อยคลาน
+sag	3	VI	ห้อย
+sauna	3	VI	อบไอน้ำ
+slum	3	N	แหล่งเสื่อมโทรม
+snare	3	N	กับดัก
+stomp	3	VI	กระทืบ
+summertime	3	N	ฤดูร้อน
+apiece	3	ADV	แต่ละ
+ascend	3	VI	ขึ้น
+blight	3	VT	ทำลาย
+braid	3	N	เปีย
+bulge	3	VI	นูน
+coincidentally	3	ADV	โดยบังเอิญ
+commandant	3	N	ผู้บัญชาการ
+conducive	3	ADJ	นำไปสู่
+cyanide	3	N	ไซยาไนด์
+denounce	3	VT	ประณาม
+dismantle	3	VT	รื้อ
+forceful	3	ADJ	หนักแน่น
+forte	3	N	จุดแข็ง
+hem	3	N	ขอบ
+housekeeping	3	N	การบ้านการเรือน
+intimately	3	ADV	อย่างใกล้ชิด
+kneel	3	VI	คุกเข่า
+liberate	3	VT	ขโมย
+luminous	3	ADJ	เข้าใจง่าย
+melodic	3	ADJ	ไพเราะ
+moustache	3	N	หนวด
+pitiful	3	ADJ	น่าสงสาร
+psychosis	3	N	โรคจิต
+recount	3	VT	เล่า
+rectangle	3	N	สี่เหลี่ยมผืนผ้า
+requisite	3	ADJ	จำเป็น
+revolve	3	VI	หมุนรอบ
+rightfully	3	ADV	อย่างยุติธรรม
+seduce	3	VT	ยั่วยวน
+shun	3	VT	หลบเลี่ยง
+sidekick	3	N	เพื่อนร่วมงาน
+stepfather	3	N	พ่อเลี้ยง
+urn	3	N	เหยือก
+waive	3	VT	สละสิทธิ์
+watergate	3	N	ประตูน้ำ
+annum	3	N	ปี
+aroma	3	N	กลิ่นหอม
+arsenic	3	N	สารหนู
+budge	3	VT	เคลื่อน
+clout	3	VT	ตี
+comical	3	ADJ	ตลกขบขัน
+corny	3	ADJ	ล้าสมัย
+cryptic	3	ADJ	กำกวม
+downgrade	3	N	ความตกต่ำ
+dreamy	3	ADJ	ช่างฝัน
+dung	3	N	มูลสัตว์
+eel	3	N	ปลาไหล
+formulate	3	VT	กำหนด
+glam	3	ADJ	น่าดู
+hoard	3	VT	กักตุน
+horde	3	N	โขยง
+ingenuity	3	N	ความเฉลียวฉลาด
+inorganic	3	ADJ	อนินทรีย์
+intestine	3	N	ลำไส้
+lifeless	3	ADJ	ตาย
+lovable	3	ADJ	น่ารัก
+mam	3	N	แม่
+moot	3	VI	ถกเถียง
+partake	3	VI	เข้าร่วม
+proctor	3	N	ตัวแทน
+pulpit	3	N	นักเทศน์
+puncture	3	VI	เจาะ
+renegade	3	ADJ	ทรยศ
+rotational	3	ADJ	หมุนรอบ
+seductive	3	ADJ	ยั่วยวน
+sludge	3	N	โคลน
+subtitle	3	N	หัวข้อย่อย
+summarize	3	VT	สรุป
+valor	3	N	ความกล้าหาญ
+vox	3	N	เสียงพูด
+watercolor	3	N	สีน้ำ
+abrasive	3	ADJ	กัดกร่อน
+accomplice	3	N	ผู้สมรู้ร่วมคิด
+annihilation	3	N	การทำลายล้าง
+armory	3	N	คลังแสง
+bathe	3	VT	ชำระล้าง
+craftsman	3	N	ช่างฝีมือ
+curvature	3	N	ความโค้ง
+enactment	3	N	กฎหมาย
+enlighten	3	VT	สอน
+grandeur	3	N	ความสง่างาม
+knuckle	3	VT	เขก
+maniac	3	N	คนบ้า
+memorize	3	VT	ท่องจำ
+meteorology	3	N	อุตุนิยมวิทยา
+mindless	3	ADJ	ไม่มีเหตุผล
+misconception	3	N	ความเข้าใจผิด
+momentarily	3	ADV	ชั่วขณะ
+nom	3	N	ชื่อ
+nudge	3	VT	ถอง
+reciprocal	3	ADJ	กันและกัน
+seaweed	3	N	สาหร่ายทะเล
+selfishness	3	N	ความเห็นแก่ตัว
+shaman	3	N	หมอ
+signify	3	VT	มีความหมาย
+sketchy	3	ADJ	คร่าวๆ
+squirt	3	N	กระบอกฉีด
+superpower	3	N	ประเทศมหาอำนาจ
+tempt	3	VT	ล่อลวง
+whiff	3	VT	สูดดม
+wilt	3	VI	เฉา
+antigen	3	N	แอนติเจน
+aristocracy	3	N	ชนชั้นสูง
+bile	3	N	น้ำดี
+carcass	3	N	โครง
+carousel	3	N	ม้าหมุน
+clutter	3	N	ความยุ่งเหยิง
+cutoff	3	N	ทางลัด
+deformed	3	ADJ	พิกลพิการ
+detain	3	VT	กักขัง
+disarm	3	VT	ปลดอาวุธ
+drawback	3	N	ข้อเสียเปรียบ
+feeble	3	ADJ	อ่อนกำลัง
+fend	3	VT	ป้องกัน
+flake	3	VI	งีบหลับ
+fragrant	3	ADJ	หอม
+gallant	3	ADJ	กล้าหาญ
+goldsmith	3	N	ช่างทอง
+hermit	3	N	ฤๅษี
+indebted	3	ADJ	ติดหนี้
+kink	3	N	ตำหนิ
+loco	3	ADJ	บ้า
+lorry	3	N	รถบรรทุก
+mingle	3	VI	ผสม
+modernist	3	N	คนสมัยใหม่
+mover	3	N	ผู้มีอำนาจ
+outback	3	N	ชนบท
+pave	3	VT	ปูพื้น
+philanthropic	3	ADJ	ใจบุญ
+plow	3	N	คันไถ
+prolong	3	VT	ยืดเวลา
+sassy	3	ADJ	โอหัง
+subversive	3	ADJ	ล้มล้าง
+tramp	3	N	คนจรจัด
+trot	3	VI	วิ่งเหยาะๆ
+vertex	3	N	จุดสูงสุด
+affirm	3	VI	ยืนยัน
+airy	3	ADJ	สบายใจ
+anecdote	3	N	เรื่องราว
+appease	3	VT	พะเน้าพะนอ
+aptitude	3	N	แนวโน้ม
+assassinate	3	VT	ลอบสังหาร
+brisk	3	ADJ	กระฉับกระเฉง
+consort	3	N	คู่ครอง
+curiously	3	ADV	แปลก
+defer	3	VT	ยืดเวลา
+demeanor	3	N	พฤติกรรม
+detergent	3	N	ผงซักฟอก
+detour	3	VT	เลี้ยว
+ethereal	3	ADJ	บอบบาง
+fluff	3	N	ความผิดพลาด
+giver	3	N	ผู้ให้
+gunpoint	3	N	ปากกระบอกปืน
+heartache	3	N	ความเสียใจ
+insurgent	3	N	กบฎ
+janitor	3	N	ภารโรง
+manure	3	N	ปุ๋ยธรรมชาติ
+meteorite	3	N	อุกกาบาต
+multiplier	3	N	ตัวคูณ
+oblique	3	ADJ	เฉียง
+palsy	3	N	อัมพาต
+realisation	3	N	ความเข้าใจ
+repel	3	VT	ขับไล่
+seaman	3	N	กะลาสี
+slumber	3	VI	งีบหลับ
+staunch	3	ADJ	ซื่อสัตย์
+swoop	3	VT	ฉกฉวย
+telly	3	N	โทรทัศน์
+vocation	3	N	วิชาชีพ
+abbreviated	3	ADJ	สั้น
+carton	3	N	กล่อง
+chute	3	N	น้ำตก
+companionship	3	N	ความเป็นเพื่อน
+complacent	3	ADJ	พึงพอใจ
+deprive	3	VT	ยึดทรัพย์
+exaggerate	3	VT	กล่าวเกินจริง
+femme	3	N	ผู้หญิง
+gimmick	3	N	เคล็ดลับ
+groundwork	3	N	พื้นฐาน
+intersect	3	VT	ตัดกัน
+keel	3	N	กระดูกงู
+kilometer	3	N	กิโลเมตร
+lifeboat	3	N	เรือชูชีพ
+motorbike	3	N	รถจักรยานยนต์
+palpable	3	ADJ	ชัดเจน
+perk	3	VI	กรอง
+perverse	3	ADJ	ตรงกันข้าม
+plume	3	N	ขนนก
+plump	3	ADJ	ท้วม
+radiology	3	N	รังสีวิทยา
+recoil	3	VI	ถอยหลัง
+rejoin	3	VI	ตอบกลับ
+remission	3	N	การผ่อนคลาย
+renounce	3	VT	ละทิ้ง
+resonate	3	VI	ก้องกังวาน
+scourge	3	N	แส้
+sneeze	3	VI	จาม
+sorely	3	ADV	อย่างมากมาย
+sprite	3	N	เทพยดา
+stead	3	N	ตัวแทน
+veterinarian	3	N	สัตวแพทย์
+weasel	3	VT	หลีก
+zoology	3	N	สัตววิทยา
+aeroplane	3	N	เครื่องบิน
+allege	3	VT	กล่าวหา
+arduous	3	ADJ	ยากลำบาก
+boa	3	N	งูเหลือม
+bruise	3	VI	ต่อย
+circumference	3	N	เส้นรอบวง
+concur	3	VI	เห็นด้วย
+delicacy	3	N	ความละเอียดอ่อน
+demolish	3	VT	รื้อถอน
+dilute	3	VI	เจือจาง
+fireball	3	N	ลูกไฟ
+floss	3	N	ไหมขัดฟัน
+gist	3	N	ใจความสำคัญ
+grievous	3	ADJ	สลดใจ
+handkerchief	3	N	ผ้าเช็ดหน้า
+howl	3	VI	เห่าหอน
+insolvency	3	N	การล้มละลาย
+intermediary	3	N	สื่อกลาง
+laughable	3	ADJ	น่าขัน
+locus	3	N	สถานที่
+mobilize	3	VI	ระดมกำลัง
+nag	3	VT	ดุด่า
+nook	3	N	มุม
+repulsive	3	ADJ	น่ารังเกียจ
+slant	3	N	ความคิดเห็น
+sleepless	3	ADJ	นอนไม่หลับ
+sulphur	3	N	กำมะถัน
+tacky	3	ADJ	เหนียว
+terminus	3	N	ปลายทาง
+tout	3	VI	ชักชวน
+undertaker	3	N	สัปเหร่อ
+anemia	3	N	ความอ่อนแอ
+animosity	3	N	ความเกลียดชัง
+beggar	3	N	คนจน
+bouncy	3	ADJ	กระฉับกระเฉง
+canteen	3	N	โรงอาหาร
+carbohydrate	3	N	คาร์โบไฮเดรต
+condone	3	VT	ให้อภัย
+contiguous	3	ADJ	ใกล้ชิด
+desolate	3	ADJ	หดหู่ใจ
+divergence	3	N	ความแตกต่าง
+esoteric	3	ADJ	เป็นความลับ
+felon	3	N	อาชญากร
+flammable	3	ADJ	ไวไฟ
+footnote	3	N	เชิงอรรถ
+garnet	3	N	โกเมน
+grate	3	N	ตะแกรง
+hairdresser	3	N	ช่างทำผม
+hardness	3	N	ความแข็ง
+inertia	3	N	ความเฉื่อย
+insurrection	3	N	การจลาจล
+lei	3	N	พวงมาลัย
+nerdy	3	ADJ	โง่
+nifty	3	ADJ	เชี่ยวชาญ
+piazza	3	N	ตลาด
+promenade	3	VI	เดินเล่น
+proximal	3	ADJ	ใกล้เคียง
+ration	3	VT	ปันส่วน
+seine	3	N	อวน
+shawl	3	N	ผ้าคลุมไหล่
+shroud	3	VT	ซ่อน
+stardust	3	N	จินตนาการ
+vehemently	3	ADV	อย่างรุนแรง
+vendetta	3	N	ความพยาบาท
+alderman	3	N	เทศมนตรี
+alienation	3	N	ความห่างเหิน
+anthropologist	3	N	นักมานุษยวิทยา
+attrition	3	N	การสึกกร่อน
+cockroach	3	N	แมลงสาบ
+cumbersome	3	ADJ	ยุ่งยาก
+diversify	3	VI	หลากหลาย
+firewood	3	N	ฟืน
+gabby	3	ADJ	ช่างพูด
+horseshoe	3	N	เกือกม้า
+infer	3	VT	อนุมาน
+inpatient	3	N	คนไข้ใน
+laird	3	N	เจ้าของที่ดิน
+manhood	3	N	ความเป็นชาย
+martyrdom	3	N	ความทุกข์ทรมาน
+napkin	3	N	ผ้าเช็ดปาก
+perpetually	3	ADV	อย่างต่อเนื่อง
+politico	3	N	นักการเมือง
+probate	3	N	ผู้กระทำผิด
+propel	3	VT	ขับเคลื่อน
+propensity	3	N	ความโน้มเอียง
+rundown	3	N	บทสรุป
+ruse	3	N	อุบาย
+seniority	3	N	ระดับอาวุโส
+shorthand	3	N	ชวเลข
+socialize	3	VI	คบหาสมาคม
+sportsman	3	N	นักกีฬา
+stepmother	3	N	แม่เลี้ยง
+swagger	3	VI	เดินกร่าง
+swirl	3	VI	หมุน
+thumping	3	ADJ	เด่น
+tot	3	N	เด็กเล็ก
+walkway	3	N	ทางเดินเท้า
+windmill	3	N	กังหันลม
+wrapper	3	N	หีบห่อ
+allure	3	VT	ดึงดูด
+bayonet	3	N	ดาบปลายปืน
+bombshell	3	N	ลูกระเบิด
+byte	3	N	ไบต์
+carat	3	N	กะรัต
+chairperson	3	N	ประธาน
+chore	3	N	งานบ้าน
+circumvent	3	VT	หลีกเลี่ยง
+cranky	3	ADJ	แปลกประหลาด
+deteriorate	3	VI	เสื่อมโทรม
+disorderly	3	ADJ	ไม่เป็นระเบียบ
+embankment	3	N	เขื่อน
+filly	3	N	เด็กผู้หญิง
+formality	3	N	พิธี
+fortitude	3	N	ความอดทน
+gambler	3	N	นักเสี่ยงโชค
+gent	3	N	สุภาพบุรุษ
+harmonious	3	ADJ	ประสานกัน
+hornet	3	N	แตน
+incline	3	VI	โค้ง
+insignia	3	N	เครื่องยศ
+isotope	3	N	ไอโซโทป
+jigsaw	3	N	ตัวต่อ
+kindred	3	N	ญาติพี่น้อง
+lollipop	3	N	อมยิ้ม
+mischievous	3	ADJ	ซน
+misunderstand	3	VT	เข้าใจผิด
+mucus	3	N	น้ำมูก
+pharmacology	3	N	เภสัชวิทยา
+ply	3	VI	บิด
+prog	3	N	รายการ
+proponent	3	N	ผู้เสนอ
+redress	3	VT	ชดเชย
+rife	3	ADJ	แพร่กระจาย
+sharpen	3	VI	คม
+sickle	3	N	เคียว
+snuff	3	VT	ดับไฟ
+tablespoon	3	N	ช้อนโต๊ะ
+thrash	3	VT	เฆี่ยน
+warship	3	N	เรือรบ
+zenith	3	N	จุดสุดยอด
+abbreviation	3	N	การย่อ
+animate	3	ADJ	มีชีวิต
+atrocious	3	ADJ	เหี้ยมโหด
+avert	3	VT	เบน
+chromium	3	N	โครเมียม
+cram	3	VT	อัด
+crossword	3	N	ปริศนาอักษรไขว้
+decipher	3	VT	ถอดรหัส
+displeasure	3	N	ความไม่พอใจ
+fondness	3	N	ความชอบ
+grouse	3	N	การบ่นว่า
+growl	3	N	เสียงคำราม
+habitual	3	ADJ	เป็นนิสัย
+hammock	3	N	เปลญวน
+hazy	3	ADJ	พร่ามัว
+impede	3	VT	กีดขวาง
+instantaneous	3	ADJ	ทันที
+jobless	3	ADJ	ตกงาน
+justifiable	3	ADJ	สมเหตุสมผล
+louvre	3	N	ช่องระบายอากาศ
+pancreas	3	N	ตับอ่อน
+parlour	3	N	ห้องรับแขก
+proverb	3	N	ภาษิต
+ratification	3	N	การอนุมัติ
+refute	3	VT	ปฏิเสธ
+soggy	3	ADJ	เปียกโชก
+spleen	3	N	ม้าม
+steadfast	3	ADJ	แน่นอน
+stoop	3	VI	ถ่อมตัว
+trampoline	3	N	เตียงผ้าใบ
+tranquil	3	ADJ	สงบสุข
+unwell	3	ADJ	ไม่สบาย
+vacate	3	VT	ออกจาก
+abode	3	N	บ้าน
+abomination	3	N	ความชัง
+acutely	3	ADV	อย่างรุนแรง
+astray	3	ADV	พลัด
+denominator	3	N	ตัวหาร
+extermination	3	N	การทำลายล้าง
+firefly	3	N	หิ่งห้อย
+grandchild	3	N	หลาน
+hegemony	3	N	ความมีอำนาจ
+hippo	3	N	ช้างน้ำ
+inaction	3	N	ความเฉื่อยชา
+juror	3	N	ลูกขุน
+kilo	3	N	กิโลกรัม
+kinship	3	N	ตระกูล
+lenient	3	ADJ	ปรานี
+mediate	3	VT	ไกล่เกลี่ย
+millimeter	3	N	มิลลิเมตร
+modernism	3	N	ความทันสมัย
+parentheses	3	N	วงเล็บ
+pluck	3	N	ความกล้าหาญ
+preventative	3	N	การป้องกัน
+quail	3	VI	เสียขวัญ
+resonant	3	ADJ	ก้องกังวาน
+screwdriver	3	N	ไขควง
+stately	3	ADJ	โอ่อ่า
+suitably	3	ADV	อย่างเหมาะสม
+transfusion	3	N	การถ่ายเลือด
+upheaval	3	N	ความวุ่นวาย
+veneer	3	N	ไม้อัด
+viscosity	3	N	ความเหนียว
+armada	3	N	กองเรือรบ
+cadence	3	N	จังหวะ
+cipher	3	N	ศูนย์
+constipation	3	N	อาการท้องผูก
+contraband	3	N	สินค้าเถื่อน
+decisively	3	ADV	อย่างแน่นอน
+deodorant	3	N	ยาดับกลิ่น
+disapprove	3	VT	ไม่เห็นด้วย
+dormitory	3	N	หอพัก
+femininity	3	N	ความเป็นผู้หญิง
+fickle	3	ADJ	แปรปรวน
+forage	3	N	อาหารสัตว์
+grapple	3	VT	จับ
+groan	3	VI	คราง
+grub	3	N	อาหาร
+hoist	3	VT	ยกขึ้น
+huff	3	VT	หอบ
+incite	3	VT	กระตุ้น
+inhalation	3	N	การหายใจเข้า
+intoxication	3	N	ความมัวเมา
+leaflet	3	N	ใบปลิว
+mediocrity	3	N	คนธรรมดา
+murky	3	ADJ	มืดมัว
+nab	3	VT	จับ
+omen	3	N	ลางบอกเหตุ
+pedagogy	3	N	ครุศาสตร์
+perm	3	VT	ดัดผม
+piedmont	3	N	ตีนเขา
+relinquish	3	VT	สละ
+resolute	3	ADJ	แน่วแน่
+schematic	3	N	แผนผัง
+seawater	3	N	น้ำทะเล
+sentient	3	ADJ	มีความรู้สึก
+stockpile	3	N	คลังสินค้า
+wondrous	3	ADJ	มหัศจรรย์
+woof	3	N	เนื้อผ้า
+wrinkle	3	VI	ย่น
+abundantly	3	ADV	อย่างมาก
+affliction	3	N	ความเจ็บปวดรวดร้าว
+corrosive	3	ADJ	กัดกร่อน
+dispense	3	VT	ให้
+exhale	3	VI	หายใจออก
+frugal	3	ADJ	ประหยัด
+galore	3	ADV	มากมาย
+goon	3	N	มือปืน
+gully	3	N	ห้วย
+humankind	3	N	พลโลก
+hydroelectric	3	ADJ	พลังน้ำ
+kiln	3	N	เตาเผา
+macaroni	3	N	มะกะโรนี
+momentous	3	ADJ	ชั่วขณะ
+padre	3	N	บาทหลวง
+pug	3	N	นักมวย
+quill	3	N	เพลา
+renown	3	N	ชื่อเสียง
+revel	3	VI	สนุกสนาน
+shambles	3	N	ความยุ่งเหยิง
+shipwreck	3	N	ความล้มเหลว
+shrewd	3	ADJ	หลักแหลม
+spout	3	VI	พ่น
+trespass	3	VI	ละเมิดกฎหมาย
+accountancy	3	N	การบัญชี
+alibi	3	VI	แก้ตัว
+binoculars	3	N	กล้องส่องทางไกล
+bonkers	3	ADJ	บ้าคลั่ง
+brazen	3	ADJ	หน้าไม่อาย
+condominium	3	N	คอนโดมิเนียม
+copious	3	ADJ	มากมาย
+craftsmanship	3	N	ฝีมือ
+craziness	3	N	ความบ้า
+creditor	3	N	เจ้าหนี้
+crypt	3	N	ห้องใต้ดิน
+dispel	3	VT	ขับไล่
+dissident	3	N	ผู้คัดค้าน
+egregious	3	ADJ	ชั่วร้าย
+elasticity	3	N	ความยืดหยุ่น
+eyeball	3	N	ลูกตา
+gambit	3	N	กลเม็ด
+grille	3	N	ลูกกรง
+hemorrhage	3	N	การตกเลือด
+hereafter	3	ADV	ต่อไปนี้
+idealism	3	N	อุดมคตินิยม
+impeach	3	VT	ฟ้องร้อง
+lexicon	3	N	พจนานุกรม
+medusa	3	N	แมงกะพรุน
+mower	3	N	เครื่องตัดหญ้า
+oblige	3	VT	บังคับ
+pesky	3	ADJ	น่ารำคาญ
+planter	3	N	กระถาง
+plenary	3	ADJ	เต็มที่
+postman	3	N	บุรุษไปรษณีย์
+pseudonym	3	N	นามปากกา
+rebuke	3	VT	ดุด่า
+retaliate	3	VI	ตอบโต้
+rook	3	VT	โกง
+rouse	3	VT	กระตุ้น
+scant	3	ADJ	ขาดแคลน
+semblance	3	N	การเสแสร้ง
+tangle	3	VI	ยุ่งเหยิง
+whimsical	3	ADJ	แปลกประหลาด
+accordion	3	N	หีบเพลง
+alimony	3	N	ค่าเลี้ยงดู
+apprehension	3	N	ความเข้าใจ
+blackness	3	N	ความดำมืด
+boyhood	3	N	วัยเด็ก
+briefcase	3	N	กระเป๋าหิ้ว
+complainant	3	N	ผู้ร้องทุกข์
+cursor	3	N	เคอร์เซอร์
+deduct	3	VI	ลงความเห็น
+diaphragm	3	N	กะบังลม
+dispensary	3	N	ร้านขายยา
+executioner	3	N	เพชฌฆาต
+expressway	3	N	ทางด่วน
+glider	3	N	เครื่องร่อน
+grime	3	N	รอยเปื้อน
+impart	3	VT	ติดต่อสื่อสาร
+inert	3	ADJ	เฉื่อยชา
+lonesome	3	ADJ	หงอยเหงา
+lug	3	VT	ลาก
+motley	3	ADJ	หลากหลาย
+nit	3	N	คนโง่
+obstruct	3	VT	ขวางทาง
+overcrowded	3	ADJ	แออัดยัดเยียด
+pleasurable	3	ADJ	ให้ความเพลิดเพลิน
+plough	3	VI	ไถ
+prefect	3	N	เจ้าหน้าที่
+propagate	3	VI	แพร่พันธุ์
+remit	3	VT	ผ่อนคลาย
+retrograde	3	VI	ถอยหลัง
+revere	3	VT	เคารพนับถือ
+scarecrow	3	N	หุ่นไล่กา
+sceptical	3	N	น่าสงสัย
+soybean	3	N	ถั่วเหลือง
+stopper	3	VT	ปิด
+subtlety	3	N	ความบอบบาง
+thunderbolt	3	N	ฟ้าผ่า
+toggle	3	N	สลัก
+tourney	3	N	การแข่งขัน
+unwind	3	VI	ผ่อนคลาย
+wayward	3	ADJ	เอาแต่ใจ
+yoke	3	N	แอก
+ailing	3	ADJ	เจ็บป่วย
+airflow	3	N	กระแสลม
+bridesmaid	3	N	เพื่อนเจ้าสาว
+cavern	3	N	ถ้ำ
+certify	3	VT	รับรอง
+champaign	3	N	ที่ราบ
+debtor	3	N	ลูกหนี้
+derail	3	VI	ตกราง
+distort	3	VT	บิดเบือน
+dreary	3	ADJ	เศร้าซึม
+frighten	3	VT	เขย่าขวัญ
+harrow	3	N	คราด
+henceforth	3	ADV	ต่อจากนี้
+hobo	3	N	คนจรจัด
+housework	3	N	งานบ้าน
+humiliate	3	VT	ขายหน้าขายตา
+indignation	3	N	ความโกรธเคือง
+jive	3	N	เรื่องไร้สาระ
+lass	3	N	เด็กสาว
+lull	3	VT	กล่อม
+lullaby	3	N	เพลงกล่อมเด็ก
+marge	3	N	ริม
+metaphysics	3	N	อภิปรัชญา
+meticulously	3	ADV	อย่างพิถีพิถัน
+momentary	3	ADJ	ชั่วขณะ
+prerogative	3	N	สิทธิพิเศษ
+prudential	3	ADJ	รอบคอบ
+pry	3	VI	สอดรู้สอดเห็น
+repressive	3	ADJ	อดกลั้น
+sentry	3	N	ยาม
+silverware	3	N	เครื่องเงิน
+slimy	3	ADJ	บอบบาง
+specter	3	N	วิญญาณ
+stroller	3	N	คนจรจัด
+stub	3	N	โคน
+subgroup	3	N	กลุ่มย่อย
+tact	3	N	ประสาทสัมผัส
+tiresome	3	ADJ	น่าเบื่อหน่าย
+unruly	3	ADJ	เกเร
+venomous	3	ADJ	มีพิษ
+abstain	3	VI	งดเว้น
+airliner	3	N	สายการบิน
+banish	3	VT	เนรเทศ
+bluntly	3	ADV	ขวานผ่าซาก
+bootleg	3	ADJ	เถื่อน
+brine	3	N	น้ำเค็ม
+callous	3	ADJ	ใจดำ
+cartoonist	3	N	นักเขียนการ์ตูน
+cellulose	3	N	เซลลูโลส
+circuitry	3	N	วงจรไฟฟ้า
+creole	3	N	ภาษาครีโอล
+dainty	3	ADJ	งดงาม
+dexterity	3	N	ความคล่องแคล่ว
+drugstore	3	N	ร้านขายยา
+faucet	3	N	ก๊อกน้ำ
+gratifying	3	ADJ	น่าพอใจ
+hairline	3	N	ไรผม
+hunch	3	VT	โค้ง
+inconceivable	3	ADJ	เหลือเชื่อ
+mogul	3	N	ผู้มีอำนาจ
+nimble	3	ADJ	ว่องไว
+objectionable	3	ADJ	น่ารังเกียจ
+outlandish	3	ADJ	แปลกประหลาด
+outlying	3	ADJ	ห่างไกล
+paraphrase	3	VT	ถอดความ
+pediatrician	3	N	กุมารแพทย์
+publicist	3	N	นักประชาสัมพันธ์
+rascal	3	N	คนพาล
+rigor	3	N	ความเข้มงวด
+shank	3	N	ขา
+southward	3	N	ทางทิศใต้
+tenancy	3	N	การเช่า
+testimonial	3	N	หนังสือรับรอง
+thence	3	ADV	จากนั้น
+trashy	3	ADJ	ไร้ค่า
+unholy	3	ADJ	ใจบาป
+upland	3	N	ที่สูง
+yawn	3	VI	หาว
+adrift	3	ADJ	ไม่มีจุดหมาย
+aegis	3	N	การป้องกัน
+almanac	3	N	ปฏิทินโหราศาสตร์
+aloe	3	N	หางจระเข้
+ancillary	3	ADJ	ช่วยเหลือ
+antiquated	3	ADJ	เก่าแก่
+brill	3	ADJ	ดีมาก
+brim	3	ADJ	ขอบ
+coney	3	N	กระต่าย
+cremation	3	N	การเผาศพ
+detonation	3	N	การระเบิด
+foolishness	3	N	ความเขลา
+hoof	3	N	กีบ
+islander	3	N	ชาวเกาะ
+ism	3	N	ลัทธิ
+jest	3	VI	พูดตลก
+leaky	3	ADJ	รั่ว
+mannequin	3	N	นางแบบ
+masterful	3	ADJ	เชี่ยวชาญ
+maximal	3	ADJ	สูงสุด
+mistrust	3	N	ความไม่ไว้วางใจ
+nib	3	N	ปลาย
+palatable	3	ADJ	อร่อย
+quack	3	N	หมอเถื่อน
+regenerative	3	ADJ	ปฏิรูป
+saucer	3	N	จานรอง
+slough	3	N	คราบ
+solicit	3	VI	เรียกร้อง
+spar	3	VI	ทะเลาะ
+stimulant	3	N	สิ่งกระตุ้น
+stow	3	VT	จัดเก็บ
+subdue	3	VT	ปราบ
+succumb	3	VI	จำนน
+sympathize	3	VI	เห็นใจ
+talisman	3	N	เครื่องราง
+thwart	3	VT	ขัดขวาง
+tumultuous	3	ADJ	อึกทึกครึกโครม
+unclean	3	ADJ	สกปรก
+unitary	3	ADJ	หนึ่งเดียว
+vibrate	3	VI	สั่น
+aquaculture	3	N	เพาะเลี้ยงสัตว์น้ำ
+asterisk	3	N	เครื่องหมายดอกจัน
+bod	3	N	คน
+compendium	3	N	บทสรุป
+complacency	3	N	ความพึงพอใจ
+contentment	3	N	ความพอใจ
+crossbow	3	N	หน้าไม้
+crux	3	N	ประเด็นสำคัญ
+deluge	3	N	อุทกภัย
+dilapidated	3	ADJ	ชำรุดทรุดโทรม
+expedite	3	VT	เร่ง
+fearsome	3	ADJ	น่ากลัว
+flax	3	N	ป่าน
+freighter	3	N	เรือขนส่งสินค้า
+glorify	3	VT	ยกย่อง
+heartwarming	3	ADJ	อบอุ่นใจ
+impediment	3	N	สิ่งกีดขวาง
+insistent	3	ADJ	ยืนยัน
+leisurely	3	ADJ	ตามสบาย
+masquerade	3	VI	เสแสร้ง
+materialism	3	N	วัตถุนิยม
+meager	3	ADJ	ขาดแคลน
+minion	3	N	คนรับใช้
+motherland	3	N	บ้านเกิดเมืองนอน
+observant	3	ADJ	ช่างสังเกต
+ostrich	3	N	นกกระจอกเทศ
+perplexed	3	ADJ	ซับซ้อน
+renovate	3	VT	ปฏิสังขรณ์
+secondhand	3	ADJ	มือสอง
+shiver	3	VI	สั่น
+somber	3	ADJ	ทึม
+springtime	3	N	ฤดูใบไม้ผลิ
+sweepstakes	3	N	การพนัน
+tremor	3	N	เสียงสั่น
+unsatisfactory	3	ADJ	ไม่พอใจ
+acupuncture	3	N	การฝังเข็ม
+anvil	3	N	ทั่ง
+armament	3	N	อาวุธยุทธภัณฑ์
+belligerent	3	ADJ	เป็นปฏิปักษ์
+boundless	3	ADJ	ไม่มีที่สิ้นสุด
+brooch	3	N	เข็มกลัด
+coinage	3	N	การบัญญัติศัพท์
+consummate	3	ADJ	มากมาย
+cramp	3	N	ตะคริว
+decoy	3	VT	ล่อลวง
+depraved	3	ADJ	ทุจริต
+derivation	3	N	แหล่งที่มา
+diem	3	N	วัน
+drool	3	N	น้ำลาย
+ebb	3	VI	ลดลง
+extinguish	3	VT	ทำลาย
+foray	3	VI	จู่โจม
+fruitless	3	ADJ	ไร้ประโยชน์
+garnish	3	VT	ประดับ
+goody	3	N	สิ่งดึงดูดใจ
+grassland	3	N	ทุ่งหญ้า
+headway	3	N	ความคืบหน้า
+hutch	3	N	กรง
+intrepid	3	ADJ	กล้าหาญ
+jetty	3	N	ท่าเทียบเรือ
+kip	3	N	เตียง
+nervousness	3	N	ความประหม่า
+penicillin	3	N	ยาปฏิชีวนะ
+petal	3	N	กลีบดอกไม้
+poise	3	VI	ทรงตัว
+polygon	3	N	รูปหลายเหลี่ยม
+radiance	3	N	ความเบิกบาน
+reciprocity	3	N	การพึ่งพาอาศัยกัน
+replenish	3	VT	เติม
+sleazy	3	ADJ	สกปรก
+snipe	3	VT	ใส่ร้าย
+snuggle	3	VI	อิงแอบ
+sociologist	3	N	นักสังคมวิทยา
+stave	3	N	ขั้นบันได
+strangle	3	VT	บีบบังคับ
+streamer	3	N	ลำแสง
+swami	3	N	ผู้รอบรู้
+tenacious	3	ADJ	เหนียว
+tremble	3	VI	กระเทือน
+trove	3	N	ขุมทรัพย์
+unconsciously	3	ADV	โดยไม่รู้ตัว
+apprehensive	3	ADJ	ประหวั่น
+assent	3	VI	เห็นด้วย
+blot	3	N	รอยเปื้อน
+cathode	3	N	ขั้วลบ
+civility	3	N	ความสุภาพ
+consequential	3	ADJ	สำคัญ
+crock	3	N	เครื่องปั้นดินเผา
+daybreak	3	N	ฟ้าสาง
+dragonfly	3	N	แมลงปอ
+erode	3	VI	กร่อน
+grasshopper	3	N	ตั๊กแตน
+incessant	3	ADJ	เรื่อยๆ
+innumerable	3	ADJ	นับไม่ถ้วน
+invariant	3	N	ค่าคงที่
+kebab	3	N	เนื้อสะเต๊ะ
+manoeuvre	3	N	กลยุทธ์
+mariner	3	N	กะลาสี
+preclude	3	VT	ขัดขวาง
+regularity	3	N	ความสม่ำเสมอ
+retract	3	VT	หด
+scaffold	3	N	นั่งร้าน
+schooner	3	N	เรือใบ
+servitude	3	N	ความเป็นทาส
+stuffy	3	ADJ	คัดจมูก
+tasteless	3	ADJ	น่าเบื่อ
+toil	3	VI	ทำงานหนัก
+twig	3	N	กิ่งไม้
+vigor	3	N	พลังงาน
+watcher	3	N	องครักษ์
+widower	3	N	พ่อม่าย
+wot	3	VI	เข้าใจ
+antagonistic	3	ADJ	เป็นปฏิปักษ์
+apprehend	3	VT	เข้าใจ
+banger	3	N	ไส้กรอก
+belated	3	ADJ	ล่าช้า
+betterment	3	N	การปรับปรุง
+blackboard	3	N	กระดานดำ
+bystander	3	N	ผู้เห็นเหตุการณ์
+cleanly	3	ADV	สะอาด
+concave	3	ADJ	เว้า
+decode	3	VT	ถอดรหัส
+eventful	3	ADJ	มีความหมาย
+fawn	3	VI	ประจบ
+incandescent	3	ADJ	ร้อนแรง
+indistinct	3	ADJ	คลุมเครือ
+jolt	3	VT	กระตุก
+juggle	3	VT	ตบตา
+kerosene	3	N	น้ำมันก๊าด
+likeable	3	ADJ	น่าพอใจ
+mince	3	VT	สับ
+monogram	3	N	อักษรย่อ
+nobleman	3	N	ขุนนาง
+roadblock	3	N	สิ่งกีดขวาง
+shoemaker	3	N	ช่างทำรองเท้า
+shortfall	3	N	ความขาดแคลน
+sift	3	VI	กรอง
+silo	3	N	ฉาง
+soot	3	N	เขม่า
+speck	3	N	แต้ม
+stylus	3	N	ปากกาหมึกซึม
+subclass	3	N	กลุ่มย่อย
+sumptuous	3	ADJ	ฟุ่มเฟือย
+vapour	3	N	ไอน้ำ
+vas	3	N	หลอด
+veer	3	VI	หันเห
+wither	3	VI	เหี่ยวแห้ง
+wobble	3	VI	สั่น
+aggressor	3	N	ฝ่ายรุกราน
+candlelight	3	N	แสงเทียน
+chit	3	N	ใบเสร็จ
+cog	3	VT	โกง
+deciduous	3	ADJ	ผลัดใบ
+dissuade	3	VT	ห้ามปราม
+evaporate	3	VI	ระเหย
+exorbitant	3	ADJ	มากเกินไป
+eyelid	3	N	เปลือกตา
+fitter	3	N	ช่างฟิต
+flagrant	3	ADJ	ปรากฏชัด
+florist	3	N	คนขายดอกไม้
+garb	3	N	เครื่องแต่งตัว
+glaucoma	3	N	ต้อหิน
+grocer	3	N	คนขายของชำ
+headless	3	ADJ	หัวขาด
+hindrance	3	N	เครื่องกีดขวาง
+inflate	3	VI	พองตัว
+kilogram	3	N	กิโลกรัม
+legislate	3	VT	ออกกฎหมาย
+lingo	3	N	ภาษา
+mouthful	3	N	เต็มปาก
+pitchfork	3	N	คราด
+placid	3	ADJ	สงบนิ่ง
+pox	3	N	ซิฟิลิส
+sahib	3	N	นาย
+schism	3	N	ความแตกแยก
+skew	3	VT	บิดเบือน
+snappy	3	ADJ	คล่องแคล่ว
+snort	3	N	เสียงกรน
+stipend	3	N	เงินเดือน
+veritable	3	ADJ	จริง
+watchman	3	N	ยาม
+xerox	3	N	ถ่ายเอกสาร
+abject	3	ADJ	ต่ำช้า
+amazement	3	N	ความประหลาดใจ
+armpit	3	N	รักแร้
+austere	3	ADJ	เคร่งครัด
+backer	3	N	พรรคพวก
+blister	3	VT	พอง
+buoy	3	N	ทุ่น
+czar	3	N	จักรพรรดิ
+gelatin	3	N	วุ้น
+guillotine	3	N	เครื่องตัดกระดาษ
+halfback	3	N	ผู้เล่นกองหลัง
+individualism	3	N	ปัจเจกนิยม
+instill	3	VT	ปลูกฝัง
+leprosy	3	N	โรคเรื้อน
+militarily	3	ADV	ทางทหาร
+mishap	3	N	อุบัติเหตุ
+molasses	3	N	กากน้ำตาล
+playtime	3	N	เวลาเล่น
+postcode	3	N	รหัสไปรษณีย์
+progeny	3	N	ลูกหลาน
+pushy	3	ADJ	ก้าวร้าว
+quell	3	VT	ปราบปราม
+rainwater	3	N	น้ำฝน
+sieve	3	N	ตะแกรง
+stifle	3	VT	อดกลั้น
+succulent	3	ADJ	หวานฉ่ำ
+superfluous	3	ADJ	ฟุ่มเฟือย
+transcendental	3	ADJ	ดีกว่า
+travesty	3	VT	ล้อเลียน
+yank	3	VT	กระชาก
+aback	3	ADV	งงงวย
+amulet	3	N	เครื่องราง
+arcane	3	ADJ	เป็นความลับ
+beanie	3	N	หมวก
+conscription	3	N	การเกณฑ์ทหาร
+eject	3	VT	ขับไล่
+extracurricular	3	ADJ	นอกหลักสูตร
+faraway	3	ADJ	ห่างไกล
+fleshy	3	ADJ	อ้วน
+fluctuate	3	VI	ผันผวน
+footpath	3	N	ทางเดิน
+forerunner	3	N	ผู้บุกเบิก
+goof	3	N	คนโง่
+humanism	3	N	มนุษยนิยม
+incarnate	3	ADJ	เป็นตัวเป็นตน
+incomparable	3	ADJ	หาที่เปรียบมิได้
+infringe	3	VT	ฝ่าฝืน
+lackluster	3	ADJ	น่าเบื่อ
+livid	3	ADJ	ซีด
+loon	3	N	คนโง่
+luscious	3	ADJ	ยั่วยวน
+materialize	3	VI	ปรากฏตัว
+molar	3	N	ฟันกราม
+mush	3	VT	บด
+nestle	3	VI	ซบ
+preside	3	VI	รับผิดชอบ
+primo	3	ADV	เริ่มแรก
+rigidity	3	N	ความเข้มงวด
+sedative	3	N	ยาระงับประสาท
+senile	3	ADJ	แก่
+sliver	3	N	เศษไม้
+slush	3	N	โคลน
+smelt	3	VT	หลอม
+sordid	3	ADJ	เลวทราม
+stonewall	3	VI	สกัดกั้น
+swivel	3	VI	หมุน
+underdeveloped	3	ADJ	ด้อยพัฒนา
+unhelpful	3	ADJ	เปล่าประโยชน์
+uninformed	3	ADJ	ไม่รู้
+ailment	3	N	อาการป่วย
+babu	3	N	นาย
+bestow	3	VT	ให้
+buoyant	3	ADJ	ลอยตัว
+bustle	3	VI	กระวีกระวาด
+coercive	3	ADJ	บีบบังคับ
+cosmology	3	N	จักรวาลวิทยา
+curtail	3	VT	ย่อ
+daydream	3	VI	ฝันกลางวัน
+detonate	3	VI	ระเบิด
+fascia	3	N	พังผืด
+fasten	3	VI	ติด
+fatherland	3	N	บ้านเกิดเมืองนอน
+flatten	3	VT	ปราบ
+gory	3	N	เลือด
+huntsman	3	N	นายพราน
+invader	3	N	ผู้รุกราน
+lard	3	VT	เสริมแต่ง
+locale	3	N	สถานที่เกิดเหตุ
+millet	3	N	ข้าวฟ่าง
+negate	3	VT	ปฏิเสธ
+offshoot	3	N	กิ่งก้าน
+paladin	3	N	อัศวิน
+profusely	3	ADV	อย่างมากมาย
+savor	3	N	รสชาติ
+snooze	3	VI	งีบหลับ
+unaccompanied	3	ADJ	ตามลำพัง
+underline	3	VT	ขีดเส้นใต้
+atrophy	3	VI	ตีบ
+aviator	3	N	นักบิน
+bumble	3	VI	เดินโซเซ
+cataract	3	N	ต้อ
+caustic	3	ADJ	ถากถาง
+chum	3	N	เพื่อนสนิท
+demented	3	ADJ	บ้าคลั่ง
+ergo	3	ADV	เพราะฉะนั้น
+erupt	3	VI	ระเบิด
+evict	3	VT	ขับไล่
+executor	3	N	ผู้ปฏิบัติการ
+exuberant	3	ADJ	ร่าเริง
+facsimile	3	N	โทรสาร
+fanciful	3	ADJ	เพ้อฝัน
+gleam	3	VI	เปล่งประกาย
+grandiose	3	ADJ	ยิ่งใหญ่
+hag	3	N	ตม
+idiom	3	N	สำนวน
+inferiority	3	N	ความด้อย
+intently	3	ADV	อย่างตั้งใจ
+juju	3	N	เครื่องราง
+lightness	3	N	ความสว่าง
+posterity	3	N	คนชั้นหลัง
+pounce	3	VI	กระโจน
+pragmatism	3	N	ปฏิบัตินิยม
+resentful	3	ADJ	ไม่พอใจ
+rhubarb	3	N	การทะเลาะวิวาท
+scathing	3	ADJ	เสียดแทง
+sienna	3	N	ดินเผา
+simplex	3	ADJ	ง่ายๆ
+talkative	3	ADJ	ช่างพูด
+trombone	3	N	ทรอมโบน
+underscore	3	VT	เน้นย้ำ
+ventilator	3	N	เครื่องระบายอากาศ
+yearn	3	VI	ปรารถนา
+chasm	3	N	ช่องว่าง
+chisel	3	VI	โกง
+coax	3	VI	เกลี้ยกล่อม
+confectionery	3	N	ลูกกวาด
+crass	3	ADJ	งี่เง่า
+cull	3	VT	เลือกสรร
+firework	3	N	ดอกไม้ไฟ
+impasse	3	N	ทางตัน
+likable	3	ADJ	น่าพอใจ
+maw	3	N	พุงปลา
+obstructive	3	ADJ	กีดขวาง
+odour	3	N	กลิ่น
+persevere	3	VI	พยายาม
+playfully	3	ADV	อย่างสนุกสนาน
+prune	3	VI	ตัดออก
+radiate	3	VI	แผ่รังสี
+regressive	3	ADJ	ถอยหลัง
+regrettable	3	ADJ	น่าสลดใจ
+reprise	3	VT	ชดเชย
+spurious	3	ADJ	ปลอม
+workman	3	N	คนงาน
+abreast	3	ADJ	เคียงข้าง
+adage	3	N	ภาษิต
+audacious	3	ADJ	กล้าหาญ
+coincidental	3	ADJ	บังเอิญ
+delirious	3	ADJ	คลุ้มคลั่ง
+exponent	3	N	เลขชี้กำลัง
+globalisation	3	N	โลกาภิวัตน์
+hereinafter	3	ADV	ดังต่อไปนี้
+honk	3	VT	บีบแตร
+liege	3	ADJ	จงรักภักดี
+loudspeaker	3	N	เครื่องกระจายเสียง
+minster	3	N	โบสถ์
+monotonous	3	ADJ	น่าเบื่อหน่าย
+multipurpose	3	ADJ	อเนกประสงค์
+navel	3	N	สะดือ
+northerly	3	ADJ	ทางเหนือ
+pent	3	N	เพิง
+perky	3	ADJ	ว่องไว
+prohibitive	3	ADJ	ยับยั้ง
+sailboat	3	N	เรือใบ
+subvert	3	VT	ล้มล้าง
+topple	3	VI	โค่น
+transcendent	3	ADJ	ดีกว่า
+trickery	3	N	กลอุบาย
+tusk	3	N	งาช้าง
+unending	3	ADJ	ไม่มีที่สิ้นสุด
+alkali	3	N	ด่าง
+ambience	3	N	สภาพแวดล้อม
+assemblage	3	N	ชุมนุมชน
+baht	3	N	บาท
+censure	3	VT	ตำหนิ
+cleft	3	N	รอยแยก
+clump	3	N	ก้อน
+creeper	3	N	ไม้เลื้อย
+embed	3	VT	ฝังใจ
+exorcist	3	N	หมอผี
+gratuitous	3	ADJ	ให้เปล่า
+haggard	3	ADJ	ซูบผอม
+honeycomb	3	N	รังผึ้ง
+hopelessness	3	N	ความหมดหวัง
+immerse	3	VT	จุ่ม
+indemnity	3	N	ค่าปรับ
+mausoleum	3	N	สุสาน
+mull	3	VI	ครุ่นคิด
+oust	3	VT	ขับไล่
+pituitary	3	N	ต่อมใต้สมอง
+plumage	3	N	ขนนก
+ratify	3	VT	ยืนยัน
+rehearse	3	VI	ซ้อม
+repellent	3	ADJ	ตีตัวออกห่าง
+reproach	3	VT	ตำหนิ
+scepticism	3	N	ความสงสัย
+scorecard	3	N	บัตรลงคะแนน
+slaughterhouse	3	N	โรงฆ่าสัตว์
+splurge	3	VI	อวดรวย
+spotty	3	ADJ	ไม่สม่ำเสมอ
+stabilizer	3	N	สารกันบูด
+synthesize	3	VT	สังเคราะห์
+tacit	3	ADJ	เป็นนัย
+typhoid	3	N	ไทฟอยด์
+veracity	3	N	ความสัตย์จริง
+viscous	3	ADJ	หนืด
+workday	3	N	วันทำงาน
+wreak	3	VT	แก้แค้น
+yap	3	VI	เห่า
+ablaze	3	ADJ	ไหม้
+amphetamine	3	N	แอมเฟตามีน
+awry	3	ADJ	บิดเบี้ยว
+bask	3	VI	อาบแดด
+chopsticks	3	N	ตะเกียบ
+confiscate	3	VT	ยึดทรัพย์
+cornea	3	N	กระจกตา
+docile	3	ADJ	เชื่อง
+dogmatic	3	ADJ	หัวรั้น
+gulp	3	VT	เขมือบ
+hasten	3	VT	รีบเร่ง
+homesick	3	ADJ	คิดถึงบ้าน
+layman	3	N	ฆราวาส
+macabre	3	ADJ	น่าขยะแขยง
+mackintosh	3	N	เสื้อกันฝน
+milieu	3	N	สภาพแวดล้อมทางสังคม
+nepotism	3	N	การเล่นพรรคเล่นพวก
+oblong	3	N	รูปสี่เหลี่ยมผืนผ้า
+overseer	3	N	ผู้ตรวจสอบ
+patchy	3	ADJ	กระท่อนกระแท่น
+pique	3	N	ความน้อยใจ
+shoal	3	N	ฝูงชน
+unoccupied	3	ADJ	ว่าง
+vindication	3	N	การแก้ตัว
+watercolour	3	N	สีน้ำ
+wickedness	3	N	ความโหดร้าย
+boron	3	N	โบรอน
+bugle	3	N	แตรเดี่ยว
+chatty	3	ADJ	ช่างคุย
+coffers	3	N	ทรัพย์สิน
+combatant	3	N	นักรบ
+confine	3	N	ขอบเขต
+congregate	3	VT	รวบรวม
+constructor	3	N	ผู้สร้าง
+corroborate	3	VT	ยืนยัน
+dearth	3	N	ความขาดแคลน
+distaste	3	N	ความรังเกียจ
+environmentalist	3	N	นักสิ่งแวดล้อม
+exquisitely	3	ADV	อย่างสวยงาม
+firestorm	3	N	ทะเลเพลิง
+flaunt	3	VT	โอ้อวด
+flier	3	N	ใบปลิว
+flinch	3	VI	ผงะ
+hellish	3	ADJ	ชั่วร้าย
+hermitage	3	N	อาศรม
+hourglass	3	N	นาฬิกาทราย
+inhaler	3	N	เครื่องช่วยหายใจ
+malevolent	3	ADJ	เป็นอันตราย
+onerous	3	ADJ	ยาก
+plumb	3	ADV	อย่างแท้จริง
+presto	3	ADV	อย่างเร็ว
+prodigal	3	ADJ	ฟุ่มเฟือย
+prodigious	3	ADJ	มหัศจรรย์
+reformist	3	ADJ	ปฏิรูป
+retroactive	3	ADJ	มีผลย้อนหลัง
+schoolhouse	3	N	อาคารเรียน
+tableau	3	N	ภาพ
+tiredness	3	N	ความเหน็ดเหนื่อย
+underpants	3	N	กางเกงใน
+vassal	3	N	เจ้าของที่ดิน
+vying	3	ADJ	แข่งขัน
+walla	3	N	ผู้รับผิดชอบ
+abrasion	3	N	รอยขีดข่วน
+chancery	3	N	ศาลฎีกา
+chump	3	N	คนโง่
+clove	3	N	กานพลู
+countenance	3	N	สีหน้า
+dynamical	3	ADJ	กระตือรือร้น
+enquire	3	VT	สืบสวน
+faze	3	VT	ก่อกวน
+forsake	3	VT	ละทิ้ง
+gecko	3	N	ตุ๊กแก
+generalize	3	VI	กล่าวสรุป
+henchman	3	N	ลูกน้อง
+hurl	3	VT	ขว้าง
+ilk	3	N	ประเภท
+lunacy	3	N	ความวิกลจริต
+noxious	3	ADJ	เป็นอันตราย
+opulent	3	ADJ	มั่งคั่ง
+pungent	3	ADJ	ฉุน
+recessive	3	ADJ	ถอยกลับ
+remand	3	VT	ส่งกลับ
+replete	3	ADJ	สมบูรณ์
+repugnant	3	ADJ	เป็นปฏิปักษ์
+scissor	3	N	กรรไกร
+snot	3	N	น้ำมูก
+stalwart	3	ADJ	ซื่อสัตย์
+taut	3	ADJ	ตึง
+unequivocal	3	ADJ	ชัดเจน
+uneventful	3	ADJ	เรื่อยๆ
+arouse	3	VT	กระตุ้น
+boldness	3	N	ความกล้าหาญ
+bookseller	3	N	คนขายหนังสือ
+breakage	3	N	รอยแตก
+capitulation	3	N	บทสรุป
+concourse	3	N	ฝูงชน
+confide	3	VI	ไว้ใจ
+countryman	3	N	คนต่างจังหวัด
+crutch	3	N	ไม้เท้า
+destruct	3	VT	ทำลาย
+disengage	3	VT	เป็นอิสระ
+dissect	3	VT	ตรวจสอบ
+emporium	3	N	ศูนย์การค้า
+epicenter	3	N	จุดศูนย์กลาง
+erstwhile	3	ADV	เมื่อก่อน
+exertion	3	N	การทุ่มเท
+expend	3	VT	จ่าย
+ferocity	3	N	ความโหดร้าย
+flagstaff	3	N	เสาธง
+garret	3	N	ห้องใต้หลังคา
+gaunt	3	ADJ	ผอมเกร็ง
+grapevine	3	N	ข่าวลือ
+grotto	3	N	ถ้ำ
+guerilla	3	N	กองโจร
+heave	3	VT	ทุ่ม
+homely	3	ADJ	เรียบๆ
+insecticide	3	N	ยาฆ่าแมลง
+interrogate	3	VI	ซักถาม
+knoll	3	N	โคก
+lavatory	3	N	ห้องน้ำ
+luminosity	3	N	ความสว่าง
+masjid	3	N	สุเหร่า
+nourish	3	VT	เลี้ยงดู
+nutritionist	3	N	นักโภชนาการ
+obsess	3	VT	ครอบงำ
+platelet	3	N	เกล็ดเลือด
+pliers	3	N	คีม
+recitation	3	N	การท่องจำ
+reprimand	3	VT	ตำหนิ
+rerun	3	VT	เริ่มใหม่
+satchel	3	N	ย่าม
+saucy	3	ADJ	จองหอง
+snub	3	ADJ	ทู่
+spew	3	VI	อาเจียน
+suave	3	ADJ	อ่อนโยน
+sweetener	3	N	น้ำตาลเทียม
+villager	3	N	ชาวบ้าน
+welder	3	N	ช่างเชื่อม

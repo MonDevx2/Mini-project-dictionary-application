@@ -31,6 +31,15 @@ class Tts {
     }
   }
 
+  /// Whether the phone can speak English; false when it cannot tell.
+  Future<bool> speaksEnglish() async {
+    try {
+      return await _tts.isLanguageAvailable('en-US') == true;
+    } catch (_) {
+      return false;
+    }
+  }
+
   Future<void> stop() async {
     speaking.value = null;
     try {

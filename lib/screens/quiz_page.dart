@@ -1,16 +1,17 @@
-import 'dart:math';
-
 import 'package:flutter/material.dart';
 
 import '../core/app_state.dart';
 import '../core/strings.dart';
-import '../data/dictionary_db.dart';
+import '../core/theme.dart';
 import '../data/models.dart';
+import '../data/word_lists.dart';
+import '../games/word_pool.dart';
 import '../widgets/common.dart';
+import '../widgets/night.dart';
 
 class _Question {
   _Question(this.word, this.options, this.answer);
-  final String word;
+  final GameWord word;
   final List<String> options;
   final int answer;
   int? picked;
@@ -19,6 +20,7 @@ class _Question {
 /// Multiple-choice vocabulary practice.
 class QuizPage extends StatefulWidget {
   const QuizPage({super.key});
+  static const id = 'quiz';
 
   @override
   State<QuizPage> createState() => _QuizPageState();
@@ -35,41 +37,20 @@ class _QuizPageState extends State<QuizPage> {
 
   Future<void> _start({required bool fromSaved}) async {
     setState(() => _loading = true);
-    final db = DictionaryDb.instance;
-    final rnd = Random();
-    final targets = <WordHit>[];
-
-    if (fromSaved) {
-      final saved = AppScope.read(context)
-          .favorites
-          .where((w) => !isThaiText(w))
-          .toList()
-        ..shuffle(rnd);
-      for (final w in saved.take(_length)) {
-        final e = await db.lookup(w);
-        if (e != null && e.senses.isNotEmpty) {
-          targets.add(WordHit(e.word, e.senses.first.translation, true));
-        }
-      }
-    }
-    if (targets.length < _length) {
-      targets.addAll(await db.randomHits(_length - targets.length));
-    }
-    final distractors = await db.randomHits(_length * 4);
-
+    final pool = await WordPool.load(AppScope.read(context),
+        minLen: 2, maxLen: 14, maxMeaning: 32, onlyMine: fromSaved);
     final questions = <_Question>[];
-    var d = 0;
-    for (final t in targets) {
-      final opts = <String>{t.preview};
-      while (opts.length < 4 && d < distractors.length) {
-        opts.add(distractors[d++].preview);
-      }
-      final list = opts.toList()..shuffle(rnd);
-      questions.add(_Question(t.word, list, list.indexOf(t.preview)));
+    for (var i = 0; i < _length; i++) {
+      final word = pool.next();
+      final options = [
+        word.meaning,
+        for (final w in await pool.wrongAnswers(word, 3)) w.meaning,
+      ]..shuffle();
+      questions.add(_Question(word, options, options.indexOf(word.meaning)));
     }
     if (!mounted) return;
     setState(() {
-      _questions = questions..shuffle(rnd);
+      _questions = questions;
       _current = 0;
       _loading = false;
       _newBest = false;
@@ -79,6 +60,8 @@ class _QuizPageState extends State<QuizPage> {
   void _pick(int i) {
     final q = _questions![_current];
     if (q.picked != null) return;
+    final app = AppScope.read(context);
+    i == q.answer ? app.practised(q.word.word) : app.missed(q.word.word);
     setState(() => q.picked = i);
   }
 
@@ -87,13 +70,16 @@ class _QuizPageState extends State<QuizPage> {
       _current++;
       if (_current >= _questions!.length) {
         _newBest = AppScope.read(context)
-            .finishGame('quiz', _score, xpEarned: _score * 5);
+            .finishGame(QuizPage.id, _score, xpEarned: _score * 5);
       }
     });
   }
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context) =>
+      NightTheme(child: Builder(builder: _page));
+
+  Widget _page(BuildContext context) {
     final s = S.of(context);
     final q = _questions;
     Widget body;
@@ -147,7 +133,7 @@ class _QuizPageState extends State<QuizPage> {
           child: ListTile(
             leading: const Icon(Icons.emoji_events_outlined),
             title: Text(s.bestScore),
-            trailing: Text('${app.bestScore("quiz")} / $_length',
+            trailing: Text('${app.bestScore(QuizPage.id)} / $_length',
                 style: text.titleMedium?.copyWith(fontWeight: FontWeight.w700)),
           ),
         ),
@@ -204,13 +190,13 @@ class _QuizPageState extends State<QuizPage> {
               const SizedBox(height: 8),
               Row(mainAxisAlignment: MainAxisAlignment.center, children: [
                 Flexible(
-                  child: Text(q.word,
+                  child: Text(q.word.word,
                       textAlign: TextAlign.center,
                       style: text.headlineMedium?.copyWith(
                           color: scheme.onPrimaryContainer,
                           fontWeight: FontWeight.w700)),
                 ),
-                SpeakButton(q.word),
+                SpeakButton(q.word.word),
               ]),
             ]),
           ),
@@ -238,7 +224,7 @@ class _QuizPageState extends State<QuizPage> {
             textAlign: TextAlign.center,
             style: text.titleMedium?.copyWith(
                 fontWeight: FontWeight.w700,
-                color: q.picked == q.answer ? Colors.green : scheme.error),
+                color: q.picked == q.answer ? Night.star : Night.coral),
           ),
           const SizedBox(height: 12),
           FilledButton(
@@ -293,17 +279,17 @@ class _QuizPageState extends State<QuizPage> {
           ),
         if (missed.isNotEmpty) ...[
           const SizedBox(height: 24),
-          Text(s.review,
+          Text(s.wordsToReview,
               style: text.titleMedium?.copyWith(fontWeight: FontWeight.w600)),
           const SizedBox(height: 8),
           Card(
             child: Column(children: [
               for (final m in missed)
                 ListTile(
-                  title: Text(m.word),
+                  title: Text(m.word.word),
                   subtitle: Text(m.options[m.answer]),
                   trailing: const Icon(Icons.chevron_right),
-                  onTap: () => openWord(context, m.word),
+                  onTap: () => openWord(context, m.word.word),
                 ),
             ]),
           ),
@@ -339,11 +325,15 @@ class _OptionTile extends StatelessWidget {
           null
         ),
       _OptState.correct => (
-          Colors.green.withValues(alpha: 0.15),
-          Colors.green,
+          Night.star.withValues(alpha: 0.15),
+          Night.star,
           Icons.check_circle
         ),
-      _OptState.wrong => (scheme.errorContainer, scheme.error, Icons.cancel),
+      _OptState.wrong => (
+          Night.coral.withValues(alpha: 0.15),
+          Night.coral,
+          Icons.cancel
+        ),
       _OptState.dimmed => (
           scheme.surfaceContainerLow,
           scheme.outlineVariant.withValues(alpha: 0.4),

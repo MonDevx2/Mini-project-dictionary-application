@@ -1,8 +1,8 @@
 name: mini_project
-description: A bilingual English-Thai dictionary app with search, word details, favorites, history, flashcard quiz and text-to-speech.
+description: A bilingual English-Thai dictionary app with typo-tolerant search, spaced reviews, word games and text-to-speech.
 publish_to: 'none'
 
-version: 2.1.0+4
+version: 3.0.0+5
 
 environment:
   sdk: ">=3.4.0 <4.0.0"
@@ -22,11 +22,18 @@ dev_dependencies:
   flutter_lints: ^6.0.0
   flutter_test:
     sdk: flutter
+  # Opens the dictionary in tests. Version 2 of sqlite3 uses the system library
+  # and adds nothing to the app.
+  sqflite_common_ffi: ^2.3.0
+  sqlite3: ^2.4.0
 
 flutter:
   uses-material-design: true
   assets:
     - assets/db/lexitron.sqlite
+    # Built by tool/build_word_levels.py, see assets/words/LICENSE.md
+    - assets/words/words.tsv
+    - assets/words/constellations.tsv
   fonts:
     # LINE Seed Sans TH, © LY Corporation, SIL Open Font License 1.1
     # (see assets/fonts/LINESeedSansTH/OFL.txt)
