@@ -1,4 +1,5 @@
-import json, os, re, subprocess, time, datetime, sys
+import base64, io, json, os, re, subprocess, time, datetime, sys
+from PIL import Image
 A = os.environ['ANDROID_HOME'] + '/platform-tools/adb'
 APP = 'com.mondevx2.dictionary'
 def adb(*a, t=60, ok=True):
@@ -11,13 +12,16 @@ def shot(name):
     global n; n += 1
     with open(f'shots/{n:02}-{name}.png', 'wb') as f:
         subprocess.run([A, 'exec-out', 'screencap', '-p'], stdout=f, timeout=60)
+    im = Image.open(f.name).convert('RGB'); im = im.resize((432, im.height * 432 // im.width), Image.LANCZOS)
+    b = io.BytesIO(); im.save(b, 'JPEG', quality=72)
+    print('PICTURE', os.path.basename(f.name), base64.b64encode(b.getvalue()).decode())
     print('shot', name, '| top:', top(), flush=True)
 def top():
     m = re.search(r'topResumedActivity=\S+ \S+ (\S+)', sh('dumpsys activity activities'))
     return m and m[1]
 def dump():
     for _ in range(3):
-        sh('uiautomator dump /sdcard/u.xml')
+        sh('uiautomator dump --windows /sdcard/u.xml')
         x = sh('cat /sdcard/u.xml')
         if '<node' in x: return x
         time.sleep(2)
@@ -31,7 +35,7 @@ def nodes(x=None):
     return out
 def find(text, x=None):
     for t, i, b, c in nodes(x):
-        if text in t or (i and i.endswith(text)): return b
+        if (t == text[1:] if text[0] == '=' else text in t) or (i and i.endswith(text)): return b
 def tap(text, wait=3, must=True):
     b = find(text)
     if not b:
@@ -108,7 +112,7 @@ step('share a text', share)
 def widget():
     sh(f'monkey -p {APP} -c android.intent.category.LAUNCHER 1'); time.sleep(5)
     dump(); time.sleep(1)
-    tap('ฉัน', 3) ; shot('me')
+    tap('=ฉัน', 3); shot('me')
     for _ in range(4):
         if find('วิดเจ็ตคำวันนี้'): break
         sh('input swipe 500 1700 500 1100 300'); time.sleep(2)
@@ -142,7 +146,7 @@ step('the next days', midnight)
 
 def game():
     sh(f'monkey -p {APP} -c android.intent.category.LAUNCHER 1'); time.sleep(6)
-    tap('เกม', 4); shot('games')
+    tap('=เกม', 4); shot('games')
     for _ in range(5):
         if find('เติมคำในประโยค'): break
         sh('input swipe 500 1700 500 1000 300'); time.sleep(2)
@@ -151,5 +155,5 @@ step('the game', game)
 
 log = adb('logcat', '-d', t=120)
 open('shots/logcat.txt', 'w').write(log)
-bad = [l for l in log.splitlines() if re.search(r'FATAL EXCEPTION|E/flutter|AndroidRuntime: |(Outside|Widget|Look-up|Reminders) error', l)]
+bad = [l for l in log.splitlines() if re.search(r'FATAL EXCEPTION|E/flutter| E AndroidRuntime|(Outside|Widget|Look-up|Reminders) error', l)]
 print('\n'.join(bad[:80]) or 'no crash, no error')
