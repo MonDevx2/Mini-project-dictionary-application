@@ -114,8 +114,8 @@ class S {
   // ---------- text from other apps ----------
   String get lookUpTitle => _('แปลจากแอปอื่น', 'From another app');
   String get lookUpSub => _(
-      'เลือกข้อความ เช่น ใน Chrome แล้วแตะ "แปลด้วย Dictionary" ถ้าไม่มีเมนูนี้ ให้แชร์ข้อความมาที่แอป',
-      'Select text, for example in Chrome, and tap "Look up in Dictionary". An app without that menu can share the text instead');
+      'เลือกข้อความ เช่น ใน Chrome แตะปุ่มสามจุด แล้วแตะ "แปลด้วย Dictionary" ถ้าไม่มีเมนูนี้ ให้แชร์ข้อความมาที่แอป',
+      'Select text, for example in Chrome, tap the three dots and "Look up in Dictionary". An app without that menu can share the text instead');
   String get tapAWordInText => _('แตะคำในข้อความเพื่อดูความหมาย',
       'Tap a word in the text to see what it means');
   String get noWordsInText => _('ไม่มีคำให้แปล', 'No words to look up');
