@@ -199,7 +199,7 @@ def main(folder):
                                   encoding='utf-8')):
         rank[line.split('\t')[0]] = i
     db = sqlite3.connect(ROOT / 'assets/db/lexitron.sqlite')
-    heads = {r[0].strip() for r in db.execute('select eentry from eng2th')
+    heads = {r[0].strip() for r in db.execute('select coalesce(eentry, esearch) from eng2th')
              if r[0]}
     heads = {h.lower() for h in heads
              if re.fullmatch(r"[A-Za-z]+(?:[ '-][A-Za-z]+)*", h)

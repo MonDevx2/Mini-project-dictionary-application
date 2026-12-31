@@ -1,14 +1,75 @@
+import 'dart:async';
 import 'dart:math';
 import 'dart:ui' show VertexMode, Vertices;
 
 import 'package:flutter/material.dart';
+import 'package:flutter/scheduler.dart';
 
 import '../core/theme.dart';
 import '../widgets/night.dart';
 import 'game_art.dart';
 
+/// The beat that every [Loop] follows, about 30 times a second.
+///
+/// An ordinary animation asks for every picture the screen can show, up to
+/// 120 a second, for as long as it runs. For a sky that twinkles slowly behind
+/// a game that only warms up the phone. The loops share one beat, so that they
+/// move in the same picture.
+class _Beat extends ChangeNotifier {
+  _Beat._();
+  static final instance = _Beat._();
+
+  /// The rest after each picture. Waiting for the screen adds a few more.
+  static const _rest = Duration(milliseconds: 25);
+
+  /// Time to move on by, short after a break so that nothing jumps.
+  Duration step = _longest;
+  static const _longest = Duration(milliseconds: 50);
+
+  Timer? _timer;
+  Duration? _last;
+  bool _drawing = false;
+
+  @override
+  void addListener(VoidCallback listener) {
+    super.addListener(listener);
+    _wait();
+  }
+
+  @override
+  void removeListener(VoidCallback listener) {
+    super.removeListener(listener);
+    if (hasListeners) return;
+    _timer?.cancel();
+    _timer = null;
+    _last = null;
+  }
+
+  void _wait() {
+    if (_timer != null || _drawing || !hasListeners) return;
+    _timer = Timer(_rest, () {
+      _timer = null;
+      _drawing = true;
+      notifyListeners();
+      // The next beat waits for the picture, which does not come while the
+      // app is in the background.
+      SchedulerBinding.instance
+        ..addPostFrameCallback(_drawn)
+        ..scheduleFrame();
+    });
+  }
+
+  void _drawn(Duration now) {
+    _drawing = false;
+    final last = _last ?? now - _longest;
+    step = now - last < _longest ? now - last : _longest;
+    _last = now;
+    _wait();
+  }
+}
+
 /// A clock from 0 to 1 that starts over every [period]. It stands still when
-/// the phone is set to show less motion.
+/// the phone is set to show less motion, and while it is out of sight.
 class Loop extends StatefulWidget {
   const Loop({super.key, required this.period, required this.builder});
   final Duration period;
@@ -19,19 +80,28 @@ class Loop extends StatefulWidget {
 }
 
 class _LoopState extends State<Loop> with SingleTickerProviderStateMixin {
-  late final _c =
-      AnimationController(vsync: this, duration: widget.period, value: 0.2);
+  late final _c = AnimationController(vsync: this, value: 0.2);
+  bool _moving = false;
 
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
-    final still = MediaQuery.disableAnimationsOf(context);
-    if (still && _c.isAnimating) _c.stop();
-    if (!still && !_c.isAnimating) _c.repeat();
+    final move = !MediaQuery.disableAnimationsOf(context) &&
+        TickerMode.valuesOf(context).enabled;
+    if (move == _moving) return;
+    _moving = move;
+    move
+        ? _Beat.instance.addListener(_step)
+        : _Beat.instance.removeListener(_step);
   }
+
+  void _step() => _c.value = (_c.value +
+          _Beat.instance.step.inMicroseconds / widget.period.inMicroseconds) %
+      1;
 
   @override
   void dispose() {
+    if (_moving) _Beat.instance.removeListener(_step);
     _c.dispose();
     super.dispose();
   }

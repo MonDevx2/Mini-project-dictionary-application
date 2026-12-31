@@ -1,3 +1,4 @@
+import 'dart:isolate';
 import 'dart:math';
 
 import 'package:flutter/services.dart';
@@ -65,7 +66,8 @@ class WordLists {
           rootBundle.loadString('assets/words/words.tsv'),
           rootBundle.loadString('assets/words/constellations.tsv'),
         ).wait;
-        return WordLists.parse(words, groups);
+        // Thousands of rows: the first screen would wait for them.
+        return Isolate.run(() => WordLists.parse(words, groups));
       }();
 
   final List<GameWord> words;
