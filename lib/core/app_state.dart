@@ -5,6 +5,7 @@ import 'dart:ui' show PlatformDispatcher;
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import 'backup.dart';
 import 'review.dart';
 
 /// Accent colours offered in settings.
@@ -150,12 +151,7 @@ class AppState extends ChangeNotifier {
         for (final e in raw.entries) {
           final card = ReviewCard.fromJson(e.value);
           if (card == null) continue;
-          // A date further away than any wait would never come.
-          _cards[e.key] = ReviewCard(
-            step: card.step,
-            due: card.due.clamp(0, today + ReviewCard.intervals.last),
-            reviews: max(0, card.reviews),
-          );
+          _cards[e.key] = _inReach(card);
         }
       }
     } on FormatException {
@@ -170,6 +166,13 @@ class AppState extends ChangeNotifier {
     }
     if (missing.isNotEmpty) _saveCards();
   }
+
+  /// A date further away than any wait would never come.
+  ReviewCard _inReach(ReviewCard card) => ReviewCard(
+        step: card.step,
+        due: card.due.clamp(0, today + ReviewCard.intervals.last),
+        reviews: max(0, card.reviews),
+      );
 
   // ---------- settings ----------
   String get languageCode => _languageCode;
@@ -432,6 +435,69 @@ class AppState extends ChangeNotifier {
   void _saveHistory() {
     _prefs.setStringList(_kHistory, _history);
     notifyListeners();
+  }
+
+  // ---------- backup ----------
+  Backup backup() => Backup(
+        words: {
+          for (final w in _favorites)
+            if (_cards[w] case final card?) w: card
+        },
+        xp: _xp,
+        streak: _savedStreak,
+        best: {
+          for (final g in {
+            'quiz',
+            for (final k in _prefs.getKeys())
+              if (k.startsWith(_kBestPrefix)) k.substring(_kBestPrefix.length)
+          })
+            if (bestScore(g) > 0) g: bestScore(g)
+        },
+      );
+
+  Streak? get _savedStreak => _lastPlayed == null
+      ? null
+      : (last: dayNumber(DateTime.parse(_lastPlayed!)), days: _streak);
+
+  /// Adds what [backup] holds to what is here; nothing is taken away, and
+  /// doing it twice changes nothing more. Returns how many words are new.
+  int restore(Backup backup) {
+    final mine = _favorites.toSet();
+    final added = backup.words.keys.where((w) => !mine.contains(w)).toList();
+    _favorites.insertAll(0, added); // as the oldest
+    for (final MapEntry(key: word, value: card) in backup.words.entries) {
+      final own = _cards[word];
+      if (own == null || card.reviews > own.reviews) {
+        _cards[word] = _inReach(card);
+      }
+    }
+    _xp = max(_xp, backup.xp);
+    _prefs.setInt(_kXp, _xp);
+    for (final MapEntry(key: game, value: score) in backup.best.entries) {
+      if (score > bestScore(game)) _prefs.setInt('$_kBestPrefix$game', score);
+    }
+    if (backup.streak case final streak? when streak.last <= today) {
+      final joined = _join(streak, _savedStreak);
+      _streak = joined.days;
+      _lastPlayed = DateTime.utc(1970, 1, 1 + joined.last)
+          .toIso8601String()
+          .substring(0, 10);
+      _prefs.setInt(_kStreak, _streak);
+      _prefs.setString(_kLastPlayed, _lastPlayed!);
+    }
+    _saveFavorites();
+    return added.length;
+  }
+
+  /// One streak if no day is missing between the two, otherwise the later one.
+  static Streak _join(Streak a, Streak? b) {
+    if (b == null) return a;
+    final (early, late) = a.last <= b.last ? (a, b) : (b, a);
+    final gap = late.last - early.last;
+    return (
+      last: late.last,
+      days: gap <= late.days ? max(late.days, early.days + gap) : late.days,
+    );
   }
 
   Future<void> resetAll() async {

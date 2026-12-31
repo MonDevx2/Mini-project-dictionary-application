@@ -1,6 +1,9 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:share_plus/share_plus.dart';
 
 import '../core/app_state.dart';
+import '../core/backup.dart';
 import '../core/strings.dart';
 import '../core/tts.dart';
 import '../main.dart' show appVersion;
@@ -32,6 +35,26 @@ class SettingsPage extends StatelessWidget {
       await app.resetAll();
       if (context.mounted) showToast(context, s.allCleared);
     }
+  }
+
+  Future<void> _backUp(BuildContext context, S s, AppState app) async {
+    if (app.favoriteCount == 0) return showToast(context, s.nothingToBackUp);
+    final date =
+        MaterialLocalizations.of(context).formatShortDate(AppState.clock());
+    final box = context.findRenderObject()! as RenderBox;
+    await SharePlus.instance.share(ShareParams(
+      text: '${s.backupNote(app.favoriteCount, date)}\n\n'
+          '${app.backup().encode()}',
+      // An iPad opens the share sheet from here.
+      sharePositionOrigin: box.localToGlobal(Offset.zero) & box.size,
+    ));
+  }
+
+  Future<void> _restore(BuildContext context, S s, AppState app) async {
+    final backup = await showDialog<Backup>(
+        context: context, builder: (_) => const _RestoreDialog());
+    if (backup == null || !context.mounted) return;
+    showToast(context, s.restored(app.restore(backup)));
   }
 
   @override
@@ -191,7 +214,22 @@ class SettingsPage extends StatelessWidget {
           ),
           _Section(s.data),
           Card(
+            clipBehavior: Clip.antiAlias,
             child: Column(children: [
+              Builder(
+                builder: (context) => ListTile(
+                  leading: const Icon(Icons.ios_share_rounded),
+                  title: Text(s.backUp),
+                  subtitle: Text(s.backUpSub),
+                  onTap: () => _backUp(context, s, app),
+                ),
+              ),
+              ListTile(
+                leading: const Icon(Icons.content_paste_go_rounded),
+                title: Text(s.restore),
+                subtitle: Text(s.restoreSub),
+                onTap: () => _restore(context, s, app),
+              ),
               SwitchListTile(
                 secondary: const Icon(Icons.history_toggle_off_rounded),
                 title: Text(s.saveHistory),
@@ -222,6 +260,52 @@ class SettingsPage extends StatelessWidget {
           ),
         ],
       ),
+    );
+  }
+}
+
+/// Takes a backup from the clipboard.
+class _RestoreDialog extends StatefulWidget {
+  const _RestoreDialog();
+
+  @override
+  State<_RestoreDialog> createState() => _RestoreDialogState();
+}
+
+class _RestoreDialogState extends State<_RestoreDialog> {
+  bool _failed = false;
+
+  Future<void> _paste() async {
+    final text = (await Clipboard.getData(Clipboard.kTextPlain))?.text;
+    final backup = Backup.decode(text ?? '');
+    if (!mounted) return;
+    if (backup == null) return setState(() => _failed = true);
+    Navigator.pop(context, backup);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final s = S.of(context);
+    return AlertDialog(
+      scrollable: true,
+      icon: const Icon(Icons.content_paste_go_rounded),
+      title: Text(s.restore),
+      content: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(s.restoreHow),
+            if (_failed) ...[
+              const SizedBox(height: 12),
+              Text(s.noBackup,
+                  style: TextStyle(color: Theme.of(context).colorScheme.error)),
+            ],
+          ]),
+      actions: [
+        TextButton(
+            onPressed: () => Navigator.pop(context), child: Text(s.cancel)),
+        FilledButton(onPressed: _paste, child: Text(s.pasteRestore)),
+      ],
     );
   }
 }
