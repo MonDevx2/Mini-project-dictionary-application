@@ -10,7 +10,7 @@ plugins {
 val keystore: String? = System.getenv("ANDROID_KEYSTORE")
 
 android {
-    namespace = "com.example.mini_project"
+    namespace = "com.mondevx2.dictionary"
     compileSdk = flutter.compileSdkVersion
     ndkVersion = flutter.ndkVersion
 
@@ -20,8 +20,7 @@ android {
     }
 
     defaultConfig {
-        // TODO: Specify your own unique Application ID (https://developer.android.com/studio/build/application-id.html).
-        applicationId = "com.example.mini_project"
+        applicationId = "com.mondevx2.dictionary"
         // You can update the following values to match your application needs.
         // For more information, see: https://flutter.dev/to/review-gradle-config.
         minSdk = flutter.minSdkVersion

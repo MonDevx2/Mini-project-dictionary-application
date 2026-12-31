@@ -98,8 +98,9 @@ jobs:
       - name: Check who signed the APK
         run: |
           TOOLS=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)
-          "$TOOLS/apksigner" verify --print-certs \
-            build/app/outputs/flutter-apk/app-release.apk > signer.txt
+          APK=build/app/outputs/flutter-apk/app-release.apk
+          "$TOOLS/aapt2" dump packagename "$APK"
+          "$TOOLS/apksigner" verify --print-certs "$APK" > signer.txt
           cat signer.txt
           if grep -q "CN=Android Debug" signer.txt; then
             echo "::error::The APK is signed with a debug key."
