@@ -7,7 +7,7 @@ permissions:
   actions: read
 env:
   # The versions to measure.
-  REFS: 7c94f7b 58606e6
+  REFS: 7c94f7b c519e3a
 jobs:
   try:
     runs-on: ubuntu-latest
@@ -15,7 +15,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        round: [1, 2]
+        round: [still, still2, moving, moving2]
     env:
       ANDROID_AVD_HOME: /home/runner/avd
       ROUND: ${{ matrix.round }}
@@ -51,11 +51,6 @@ jobs:
             cp "../app$n/build/app/outputs/flutter-apk/app-profile.apk" "bench$n.apk"
             ls -l "bench$n.apk"
           done
-          if [[ $ROUND == 1 ]]; then
-            flutter create --platforms android --org com.example ../hello > /dev/null
-            (cd ../hello && flutter build apk --profile --target-platform android-x64 | tail -1)
-            cp ../hello/build/app/outputs/flutter-apk/app-profile.apk hello.apk
-          fi
           wait
           tail -3 sdk.log
           echo no | "$SDK/avdmanager" create avd -n t -k "system-images;android-34;google_apis;x86_64" -d pixel_6
