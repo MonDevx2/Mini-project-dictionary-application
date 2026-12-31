@@ -75,7 +75,7 @@ void main() {
             if ((r['w'] as String).runes.length case >= 2 && <= 24) r['w']
         };
         expect(listed.length, words.length);
-        expect(listed.toSet(), words);
+        expect(words.difference(listed.toSet()), isEmpty);
       }
     });
   });
