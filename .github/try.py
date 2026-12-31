@@ -141,11 +141,40 @@ def remind():
     sh(f'date {tomorrow:%m%d}2030{tomorrow:%Y}.00'); time.sleep(40)
     print(sh(f'dumpsys notification --noredact | grep -E "NotificationRecord|android.title|android.text=" | grep -A2 {APP} | head'))
     sh('cmd statusbar expand-notifications'); time.sleep(3); shot('reminder'); sh('cmd statusbar collapse')
-gallery()
-step('a profile picture from the gallery', profile)
-step('one from the camera', camera)
-step('scanning a page', scan)
-step('a reminder', remind)
+def info():
+    print(sh(f'dumpsys package {APP} | grep -E "versionName|versionCode|installerPackageName|initiatingPackage|lastUpdateTime|primaryCpuAbi"'), flush=True)
+def texts():
+    print([x[0] for x in nodes() if x[0]][8:60], flush=True)
+def watch(rounds, every=8):
+    """Presses what Android asks, and tells what is on the screen."""
+    seen = None
+    for i in range(rounds):
+        x = nodes(); t = [y[0] for y in x if y[0]][5:]
+        if t != seen:
+            seen = t; shot(f'watch-{i}'); print(i, t[:30], flush=True)
+        for w in ('=อัปเดต', '=ติดตั้ง', '=Update', '=Install'):
+            if 'dictionary' not in (top() or '') and find(w):
+                print('press', w); tap(w, 3); break
+        time.sleep(every)
+def update():
+    info(); launch(); time.sleep(20); shot('first'); texts()
+    tap('=ฉัน', 4); shot('me'); texts()
+    if not find('=อัปเดต'):
+        for _ in range(4): sh('input swipe 540 1900 540 600 300'); time.sleep(2)
+        shot('me-end'); texts(); return
+    tap('=อัปเดต', 5); shot('pressed'); texts()
+    if find('=เปิดการตั้งค่า'):
+        tap('=เปิดการตั้งค่า', 5); shot('settings'); texts()
+        s = [y for y in nodes() if 'Switch' in y[3] or 'switch' in y[1]]
+        print(s)
+        if s: b = s[-1][2]; sh(f'input tap {(b[0]+b[2])//2} {(b[1]+b[3])//2}'); time.sleep(3); shot('allowed')
+        sh('input keyevent 4'); time.sleep(3); shot('back')
+    watch(14); info()
+    launch(); time.sleep(12); shot('after'); texts(); tap('=ฉัน', 4)
+    for _ in range(5): sh('input swipe 540 1900 540 600 300'); time.sleep(1)
+    time.sleep(2); shot('me-after'); texts(); info()
+    print(sh('logcat -d | grep -iE "PackageInstaller|installd|INSTALL_|flutter " | tail -60'))
+step('the update inside the app', update)
 
 log = adb('logcat', '-d', t=120)
 bad = [l for l in log.splitlines() if re.search(r'FATAL EXCEPTION|E/flutter| E AndroidRuntime|(Outside|Scan|Profile picture|Widget|Look-up|Reminders) error', l)]
