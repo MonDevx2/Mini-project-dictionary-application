@@ -69,8 +69,9 @@ jobs:
       - run: flutter pub get
       - run: flutter analyze
       - run: flutter test
-      # A release is signed with the app's own key, kept in the repository's
-      # secrets. Other builds take the same path with a key that is thrown away.
+      # A release is signed with the app's own key if the repository's secrets
+      # hold one. Everything else gets a key that is made here and thrown away:
+      # such an APK installs, but not over one that was signed with another key.
       - name: Build release APK
         env:
           RELEASE: ${{ needs.version.outputs.release }}
@@ -78,17 +79,16 @@ jobs:
           ANDROID_KEYSTORE_PASSWORD: ${{ needs.version.outputs.release == 'true' && secrets.ANDROID_KEYSTORE_PASSWORD || '' }}
           ANDROID_KEYSTORE: ${{ runner.temp }}/release.jks
         run: |
-          if [[ "$RELEASE" == true ]]; then
-            if [[ -z "$KEYSTORE_BASE64" || -z "$ANDROID_KEYSTORE_PASSWORD" ]]; then
-              echo "::error::Add the secrets ANDROID_KEYSTORE_BASE64 and ANDROID_KEYSTORE_PASSWORD (see README), then re-run this job."
-              exit 1
-            fi
+          if [[ -n "$KEYSTORE_BASE64$ANDROID_KEYSTORE_PASSWORD" ]]; then
             base64 -d <<< "$KEYSTORE_BASE64" > "$ANDROID_KEYSTORE"
           else
+            if [[ "$RELEASE" == true ]]; then
+              echo "::notice::No signing key in the secrets, so this release uses a temporary one (see README)."
+            fi
             ANDROID_KEYSTORE_PASSWORD=$(openssl rand -hex 16)
             keytool -genkeypair -keystore "$ANDROID_KEYSTORE" \
               -storepass:env ANDROID_KEYSTORE_PASSWORD -alias dictionary \
-              -keyalg RSA -keysize 4096 -validity 1 -dname "CN=Test build"
+              -keyalg RSA -keysize 4096 -validity 10000 -dname "CN=Dictionary temporary key"
           fi
           # Stops here if the password is wrong; shows the key's fingerprint.
           keytool -list -keystore "$ANDROID_KEYSTORE" \
