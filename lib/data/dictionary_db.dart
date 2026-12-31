@@ -1,5 +1,6 @@
 import 'dart:io';
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:path/path.dart' as p;
 import 'package:sqflite/sqflite.dart';
@@ -17,46 +18,78 @@ class DictionaryDb {
   static const _dbVersion = 2;
   static const _fileName = 'lexitron_v$_dbVersion.sqlite';
 
+  /// Longer than any headword. SQLite refuses very long search patterns.
+  static const maxQuery = 100;
+
   Database? _db;
   Future<Database>? _opening;
 
   Future<Database> get _database => _db != null
       ? Future.value(_db)
-      : (_opening ??= _open().then((db) => _db = db));
+      : (_opening ??= _open().then((db) => _db = db, onError: (Object e) {
+          _opening = null; // the next search tries again
+          throw e;
+        }));
 
   Future<Database> _open() async {
     final dir = await getDatabasesPath();
     final path = p.join(dir, _fileName);
-    if (!await databaseExists(path)) {
-      await Directory(dir).create(recursive: true);
-      // Remove copies left behind by older versions of the app.
-      for (final old in ['lexitron.sqlite', 'lexitron_v1.sqlite']) {
-        final f = File(p.join(dir, old));
-        if (await f.exists()) await f.delete();
+    if (await databaseExists(path)) {
+      try {
+        return await _openCopy(path);
+      } on DatabaseException {
+        // Damaged, for example when the app was killed while it was copying.
+        await deleteDatabase(path);
       }
-      final data = await rootBundle.load('assets/db/lexitron.sqlite');
-      await File(path).writeAsBytes(
-        data.buffer.asUint8List(data.offsetInBytes, data.lengthInBytes),
-        flush: true,
-      );
     }
+    await Directory(dir).create(recursive: true);
+    // Remove copies left behind by older versions of the app.
+    for (final old in ['lexitron.sqlite', 'lexitron_v1.sqlite']) {
+      final f = File(p.join(dir, old));
+      if (await f.exists()) await f.delete();
+    }
+    final data = await rootBundle.load('assets/db/lexitron.sqlite');
+    // Takes its real name only once it is complete.
+    final part = File('$path.part');
+    await part.writeAsBytes(
+      data.buffer.asUint8List(data.offsetInBytes, data.lengthInBytes),
+      flush: true,
+    );
+    await part.rename(path);
+    return _openCopy(path);
+  }
+
+  Future<Database> _openCopy(String path) async {
     final db = await openDatabase(path);
-    // Indexes make prefix search and exact lookups fast.
-    await db.execute(
-        'CREATE INDEX IF NOT EXISTS idx_eng_search ON eng2th(esearch COLLATE NOCASE)');
-    await db
-        .execute('CREATE INDEX IF NOT EXISTS idx_th_search ON th2eng(tsearch)');
-    return db;
+    try {
+      // Indexes make prefix search and exact lookups fast.
+      await db.execute(
+          'CREATE INDEX IF NOT EXISTS idx_eng_search ON eng2th(esearch COLLATE NOCASE)');
+      await db.execute(
+          'CREATE INDEX IF NOT EXISTS idx_th_search ON th2eng(tsearch)');
+      return db;
+    } on DatabaseException {
+      await db.close();
+      rethrow;
+    }
   }
 
   /// Ensures the database is copied and opened.
   Future<void> warmUp() => _database;
+
+  /// Closes the database; the next search opens it again.
+  @visibleForTesting
+  Future<void> close() async {
+    await _db?.close();
+    _db = _opening = null;
+  }
 
   /// Looks [query] up as it is being typed: words that start with it, the
   /// word it is a form of (studies → study), or, when there is nothing else,
   /// words spelled almost like it.
   Future<SearchResult> search(String query) async {
     final q = query.trim();
+    if (q.length > maxQuery) return const SearchResult([]);
     final hits = await _startingWith(q);
     if (hits.isNotEmpty && hits.first.word.toLowerCase() == q.toLowerCase()) {
       return SearchResult(hits);

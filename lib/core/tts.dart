@@ -41,7 +41,10 @@ class Tts {
   }
 
   Future<void> stop() async {
-    speaking.value = null;
+    // Pages call this as they are taken away, when no button may rebuild yet.
+    final text = speaking.value;
+    await null;
+    if (speaking.value == text) speaking.value = null;
     try {
       await _tts.stop();
     } catch (_) {}

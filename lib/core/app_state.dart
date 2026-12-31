@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'dart:math';
 import 'dart:ui' show PlatformDispatcher;
 
 import 'package:flutter/material.dart';
@@ -58,6 +59,12 @@ class AppState extends ChangeNotifier {
 
   static const maxHistory = 200;
 
+  // Ends of the sliders in settings.
+  static const minTextScale = 0.85;
+  static const maxTextScale = 1.4;
+  static const minSpeechRate = 0.2;
+  static const maxSpeechRate = 1.0;
+
   late List<String> _favorites; // oldest first
   late List<String> _history; // oldest first
   late String _languageCode;
@@ -78,38 +85,77 @@ class AppState extends ChangeNotifier {
   /// Schedules of words that were just removed, so undo brings them back.
   final _removedCards = <String, ReviewCard>{};
 
+  /// Reads everything back. Stored values may be damaged or come from another
+  /// version, so each one that makes no sense falls back to its default.
   void _load() {
-    _favorites = _prefs.getStringList(_kFavorites) ?? [];
-    _history = _prefs.getStringList(_kHistory) ?? [];
+    _favorites = _words(_kFavorites);
+    _history = _words(_kHistory);
     final device = PlatformDispatcher.instance.locale.languageCode;
-    _languageCode =
-        _prefs.getString(_kLanguage) ?? (device == 'th' ? 'th' : 'en');
+    final language = _read<String>(_kLanguage);
+    _languageCode = language == 'th' || language == 'en'
+        ? language!
+        : (device == 'th' ? 'th' : 'en');
     _themeMode = ThemeMode.values[
-        (_prefs.getInt(_kTheme) ?? 0).clamp(0, ThemeMode.values.length - 1)];
+        (_read<int>(_kTheme) ?? 0).clamp(0, ThemeMode.values.length - 1)];
     _accentIndex =
-        (_prefs.getInt(_kAccent) ?? 0).clamp(0, accentColors.length - 1);
-    _textScale = _prefs.getDouble(_kTextScale) ?? 1.0;
-    _speechRate = _prefs.getDouble(_kSpeechRate) ?? 0.5;
-    _keepHistory = _prefs.getBool(_kKeepHistory) ?? true;
-    _quizBest = _prefs.getInt(_kQuizBest) ?? 0;
-    _xp = _prefs.getInt(_kXp) ?? 0;
-    _streak = _prefs.getInt(_kStreak) ?? 0;
-    _lastPlayed = _prefs.getString(_kLastPlayed);
-    _gameLevel = (_prefs.getInt(_kGameLevel) ?? 1).clamp(1, 3);
-    _todayDate = _prefs.getString(_kTodayDate);
-    _todayWords = {...?_prefs.getStringList(_kTodayWords)};
+        (_read<int>(_kAccent) ?? 0).clamp(0, accentColors.length - 1);
+    _textScale = _within(_read<double>(_kTextScale), minTextScale, maxTextScale,
+        orElse: 1);
+    _speechRate = _within(
+        _read<double>(_kSpeechRate), minSpeechRate, maxSpeechRate,
+        orElse: 0.5);
+    _keepHistory = _read<bool>(_kKeepHistory) ?? true;
+    _quizBest = max(0, _read<int>(_kQuizBest) ?? 0);
+    _xp = max(0, _read<int>(_kXp) ?? 0);
+    _streak = max(0, _read<int>(_kStreak) ?? 0);
+    _lastPlayed = _date(_kLastPlayed);
+    _gameLevel = (_read<int>(_kGameLevel) ?? 1).clamp(1, 3);
+    _todayDate = _date(_kTodayDate);
+    _todayWords = _words(_kTodayWords).toSet();
     _removedCards.clear();
     _loadCards();
   }
 
+  /// The value under [key], or null if there is none of this type.
+  T? _read<T>(String key) {
+    final v = _prefs.get(key);
+    return v is T ? v : null;
+  }
+
+  /// A stored list of words, each of them once.
+  List<String> _words(String key) {
+    final v = _prefs.get(key);
+    return v is! List
+        ? []
+        : {
+            for (final w in v)
+              if (w is String && w.trim().isNotEmpty) w
+          }.toList();
+  }
+
+  String? _date(String key) {
+    final v = _read<String>(key);
+    return v == null || DateTime.tryParse(v) == null ? null : v;
+  }
+
+  static double _within(double? v, double low, double high,
+          {required double orElse}) =>
+      v == null || !v.isFinite ? orElse : v.clamp(low, high);
+
   void _loadCards() {
     _cards = {};
     try {
-      final raw = jsonDecode(_prefs.getString(_kCards) ?? '{}');
+      final raw = jsonDecode(_read<String>(_kCards) ?? '{}');
       if (raw is Map<String, dynamic>) {
         for (final e in raw.entries) {
           final card = ReviewCard.fromJson(e.value);
-          if (card != null) _cards[e.key] = card;
+          if (card == null) continue;
+          // A date further away than any wait would never come.
+          _cards[e.key] = ReviewCard(
+            step: card.step,
+            due: card.due.clamp(0, today + ReviewCard.intervals.last),
+            reviews: max(0, card.reviews),
+          );
         }
       }
     } on FormatException {
@@ -177,14 +223,18 @@ class AppState extends ChangeNotifier {
 
   /// Days in a row with at least one game or review; 0 if the streak is broken.
   int get streak {
-    if (_lastPlayed == null) return 0;
-    final last = DateTime.parse(_lastPlayed!);
-    final gap = _today().difference(last).inDays;
-    return gap <= 1 ? _streak : 0;
+    final gap = _daysSincePlayed;
+    return gap != null && gap <= 1 ? _streak : 0;
   }
 
+  /// Counted in calendar days, so that a day of 23 hours, when the clocks
+  /// change, does not break a streak.
+  int? get _daysSincePlayed => _lastPlayed == null
+      ? null
+      : today - dayNumber(DateTime.parse(_lastPlayed!));
+
   int bestScore(String game) {
-    final v = _prefs.getInt('$_kBestPrefix$game') ?? 0;
+    final v = _read<int>('$_kBestPrefix$game') ?? 0;
     return game == 'quiz' && _quizBest > v ? _quizBest : v;
   }
 
@@ -194,13 +244,9 @@ class AppState extends ChangeNotifier {
     _xp += xpEarned;
     _prefs.setInt(_kXp, _xp);
 
-    final today = _today();
-    final key = today.toIso8601String().substring(0, 10);
+    final key = _dateKey;
     if (_lastPlayed != key) {
-      final last = _lastPlayed == null ? null : DateTime.parse(_lastPlayed!);
-      _streak = (last != null && today.difference(last).inDays == 1)
-          ? _streak + 1
-          : 1;
+      _streak = _daysSincePlayed == 1 ? _streak + 1 : 1;
       _lastPlayed = key;
       _prefs.setInt(_kStreak, _streak);
       _prefs.setString(_kLastPlayed, key);

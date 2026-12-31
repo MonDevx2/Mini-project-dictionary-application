@@ -130,8 +130,8 @@ class SettingsPage extends StatelessWidget {
                   ]),
                   Slider(
                     value: app.textScale,
-                    min: 0.85,
-                    max: 1.4,
+                    min: AppState.minTextScale,
+                    max: AppState.maxTextScale,
                     divisions: 11,
                     onChanged: (v) => app.textScale = v,
                   ),
@@ -175,8 +175,8 @@ class SettingsPage extends StatelessWidget {
                     Expanded(
                       child: Slider(
                         value: app.speechRate,
-                        min: 0.2,
-                        max: 1.0,
+                        min: AppState.minSpeechRate,
+                        max: AppState.maxSpeechRate,
                         divisions: 8,
                         label: app.speechRate.toStringAsFixed(1),
                         onChanged: (v) => app.speechRate = v,

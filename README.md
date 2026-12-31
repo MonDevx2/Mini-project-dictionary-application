@@ -112,7 +112,7 @@ Mini-project-dictionary-application/
 │   ├── db/lexitron.sqlite       # ฐานข้อมูลคำศัพท์
 │   ├── words/                   # ระดับคำและกลุ่มคำพ้อง พร้อมที่มา
 │   └── fonts/LINESeedSansTH/
-├── test/                        # เทสต์ระบบทบทวน การค้นหา เกม และหน้าจอ
+├── test/                        # เทสต์ระบบทบทวน การค้นหา เกม หน้าจอ และข้อมูลที่เสียหาย
 ├── tool/build_word_levels.py    # สร้างไฟล์ใน assets/words
 ├── screenshot/v3/               # ภาพหน้าจอเวอร์ชัน 3
 ├── docs/                        # เอกสาร PDF
