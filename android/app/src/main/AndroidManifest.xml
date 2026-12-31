@@ -1,4 +1,7 @@
-<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+    <!-- ML Kit asks for this to report how it is used. The app stays offline. -->
+    <uses-permission android:name="android.permission.INTERNET" tools:node="remove"/>
     <!-- Puts the review reminders back after the phone was restarted -->
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED"/>
     <application

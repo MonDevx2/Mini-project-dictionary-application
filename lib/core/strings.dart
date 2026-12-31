@@ -97,6 +97,23 @@ class S {
       : _('ทบทวนแล้ว $n รอบ', n == 1 ? 'Reviewed once' : 'Reviewed $n times');
   String chanceNow(double p) => _(
       'น่าจะจำได้ ${(p * 100).round()}%', '${(p * 100).round()}% likely known');
+  String get scanTitle => _('สแกนคำ', 'Scan words');
+  String get takePicture => _('ถ่ายรูป', 'Take a picture');
+  String get choosePicture => _('เลือกรูปในเครื่อง', 'Choose a picture');
+  String get anotherPicture => _('ใช้รูปอื่น', 'Another picture');
+  String get noPicture =>
+      _('เปิดกล้องหรือรูปไม่ได้', 'Could not open the camera or pictures');
+  String get scanFailed => _('อ่านรูปนี้ไม่ได้', 'Could not read this picture');
+  String get noWordsInPicture =>
+      _('ไม่พบคำภาษาอังกฤษในรูป', 'No English words in this picture');
+  String get scanTip => _('ถ่ายให้ใกล้ขึ้น ตัวหนังสือชัดและไม่เอียง',
+      'Go closer, with the text sharp and level.');
+  String get tapAWord => _('แตะคำในรูปเพื่อดูความหมาย',
+      'Tap a word in the picture to see what it means');
+  String notInDictionary(String w) =>
+      _('ไม่มีคำว่า $w ในพจนานุกรม', '$w is not in the dictionary');
+  String worthKnowing(int n) =>
+      _('คำน่ารู้ในรูป $n คำ', n == 1 ? '1 word to know' : '$n words to know');
   String get memoryTitle => _('ความจำของฉัน', 'My memory');
   String get memorySub => _('จำได้แค่ไหน และคำไหนลืมบ่อย',
       'How much you remember, and what you forget');

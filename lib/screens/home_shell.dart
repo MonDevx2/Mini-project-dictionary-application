@@ -9,6 +9,7 @@ import '../games/games_hub_page.dart';
 import '../widgets/night.dart';
 import 'my_words_page.dart';
 import 'review_page.dart';
+import 'scan_page.dart';
 import 'search_page.dart';
 import 'settings_page.dart';
 
@@ -26,7 +27,10 @@ class _HomeShellState extends State<HomeShell> {
   void initState() {
     super.initState();
     Reminders.instance.tapped.addListener(_onReminder);
-    WidgetsBinding.instance.addPostFrameCallback((_) => _onReminder());
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      _onReminder();
+      if (mounted) resumeScan(context);
+    });
   }
 
   @override

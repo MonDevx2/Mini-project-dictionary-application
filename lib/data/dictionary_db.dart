@@ -1,4 +1,5 @@
 import 'dart:io';
+import 'dart:math';
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
@@ -158,6 +159,40 @@ class DictionaryDb {
       for (final w in words)
         if (byWord[w] case final hit?) hit,
     ];
+  }
+
+  /// The entry for each of these English [words], or for the word it is a form
+  /// of. Words that are not in the dictionary are left out.
+  Future<Map<String, WordHit>> headwordsOf(Iterable<String> words) async {
+    final lists = await WordLists.load();
+    final tries = {
+      for (final w in words.toSet())
+        if (w.length > 1 && w.length <= maxQuery)
+          w: [w, for (final b in baseForms(w)) b.word]
+    };
+    final db = await _database;
+    final all = {for (final t in tries.values) ...t}.toList();
+    final found = <String, WordHit>{};
+    for (var i = 0; i < all.length; i += 400) {
+      final part = all.sublist(i, min(i + 400, all.length));
+      for (final r in await db.rawQuery(
+        "SELECT esearch AS w, group_concat(tentry, ', ') AS t FROM eng2th "
+        'WHERE esearch COLLATE NOCASE IN '
+        "(${List.filled(part.length, '?').join(', ')}) GROUP BY esearch",
+        part,
+      )) {
+        final hit = _hit(r, true);
+        final known = lists[hit.word];
+        found.putIfAbsent(hit.word.toLowerCase(),
+            () => known == null ? hit : WordHit(hit.word, known.meaning, true));
+      }
+    }
+    return {
+      for (final MapEntry(key: w, value: forms) in tries.entries)
+        if (forms.map((f) => found[f.toLowerCase()]).nonNulls.firstOrNull
+            case final hit?)
+          w: hit
+    };
   }
 
   /// A short meaning for each word, for lists of saved words.

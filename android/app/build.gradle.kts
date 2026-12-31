@@ -65,5 +65,7 @@ flutter {
 }
 
 dependencies {
+    // Reads words in pictures, with its model inside the app.
+    implementation("com.google.mlkit:text-recognition:16.0.1")
     coreLibraryDesugaring("com.android.tools:desugar_jdk_libs:2.1.4")
 }

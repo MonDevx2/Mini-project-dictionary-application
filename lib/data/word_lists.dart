@@ -2,6 +2,8 @@ import 'dart:math';
 
 import 'package:flutter/services.dart';
 
+import 'models.dart';
+
 /// A word picked for the games, with its most typical Thai meaning.
 class GameWord {
   const GameWord(this.word, this.level, this.pos, this.meaning);
@@ -74,6 +76,20 @@ class WordLists {
 
   GameWord? operator [](String word) => _byWord[word.toLowerCase()];
   StarGroup? groupOf(String word) => _groupOf[word.toLowerCase()];
+
+  /// Those of [hits] that are worth learning, each once: the least common of
+  /// the levelled words first, then words so rare that they have no level.
+  /// Everyday words such as "which" are left out.
+  List<WordHit> worthKnowing(Iterable<WordHit> hits) {
+    final out = [
+      for (final h in {for (final h in hits) h.word.toLowerCase(): h}.values)
+        if (this[h.word] != null ||
+            (h.word.length > 3 && rank(h.word) == _rank.length))
+          h
+    ];
+    int order(WordHit h) => this[h.word] == null ? -1 : rank(h.word);
+    return out..sort((a, b) => order(b) - order(a));
+  }
 
   /// Position by frequency; words outside the lists come last.
   int rank(String word) => _rank[word.toLowerCase()] ?? _rank.length;
