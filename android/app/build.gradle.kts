@@ -4,6 +4,11 @@ plugins {
     id("dev.flutter.flutter-gradle-plugin")
 }
 
+// The app's own signing key, so that a new version installs over the old one.
+// GitHub Actions sets it for a release (see README). Without it, as on a
+// developer's computer, the debug key is used.
+val keystore: String? = System.getenv("ANDROID_KEYSTORE")
+
 android {
     namespace = "com.example.mini_project"
     compileSdk = flutter.compileSdkVersion
@@ -29,11 +34,20 @@ android {
         versionName = flutter.versionName
     }
 
+    signingConfigs {
+        if (keystore != null) {
+            create("release") {
+                storeFile = file(keystore)
+                storePassword = System.getenv("ANDROID_KEYSTORE_PASSWORD")
+                keyAlias = "dictionary"
+                keyPassword = storePassword
+            }
+        }
+    }
+
     buildTypes {
         release {
-            // TODO: Add your own signing config for the release build.
-            // Signing with the debug keys for now, so `flutter run --release` works.
-            signingConfig = signingConfigs.getByName("debug")
+            signingConfig = signingConfigs.getByName(if (keystore != null) "release" else "debug")
         }
     }
 }

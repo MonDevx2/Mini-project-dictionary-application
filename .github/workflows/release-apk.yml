@@ -69,8 +69,42 @@ jobs:
       - run: flutter pub get
       - run: flutter analyze
       - run: flutter test
+      # A release is signed with the app's own key, kept in the repository's
+      # secrets. Other builds take the same path with a key that is thrown away.
       - name: Build release APK
-        run: flutter build apk --release
+        env:
+          RELEASE: ${{ needs.version.outputs.release }}
+          KEYSTORE_BASE64: ${{ needs.version.outputs.release == 'true' && secrets.ANDROID_KEYSTORE_BASE64 || '' }}
+          ANDROID_KEYSTORE_PASSWORD: ${{ needs.version.outputs.release == 'true' && secrets.ANDROID_KEYSTORE_PASSWORD || '' }}
+          ANDROID_KEYSTORE: ${{ runner.temp }}/release.jks
+        run: |
+          if [[ "$RELEASE" == true ]]; then
+            if [[ -z "$KEYSTORE_BASE64" || -z "$ANDROID_KEYSTORE_PASSWORD" ]]; then
+              echo "::error::Add the secrets ANDROID_KEYSTORE_BASE64 and ANDROID_KEYSTORE_PASSWORD (see README), then re-run this job."
+              exit 1
+            fi
+            base64 -d <<< "$KEYSTORE_BASE64" > "$ANDROID_KEYSTORE"
+          else
+            ANDROID_KEYSTORE_PASSWORD=$(openssl rand -hex 16)
+            keytool -genkeypair -keystore "$ANDROID_KEYSTORE" \
+              -storepass:env ANDROID_KEYSTORE_PASSWORD -alias dictionary \
+              -keyalg RSA -keysize 4096 -validity 1 -dname "CN=Test build"
+          fi
+          # Stops here if the password is wrong; shows the key's fingerprint.
+          keytool -list -keystore "$ANDROID_KEYSTORE" \
+            -storepass:env ANDROID_KEYSTORE_PASSWORD -alias dictionary
+          flutter build apk --release
+          rm "$ANDROID_KEYSTORE"
+      - name: Check who signed the APK
+        run: |
+          TOOLS=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)
+          "$TOOLS/apksigner" verify --print-certs \
+            build/app/outputs/flutter-apk/app-release.apk > signer.txt
+          cat signer.txt
+          if grep -q "CN=Android Debug" signer.txt; then
+            echo "::error::The APK is signed with a debug key."
+            exit 1
+          fi
       - name: Rename APK
         env:
           TAG: ${{ needs.version.outputs.tag }}

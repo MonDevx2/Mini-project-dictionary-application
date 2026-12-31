@@ -175,8 +175,38 @@ open ios/Runner.xcworkspace
 - push tag `v*` เองก็ยังใช้ได้ ส่วน push เข้า branch `claude/**` จะ build อย่างเดียว เก็บไฟล์ไว้เป็น artifact
 
 - Release จะเผยแพร่ทันทีที่ build Android ผ่าน ถ้า build iOS ล้มเหลว ให้กด re-run job นั้นในแท็บ Actions แล้ว IPA จะถูกเพิ่มเข้า Release เดิม
-- APK เซ็นด้วย debug key ต้องเปลี่ยนเป็น keystore ของตัวเองก่อนขึ้น Google Play
+- APK ของ Release เซ็นด้วยกุญแจของแอปซึ่งเก็บใน GitHub Secrets ถ้ายังไม่ได้ใส่กุญแจ job Android จะหยุดและไม่ออก Release ส่วน APK ของ branch อื่นเซ็นด้วยกุญแจชั่วคราว ใช้ลองเท่านั้น
 - IPA ไม่ได้เซ็น ติดตั้งบน iPhone ตรง ๆ ไม่ได้ ต้องเซ็นด้วย Apple ID (เช่น Sideloadly หรือ AltStore) หรือ build จาก Xcode ด้วยบัญชี Apple Developer
+
+**กุญแจเซ็น APK** (ทำครั้งเดียว)
+
+Android ติดตั้งเวอร์ชันใหม่ทับของเดิมได้ก็ต่อเมื่อเซ็นด้วยกุญแจดอกเดิม ถ้าไฟล์กุญแจหรือรหัสผ่านหาย ผู้ใช้จะต้องลบแอปแล้วลงใหม่ จึงควรสำรองทั้งสองอย่างไว้ และอย่า commit ขึ้น repo
+
+1. สร้างกุญแจในโฟลเดอร์ที่อยู่นอก repo แล้วตั้งรหัสผ่านเมื่อโปรแกรมถาม
+
+   ```bash
+   keytool -genkeypair -keystore dictionary.jks -alias dictionary -keyalg RSA -keysize 4096 -validity 10000 -dname "CN=Dictionary"
+   ```
+
+   ถ้าไม่พบคำสั่ง `keytool` ให้ใช้ตัวที่อยู่ในโฟลเดอร์เดียวกับ `java` ซึ่ง `flutter doctor -v` แสดงไว้ในหัวข้อ Android toolchain
+
+2. คัดลอกไฟล์กุญแจเป็นข้อความ
+
+   ```bash
+   # macOS
+   base64 -i dictionary.jks | pbcopy
+   ```
+
+   ```powershell
+   # Windows PowerShell
+   [Convert]::ToBase64String([IO.File]::ReadAllBytes("$PWD\dictionary.jks")) | Set-Clipboard
+   ```
+
+3. ใน GitHub เปิด Settings → Secrets and variables → Actions → New repository secret แล้วเพิ่ม 2 ค่า
+   - `ANDROID_KEYSTORE_BASE64` คือข้อความจากข้อ 2
+   - `ANDROID_KEYSTORE_PASSWORD` คือรหัสผ่านจากข้อ 1
+
+เวอร์ชัน 3.0.0 และก่อนหน้านั้นเซ็นด้วย debug key ผู้ที่ติดตั้งไว้ต้องลบแอปแล้วลงใหม่หนึ่งครั้ง
 
 ## เอกสารประกอบ
 
