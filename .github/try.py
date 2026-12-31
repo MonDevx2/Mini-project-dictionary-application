@@ -134,13 +134,21 @@ def scan():
     if not choose(0): return
     time.sleep(6); shot('scan'); print(''.join(l + '\n' for l in adb('logcat', '-d', t=60).splitlines() if re.search(r'Scan error|I flutter|mlkit|MLKit|TextRecog|DynamiteModule|ocr', l))[-6000:]); print([x[0] for x in nodes() if x[0]][:40])
 def remind():
-    launch(); tap('=ฉัน', 3)
+    launch(); time.sleep(10); tap('=ฉัน', 3)
     b = find('เตือนให้ทบทวน'); sh(f'input tap 927 {(b[1]+b[3])//2}'); time.sleep(4); shot('remind-on')
-    print(sh(f'dumpsys alarm | grep -B1 -A3 {APP} | grep -iE "RTC|when" | head -20'))
     sh('input keyevent 3'); tomorrow = datetime.date.fromisoformat(sh('date +%F')) + datetime.timedelta(1)
-    sh(f'date {tomorrow:%m%d}2030{tomorrow:%Y}.00'); time.sleep(40)
-    print(sh(f'dumpsys notification --noredact | grep -E "NotificationRecord|android.title|android.text=" | grep -A2 {APP} | head'))
+    print(sh(f'am get-standby-bucket {APP}'), sh(f'dumpsys alarm | grep -c "{APP}"'))
+    adb('logcat', '-c')
+    sh(f'date {tomorrow:%m%d}2030{tomorrow:%Y}.00'); print(sh('date'))
+    for i in range(10):
+        time.sleep(30)
+        x = sh(f'dumpsys notification --noredact')
+        k = [l.strip()[:300] for l in x.splitlines() if APP in l]
+        print(i, sh('date'), k[:4], flush=True)
+        if any('NotificationRecord' in l for l in k): break
     sh('cmd statusbar expand-notifications'); time.sleep(3); shot('reminder'); sh('cmd statusbar collapse')
+    print(sh(f'dumpsys alarm | grep -B1 -A4 "{APP}" | head -60'))
+    print('\n'.join(l[:300] for l in adb('logcat', '-d', t=60).splitlines() if re.search(APP + r'|flutter |dexterous|NotificationService|Gson|gson', l))[-9000:])
 def info():
     print(sh(f'dumpsys package {APP} | grep -E "versionName|versionCode|installerPackageName|initiatingPackage|lastUpdateTime|primaryCpuAbi"'), flush=True)
 def texts():
@@ -180,8 +188,6 @@ def update():
     for _ in range(5): sh('input swipe 540 1900 540 600 300'); time.sleep(1)
     time.sleep(2); shot('me-after'); texts(); info()
     print(sh('logcat -d | grep -iE "PackageInstaller|installd|INSTALL_|flutter " | tail -60'))
-step('the update inside the app', update)
-sh('input keyevent 3'); sh('am force-stop ' + APP)
 step('a reminder', remind)
 
 log = adb('logcat', '-d', t=120)
