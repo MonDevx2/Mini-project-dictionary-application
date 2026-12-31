@@ -7,7 +7,7 @@ permissions:
   actions: read
 env:
   # The versions to measure.
-  REFS: 7c94f7b c519e3a
+  REFS: 7c94f7b a95a221
 jobs:
   try:
     runs-on: ubuntu-latest
@@ -15,7 +15,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        round: [still, still2, moving, moving2]
+        round: [still, still2]
     env:
       ANDROID_AVD_HOME: /home/runner/avd
       ROUND: ${{ matrix.round }}

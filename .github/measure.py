@@ -53,7 +53,6 @@ for _ in range(120):
     time.sleep(3)
 time.sleep(15)
 adb('root'); time.sleep(5); adb('wait-for-device', t=60)
-sh('wm size 540x1200; wm density 210')
 sh('settings put global auto_time 0')
 sh('settings put system screen_off_timeout 1800000'); sh('svc power stayon true'); sh('input keyevent 82')
 print(sh('getprop persist.sys.locale'), sh('date'))
