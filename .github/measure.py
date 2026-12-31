@@ -112,6 +112,7 @@ for _ in range(3):
         adb('install', '-r', '-g', apk, t=240)
         for _ in range(2): starts[apk].append(start()[0])
 print('later starts', starts, flush=True)
+print('installed', sh('du -sk /data/app/*/' + APP + '*'), {a: os.path.getsize(a) for a in apks})
 for apk in apks:
     print(f'##### bench {apk}', flush=True)
     adb('uninstall', APP); adb('install', '-r', '-g', apk, t=240)

@@ -165,6 +165,17 @@ Future<void> main() async {
   }
   await wait(1500);
   log('state change: ${stats(List.of(frames), 3)}');
+  final cover = MaterialPageRoute<void>(builder: (_) => const Scaffold());
+  unawaited(nav!.push(cover));
+  await wait(3000);
+  frames.clear();
+  for (var i = 0; i < 30; i++) {
+    state!.checkUpdates = i.isOdd;
+    WidgetsBinding.instance.scheduleFrame();
+    await wait(60);
+  }
+  await wait(1500);
+  log('state change behind a page: ${stats(List.of(frames), 3)}');
   log('rss ${ProcessInfo.currentRss >> 20} MB');
   log('DONE');
 }

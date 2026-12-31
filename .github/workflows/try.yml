@@ -7,7 +7,7 @@ permissions:
   actions: read
 env:
   # The versions to measure.
-  REFS: 7c94f7b 0d2bf1c
+  REFS: 7c94f7b 58606e6
 jobs:
   try:
     runs-on: ubuntu-latest
