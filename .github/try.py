@@ -138,6 +138,7 @@ def remind():
     b = find('เตือนให้ทบทวน'); sh(f'input tap 927 {(b[1]+b[3])//2}'); time.sleep(4); shot('remind-on')
     sh('input keyevent 3'); tomorrow = datetime.date.fromisoformat(sh('date +%F')) + datetime.timedelta(1)
     print(sh(f'am get-standby-bucket {APP}'), sh(f'dumpsys alarm | grep -c "{APP}"'))
+    time.sleep(8); sh('am kill ' + APP); time.sleep(2); print('running', repr(sh('pidof ' + APP)))
     adb('logcat', '-c')
     sh(f'date {tomorrow:%m%d}2030{tomorrow:%Y}.00'); print(sh('date'))
     for i in range(2):
