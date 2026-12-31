@@ -123,6 +123,8 @@ void main() {
       await tester.pumpWidget(appWith(app, const SettingsPage()));
       await settle(tester);
       expect(find.byIcon(Icons.person_rounded), findsOneWidget);
+      expect(find.bySemanticsLabel('เพิ่มรูปโปรไฟล์'), findsOneWidget,
+          reason: 'read out by itself');
 
       await tester.tap(find.byType(ProfileAvatar));
       await settle(tester, 4);
