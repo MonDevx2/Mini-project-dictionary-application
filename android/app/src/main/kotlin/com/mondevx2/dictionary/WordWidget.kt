@@ -10,6 +10,7 @@ import android.content.Intent
 import android.content.res.Configuration
 import android.os.Build
 import android.os.Bundle
+import android.util.Log
 import android.view.View
 import android.widget.RemoteViews
 import io.flutter.plugin.common.MethodCall
@@ -18,6 +19,7 @@ import org.json.JSONException
 import org.json.JSONObject
 import java.time.LocalDate
 import java.time.ZoneId
+import java.util.concurrent.Executors
 
 /**
  * The word of the day on the home screen, with the number of words to review.
@@ -43,12 +45,22 @@ class WordWidget : AppWidgetProvider() {
 
     /** What the app asks for. */
     class Calls(private val context: Context) : MethodChannel.MethodCallHandler {
+        private val worker = Executors.newSingleThreadExecutor()
+
         override fun onMethodCall(call: MethodCall, result: MethodChannel.Result) {
             val content = call.arguments
             when {
                 call.method == "show" && content is String -> {
-                    store(context).edit().putString(CONTENT, content).apply()
-                    update(context)
+                    // Asking the phone about its widgets can take longer than
+                    // a picture is on the screen, which would wait for it.
+                    worker.execute {
+                        try {
+                            store(context).edit().putString(CONTENT, content).apply()
+                            update(context)
+                        } catch (e: RuntimeException) {
+                            Log.w("Dictionary", "The widget was not drawn", e)
+                        }
+                    }
                     result.success(null)
                 }
                 call.method == "add" -> result.success(add())

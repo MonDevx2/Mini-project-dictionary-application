@@ -49,8 +49,8 @@ android {
 
     packaging {
         // The native code makes up most of the APK. Compressed, a new version
-        // is a good third smaller to download; the phone unpacks only the part
-        // for its own processor, so it takes about as much room as before.
+        // is about 37 MB to download instead of 67. The phone unpacks only the
+        // part for its own processor.
         jniLibs.useLegacyPackaging = true
     }
 
