@@ -9,6 +9,7 @@ import '../core/tts.dart';
 import '../main.dart' show appVersion;
 import '../widgets/common.dart';
 import 'history_page.dart';
+import 'memory_page.dart';
 
 /// The "me" tab: progress, search history and settings.
 class SettingsPage extends StatelessWidget {
@@ -86,13 +87,23 @@ class SettingsPage extends StatelessWidget {
           const SizedBox(height: 12),
           Card(
             clipBehavior: Clip.antiAlias,
-            child: ListTile(
-              leading: const Icon(Icons.history_rounded),
-              title: Text(s.historyTitle),
-              trailing: const Icon(Icons.chevron_right_rounded),
-              onTap: () => Navigator.of(context)
-                  .push(MaterialPageRoute(builder: (_) => const HistoryPage())),
-            ),
+            child: Column(children: [
+              ListTile(
+                leading: const Icon(Icons.insights_rounded),
+                title: Text(s.memoryTitle),
+                subtitle: Text(s.memorySub),
+                trailing: const Icon(Icons.chevron_right_rounded),
+                onTap: () => Navigator.of(context).push(
+                    MaterialPageRoute(builder: (_) => const MemoryPage())),
+              ),
+              ListTile(
+                leading: const Icon(Icons.history_rounded),
+                title: Text(s.historyTitle),
+                trailing: const Icon(Icons.chevron_right_rounded),
+                onTap: () => Navigator.of(context).push(
+                    MaterialPageRoute(builder: (_) => const HistoryPage())),
+              ),
+            ]),
           ),
           const SizedBox(height: 12),
           Card(

@@ -7,7 +7,7 @@ import 'core/theme.dart';
 import 'data/dictionary_db.dart';
 import 'screens/home_shell.dart';
 
-const appVersion = '3.2.0';
+const appVersion = '3.3.0';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();

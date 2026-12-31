@@ -13,6 +13,7 @@ import '../data/word_lists.dart';
 import '../widgets/common.dart';
 import '../widgets/night.dart';
 import 'review_page.dart';
+import 'scan_page.dart';
 
 class SearchPage extends StatefulWidget {
   const SearchPage(
@@ -129,7 +130,17 @@ class _SearchPageState extends State<SearchPage> {
                     child: Icon(Icons.search_rounded, color: scheme.onSurface),
                   ),
                   suffixIcon: _query.isEmpty
-                      ? null
+                      ? Padding(
+                          padding: const EdgeInsets.only(right: 4),
+                          child: IconButton(
+                            tooltip: s.scanTitle,
+                            icon: const Icon(Icons.photo_camera_outlined),
+                            onPressed: () {
+                              _focus.unfocus();
+                              openScan(context);
+                            },
+                          ),
+                        )
                       : IconButton(
                           tooltip: s.clear,
                           icon: const Icon(Icons.close_rounded),

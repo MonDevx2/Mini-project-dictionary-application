@@ -14,6 +14,7 @@ import 'game_fx.dart';
 import 'game_sky.dart';
 import 'game_ui.dart';
 import 'listen_game.dart';
+import 'speak_game.dart';
 import 'spell_game.dart';
 import 'word_rain_game.dart';
 
@@ -44,12 +45,13 @@ class GamesHubPage extends StatelessWidget {
 
     final games = [
       _Game(s.starTitle, s.starDesc, s.skillSynonyms, GameArt.stars,
-          GameLook.stars, ConstellationGame.id, const ConstellationGame(),
-          isNew: true),
+          GameLook.stars, ConstellationGame.id, const ConstellationGame()),
       _Game(s.rainTitle, s.rainDesc, s.skillMeaning, GameArt.rain,
           GameLook.rain, WordRainGame.id, const WordRainGame()),
       _Game(s.listenTitle, s.listenDesc, s.skillListening, GameArt.sound,
-          GameLook.listen, ListenGame.id, const ListenGame(),
+          GameLook.listen, ListenGame.id, const ListenGame()),
+      _Game(s.speakTitle, s.speakDesc, s.skillSpeaking, GameArt.voice,
+          GameLook.speak, SpeakGame.id, const SpeakGame(),
           isNew: true),
       _Game(s.spellTitle, s.spellDesc, s.skillSpelling, GameArt.letters,
           GameLook.spell, SpellGame.id, const SpellGame()),

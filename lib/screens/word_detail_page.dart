@@ -215,6 +215,7 @@ class _MemoryStrip extends StatelessWidget {
     final scheme = Theme.of(context).colorScheme;
     final card = app.cardOf(word);
     final kept = card != null;
+    final chance = app.chanceOf(word);
     void toggle() {
       final added = app.toggleFavorite(word);
       showToast(
@@ -240,7 +241,13 @@ class _MemoryStrip extends StatelessWidget {
             Text(kept ? s.timesReviewed(card.reviews) : s.notKept,
                 style:
                     const TextStyle(fontSize: 15, fontWeight: FontWeight.w700)),
-            Text(kept ? s.nextReview(app.daysUntilReview(word)) : s.notKeptHint,
+            Text(
+                kept
+                    ? [
+                        s.nextReview(app.daysUntilReview(word)),
+                        if (chance != null) s.chanceNow(chance),
+                      ].join(' · ')
+                    : s.notKeptHint,
                 style: TextStyle(fontSize: 13, color: scheme.onSurfaceVariant)),
           ]),
         ),

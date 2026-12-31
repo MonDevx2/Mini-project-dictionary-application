@@ -54,6 +54,13 @@ android {
     }
 }
 
+// Only emulators need x86_64, and it takes a third of the APK.
+androidComponents {
+    onVariants(selector().withBuildType("release")) { variant ->
+        variant.packaging.jniLibs.excludes.add("lib/x86_64/**")
+    }
+}
+
 kotlin {
     compilerOptions {
         jvmTarget = org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17
@@ -65,5 +72,7 @@ flutter {
 }
 
 dependencies {
+    // Reads words in pictures, with its model inside the app.
+    implementation("com.google.mlkit:text-recognition:16.0.1")
     coreLibraryDesugaring("com.android.tools:desugar_jdk_libs:2.1.4")
 }

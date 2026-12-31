@@ -12,17 +12,25 @@ typedef Streak = ({int last, int days});
 /// that can be sent anywhere and pasted back into the app.
 class Backup {
   const Backup(
-      {required this.words, this.xp = 0, this.streak, this.best = const {}});
+      {required this.words,
+      this.log = const [],
+      this.xp = 0,
+      this.streak,
+      this.best = const {}});
 
   /// Oldest first.
   final Map<String, ReviewCard> words;
+
+  /// The latest reviews, as [Fsrs.pace] takes them.
+  final List<double> log;
   final int xp;
   final Streak? streak;
 
   /// Best score by game.
   final Map<String, int> best;
 
-  static const _start = 'DICT1:'; // the number is that of the format
+  // The number is that of the format. 1 came before 3.3; it had no log.
+  static const _start = 'DICT2:', _starts = 'DICT[12]:';
   static const _maxText = 1000000;
   static const _maxBytes = 4000000;
   static const _maxWord = 100;
@@ -34,6 +42,7 @@ class Backup {
       'words': [
         for (final e in words.entries) [e.key, ...e.value.toJson()]
       ],
+      'log': log,
       'xp': xp,
       if (streak case (:final last, :final days)) 'streak': [last, days],
       'best': best,
@@ -45,7 +54,7 @@ class Backup {
   /// breaks inside it. Null if there is none or it is damaged.
   static Backup? decode(String text) {
     if (text.length > _maxText) return null;
-    final code = RegExp('$_start([A-Za-z0-9+/=\\s]+):').firstMatch(text)?[1];
+    final code = RegExp('$_starts([A-Za-z0-9+/=\\s]+):').firstMatch(text)?[1];
     if (code == null) return null;
     final Object? json;
     try {
@@ -64,6 +73,7 @@ class Backup {
               when word.trim().isNotEmpty && word.length <= _maxWord)
             if (ReviewCard.fromJson(card) case final c?) word: c
       },
+      log: readLog(json['log']),
       xp: _number(json['xp']) ?? 0,
       streak: streak is List && streak.length == 2
           ? switch ((_number(streak[0]), _number(streak[1]))) {
@@ -80,6 +90,13 @@ class Backup {
       },
     );
   }
+
+  /// The entries of a stored log that make sense.
+  static List<double> readLog(Object? json) => [
+        if (json is List)
+          for (final e in json)
+            if (e is num && e != 0 && e.abs() < 100000) e.toDouble()
+      ];
 
   static int? _number(Object? v) =>
       v is int && v >= 0 && v <= _maxNumber ? v : null;
