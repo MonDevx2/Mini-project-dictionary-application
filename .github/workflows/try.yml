@@ -7,7 +7,7 @@ permissions:
   actions: read
 env:
   # Takes the app from this earlier run instead of building it.
-  APK_RUN: '53007216243'
+  APK_RUN: ''
 jobs:
   try:
     runs-on: ubuntu-latest

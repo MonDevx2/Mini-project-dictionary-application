@@ -101,7 +101,7 @@ def gallery():
 def choose(index):
     """The system's own page of pictures, newest first."""
     tap('เลือกรูปในเครื่อง', 6); shot('picker')
-    items = [(b, t) for t, i, b, c in nodes() if 'icon_thumbnail' in i or t.startswith(('รูปภาพ', 'Photo taken', 'รูปถ่าย', 'ภาพถ่าย'))]
+    items = [(b, t) for t, i, b, c in nodes() if 'icon_thumbnail' in i]
     print('pictures', items[:6])
     if not items: print([x[:3] for x in nodes() if x[0] or x[1]][:60]); return False
     b = items[index][0]
@@ -133,10 +133,19 @@ def scan():
     tap('=ค้นหา', 3); tap('สแกนคำ', 3)
     if not choose(0): return
     time.sleep(6); shot('scan'); print(''.join(l + '\n' for l in adb('logcat', '-d', t=60).splitlines() if re.search(r'Scan error|I flutter|mlkit|MLKit|TextRecog|DynamiteModule|ocr', l))[-6000:]); print([x[0] for x in nodes() if x[0]][:40])
+def remind():
+    launch(); tap('=ฉัน', 3)
+    b = find('เตือนให้ทบทวน'); sh(f'input tap 927 {(b[1]+b[3])//2}'); time.sleep(4); shot('remind-on')
+    print(sh(f'dumpsys alarm | grep -A3 {APP} | grep -iE "RTC|when" | head -20'))
+    sh('input keyevent 3'); tomorrow = datetime.date.fromisoformat(sh('date +%F')) + datetime.timedelta(1)
+    sh(f'date {tomorrow:%m%d}2030{tomorrow:%Y}.00'); time.sleep(40)
+    print(sh(f'dumpsys notification --noredact | grep -E "NotificationRecord|android.title|android.text=" | grep -A2 {APP} | head'))
+    sh('cmd statusbar expand-notifications'); time.sleep(3); shot('reminder'); sh('cmd statusbar collapse')
 gallery()
 step('a profile picture from the gallery', profile)
 step('one from the camera', camera)
 step('scanning a page', scan)
+step('a reminder', remind)
 
 log = adb('logcat', '-d', t=120)
 bad = [l for l in log.splitlines() if re.search(r'FATAL EXCEPTION|E/flutter| E AndroidRuntime|(Outside|Scan|Profile picture|Widget|Look-up|Reminders) error', l)]
