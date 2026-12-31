@@ -6,6 +6,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 
 import 'core/app_state.dart';
+import 'core/profile_picture.dart';
 import 'core/reminders.dart';
 import 'core/theme.dart';
 import 'core/updater.dart';
@@ -13,7 +14,7 @@ import 'core/word_widget.dart';
 import 'data/dictionary_db.dart';
 import 'screens/home_shell.dart';
 
-const appVersion = '3.5.0';
+const appVersion = '3.6.0';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -24,6 +25,7 @@ Future<void> main() async {
     yield LicenseEntryWithLineBreaks(['WordNet 3.1'],
         await rootBundle.loadString('assets/words/WORDNET-LICENSE.txt'));
   });
+  unawaited(ProfilePicture.instance.load());
   runApp(DictionaryApp(state: state));
   unawaited(WordWidget.instance.start(state));
   await Reminders.instance.start(state);

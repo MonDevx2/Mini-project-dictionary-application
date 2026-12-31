@@ -14,61 +14,32 @@ import '../data/models.dart';
 import '../data/word_lists.dart';
 import '../widgets/common.dart';
 import '../widgets/found_words.dart';
+import '../widgets/pick_picture.dart';
+import 'crop_page.dart';
 
 /// Asks for a picture and opens it with its words ready to tap.
 Future<void> openScan(BuildContext context) async {
-  final path = await _pickPicture(context);
+  final path = await pickPicture(context);
   if (path == null || !context.mounted) return;
   await Navigator.of(context)
       .push(MaterialPageRoute(builder: (_) => ScanPage(path)));
 }
 
 /// Android may close the app while its camera is open. This picks up the
-/// picture that was taken meanwhile.
+/// picture that was taken meanwhile, for whatever it was meant.
 Future<void> resumeScan(BuildContext context) async {
   try {
+    final app = AppScope.read(context);
+    final forProfile = app.choosingProfile;
+    app.choosingProfile = false;
     final lost = await ImagePicker().retrieveLostData();
     if (lost.file case final file? when context.mounted) {
+      if (forProfile) return await openCrop(context, file.path);
       await Navigator.of(context)
           .push(MaterialPageRoute(builder: (_) => ScanPage(file.path)));
     }
   } catch (_) {
     // Only Android has this.
-  }
-}
-
-Future<String?> _pickPicture(BuildContext context) async {
-  final s = S.of(context);
-  final source = await showModalBottomSheet<ImageSource>(
-    context: context,
-    showDragHandle: true,
-    builder: (context) => SafeArea(
-      child: Column(mainAxisSize: MainAxisSize.min, children: [
-        for (final (source, icon, label) in [
-          (ImageSource.camera, Icons.photo_camera_outlined, s.takePicture),
-          (ImageSource.gallery, Icons.photo_library_outlined, s.choosePicture),
-        ])
-          ListTile(
-            leading: Icon(icon),
-            title: Text(label),
-            onTap: () => Navigator.pop(context, source),
-          ),
-        const SizedBox(height: 12),
-      ]),
-    ),
-  );
-  if (source == null) return null;
-  try {
-    final file = await ImagePicker().pickImage(
-        source: source,
-        maxWidth: 2400,
-        maxHeight: 2400,
-        requestFullMetadata: false);
-    return file?.path;
-  } on PlatformException catch (e) {
-    debugPrint('Picture error: $e');
-    if (context.mounted) showToast(context, s.noPicture);
-    return null;
   }
 }
 
@@ -134,7 +105,7 @@ class _ScanPageState extends State<ScanPage> {
   }
 
   Future<void> _another() async {
-    final path = await _pickPicture(context);
+    final path = await pickPicture(context);
     if (path == null || !mounted) return;
     setState(() {
       _picture?.dispose();

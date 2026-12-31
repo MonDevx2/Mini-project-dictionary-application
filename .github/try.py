@@ -82,41 +82,61 @@ def cold():
 def home():
     sh(f'monkey -p {APP} -c android.intent.category.LAUNCHER 1'); time.sleep(6); shot('app-home')
 
-def hold(x, y, s=1.3):
-    sh(f'input motionevent DOWN {x} {y}; sleep {s}; input motionevent UP {x} {y}'); time.sleep(3)
-def menu(name):
-    """Looks for our entry in the menu over the selected text."""
-    shot(name + '-selected')
-    if not find('แปลด้วย Dictionary'):
-        for t, i, b, c in nodes():
-            if t in ('ตัวเลือกเพิ่มเติม', 'More options') and b[1] > 300:
-                sh(f'input tap {(b[0]+b[2])//2} {(b[1]+b[3])//2}'); time.sleep(3); shot(name + '-more'); break
-        else: print([x[:3] for x in nodes() if x[0]][-40:])
-    if tap('แปลด้วย Dictionary', 7):
-        shot('from-' + name)
-        sh('input keyevent 4'); time.sleep(3); shot('back-in-' + name)
-def chrome():
-    sh('echo "chrome --disable-fre --no-default-browser-check --no-first-run" > /data/local/tmp/chrome-command-line; chmod 644 /data/local/tmp/chrome-command-line')
-    sh('am set-debug-app --persistent com.android.chrome')
-    sh('am start -n com.android.chrome/com.google.android.apps.chrome.Main -a android.intent.action.VIEW -d https://example.com'); time.sleep(15)
-    if find('ไม่ ขอบคุณ'): tap('ไม่ ขอบคุณ', 4)
-    for x, y in ((540, 905), (400, 970), (540, 1400)):
-        hold(x, y)
-        if find('คัดลอก') or find('แปลด้วย Dictionary'): break
-        shot('chrome-nothing')
-    menu('chrome')
-def settings():
-    sh('am start -a android.settings.SETTINGS'); time.sleep(5)
-    tap('ค้นหา', 5)
-    sh('input text hesitated'); time.sleep(4); shot('settings')
-    b = None
-    for t, i, c, k in nodes():
-        if 'EditText' in k and t: b = c
-    print('field', b)
-    if b: hold(b[0] + 90, (b[1] + b[3]) // 2); menu('settings')
-print(sh('cmd package query-activities --brief -a android.intent.action.PROCESS_TEXT -t text/plain'))
-step('select a word in Chrome', chrome)
-step('select a word in Settings', settings)
+def gallery():
+    """Two pictures: a portrait drawn from shapes, and a page of text."""
+    from PIL import ImageDraw, ImageFont
+    face = Image.new('RGB', (1200, 1600), '#7FB7E6'); d = ImageDraw.Draw(face)
+    d.rectangle((0, 1100, 1200, 1600), fill='#5E8C4A')
+    d.ellipse((350, 400, 850, 1000), fill='#F2C9A0'); d.ellipse((470, 620, 540, 700), fill='#222'); d.ellipse((660, 620, 730, 700), fill='#222')
+    d.arc((480, 700, 720, 880), 20, 160, fill='#A33', width=18); d.pieslice((330, 330, 870, 830), 180, 360, fill='#4A2F1B')
+    face.save('face.jpg', quality=90)
+    page = Image.new('RGB', (1600, 1200), 'white'); d = ImageDraw.Draw(page)
+    f = [x for x in subprocess.run(['fc-list', ':', 'file'], capture_output=True, text=True).stdout.split('\n') if 'DejaVuSans.ttf' in x or 'LiberationSans-Regular' in x]
+    font = ImageFont.truetype(f[0].split(':')[0], 84) if f else ImageFont.load_default(84)
+    d.text((120, 200), 'Travellers who borrow\nwords rarely hesitate.\nIt is a generous habit.', fill='black', font=font, spacing=50)
+    page.save('page.jpg', quality=90)
+    for n in ('face', 'page'):
+        adb('push', n + '.jpg', '/sdcard/Pictures/' + n + '.jpg')
+        print(sh(f'content call --uri content://media --method scan_file --arg /sdcard/Pictures/{n}.jpg')); time.sleep(3)
+def choose(index):
+    """The system's own page of pictures, newest first."""
+    tap('เลือกรูปในเครื่อง', 6); shot('picker')
+    items = [(b, t) for t, i, b, c in nodes() if 'icon_thumbnail' in i or t.startswith(('รูปภาพ', 'Photo taken', 'รูปถ่าย', 'ภาพถ่าย'))]
+    print('pictures', items[:6])
+    if not items: print([x[:3] for x in nodes() if x[0] or x[1]][:60]); return False
+    b = items[index][0]
+    sh(f'input tap {(b[0]+b[2])//2} {(b[1]+b[3])//2}'); time.sleep(5)
+    for t in ('เพิ่ม', 'เสร็จ', 'Done', 'Add'):
+        if find('=' + t): tap('=' + t, 5)
+    return True
+def launch():
+    sh(f'monkey -p {APP} -c android.intent.category.LAUNCHER 1'); time.sleep(6); dump(); time.sleep(1)
+def profile():
+    launch(); time.sleep(12)
+    tap('=ฉัน', 3); shot('me')
+    tap('เพิ่มรูปโปรไฟล์', 3); shot('sheet')
+    if not choose(-1): return
+    shot('crop')
+    sh('input swipe 540 1000 540 1200 400'); time.sleep(2); shot('crop-moved')
+    tap('ใช้รูปนี้', 4); shot('me-with-picture')
+    sh('am force-stop ' + APP); launch(); tap('=ฉัน', 3); shot('me-after-restart')
+def camera():
+    tap('เปลี่ยนรูปโปรไฟล์', 3); shot('sheet-with-remove'); tap('ถ่ายรูป', 10); shot('camera')
+    print([x[:3] for x in nodes() if x[1]][:40])
+    for t in ('ถัดไป', 'NEXT', 'Next', 'ขณะใช้แอป', 'While using'):
+        if find(t): tap(t, 4)
+    if not tap('shutter_button', 6): return
+    shot('camera-taken'); print([x[:3] for x in nodes() if x[1]][:40])
+    if not tap('done_button', 6): return
+    shot('camera-crop'); tap('ใช้รูปนี้', 4); shot('me-with-photo')
+def scan():
+    tap('=ค้นหา', 3); tap('สแกนคำ', 3)
+    if not choose(0): return
+    time.sleep(6); shot('scan'); print([x[0] for x in nodes() if x[0]][:40])
+gallery()
+step('a profile picture from the gallery', profile)
+step('one from the camera', camera)
+step('scanning a page', scan)
 
 log = adb('logcat', '-d', t=120)
 bad = [l for l in log.splitlines() if re.search(r'FATAL EXCEPTION|E/flutter| E AndroidRuntime|(Outside|Widget|Look-up|Reminders) error', l)]
