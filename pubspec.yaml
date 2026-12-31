@@ -2,7 +2,7 @@ name: mini_project
 description: A bilingual English-Thai dictionary app with typo-tolerant search, spaced reviews, word games and text-to-speech.
 publish_to: 'none'
 
-version: 3.4.1+10
+version: 3.4.2+11
 
 environment:
   sdk: ">=3.4.0 <4.0.0"

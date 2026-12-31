@@ -6,7 +6,7 @@
 [![Dart](https://img.shields.io/badge/Dart-3-0175C2?logo=dart&logoColor=white)](pubspec.yaml)
 [![SQLite](https://img.shields.io/badge/SQLite-LEXiTRON-003B57?logo=sqlite&logoColor=white)](assets/db)
 [![Release](https://img.shields.io/badge/Release-GitHub%20Actions-2088FF?logo=githubactions&logoColor=white)](.github/workflows/release-apk.yml)
-[![Version](https://img.shields.io/badge/Version-3.4.1-171A3D)](pubspec.yaml)
+[![Version](https://img.shields.io/badge/Version-3.4.2-171A3D)](pubspec.yaml)
 [![License](https://img.shields.io/badge/License-MIT-blue)](LICENSE)
 
 [ภาพรวม](#ภาพรวม) · [ฟีเจอร์](#ฟีเจอร์หลัก) · [เริ่มต้นใช้งาน](#เริ่มต้นใช้งาน) · [การตั้งค่า](#การตั้งค่า) · [ทดสอบ](#การทดสอบและ-build) · [เอกสาร](#เอกสารประกอบ)
@@ -204,7 +204,7 @@ open ios/Runner.xcworkspace
 **Build และ Release อัตโนมัติ** (ดู `.github/workflows/release-apk.yml`)
 
 - **merge หรือ push เข้า `master`**: GitHub Actions จะ build APK และ IPA แล้วอ่านเวอร์ชันจาก `version:` ใน `pubspec.yaml` ถ้ายังไม่มี tag `v<เวอร์ชัน>` จะสร้าง tag และ GitHub Release พร้อมไฟล์ให้อัตโนมัติ
-- ถ้าเวอร์ชันนั้นมี Release อยู่แล้ว จะ build อย่างเดียว ไม่สร้าง Release ซ้ำ ดังนั้นก่อน merge งานที่ต้องการออกเวอร์ชันใหม่ ให้เพิ่มเลขเวอร์ชันก่อน เช่น `3.4.1+10` → `3.5.0+11` ทั้งใน `pubspec.yaml` และ `appVersion` ใน `lib/main.dart`
+- ถ้าเวอร์ชันนั้นมี Release อยู่แล้ว จะ build อย่างเดียว ไม่สร้าง Release ซ้ำ ดังนั้นก่อน merge งานที่ต้องการออกเวอร์ชันใหม่ ให้เพิ่มเลขเวอร์ชันก่อน เช่น `3.4.2+11` → `3.5.0+12` ทั้งใน `pubspec.yaml` และ `appVersion` ใน `lib/main.dart`
 - push tag `v*` เองก็ยังใช้ได้ ส่วน push เข้า branch `claude/**` จะ build อย่างเดียว เก็บไฟล์ไว้เป็น artifact
 
 - Release จะเผยแพร่ทันทีที่ build Android ผ่าน ถ้า build iOS ล้มเหลว ให้กด re-run job นั้นในแท็บ Actions แล้ว IPA จะถูกเพิ่มเข้า Release เดิม
@@ -262,11 +262,12 @@ bash tool/make_signing_key.sh
 
 ## ประวัติเวอร์ชัน
 
-เวอร์ชันปัจจุบัน: **3.4.1+10**
+เวอร์ชันปัจจุบัน: **3.4.2+11**
 
 | เวอร์ชัน | การเปลี่ยนแปลงหลัก |
 | :--- | :--- |
-| v3.4.1 | APK เซ็นด้วยกุญแจถาวร ตั้งแต่เวอร์ชันนี้อัปเดตทับในแอปได้ ผู้ที่มีเวอร์ชันก่อนหน้าต้องสำรองคำ ลบแอป แล้วลงใหม่หนึ่งครั้ง |
+| v3.4.2 | APK เซ็นด้วยกุญแจถาวร ตั้งแต่เวอร์ชันนี้อัปเดตทับในแอปได้ ผู้ที่มีเวอร์ชันก่อนหน้าต้องสำรองคำ ลบแอป แล้วลงใหม่หนึ่งครั้ง |
+| v3.4.1 | เหมือน v3.4.0 |
 | v3.4.0 | ประโยคตัวอย่างของคำอังกฤษจาก WordNet, แอปบน Android เช็กและอัปเดตตัวเองจาก GitHub Releases |
 | v3.3.0 | สแกนคำจากรูปด้วยกล้อง, เกมฝึกพูดที่ให้คะแนนและบอกวิธีแก้, รอบทบทวนปรับตามความจำ พร้อมหน้าความจำของฉัน |
 | v3.2.0 | แจ้งเตือนวันละครั้งเมื่อมีคำถึงรอบทบทวน เลือกเวลาได้จากหน้าฉัน |
