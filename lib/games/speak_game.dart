@@ -201,7 +201,7 @@ class _SpeakGameState extends State<SpeakGame> {
       builder: (context, box) => SingleChildScrollView(
         padding: const EdgeInsets.fromLTRB(20, 12, 20, 12),
         child: ConstrainedBox(
-          constraints: BoxConstraints(minHeight: box.maxHeight - 24),
+          constraints: BoxConstraints(minHeight: max(0, box.maxHeight - 24)),
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
