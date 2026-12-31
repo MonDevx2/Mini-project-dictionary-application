@@ -37,12 +37,15 @@ gypsy spastic moron idiot idiots bosom buttocks behead beheaded torture
 tortured abortion abortions blacks whites arab arabs muslim muslims israel israeli
 israelis palestinian palestinians massacre massacred murdered corpse corpses hanged stabbed slaughter
 slaughtered strangled drugged stoned incest pedophile terrorist terrorists
-hitler genocide castrated circumcised masturbate sodomy bugger screwed'''.split())
+hitler genocide castrated circumcised masturbate sodomy bugger screwed savage
+heathen coon virgin virginal seduce seduced seduction seductively undress
+undressed lynched overdosed flogged adulteress'''.split())
 # One with these is only used when nothing else is left.
 GRIM = set('''kill killed kills killing murder murdered murders slave slaves
 abuse abused abuses abusive drug drugs drunk drunken blood bloody gun guns bomb
 bombs bombed death dead die died dies hate hates hated hell stupid ugly war
-christ jesus god lover lovers addict'''.split())
+christ jesus god lover lovers addict adultery affair fat executed execution
+executions poisoned madman'''.split())
 IRREGULAR = {}
 for line in '''be am is are was were been being
 have has had|do does did done|go goes went gone|say said|make made|get got gotten
@@ -183,9 +186,9 @@ def read_wordnet(folder):
 
 
 def fit(text):
-    words = [w.lower() for w in TOKEN.findall(text)]
+    words = [w.lower().removesuffix("'s") for w in TOKEN.findall(text)]
     return (len(words) >= 2 and len(text) <= MAX_CHARS
-            and not re.search(r'[()\[\]*\t_:]|\.\.|--', text)
+            and not re.search(r'[()\[\]*\t_:`]|\.\.|--', text)
             and not UNFIT.intersection(words)
             and not UNFIT.intersection(text.lower().split()))
 
