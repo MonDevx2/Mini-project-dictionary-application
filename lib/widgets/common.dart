@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../core/app_state.dart';
+import '../core/reminders.dart';
 import '../core/strings.dart';
 import '../core/tts.dart';
 import '../screens/word_detail_page.dart';
@@ -203,6 +204,24 @@ class SwipeToDelete extends StatelessWidget {
     );
   }
 }
+
+/// Turns the daily reminder on if the phone allows it.
+Future<void> turnOnReminders(BuildContext context) async {
+  final s = S.of(context);
+  final app = AppScope.read(context);
+  final allowed = await Reminders.instance.allow();
+  if (!context.mounted) return;
+  if (!allowed) {
+    return showToast(context, s.remindBlocked,
+        actionLabel: s.openSettings, onAction: Reminders.instance.openSettings);
+  }
+  app.remind = true;
+  showToast(context, s.remindOn(timeOfDay(app.remindAt).format(context)));
+}
+
+/// The time that is [minutes] after midnight.
+TimeOfDay timeOfDay(int minutes) =>
+    TimeOfDay(hour: minutes ~/ 60, minute: minutes % 60);
 
 /// Asks before deleting a whole list; true when the user agrees.
 Future<bool> confirmDelete(BuildContext context, String question) async {

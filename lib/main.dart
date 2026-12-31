@@ -2,11 +2,12 @@ import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 
 import 'core/app_state.dart';
+import 'core/reminders.dart';
 import 'core/theme.dart';
 import 'data/dictionary_db.dart';
 import 'screens/home_shell.dart';
 
-const appVersion = '3.1.0';
+const appVersion = '3.2.0';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -14,6 +15,7 @@ Future<void> main() async {
   // Copy/open the dictionary in the background while the UI starts.
   DictionaryDb.instance.warmUp();
   runApp(DictionaryApp(state: state));
+  await Reminders.instance.start(state);
 }
 
 class DictionaryApp extends StatelessWidget {

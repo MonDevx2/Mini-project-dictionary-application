@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 import '../core/app_state.dart';
+import '../core/reminders.dart';
 import '../core/review.dart';
 import '../core/strings.dart';
 import '../core/theme.dart';
@@ -34,14 +35,18 @@ class _Card {
 class ReviewPage extends StatefulWidget {
   const ReviewPage({super.key});
 
-  static const maxCards = 10;
   static const xpPerCard = 3;
+
+  /// Whether a review is open.
+  static bool get isOpen => _ReviewPageState._pages > 0;
 
   @override
   State<ReviewPage> createState() => _ReviewPageState();
 }
 
 class _ReviewPageState extends State<ReviewPage> {
+  static int _pages = 0;
+
   List<_Card>? _cards;
 
   /// Cards still to show: all of them, then the forgotten ones once more.
@@ -55,11 +60,14 @@ class _ReviewPageState extends State<ReviewPage> {
   @override
   void initState() {
     super.initState();
+    _pages++;
     _load();
   }
 
   @override
   void dispose() {
+    _pages--;
+    Reminders.instance.plan(); // today's may not be needed any more
     Tts.instance.stop();
     super.dispose();
   }
@@ -68,7 +76,7 @@ class _ReviewPageState extends State<ReviewPage> {
     final app = AppScope.read(context);
     final lists = await WordLists.load();
     final cards = <_Card>[];
-    for (final w in app.dueWords.take(ReviewPage.maxCards)) {
+    for (final w in app.dueWords.take(AppState.reviewSize)) {
       final known = lists[w];
       if (known != null) {
         cards.add(_Card(w, known.meaning, known.pos));
@@ -334,12 +342,30 @@ class _ReviewPageState extends State<ReviewPage> {
           },
         ),
       ),
+      if (!app.remindChosen && cards.isNotEmpty)
+        Padding(
+          padding: const EdgeInsets.only(top: 4),
+          child: Row(children: [
+            Icon(Icons.notifications_outlined, color: scheme.onSurfaceVariant),
+            const SizedBox(width: 10),
+            Expanded(
+                child: Text(s.remindOffer,
+                    style: TextStyle(
+                        fontSize: 15, color: scheme.onSurfaceVariant))),
+            TextButton(
+              style: TextButton.styleFrom(foregroundColor: scheme.onSurface),
+              onPressed: () => turnOnReminders(context),
+              child: Text(s.turnOn,
+                  style: const TextStyle(fontWeight: FontWeight.w700)),
+            ),
+          ]),
+        ),
       const SizedBox(height: 12),
       FilledButton(
         style: FilledButton.styleFrom(minimumSize: const Size.fromHeight(54)),
         onPressed: more > 0 ? _load : () => Navigator.pop(context, true),
         child: Text(
-            more > 0 ? s.reviewMore(min(more, ReviewPage.maxCards)) : s.goPlay),
+            more > 0 ? s.reviewMore(min(more, AppState.reviewSize)) : s.goPlay),
       ),
       TextButton(
         style: TextButton.styleFrom(

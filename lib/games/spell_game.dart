@@ -104,7 +104,8 @@ class _SpellGameState extends State<SpellGame> {
   void _begin() {
     setState(() => _phase = _Phase.playing);
     _timer = Timer.periodic(const Duration(milliseconds: 100), (t) {
-      if (!mounted) return;
+      // Time stands still while a tapped reminder shows its review on top.
+      if (!mounted || !(ModalRoute.isCurrentOf(context) ?? true)) return;
       setState(() => _timeLeft -= 0.1);
       if (_timeLeft <= 0) {
         t.cancel();

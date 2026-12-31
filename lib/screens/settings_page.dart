@@ -37,6 +37,20 @@ class SettingsPage extends StatelessWidget {
     }
   }
 
+  Future<void> _pickTime(BuildContext context, AppState app) async {
+    final s = S.of(context);
+    final time = await showTimePicker(
+      context: context,
+      initialTime: timeOfDay(app.remindAt),
+      helpText: s.remindTime,
+      hourLabelText: s.hour,
+      minuteLabelText: s.minute,
+      cancelText: s.cancel,
+      confirmText: s.ok,
+    );
+    if (time != null) app.remindAt = time.hour * 60 + time.minute;
+  }
+
   Future<void> _backUp(BuildContext context, S s, AppState app) async {
     if (app.favoriteCount == 0) return showToast(context, s.nothingToBackUp);
     final date =
@@ -79,6 +93,29 @@ class SettingsPage extends StatelessWidget {
               onTap: () => Navigator.of(context)
                   .push(MaterialPageRoute(builder: (_) => const HistoryPage())),
             ),
+          ),
+          const SizedBox(height: 12),
+          Card(
+            clipBehavior: Clip.antiAlias,
+            child: Column(children: [
+              SwitchListTile(
+                secondary: const Icon(Icons.notifications_outlined),
+                title: Text(s.remindTitle),
+                subtitle: Text(s.remindSub),
+                value: app.remind,
+                onChanged: (v) =>
+                    v ? turnOnReminders(context) : app.remind = false,
+              ),
+              if (app.remind)
+                ListTile(
+                  leading: const Icon(Icons.schedule_rounded),
+                  title: Text(s.remindTime),
+                  trailing: Text(timeOfDay(app.remindAt).format(context),
+                      style: const TextStyle(
+                          fontSize: 17, fontWeight: FontWeight.w700)),
+                  onTap: () => _pickTime(context, app),
+                ),
+            ]),
           ),
           _Section(s.appearance),
           Card(
