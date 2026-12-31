@@ -12,6 +12,7 @@ import '../data/models.dart';
 import '../data/word_lists.dart';
 import '../widgets/common.dart';
 import '../widgets/night.dart';
+import '../widgets/update_card.dart';
 import 'review_page.dart';
 import 'scan_page.dart';
 
@@ -245,6 +246,7 @@ class _SearchPageState extends State<SearchPage> {
     return SliverPadding(
       padding: const EdgeInsets.fromLTRB(20, 4, 20, 0),
       sliver: SliverList.list(children: [
+        const UpdateCard(canHide: true, margin: EdgeInsets.only(bottom: 16)),
         _ReviewCard(
             onReview: _review,
             onOpenWords: widget.onOpenWords,

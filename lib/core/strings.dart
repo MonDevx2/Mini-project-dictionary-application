@@ -174,6 +174,9 @@ class S {
   String get antonyms => _('คำตรงข้าม', 'Antonyms');
   String get related => _('คำแปลอื่น', 'Also');
   String get example => _('ตัวอย่างประโยค', 'Example');
+  String get examples => _('ประโยคตัวอย่าง', 'Example sentences');
+  String get examplesHint =>
+      _('แตะคำในประโยคเพื่อดูความหมาย', 'Tap a word to see its meaning');
   String get definition => _('คำนิยาม', 'Definition');
   String get classifier => _('ลักษณนาม', 'Classifier');
   String get listen => _('ฟังเสียง', 'Listen');
@@ -184,6 +187,7 @@ class S {
       'เก็บ "$w" แล้ว เริ่มทบทวนพรุ่งนี้', 'Kept "$w". First review tomorrow');
   String removedFromSaved(String w) =>
       _('เอา "$w" ออกจากคำของฉันแล้ว', 'Removed "$w" from my words');
+  String get open => _('เปิด', 'Open');
   String get notFound =>
       _('ไม่พบคำนี้ในพจนานุกรม', 'This word is not in the dictionary');
 
@@ -429,9 +433,53 @@ class S {
   String get resetDataSub => _('ลบคำที่เก็บไว้ ประวัติ และการตั้งค่า',
       'Removes kept words, history and settings');
   String get resetQ => _('ล้างข้อมูลทั้งหมดหรือไม่?', 'Reset all app data?');
+  // ---------- new versions of the app ----------
+  String updateFound(String v) => _('มีเวอร์ชัน $v แล้ว', 'Version $v is out');
+  String updateSize(int bytes) {
+    final mb = (bytes / (1 << 20)).ceil();
+    return _('ขนาด $mb MB คำที่เก็บไว้อยู่ครบ',
+        '$mb MB. Your kept words stay as they are');
+  }
+
+  String get update => _('อัปเดต', 'Update');
+  String updateLoading(int percent) =>
+      _('กำลังโหลด $percent%', 'Downloading $percent%');
+  String get stop => _('หยุด', 'Stop');
+  String get tryAgain => _('ลองอีกครั้ง', 'Try again');
+  String get notNow => _('ไว้ก่อน', 'Not now');
+  String get updateInstalling => _(
+      'กำลังติดตั้ง แอปจะปิดเอง แล้วเปิดใหม่ได้เลย',
+      'Installing. The app closes by itself, then open it again');
+  String get updateNotAllowed => _(
+      'ครั้งแรก Android จะถามก่อนว่าให้แอปนี้ติดตั้งแอปได้ไหม '
+          'เปิดสวิตช์ในการตั้งค่า แล้วกลับมาที่นี่',
+      'The first time, Android wants you to allow this app to install apps. '
+          'Turn it on in the settings, then come back');
+  String get updateOtherKey => _(
+      'ติดตั้งทับเวอร์ชันนี้ไม่ได้ เพราะเซ็นด้วยคนละกุญแจ '
+          'สำรองคำในหน้าฉันก่อน แล้วลบแอปและลงใหม่จากหน้าดาวน์โหลด',
+      'It cannot go over this version, because the signing key is different. '
+          'Back up your words on the Me page, then remove the app and install '
+          'it again from the download page');
+  String get updatePage => _('เปิดหน้าดาวน์โหลด', 'Open the download page');
+  String get updateNoDownload => _('โหลดไม่สำเร็จ เช็กเน็ตแล้วลองอีกครั้ง',
+      'The download failed. Check your connection and try again');
+  String get updateNoInstall => _(
+      'Android ติดตั้งให้ไม่ได้ ลองลงเองจากหน้าดาวน์โหลด',
+      'Android could not install it. Try it from the download page');
+  String get updateCheck => _('เช็กเวอร์ชันใหม่', 'Check for a new version');
+  String get updateNone => _('เป็นเวอร์ชันล่าสุดแล้ว', 'This is the latest');
+  String get updateNoAnswer => _('เช็กไม่ได้ ลองอีกครั้งตอนมีเน็ต',
+      'Could not check. Try again when online');
+  String get updateAuto => _('เช็กเองตอนเปิดแอป', 'Check when the app opens');
+  String get updateAutoSub => _('ใช้เน็ตเฉพาะตอนเช็กและโหลดจาก GitHub',
+      'Goes online only to check and download from GitHub');
   String get about => _('เกี่ยวกับ', 'About');
   String get version => _('เวอร์ชัน', 'Version');
   String get dataSource => _(
-      'คำศัพท์จาก LEXiTRON (NECTEC) ระดับคำจาก wordfreq (CC BY-SA 4.0)',
-      'Words from LEXiTRON (NECTEC), levels from wordfreq (CC BY-SA 4.0)');
+      'คำศัพท์จาก LEXiTRON (NECTEC) ระดับคำจาก wordfreq (CC BY-SA 4.0) '
+          'ประโยคอังกฤษจาก WordNet 3.1 (Princeton University)',
+      'Words from LEXiTRON (NECTEC), levels from wordfreq (CC BY-SA 4.0), '
+          'English sentences from WordNet 3.1 (Princeton University)');
+  String get licences => _('สัญญาอนุญาต', 'Licences');
 }

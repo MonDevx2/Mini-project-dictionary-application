@@ -1,21 +1,29 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 
 import 'core/app_state.dart';
 import 'core/reminders.dart';
 import 'core/theme.dart';
+import 'core/updater.dart';
 import 'data/dictionary_db.dart';
 import 'screens/home_shell.dart';
 
-const appVersion = '3.3.0';
+const appVersion = '3.4.0';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   final state = await AppState.load();
   // Copy/open the dictionary in the background while the UI starts.
   DictionaryDb.instance.warmUp();
+  LicenseRegistry.addLicense(() async* {
+    yield LicenseEntryWithLineBreaks(['WordNet 3.1'],
+        await rootBundle.loadString('assets/words/WORDNET-LICENSE.txt'));
+  });
   runApp(DictionaryApp(state: state));
   await Reminders.instance.start(state);
+  await Updater.instance.start(state, appVersion);
 }
 
 class DictionaryApp extends StatelessWidget {

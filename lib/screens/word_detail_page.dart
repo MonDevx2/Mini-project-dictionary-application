@@ -9,10 +9,12 @@ import '../core/theme.dart';
 import '../core/tts.dart';
 import '../data/dictionary_db.dart';
 import '../data/models.dart';
+import '../data/sentences.dart';
 import '../data/word_lists.dart';
 import '../games/constellation_game.dart';
 import '../games/games_hub_page.dart' show openGame;
 import '../widgets/common.dart';
+import '../widgets/examples.dart';
 import '../widgets/night.dart';
 
 class WordDetailPage extends StatefulWidget {
@@ -26,12 +28,16 @@ class WordDetailPage extends StatefulWidget {
 class _WordDetailPageState extends State<WordDetailPage> {
   late final Future<WordEntry?> _entry;
   WordLists? _lists;
+  List<Sentence> _examples = const [];
 
   @override
   void initState() {
     super.initState();
     _entry = DictionaryDb.instance.lookup(widget.word).then((e) async {
       _lists = await WordLists.load();
+      if (e != null && e.isEnglish) {
+        _examples = (await Sentences.load()).of(e.word);
+      }
       if (e != null && mounted) AppScope.read(context).addHistory(e.word);
       return e;
     });
@@ -162,9 +168,12 @@ class _WordDetailPageState extends State<WordDetailPage> {
                   ]),
                 ),
               ),
-              if (gi == 0 && group != null) ...[
-                const SizedBox(height: 16),
-                _StarCard(group),
+              if (gi == 0) ...[
+                if (_examples.isNotEmpty) ExamplesCard(_examples),
+                if (group != null) ...[
+                  const SizedBox(height: 16),
+                  _StarCard(group),
+                ],
               ],
             ],
           ]),

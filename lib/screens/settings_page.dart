@@ -6,8 +6,10 @@ import '../core/app_state.dart';
 import '../core/backup.dart';
 import '../core/strings.dart';
 import '../core/tts.dart';
+import '../core/updater.dart';
 import '../main.dart' show appVersion;
 import '../widgets/common.dart';
+import '../widgets/update_card.dart';
 import 'history_page.dart';
 import 'memory_page.dart';
 
@@ -70,6 +72,13 @@ class SettingsPage extends StatelessWidget {
         context: context, builder: (_) => const _RestoreDialog());
     if (backup == null || !context.mounted) return;
     showToast(context, s.restored(app.restore(backup)));
+  }
+
+  Future<void> _checkUpdate(BuildContext context, S s) async {
+    final updater = Updater.instance;
+    final answered = await updater.check();
+    if (!context.mounted || updater.found != null) return;
+    showToast(context, answered ? s.updateNone : s.updateNoAnswer);
   }
 
   @override
@@ -293,16 +302,41 @@ class SettingsPage extends StatelessWidget {
             ]),
           ),
           _Section(s.about),
+          const UpdateCard(margin: EdgeInsets.only(bottom: 12)),
           Card(
+            clipBehavior: Clip.antiAlias,
             child: Column(children: [
               ListTile(
                 leading: const Icon(Icons.info_outline_rounded),
                 title: Text(s.version),
                 trailing: Text(appVersion),
               ),
+              if (Updater.supported) ...[
+                ListTile(
+                  leading: const Icon(Icons.system_update_rounded),
+                  title: Text(s.updateCheck),
+                  onTap: () => _checkUpdate(context, s),
+                ),
+                SwitchListTile(
+                  secondary: const Icon(Icons.autorenew_rounded),
+                  title: Text(s.updateAuto),
+                  subtitle: Text(s.updateAutoSub),
+                  value: app.checkUpdates,
+                  onChanged: (v) => app.checkUpdates = v,
+                ),
+              ],
               ListTile(
                 leading: const Icon(Icons.menu_book_outlined),
                 title: Text(s.dataSource),
+              ),
+              ListTile(
+                leading: const Icon(Icons.gavel_rounded),
+                title: Text(s.licences),
+                trailing: const Icon(Icons.chevron_right_rounded),
+                onTap: () => showLicensePage(
+                    context: context,
+                    applicationName: s.appName,
+                    applicationVersion: appVersion),
               ),
             ]),
           ),

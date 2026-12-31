@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Only the Dart side goes online, to look for a new version of the app, and
+     it does not read this file. Everything else in the app, such as ML Kit's
+     reports of how it is used, trusts no server and so cannot send anything. -->
+<network-security-config>
+    <base-config cleartextTrafficPermitted="false">
+        <trust-anchors/>
+    </base-config>
+</network-security-config>

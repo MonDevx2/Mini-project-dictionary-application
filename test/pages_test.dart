@@ -106,9 +106,10 @@ void main() {
       await tap(tester, find.text('Test voice'));
       expect(voice.map((c) => c.arguments), contains('Hello, how are you?'));
 
-      await tester.scrollUntilVisible(find.byType(SwitchListTile), 200,
+      final history = find.text('Keep search history');
+      await tester.scrollUntilVisible(history, 200,
           scrollable: find.byType(Scrollable).first);
-      await tap(tester, find.byType(SwitchListTile));
+      await tap(tester, history);
       expect(state.keepHistory, isFalse);
       await leave(tester);
     });
