@@ -101,6 +101,20 @@ class S {
   String get scanTitle => _('สแกนคำ', 'Scan words');
   String get takePicture => _('ถ่ายรูป', 'Take a picture');
   String get choosePicture => _('เลือกรูปในเครื่อง', 'Choose a picture');
+  String get removePicture => _('ลบรูป', 'Remove the picture');
+  String get profilePicture => _('รูปโปรไฟล์', 'Profile picture');
+  String get addProfilePicture => _('เพิ่มรูปโปรไฟล์', 'Add a profile picture');
+  String get changeProfilePicture =>
+      _('เปลี่ยนรูปโปรไฟล์', 'Change the profile picture');
+  String get cropHint =>
+      _('เลื่อนหรือซูมให้พอดีในวงกลม', 'Move or zoom to fit the circle');
+  String get useThisPicture => _('ใช้รูปนี้', 'Use this picture');
+  String get pictureUnreadable =>
+      _('เปิดรูปนี้ไม่ได้', 'Could not open this picture');
+  String get pictureUnreadableHint =>
+      _('ลองเลือกรูปอื่น', 'Try another picture.');
+  String get pictureNotSaved => _('บันทึกรูปไม่ได้ ดูว่าเครื่องยังมีที่ว่าง',
+      'Could not save the picture. Check that your phone has room.');
   String get anotherPicture => _('ใช้รูปอื่น', 'Another picture');
   String get noPicture =>
       _('เปิดกล้องหรือรูปไม่ได้', 'Could not open the camera or pictures');
@@ -467,8 +481,9 @@ class S {
       : _('กู้คืนแล้ว เพิ่ม $n คำ',
           n == 1 ? 'Restored 1 word' : 'Restored $n words');
   String get resetData => _('ล้างข้อมูลทั้งหมด', 'Reset all data');
-  String get resetDataSub => _('ลบคำที่เก็บไว้ ประวัติ และการตั้งค่า',
-      'Removes kept words, history and settings');
+  String get resetDataSub => _(
+      'ลบคำที่เก็บไว้ ประวัติ การตั้งค่า และรูปโปรไฟล์',
+      'Removes kept words, history, settings and your profile picture');
   String get resetQ => _('ล้างข้อมูลทั้งหมดหรือไม่?', 'Reset all app data?');
   // ---------- new versions of the app ----------
   String updateFound(String v) => _('มีเวอร์ชัน $v แล้ว', 'Version $v is out');

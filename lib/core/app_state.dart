@@ -53,6 +53,7 @@ class AppState extends ChangeNotifier {
   static const _kRemindAt = 'remind_at';
   static const _kCheckUpdates = 'check_updates';
   static const _kSkippedVersion = 'skipped_version';
+  static const _kChoosingProfile = 'choosing_profile';
 
   /// Today's date; replaced in tests.
   static DateTime Function() clock = DateTime.now;
@@ -240,6 +241,13 @@ class AppState extends ChangeNotifier {
     _prefs.setBool(_kKeepHistory, v);
     notifyListeners();
   }
+
+  /// True while a profile picture is being chosen, also after Android closed
+  /// the app meanwhile.
+  bool get choosingProfile => _read<bool>(_kChoosingProfile) ?? false;
+  set choosingProfile(bool v) => v
+      ? _prefs.setBool(_kChoosingProfile, v)
+      : _prefs.remove(_kChoosingProfile);
 
   // ---------- new versions of the app ----------
   /// Whether to look for a new version when the app opens.
