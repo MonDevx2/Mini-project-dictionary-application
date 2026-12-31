@@ -280,6 +280,30 @@ class S {
   String get testVoice => _('ทดสอบเสียง', 'Test voice');
   String get data => _('ข้อมูล', 'Data');
   String get saveHistory => _('บันทึกประวัติการค้นหา', 'Keep search history');
+  String get backUp => _('สำรองคำของฉัน', 'Back up my words');
+  String get backUpSub => _('ส่งเป็นข้อความไปเก็บไว้ พร้อมรอบทบทวนและ XP',
+      'Send them as a text to keep elsewhere, with reviews and XP');
+  String get nothingToBackUp =>
+      _('ยังไม่มีคำให้สำรอง', 'There are no words to back up yet');
+  String backupNote(int n, String date) => _(
+      'คำของฉันในแอป Dictionary $n คำ สำรองเมื่อ $date\n'
+          'ถ้าจะกู้คืน ให้คัดลอกข้อความนี้ทั้งหมด แล้วเปิดแอปไปที่ ฉัน > กู้คืนคำ',
+      'My words in Dictionary: $n, backed up on $date\n'
+          'To restore, copy all of this text, then open Me > Restore words');
+  String get restore => _('กู้คืนคำ', 'Restore words');
+  String get restoreSub =>
+      _('นำข้อความที่สำรองไว้กลับเข้าแอป', 'Bring back a text you kept');
+  String get restoreHow => _(
+      'คัดลอกข้อความสำรองทั้งหมดมาก่อน แล้วกดวางและกู้คืน คำที่มีอยู่แล้วจะไม่หาย',
+      'Copy the whole backup text first, then paste it here. '
+          'The words you already have stay.');
+  String get pasteRestore => _('วางและกู้คืน', 'Paste and restore');
+  String get noBackup => _('ไม่พบข้อความสำรอง หรือคัดลอกมาไม่ครบ',
+      'No backup found, or it was not copied completely');
+  String restored(int n) => n == 0
+      ? _('กู้คืนแล้ว ไม่มีคำใหม่', 'Restored. No new words')
+      : _('กู้คืนแล้ว เพิ่ม $n คำ',
+          n == 1 ? 'Restored 1 word' : 'Restored $n words');
   String get resetData => _('ล้างข้อมูลทั้งหมด', 'Reset all data');
   String get resetDataSub => _('ลบคำที่เก็บไว้ ประวัติ และการตั้งค่า',
       'Removes kept words, history and settings');
