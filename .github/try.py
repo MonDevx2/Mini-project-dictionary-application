@@ -159,9 +159,8 @@ def watch(rounds, every=8):
 def update():
     info(); launch(); time.sleep(20); shot('first'); texts()
     tap('=ฉัน', 4); shot('me'); texts()
-    if not find('=อัปเดต'):
-        for _ in range(4): sh('input swipe 540 1900 540 600 300'); time.sleep(2)
-        shot('me-end'); texts(); return
+    for _ in range(4): sh('input swipe 540 1900 540 600 300'); time.sleep(2)
+    shot('me-end'); texts()
     tap('=อัปเดต', 5); shot('pressed'); texts()
     if find('=เปิดการตั้งค่า'):
         tap('=เปิดการตั้งค่า', 5); shot('settings'); texts()
