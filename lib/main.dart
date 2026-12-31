@@ -14,7 +14,7 @@ import 'core/word_widget.dart';
 import 'data/dictionary_db.dart';
 import 'screens/home_shell.dart';
 
-const appVersion = '3.6.0';
+const appVersion = '3.4.9';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
