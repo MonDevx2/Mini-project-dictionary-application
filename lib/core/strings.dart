@@ -277,8 +277,10 @@ class S {
       _('เป้าหมายวันนี้ ตอบถูก $n คำ', 'Get $n words right today');
   String goalProgress(int done, int goal) => done >= goal
       ? _('ครบเป้าแล้ว วันนี้ตอบถูก $done คำ', 'Done! $done words today')
-      : _('เล่นเกมไหนก็ได้ ตอนนี้ได้ $done คำแล้ว',
-          'Any game counts. $done so far');
+      : done == 0
+          ? _('เล่นเกมไหนก็ได้ มาเริ่มกันเลย', "Any game counts. Let's start")
+          : _('เล่นเกมไหนก็ได้ ตอนนี้ได้ $done คำแล้ว',
+              'Any game counts. $done so far');
   String levelHint(int l) => l == 1
       ? _('คำที่ใช้บ่อยที่สุด เช่น happy, journey',
           'The most used words, such as happy and journey')
@@ -324,7 +326,7 @@ class S {
       _('เดี๋ยวคำนี้จะกลับมาให้ลองใหม่', 'This word comes back in this game');
 
   String get speakTitle => _('ฝึกพูด', 'Say It');
-  String get speakDesc => _('อ่านออกเสียงแล้วดูว่าชัดแค่ไหน',
+  String get speakDesc => _('อ่านออกเสียง แล้วดูว่าชัดไหม',
       'Read words aloud and see how clear you are');
   String get hearIt => _('ฟังตัวอย่าง', 'Hear it');
   String get sayIt => _('แตะแล้วอ่านออกเสียง', 'Tap and say it');
