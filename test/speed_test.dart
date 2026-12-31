@@ -169,6 +169,56 @@ void main() {
     await tester.pump(const Duration(seconds: 2));
   });
 
+  testWidgets('what is out of sight waits for a change until it is seen',
+      (tester) async {
+    phoneSize(tester);
+    final state = await stateWith(saved: ['happy']);
+    await tester.pumpWidget(DictionaryApp(state: state));
+    await settle(tester);
+
+    /// How many parts of the app the change builds again.
+    Future<int> built(void Function() change) async {
+      var n = 0;
+      debugOnRebuildDirtyWidget = (e, builtOnce) => n++;
+      change();
+      await tester.pump();
+      debugOnRebuildDirtyWidget = null;
+      return n;
+    }
+
+    Future<void> open(IconData tab) async {
+      await tester.tap(find.byIcon(tab).last);
+      await settle(tester);
+    }
+
+    // Once every tab was opened, a change still builds only one of them.
+    final atFirst = await built(() => state.practised('happy'));
+    for (final tab in [
+      Icons.auto_awesome_rounded,
+      Icons.sports_esports_rounded,
+      Icons.person_rounded,
+      Icons.search_rounded,
+    ]) {
+      await open(tab);
+    }
+    expect(
+        await built(() => state.practised('happy')), lessThan(atFirst * 1.2));
+
+    // Nothing at all behind a game.
+    final navigator = tester.state<NavigatorState>(find.byType(Navigator));
+    navigator.push(MaterialPageRoute<void>(builder: (_) => const Text('game')));
+    await settle(tester);
+    expect(await built(() => state.toggleFavorite('small')), lessThan(5));
+
+    // And then it is there.
+    navigator.pop();
+    await settle(tester);
+    await open(Icons.auto_awesome_rounded);
+    expect(find.text('small'), findsOneWidget);
+    await tester.pumpWidget(const SizedBox());
+    await tester.pump(const Duration(seconds: 2));
+  });
+
   testWidgets('words that share a meaning are joined, however many are saved',
       (tester) async {
     phoneSize(tester);

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
+import '../core/app_state.dart';
 import '../core/outside.dart';
 import '../core/reminders.dart';
 import '../core/strings.dart';
@@ -28,6 +29,14 @@ class _HomeShellState extends State<HomeShell> {
   /// The tabs that were opened. The others are not built yet, so that the app
   /// starts sooner.
   final _opened = {0};
+
+  /// Made once, so that a change of the state only builds the open tab.
+  late final _pages = [
+    SearchPage(onOpenWords: () => _go(1), onOpenGames: () => _go(2)),
+    MyWordsPage(onFindWord: () => _go(0), onOpenGames: () => _go(2)),
+    const GamesHubPage(),
+    const SettingsPage(),
+  ];
 
   /// The page with the last text from another app.
   Route<void>? _lookUp;
@@ -95,12 +104,7 @@ class _HomeShellState extends State<HomeShell> {
   @override
   Widget build(BuildContext context) {
     final s = S.of(context);
-    final pages = [
-      SearchPage(onOpenWords: () => _go(1), onOpenGames: () => _go(2)),
-      MyWordsPage(onFindWord: () => _go(0), onOpenGames: () => _go(2)),
-      const GamesHubPage(),
-      const SettingsPage(),
-    ];
+    final app = AppScope.of(context);
     final bar = FloatingNavBar(
       index: _index,
       onSelect: _go,
@@ -120,7 +124,7 @@ class _HomeShellState extends State<HomeShell> {
         body: IndexedStack(
           index: _index,
           children: [
-            for (final (i, p) in pages.indexed)
+            for (final (i, p) in _pages.indexed)
               AnimatedOpacity(
                 opacity: i == _index ? 1 : 0,
                 duration: const Duration(milliseconds: 260),
@@ -132,7 +136,9 @@ class _HomeShellState extends State<HomeShell> {
                   // The games tab moves all the time; rest it when hidden.
                   child: TickerMode(
                     enabled: i == _index,
-                    child: _opened.contains(i) ? p : const SizedBox.shrink(),
+                    child: _opened.contains(i)
+                        ? AppScope(state: app, child: p)
+                        : const SizedBox.shrink(),
                   ),
                 ),
               ),

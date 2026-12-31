@@ -14,7 +14,7 @@ import 'core/word_widget.dart';
 import 'data/dictionary_db.dart';
 import 'screens/home_shell.dart';
 
-const appVersion = '3.6.0';
+const appVersion = '3.7.0';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -89,6 +89,7 @@ class _DictionaryAppState extends State<DictionaryApp> {
           ),
           child: child!,
         ),
-        home: const HomeShell(),
+        // A scope of its own, which rests while a game covers it.
+        home: AppScope(state: state, child: const HomeShell()),
       );
 }

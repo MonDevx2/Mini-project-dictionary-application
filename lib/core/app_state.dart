@@ -673,16 +673,79 @@ class AppState extends ChangeNotifier {
   }
 }
 
-/// Makes [AppState] available to the widget tree and rebuilds dependents
-/// when it changes.
-class AppScope extends InheritedNotifier<AppState> {
-  const AppScope({super.key, required AppState state, required super.child})
-      : super(notifier: state);
+/// Hands [state] to the widgets below it and builds them again when it
+/// changes.
+///
+/// Most changes come from an answer in a game, which covers the rest of the
+/// app. A scope that is out of sight, behind another page or in another tab,
+/// waits until it is seen again: building all of that for each answer takes
+/// longer than a picture of the game is on the screen.
+class AppScope extends StatefulWidget {
+  const AppScope({super.key, required this.state, required this.child});
+  final AppState state;
+  final Widget child;
 
   static AppState of(BuildContext context) =>
-      context.dependOnInheritedWidgetOfExactType<AppScope>()!.notifier!;
+      context.dependOnInheritedWidgetOfExactType<_StateNow>()!.state;
 
   /// Access without registering a rebuild dependency (for callbacks).
   static AppState read(BuildContext context) =>
-      context.getInheritedWidgetOfExactType<AppScope>()!.notifier!;
+      context.getInheritedWidgetOfExactType<_StateNow>()!.state;
+
+  @override
+  State<AppScope> createState() => _AppScopeState();
+}
+
+class _AppScopeState extends State<AppScope> {
+  int _shown = 0; // counts the changes that were passed on
+  bool _changed = false;
+  bool _seen = true;
+
+  @override
+  void initState() {
+    super.initState();
+    widget.state.addListener(_onChange);
+  }
+
+  @override
+  void didUpdateWidget(AppScope old) {
+    super.didUpdateWidget(old);
+    if (old.state == widget.state) return;
+    old.state.removeListener(_onChange);
+    widget.state.addListener(_onChange);
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    _seen = TickerMode.valuesOf(context).enabled;
+    if (_seen && _changed) _pass();
+  }
+
+  @override
+  void dispose() {
+    widget.state.removeListener(_onChange);
+    super.dispose();
+  }
+
+  void _onChange() => _seen ? setState(_pass) : _changed = true;
+
+  void _pass() {
+    _changed = false;
+    _shown++;
+  }
+
+  @override
+  Widget build(BuildContext context) =>
+      _StateNow(widget.state, _shown, child: widget.child);
+}
+
+class _StateNow extends InheritedWidget {
+  const _StateNow(this.state, this.change, {required super.child});
+  final AppState state;
+  final int change;
+
+  @override
+  bool updateShouldNotify(_StateNow old) =>
+      old.state != state || old.change != change;
 }
