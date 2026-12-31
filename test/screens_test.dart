@@ -114,6 +114,22 @@ void main() {
     await leave(tester);
   });
 
+  testWidgets('the games tab stands still when asked for less motion',
+      (tester) async {
+    phoneSize(tester);
+    tester.platformDispatcher.accessibilityFeaturesTestValue =
+        const FakeAccessibilityFeatures(disableAnimations: true);
+    addTearDown(tester.platformDispatcher.clearAccessibilityFeaturesTestValue);
+    await tester
+        .pumpWidget(appWith(await stateWith(saved: _saved), const HomeShell()));
+    await settle(tester);
+    await tester.tap(find.byIcon(Icons.sports_esports_rounded));
+    // Never settles while anything moves.
+    await tester.pumpAndSettle();
+    expect(find.text('ฝนคำศัพท์'), findsOneWidget);
+    await leave(tester);
+  });
+
   // Overflowing text throws in tests, so opening each screen is the check.
   for (final language in ['th', 'en']) {
     testWidgets('all screens fit a small phone with large text ($language)',

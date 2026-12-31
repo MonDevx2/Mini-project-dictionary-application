@@ -9,9 +9,11 @@ import '../core/strings.dart';
 import '../core/theme.dart';
 import '../core/tts.dart';
 import '../data/word_lists.dart';
-import '../widgets/night.dart';
+import 'game_art.dart';
 import 'game_fx.dart';
 import 'game_over_sheet.dart';
+import 'game_sky.dart';
+import 'game_ui.dart';
 import 'word_pool.dart';
 
 class _Tile {
@@ -199,7 +201,7 @@ class _SpellGameState extends State<SpellGame> {
       final mid = _posOf(_slotKeys[_slotKeys.length ~/ 2]);
       if (mid != null) {
         _fieldKey.currentState?.burst(mid + Offset(_tileSize / 2, 0),
-            count: 40, confetti: true, speed: 420);
+            count: 44, confetti: true, speed: 420, ring: true);
       }
       Tts.instance.speak(target.word, rate: AppScope.read(context).speechRate);
       Future.delayed(const Duration(milliseconds: 900), () {
@@ -297,7 +299,9 @@ class _SpellGameState extends State<SpellGame> {
   @override
   Widget build(BuildContext context) {
     final s = S.of(context);
-    return NightScaffold(
+    return GameScaffold(
+      look: GameLook.spell,
+      scenery: Scenery.planet,
       child: Stack(children: [
         SafeArea(
           child: Stack(key: _stackKey, children: [
@@ -331,30 +335,28 @@ class _SpellGameState extends State<SpellGame> {
 
   Widget _topBar(BuildContext context, S s) {
     final frac = (_timeLeft / _duration).clamp(0.0, 1.0);
+    final hurry = _timeLeft < 10;
     return GameBar(
       middle: Row(children: [
         SizedBox(
           width: 30,
-          child: Text('${max(0, _timeLeft.ceil())}',
-              textAlign: TextAlign.end,
-              style:
-                  const TextStyle(fontSize: 18, fontWeight: FontWeight.w800)),
-        ),
-        const SizedBox(width: 10),
-        Expanded(
-          child: ClipRRect(
-            borderRadius: BorderRadius.circular(5),
-            child: LinearProgressIndicator(
-              value: frac,
-              minHeight: 8,
-              backgroundColor: Night.raised,
-              color: _timeLeft < 10 ? Night.coral : Night.star,
-            ),
+          child: FittedBox(
+            fit: BoxFit.scaleDown,
+            alignment: Alignment.centerRight,
+            child: Text('${max(0, _timeLeft.ceil())}',
+                style: TextStyle(
+                    fontSize: 19,
+                    fontWeight: FontWeight.w800,
+                    color: hurry ? Night.coral : Colors.white)),
           ),
         ),
+        const SizedBox(width: 8),
+        Expanded(
+          child: GameProgress(frac,
+              smooth: false, color: hurry ? Night.coral : Night.star),
+        ),
       ]),
-      score: AnimatedCount(_score,
-          style: const TextStyle(fontSize: 24, fontWeight: FontWeight.w800)),
+      score: _score,
     );
   }
 
@@ -386,24 +388,26 @@ class _SpellGameState extends State<SpellGame> {
                 child: Container(
                   key: ValueKey(t.word),
                   width: double.infinity,
-                  padding: const EdgeInsets.all(24),
-                  decoration: BoxDecoration(
-                    color: Night.panel,
-                    borderRadius: BorderRadius.circular(28),
-                  ),
+                  padding: const EdgeInsets.fromLTRB(24, 18, 24, 20),
+                  decoration: glass(edge: GameLook.spell.accent),
                   child: Column(children: [
                     Text(s.spellPrompt,
+                        textAlign: TextAlign.center,
                         style: const TextStyle(color: Night.soft)),
-                    const SizedBox(height: 8),
+                    const SizedBox(height: 6),
                     Text(t.meaning,
                         textAlign: TextAlign.center,
                         style: const TextStyle(
-                            color: Colors.white,
-                            fontSize: 28,
-                            fontWeight: FontWeight.w700)),
-                    const SizedBox(height: 6),
-                    Text(s.letters(t.word.length),
-                        style: const TextStyle(color: Night.soft)),
+                            fontSize: 32,
+                            height: 1.35,
+                            fontWeight: FontWeight.w800)),
+                    const SizedBox(height: 10),
+                    GlassPill(
+                      color: GameLook.spell.accent,
+                      height: 30,
+                      child: Text(s.letters(t.word.length),
+                          style: const TextStyle(fontSize: 14)),
+                    ),
                   ]),
                 ),
               ),
@@ -424,7 +428,7 @@ class _SpellGameState extends State<SpellGame> {
                   ],
                 ),
               ),
-              const SizedBox(height: 40),
+              const SizedBox(height: 36),
               Wrap(
                 alignment: WrapAlignment.center,
                 spacing: 8,
@@ -453,20 +457,26 @@ class _SpellGameState extends State<SpellGame> {
               const SizedBox(height: 36),
               Row(mainAxisAlignment: MainAxisAlignment.center, children: [
                 _RoundAction(
-                    icon: Icons.lightbulb_outline_rounded,
+                    icon: Icons.lightbulb_rounded,
                     label: s.hint,
+                    color: Night.star,
                     onTap: _hint),
                 _RoundAction(
                     icon: Icons.shuffle_rounded,
                     label: s.shuffle,
+                    color: const Color(0xFFC3B4FF),
                     onTap: _shuffleTray),
                 _RoundAction(
                     icon: Icons.volume_up_rounded,
                     label: s.listen,
+                    color: const Color(0xFF8CEBD2),
                     onTap: () => Tts.instance.speak(t.word,
                         rate: AppScope.read(context).speechRate)),
                 _RoundAction(
-                    icon: Icons.skip_next_rounded, label: s.skip, onTap: _skip),
+                    icon: Icons.skip_next_rounded,
+                    label: s.skip,
+                    color: const Color(0xFFFFC093),
+                    onTap: _skip),
               ]),
             ]),
           ));
@@ -477,24 +487,41 @@ class _SpellGameState extends State<SpellGame> {
     final tile = _slots[i];
     final flying = tile != null && _flights.any((f) => f.tile == tile);
     final show = tile != null && !flying;
+    final next = _result == null && i == _slots.indexWhere((s) => s == null);
+    final won = _result == true && !_showing;
     return AnimatedContainer(
-      duration: Duration(milliseconds: 200 + i * 40),
+      duration: Duration(milliseconds: 200 + i * 60),
       curve: Curves.easeOutBack,
       width: _tileSize,
       height: _tileSize + 6,
       transform: Matrix4.translationValues(0, _result == true ? -10 : 0, 0),
+      padding: const EdgeInsets.only(bottom: 6),
       decoration: BoxDecoration(
-        color:
-            show ? (_result == null ? Colors.white : resultColor) : Night.panel,
-        borderRadius: BorderRadius.circular(14),
-        border:
-            Border.all(color: show ? Colors.transparent : Night.line, width: 2),
+        borderRadius: BorderRadius.circular(16),
+        color: show ? Colors.transparent : const Color(0xA60B0D2C),
+        border: Border.all(
+            color: show
+                ? Colors.transparent
+                : next
+                    ? GameLook.spell.accent
+                    : Colors.white.withValues(alpha: 0.2),
+            width: 2),
+        boxShadow: [
+          if (won)
+            BoxShadow(
+                color: Night.star.withValues(alpha: 0.55), blurRadius: 22),
+        ],
       ),
-      alignment: Alignment.center,
       child: show
-          ? Text(tile.letter.toUpperCase(),
-              style: TextStyle(
-                  fontSize: 26, fontWeight: FontWeight.w800, color: Night.ink))
+          ? OverflowBox(
+              maxWidth: _tileSize,
+              maxHeight: _tileSize,
+              child: SizedBox.square(
+                dimension: _tileSize,
+                child: _LetterTile(tile.letter,
+                    color: _result == null ? _LetterTile.plain : resultColor),
+              ),
+            )
           : null,
     );
   }
@@ -524,32 +551,33 @@ class _SpellGameState extends State<SpellGame> {
 }
 
 class _LetterTile extends StatelessWidget {
-  const _LetterTile(this.letter);
+  const _LetterTile(this.letter, {this.color = plain});
   final String letter;
+  final Color color;
+
+  static const plain = Color(0xFFE6DFFF);
 
   @override
   Widget build(BuildContext context) {
     return Container(
       alignment: Alignment.center,
-      decoration: BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.circular(14),
-        boxShadow: const [
-          BoxShadow(color: Night.line, offset: Offset(0, 4)),
-        ],
-      ),
+      decoration: raised(color),
       child: Text(letter.toUpperCase(),
           style: const TextStyle(
-              fontSize: 24, fontWeight: FontWeight.w800, color: Night.ink)),
+              fontSize: 25, fontWeight: FontWeight.w800, color: Night.ink)),
     );
   }
 }
 
 class _RoundAction extends StatelessWidget {
   const _RoundAction(
-      {required this.icon, required this.label, required this.onTap});
+      {required this.icon,
+      required this.label,
+      required this.color,
+      required this.onTap});
   final IconData icon;
   final String label;
+  final Color color;
   final VoidCallback onTap;
 
   @override
@@ -561,11 +589,10 @@ class _RoundAction extends StatelessWidget {
           Container(
             width: 54,
             height: 54,
-            decoration: const BoxDecoration(
-                color: Night.raised, shape: BoxShape.circle),
-            child: Icon(icon, color: Colors.white),
+            decoration: raised(color, radius: 27),
+            child: Icon(icon, size: 26, color: Night.ink),
           ),
-          const SizedBox(height: 4),
+          const SizedBox(height: 10),
           SizedBox(
             width: 72,
             child: FittedBox(

@@ -9,8 +9,11 @@ import '../core/theme.dart';
 import '../core/tts.dart';
 import '../widgets/common.dart';
 import '../widgets/night.dart';
+import 'game_art.dart';
 import 'game_fx.dart';
 import 'game_over_sheet.dart';
+import 'game_sky.dart';
+import 'game_ui.dart';
 import 'star_round.dart';
 
 enum _Phase { loading, playing, teach, complete, over }
@@ -99,8 +102,8 @@ class _ConstellationGameState extends State<ConstellationGame> {
       HapticFeedback.lightImpact();
       _found++;
       _score += 10;
-      _fieldKey.currentState
-          ?.burst(at, count: 18, colors: const [Night.star, Colors.white]);
+      _fieldKey.currentState?.burst(at,
+          count: 26, colors: const [Night.star, Colors.white], ring: true);
       Tts.instance.speak(star.word, rate: app.speechRate);
       app.practised(star.word);
       if (_round.left > 0) return;
@@ -150,7 +153,9 @@ class _ConstellationGameState extends State<ConstellationGame> {
   @override
   Widget build(BuildContext context) {
     final s = S.of(context);
-    return NightScaffold(
+    return GameScaffold(
+      look: GameLook.stars,
+      scenery: Scenery.mountains,
       child: Stack(children: [
         SafeArea(
           child: _groups.isEmpty
@@ -158,13 +163,14 @@ class _ConstellationGameState extends State<ConstellationGame> {
               : Column(children: [
                   GameBar(
                     lives: _lives,
-                    middle: Text(s.starRound(_index + 1, _groups.length),
-                        textAlign: TextAlign.end,
-                        style:
-                            const TextStyle(fontSize: 14, color: Night.soft)),
-                    score: AnimatedCount(_score,
-                        style: const TextStyle(
-                            fontSize: 24, fontWeight: FontWeight.w800)),
+                    middle: FittedBox(
+                      fit: BoxFit.scaleDown,
+                      alignment: Alignment.centerRight,
+                      child: Text(s.starRound(_index + 1, _groups.length),
+                          style:
+                              const TextStyle(fontSize: 14, color: Night.soft)),
+                    ),
+                    score: _score,
                   ),
                   const SizedBox(height: 12),
                   Padding(
@@ -216,103 +222,125 @@ class _ConstellationGameState extends State<ConstellationGame> {
     return LayoutBuilder(builder: (context, box) {
       final size = box.biggest;
       final width = min(size.width * 0.36, 150.0);
+      // Everything shrinks on a low field, so that the words stay apart.
+      final k = (size.height / 420).clamp(0.62, 1.0);
       Offset at(Offset spot) => Offset(
           (spot.dx * size.width).clamp(width / 2, size.width - width / 2),
-          spot.dy * (size.height - 60) + 20);
+          spot.dy * (size.height - 60 * k) + 20 * k);
       final hub = at(_hubSpot);
       final done = round.stars.where((s) => s.tapped).toList();
-      return Stack(children: [
-        for (final star in done)
-          Positioned.fill(
-            key: ValueKey('line-$_index-${star.word}'),
-            child: _GrowingLine(
-              from: hub,
-              to: at(_spots[round.stars.indexOf(star)]),
-              color: star.kind == StarKind.same ? Night.star : Night.coral,
-              dashed: star.kind != StarKind.same,
-            ),
-          ),
-        Positioned(
-          left: hub.dx - 100,
-          top: hub.dy - 34,
-          width: 200,
-          child: Column(children: [
-            AnimatedContainer(
-              duration: const Duration(milliseconds: 500),
-              curve: Curves.easeOutBack,
-              width: 68,
-              height: 68,
-              alignment: Alignment.center,
-              decoration: BoxDecoration(
-                shape: BoxShape.circle,
-                color: Night.star.withValues(
-                    alpha: 0.12 + 0.08 * (round.same.length - round.left)),
-              ),
-              child: Container(
-                width: 34,
-                height: 34,
-                decoration: const BoxDecoration(
-                    shape: BoxShape.circle, color: Night.star),
-              ),
-            ),
-            _Label(round.hub.word, size: 24, weight: FontWeight.w800),
-            _Label(round.hub.meaning, size: 15, color: Night.soft),
-          ]),
-        ),
+      final found = [
         for (final (i, star) in round.stars.indexed)
+          if (star.kind == StarKind.same) at(_spots[i])
+      ];
+      return MediaQuery.withClampedTextScaling(
+        maxScaleFactor: k < 1 ? 1 : double.infinity,
+        child: Stack(children: [
+          Positioned.fill(
+            child: CustomPaint(
+                painter: _OrbitPainter(hub, [
+              Size(size.width * 0.52, size.height * 0.42),
+              Size(size.width * 0.86, size.height * 0.76),
+            ])),
+          ),
+          // The finished group closes into one figure.
+          if (_phase == _Phase.complete)
+            for (final (i, from) in found.indexed)
+              Positioned.fill(
+                key: ValueKey('edge-$_index-$i'),
+                child: _GrowingLine(
+                  from: from,
+                  to: found[(i + 1) % found.length],
+                  color: const Color(0xFFC3B4FF),
+                  dashed: true,
+                ),
+              ),
+          for (final star in done)
+            Positioned.fill(
+              key: ValueKey('line-$_index-${star.word}'),
+              child: _GrowingLine(
+                from: hub,
+                to: at(_spots[round.stars.indexOf(star)]),
+                color: star.kind == StarKind.same ? Night.star : Night.coral,
+                dashed: star.kind != StarKind.same,
+              ),
+            ),
           Positioned(
-            left: at(_spots[i]).dx - width / 2,
-            top: at(_spots[i]).dy - 20,
-            width: width,
-            child: Semantics(
-              button: true,
-              label: star.word,
-              child: ExcludeSemantics(
-                child: Pressable(
-                  onTap: () {
-                    final stack = context.findRenderObject()! as RenderBox;
-                    _tap(star, stack.localToGlobal(at(_spots[i])));
-                  },
-                  child: _starWidget(star),
+            left: hub.dx - 100,
+            top: hub.dy - 44 * k,
+            width: 200,
+            child: Column(children: [
+              TweenAnimationBuilder<double>(
+                tween: Tween(end: (round.same.length - round.left).toDouble()),
+                duration: const Duration(milliseconds: 600),
+                curve: Curves.easeOutBack,
+                builder: (context, lit, _) => Loop(
+                  period: const Duration(seconds: 18),
+                  builder: (context, clock) => CustomPaint(
+                      size: Size.square(88 * k),
+                      painter: _SunPainter(clock, lit)),
+                ),
+              ),
+              _Label(round.hub.word,
+                  size: 24 * k, weight: FontWeight.w800, edge: Night.star),
+              SizedBox(height: 3 * k),
+              _Label(round.hub.meaning,
+                  size: max(12, 15 * k), color: Night.soft),
+            ]),
+          ),
+          for (final (i, star) in round.stars.indexed)
+            Positioned(
+              key: ValueKey('star-$_index-${star.word}'),
+              left: at(_spots[i]).dx - width / 2,
+              top: at(_spots[i]).dy - 22 * k,
+              width: width,
+              child: FadeSlideIn(
+                delay: Duration(milliseconds: 70 * i),
+                offset: const Offset(0, 14),
+                child: Semantics(
+                  button: true,
+                  label: star.word,
+                  child: ExcludeSemantics(
+                    child: Pressable(
+                      onTap: () {
+                        final stack = context.findRenderObject()! as RenderBox;
+                        _tap(star, stack.localToGlobal(at(_spots[i])));
+                      },
+                      child: _starWidget(star, i, k),
+                    ),
+                  ),
                 ),
               ),
             ),
-          ),
-      ]);
+        ]),
+      );
     });
   }
 
-  Widget _starWidget(RoundStar star) {
-    final (Color fill, Color text) = !star.tapped
-        ? (Night.sky, Colors.white)
+  Widget _starWidget(RoundStar star, int i, double k) {
+    final color = !star.tapped
+        ? const Color(0xFFDAD3FF)
         : star.kind == StarKind.same
-            ? (Night.star, Night.star)
-            : (Night.coral, Night.coral);
+            ? Night.star
+            : Night.coral;
     return ColoredBox(
       color: Colors.transparent,
       child: Column(mainAxisSize: MainAxisSize.min, children: [
-        SizedBox.square(
-          dimension: 40,
-          child: Center(
-            child: AnimatedContainer(
-              duration: const Duration(milliseconds: 250),
-              width: star.tapped ? 20 : 18,
-              height: star.tapped ? 20 : 18,
-              decoration: BoxDecoration(
-                shape: BoxShape.circle,
-                color: fill,
-                border: Border.all(
-                    color: star.tapped ? fill : Night.soft, width: 2),
-                boxShadow: [
-                  if (star.tapped)
-                    BoxShadow(
-                        color: fill.withValues(alpha: 0.35), spreadRadius: 9),
-                ],
-              ),
-            ),
+        TweenAnimationBuilder<double>(
+          tween: Tween(end: star.tapped ? 1 : 0),
+          duration: const Duration(milliseconds: 500),
+          curve: Curves.easeOutBack,
+          builder: (context, lit, _) => Loop(
+            period: Duration(milliseconds: 2600 + i * 230),
+            builder: (context, clock) => CustomPaint(
+                size: Size.square(44 * k),
+                painter: _StarPainter(clock, color, lit)),
           ),
         ),
-        _Label(star.word, size: 18, color: text),
+        _Label(star.word,
+            size: max(14, 18 * k),
+            color: star.tapped ? color : Colors.white,
+            edge: color),
         const SizedBox(height: 6),
       ]),
     );
@@ -341,6 +369,7 @@ class _ConstellationGameState extends State<ConstellationGame> {
       case _Phase.complete:
         return TeachCard(
           key: ValueKey('done-$_index'),
+          right: true,
           title: s.starComplete(round.hub.word),
           details: [
             s.starCompleteHint(round.same.join(', '), round.hub.meaning)
@@ -352,42 +381,55 @@ class _ConstellationGameState extends State<ConstellationGame> {
       default:
         final right = star != null && star.kind == StarKind.same;
         return Padding(
-          padding: const EdgeInsets.fromLTRB(20, 8, 20, 28),
-          child: Column(children: [
-            Text(right ? s.starRight(star.word) : s.starFind(round.left),
-                textAlign: TextAlign.center,
-                style:
-                    const TextStyle(fontSize: 20, fontWeight: FontWeight.w800)),
-            const SizedBox(height: 2),
-            Text(
-                right
-                    ? s.starRightHint(
-                        round.hub.word, round.hub.meaning, round.left)
-                    : s.starFindHint,
-                textAlign: TextAlign.center,
-                style: const TextStyle(fontSize: 15, color: Night.soft)),
-          ]),
+          padding: const EdgeInsets.fromLTRB(20, 8, 20, 20),
+          child: Container(
+            width: double.infinity,
+            padding: const EdgeInsets.fromLTRB(16, 14, 16, 16),
+            decoration: glass(edge: right ? Night.star : Colors.white),
+            child: Column(children: [
+              Text(right ? s.starRight(star.word) : s.starFind(round.left),
+                  textAlign: TextAlign.center,
+                  style: const TextStyle(
+                      fontSize: 20, fontWeight: FontWeight.w800)),
+              const SizedBox(height: 2),
+              Text(
+                  right
+                      ? s.starRightHint(
+                          round.hub.word, round.hub.meaning, round.left)
+                      : s.starFindHint,
+                  textAlign: TextAlign.center,
+                  style: const TextStyle(fontSize: 15, color: Night.soft)),
+            ]),
+          ),
         );
     }
   }
 }
 
-/// Text on a patch of sky, so that lines passing behind do not cross it.
+/// Text on a dark pill, so that lines passing behind do not cross it.
 class _Label extends StatelessWidget {
   const _Label(this.text,
       {required this.size,
       this.weight = FontWeight.w700,
-      this.color = Colors.white});
+      this.color = Colors.white,
+      this.edge});
   final String text;
   final double size;
   final FontWeight weight;
   final Color color;
+  final Color? edge;
 
   @override
-  Widget build(BuildContext context) => Container(
-        padding: const EdgeInsets.symmetric(horizontal: 6),
+  Widget build(BuildContext context) => AnimatedContainer(
+        duration: const Duration(milliseconds: 250),
+        padding: const EdgeInsets.symmetric(horizontal: 11, vertical: 1),
         decoration: BoxDecoration(
-            color: Night.sky, borderRadius: BorderRadius.circular(8)),
+          color: const Color(0xD90F1036),
+          borderRadius: BorderRadius.circular(size),
+          border: Border.all(
+              color: (edge ?? Colors.white)
+                  .withValues(alpha: edge == null ? 0.1 : 0.45)),
+        ),
         child: FittedBox(
           fit: BoxFit.scaleDown,
           child: Text(text,
@@ -401,7 +443,8 @@ class _Label extends StatelessWidget {
       );
 }
 
-/// A line that is drawn from the hub out to a star.
+/// A line that is drawn from one star to another, with a light running along
+/// it once it is there.
 class _GrowingLine extends StatelessWidget {
   const _GrowingLine(
       {required this.from,
@@ -418,23 +461,124 @@ class _GrowingLine extends StatelessWidget {
         tween: Tween(begin: 0.05, end: 1),
         duration: const Duration(milliseconds: 350),
         curve: Curves.easeOutCubic,
-        builder: (context, v, _) => CustomPaint(
-            painter:
-                _LinePainter(from, Offset.lerp(from, to, v)!, color, dashed)),
+        builder: (context, v, _) => Loop(
+          period: const Duration(milliseconds: 2600),
+          builder: (context, clock) => CustomPaint(
+              painter: _LinePainter(clock, from, Offset.lerp(from, to, v)!,
+                  color, dashed, v == 1)),
+        ),
       );
 }
 
 class _LinePainter extends CustomPainter {
-  const _LinePainter(this.from, this.to, this.color, this.dashed);
+  _LinePainter(
+      this.clock, this.from, this.to, this.color, this.dashed, this.there)
+      : super(repaint: clock);
+  final Animation<double> clock;
   final Offset from;
   final Offset to;
   final Color color;
   final bool dashed;
+  final bool there;
 
   @override
-  void paint(Canvas canvas, Size size) =>
-      drawStarLine(canvas, from, to, color, dashed: dashed, width: 2.5);
+  void paint(Canvas canvas, Size size) {
+    if (dashed) {
+      return drawStarLine(canvas, from, to, color, dashed: true, width: 2.5);
+    }
+    drawStarLine(canvas, from, to, color.withValues(alpha: 0.14), width: 14);
+    drawStarLine(canvas, from, to, color.withValues(alpha: 0.28), width: 7);
+    drawStarLine(canvas, from, to, Color.lerp(color, Colors.white, 0.35)!,
+        width: 2.5);
+    if (!there) return;
+    final t = clock.value;
+    final light = sin(t * pi);
+    drawGlow(canvas, Offset.lerp(from, to, t)!, 13,
+        Colors.white.withValues(alpha: 0.9 * light));
+  }
 
   @override
-  bool shouldRepaint(_LinePainter old) => old.to != to || old.color != color;
+  bool shouldRepaint(_LinePainter old) =>
+      old.to != to || old.color != color || old.there != there;
+}
+
+/// Faint paths around the word in the middle.
+class _OrbitPainter extends CustomPainter {
+  const _OrbitPainter(this.centre, this.orbits);
+  final Offset centre;
+  final List<Size> orbits;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final paint = Paint()
+      ..color = GameLook.stars.accent.withValues(alpha: 0.22)
+      ..style = PaintingStyle.stroke
+      ..strokeCap = StrokeCap.round
+      ..strokeWidth = 1.4;
+    for (final o in orbits) {
+      final rect =
+          Rect.fromCenter(center: centre, width: o.width, height: o.height);
+      final dashes = (o.width + o.height) ~/ 14;
+      for (var i = 0; i < dashes; i++) {
+        canvas.drawArc(
+            rect, i * 2 * pi / dashes, 0.7 * pi / dashes, false, paint);
+      }
+    }
+  }
+
+  @override
+  bool shouldRepaint(_OrbitPainter old) => old.centre != centre;
+}
+
+/// The word in the middle: a sun that grows brighter with every star found.
+class _SunPainter extends CustomPainter {
+  _SunPainter(this.clock, this.lit) : super(repaint: clock);
+  final Animation<double> clock;
+  final double lit;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    canvas.scale(size.width / 88);
+    const c = Offset(44, 44);
+    final turn = clock.value * pi * 2;
+    final breath = sin(turn * 5);
+    drawGlow(canvas, c, 58 + 12 * lit + 3 * breath,
+        Night.star.withValues(alpha: (0.4 + 0.1 * lit).clamp(0.0, 1.0)));
+    final ray = Paint()
+      ..color = Night.star.withValues(alpha: 0.85)
+      ..strokeWidth = 3
+      ..strokeCap = StrokeCap.round;
+    for (var i = 0; i < 12; i++) {
+      final way = Offset(cos(turn + i * pi / 6), sin(turn + i * pi / 6));
+      final long = (i.isEven ? 7 : 3.5) + 1.8 * lit + breath;
+      canvas.drawLine(c + way * 27, c + way * (27 + long), ray);
+    }
+    drawOrb(canvas, c, 21, Night.star);
+  }
+
+  @override
+  bool shouldRepaint(_SunPainter old) => old.lit != lit;
+}
+
+/// A star that twinkles until it is tapped, then stays bright.
+class _StarPainter extends CustomPainter {
+  _StarPainter(this.clock, this.color, this.lit) : super(repaint: clock);
+  final Animation<double> clock;
+  final Color color;
+  final double lit;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    canvas.scale(size.width / 44);
+    const c = Offset(22, 22);
+    final v = 0.5 + 0.5 * sin(clock.value * pi * 2);
+    drawGlow(canvas, c, 20 + 14 * lit + 4 * v,
+        color.withValues(alpha: (0.35 + 0.15 * v + 0.3 * lit).clamp(0.0, 1.0)));
+    canvas.drawPath(sparklePath(c, 13 + 2 * v + 6 * lit, 0.2),
+        Paint()..color = Color.lerp(color, Colors.white, 0.3)!);
+    canvas.drawCircle(c, 4.5 + 2 * lit, Paint()..color = Colors.white);
+  }
+
+  @override
+  bool shouldRepaint(_StarPainter old) => old.lit != lit || old.color != color;
 }

@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 
 import '../core/strings.dart';
 import '../core/theme.dart';
+import '../games/game_art.dart';
 import '../games/games_hub_page.dart';
 import '../widgets/night.dart';
 import 'my_words_page.dart';
@@ -61,12 +62,17 @@ class _HomeShellState extends State<HomeShell> {
                   offset: i == _index ? Offset.zero : const Offset(0, 0.02),
                   duration: const Duration(milliseconds: 260),
                   curve: Curves.easeOutCubic,
-                  child: p,
+                  // The games tab moves all the time; rest it when hidden.
+                  child: TickerMode(enabled: i == _index, child: p),
                 ),
               ),
           ],
         ),
-        backgroundColor: _night ? Night.sky : null,
+        backgroundColor: _index == 2
+            ? GameLook.hub.bottom
+            : _night
+                ? Night.sky
+                : null,
         bottomNavigationBar: _night ? NightTheme(child: bar) : bar,
       ),
     );
