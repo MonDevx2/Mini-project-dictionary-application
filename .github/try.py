@@ -203,10 +203,12 @@ def widget():
     sh('input keyevent 3'); time.sleep(4); shot('home-screen')
     print(sh('dumpsys appwidget | grep -iE "dictionary|views=" | head -20'))
     sh(f'cat /data/data/{APP}/shared_prefs/word_widget.xml | cut -c1-300')
-step('the parts that changed', smoke)
-step('the widget', widget)
-step('pictures', gallery)
-launch(); step('scanning', scan)
+part = os.environ['PART']
+if part == 'smoke': step('the parts that changed', smoke)
+if part == 'widget': step('the widget', widget)
+if part.startswith('scan'):
+    step('pictures', gallery)
+    launch(); step('scanning', scan)
 print(sh(f'ls -la /data/data/{APP}/databases'))
 log = adb('logcat', '-d', t=120)
 bad = [l for l in log.splitlines() if re.search(r'FATAL EXCEPTION|E/flutter| E AndroidRuntime|(Outside|Scan|Profile picture|Widget|Look-up|Reminders) error', l)]

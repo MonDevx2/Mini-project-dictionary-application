@@ -12,8 +12,13 @@ jobs:
   try:
     runs-on: ubuntu-latest
     timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [smoke, widget, scan, scan2]
     env:
       ANDROID_AVD_HOME: /home/runner/avd
+      PART: ${{ matrix.part }}
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
@@ -47,20 +52,9 @@ jobs:
           wait
           tail -3 sdk.log
           echo no | "$SDK/avdmanager" create avd -n t -k "system-images;android-34;google_apis;x86_64" -d pixel_6
-      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
-        with:
-          name: apk
-          path: build/app/outputs/flutter-apk/app-release.apk
-          compression-level: 0
-          retention-days: 1
       - name: Try
         run: |
           mkdir shots
           "$ANDROID_HOME/emulator/emulator" -avd t -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim -change-locale th-TH -memory 4096 > shots/emulator.log 2>&1 &
           python3 -m pip install --quiet --break-system-packages pillow
           python3 .github/try.py
-      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
-        if: always()
-        with:
-          name: shots
-          path: shots
