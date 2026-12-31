@@ -1,9 +1,15 @@
-name: Build Android & iOS
+name: Build & Release
+
+# - Push / merge to master: builds Android + iOS. If the version in
+#   pubspec.yaml has no "v<version>" tag yet, creates that tag and a GitHub
+#   Release with the files. Bump `version:` in pubspec.yaml to release again.
+# - Push of a v* tag: builds and releases that tag.
+# - Push to claude/** branches: builds only (files kept as artifacts).
 
 on:
   push:
+    branches: [master, 'claude/**']
     tags: ['v*']
-    branches: ['claude/**']
   workflow_dispatch:
 
 permissions:
@@ -13,7 +19,37 @@ env:
   FLUTTER_VERSION: '3.50.4'
 
 jobs:
+  version:
+    runs-on: ubuntu-latest
+    outputs:
+      tag: ${{ steps.v.outputs.tag }}
+      release: ${{ steps.v.outputs.release }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: v
+        name: Work out version and whether to release
+        run: |
+          VERSION=$(grep -m1 '^version:' pubspec.yaml | sed -E 's/version:[[:space:]]*//; s/\+.*//')
+          if [[ "$GITHUB_REF" == refs/tags/v* ]]; then
+            TAG="$GITHUB_REF_NAME"
+            RELEASE=true
+          else
+            TAG="v$VERSION"
+            RELEASE=false
+            if [[ "$GITHUB_REF" == refs/heads/master ]]; then
+              if git ls-remote --exit-code --tags origin "refs/tags/$TAG" >/dev/null; then
+                echo "::notice::$TAG already exists. Bump version in pubspec.yaml to publish a new release."
+              else
+                RELEASE=true
+              fi
+            fi
+          fi
+          echo "Version $VERSION, tag $TAG, release $RELEASE"
+          echo "tag=$TAG" >> "$GITHUB_OUTPUT"
+          echo "release=$RELEASE" >> "$GITHUB_OUTPUT"
+
   android:
+    needs: version
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -32,16 +68,19 @@ jobs:
       - name: Build release APK
         run: flutter build apk --release
       - name: Rename APK
+        env:
+          TAG: ${{ needs.version.outputs.tag }}
+          RELEASE: ${{ needs.version.outputs.release }}
         run: |
-          VERSION="${GITHUB_REF_NAME}"
-          [[ "$GITHUB_REF" == refs/tags/v* ]] || VERSION="dev-${GITHUB_SHA::7}"
-          mv build/app/outputs/flutter-apk/app-release.apk "dictionary-${VERSION}.apk"
+          NAME="$TAG"; [[ "$RELEASE" == true ]] || NAME="dev-${GITHUB_SHA::7}"
+          mv build/app/outputs/flutter-apk/app-release.apk "dictionary-${NAME}.apk"
       - uses: actions/upload-artifact@v4
         with:
           name: android-apk
           path: dictionary-*.apk
 
   ios:
+    needs: version
     runs-on: macos-latest
     steps:
       - uses: actions/checkout@v4
@@ -54,26 +93,27 @@ jobs:
       - name: Build iOS app (unsigned)
         run: flutter build ios --release --no-codesign
       - name: Package unsigned IPA
+        env:
+          TAG: ${{ needs.version.outputs.tag }}
+          RELEASE: ${{ needs.version.outputs.release }}
         run: |
-          VERSION="${GITHUB_REF_NAME}"
-          [[ "$GITHUB_REF" == refs/tags/v* ]] || VERSION="dev-${GITHUB_SHA::7}"
+          NAME="$TAG"; [[ "$RELEASE" == true ]] || NAME="dev-${GITHUB_SHA::7}"
           mkdir -p Payload
           cp -R build/ios/iphoneos/Runner.app Payload/
-          zip -qry "dictionary-${VERSION}-ios-unsigned.ipa" Payload
+          zip -qry "dictionary-${NAME}-ios-unsigned.ipa" Payload
       - uses: actions/upload-artifact@v4
         with:
           name: ios-ipa
           path: dictionary-*-ios-unsigned.ipa
 
-  # Publishes the release as soon as Android succeeds. If the iOS job fails
-  # (for example no macOS runner was free), the release still goes out with
-  # the APK; re-running the failed iOS job later re-runs this job too and
-  # adds the IPA to the same release.
+  # Publishes as soon as Android succeeds. If iOS fails (for example no macOS
+  # runner was free), the release goes out with the APK; re-running the
+  # failed iOS job later re-runs this job and adds the IPA.
   release:
+    needs: [version, android, ios]
     if: >-
-      always() && startsWith(github.ref, 'refs/tags/v') &&
+      always() && needs.version.outputs.release == 'true' &&
       needs.android.result == 'success'
-    needs: [android, ios]
     runs-on: ubuntu-latest
     steps:
       - uses: actions/download-artifact@v4
@@ -82,5 +122,8 @@ jobs:
           merge-multiple: true
       - uses: softprops/action-gh-release@v2
         with:
+          tag_name: ${{ needs.version.outputs.tag }}
+          target_commitish: ${{ github.sha }}
+          name: Dictionary ${{ needs.version.outputs.tag }}
           files: dist/*
           generate_release_notes: true
