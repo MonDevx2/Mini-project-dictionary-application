@@ -25,7 +25,7 @@ Future<void> main() async {
     yield LicenseEntryWithLineBreaks(['WordNet 3.1'],
         await rootBundle.loadString('assets/words/WORDNET-LICENSE.txt'));
   });
-  await ProfilePicture.instance.load();
+  unawaited(ProfilePicture.instance.load());
   runApp(DictionaryApp(state: state));
   unawaited(WordWidget.instance.start(state));
   await Reminders.instance.start(state);
