@@ -162,12 +162,19 @@ def update():
     for _ in range(4): sh('input swipe 540 1900 540 600 300'); time.sleep(2)
     shot('me-end'); texts()
     tap('=อัปเดต', 5); shot('pressed'); texts()
-    if find('=เปิดการตั้งค่า'):
-        tap('=เปิดการตั้งค่า', 5); shot('settings'); texts()
+    if find('=ตั้งค่า'):
+        tap('=ตั้งค่า', 5); shot('settings'); texts()
         s = [y for y in nodes() if 'Switch' in y[3] or 'switch' in y[1]]
         print(s)
+        print('running', sh('pidof ' + APP))
         if s: b = s[-1][2]; sh(f'input tap {(b[0]+b[2])//2} {(b[1]+b[3])//2}'); time.sleep(3); shot('allowed')
         sh('input keyevent 4'); time.sleep(3); shot('back')
+    print('running', sh('pidof ' + APP)); texts()
+    if 'dictionary' not in (top() or ''): launch(); shot('opened-again'); texts()
+    if not find('=หยุด'):
+        for _ in range(5): sh('input swipe 540 1900 540 600 300'); time.sleep(1)
+        shot('after-settings'); texts()
+        if find('=อัปเดต'): print('PRESS AGAIN'); tap('=อัปเดต', 5); shot('pressed-again'); texts()
     watch(14); info()
     launch(); time.sleep(12); shot('after'); texts(); tap('=ฉัน', 4)
     for _ in range(5): sh('input swipe 540 1900 540 600 300'); time.sleep(1)
