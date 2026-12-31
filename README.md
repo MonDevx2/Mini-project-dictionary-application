@@ -6,7 +6,7 @@
 [![Dart](https://img.shields.io/badge/Dart-3-0175C2?logo=dart&logoColor=white)](pubspec.yaml)
 [![SQLite](https://img.shields.io/badge/SQLite-LEXiTRON-003B57?logo=sqlite&logoColor=white)](assets/db)
 [![Release](https://img.shields.io/badge/Release-GitHub%20Actions-2088FF?logo=githubactions&logoColor=white)](.github/workflows/release-apk.yml)
-[![Version](https://img.shields.io/badge/Version-3.0.0-171A3D)](pubspec.yaml)
+[![Version](https://img.shields.io/badge/Version-3.1.0-171A3D)](pubspec.yaml)
 [![License](https://img.shields.io/badge/License-MIT-blue)](LICENSE)
 
 [ภาพรวม](#ภาพรวม) · [ฟีเจอร์](#ฟีเจอร์หลัก) · [เริ่มต้นใช้งาน](#เริ่มต้นใช้งาน) · [การตั้งค่า](#การตั้งค่า) · [ทดสอบ](#การทดสอบและ-build) · [เอกสาร](#เอกสารประกอบ)
@@ -171,7 +171,7 @@ open ios/Runner.xcworkspace
 **Build และ Release อัตโนมัติ** (ดู `.github/workflows/release-apk.yml`)
 
 - **merge หรือ push เข้า `master`**: GitHub Actions จะ build APK และ IPA แล้วอ่านเวอร์ชันจาก `version:` ใน `pubspec.yaml` ถ้ายังไม่มี tag `v<เวอร์ชัน>` จะสร้าง tag และ GitHub Release พร้อมไฟล์ให้อัตโนมัติ
-- ถ้าเวอร์ชันนั้นมี Release อยู่แล้ว จะ build อย่างเดียว ไม่สร้าง Release ซ้ำ ดังนั้นก่อน merge งานที่ต้องการออกเวอร์ชันใหม่ ให้เพิ่มเลขเวอร์ชันก่อน เช่น `3.0.0+5` → `3.1.0+6`
+- ถ้าเวอร์ชันนั้นมี Release อยู่แล้ว จะ build อย่างเดียว ไม่สร้าง Release ซ้ำ ดังนั้นก่อน merge งานที่ต้องการออกเวอร์ชันใหม่ ให้เพิ่มเลขเวอร์ชันก่อน เช่น `3.1.0+6` → `3.2.0+7`
 - push tag `v*` เองก็ยังใช้ได้ ส่วน push เข้า branch `claude/**` จะ build อย่างเดียว เก็บไฟล์ไว้เป็น artifact
 
 - Release จะเผยแพร่ทันทีที่ build Android ผ่าน ถ้า build iOS ล้มเหลว ให้กด re-run job นั้นในแท็บ Actions แล้ว IPA จะถูกเพิ่มเข้า Release เดิม
@@ -186,10 +186,11 @@ open ios/Runner.xcworkspace
 
 ## ประวัติเวอร์ชัน
 
-เวอร์ชันปัจจุบัน: **3.0.0+5**
+เวอร์ชันปัจจุบัน: **3.1.0+6**
 
 | เวอร์ชัน | การเปลี่ยนแปลงหลัก |
 | :--- | :--- |
+| v3.1.0 | ออกแบบหน้าตาเกมใหม่ทั้ง 5 เกม แต่ละเกมมีฉาก สี และแอนิเมชันของตัวเอง, หน้ารวมเกมและหน้าสรุปผลแบบใหม่, ควิซใช้หน้าตาเดียวกับเกมอื่น, หยุดเคลื่อนไหวตามการตั้งค่าของเครื่อง |
 | v3.0.0 | ระบบทบทวนตามรอบ, หน้าคำของฉันแบบดาว, เกมใหม่กลุ่มดาวคำและฟังแล้วพิมพ์, ฝนคำศัพท์หยุดเฉลยเมื่อพลาด, เก็บคำที่ตอบผิดให้อัตโนมัติ, ระดับคำ 3 ระดับ, ค้นหาได้แม้พิมพ์ผิดหรือพิมพ์รูปผัน, ออกแบบหน้าจอใหม่ เมนูล่างเหลือ 4 ปุ่ม, เพิ่มเทสต์ |
 | v2.1.0 | แท็บเกม (Word Rain, Spell It), XP เลเวลและสถิติรายวัน, Floating Pill Navbar, เปลี่ยนฟอนต์เป็น LINE Seed Sans TH, เพิ่มโปรเจค iOS และ build IPA ใน CI, ปรับแอนิเมชันทั้งแอป |
 | v2.0.0 | ออกแบบใหม่ด้วย Material 3 และ Dark mode, ย้ายไป Flutter 3 / Dart 3, แสดงทุกความหมายของคำ, แก้การค้นหาให้ค้นจากต้นคำและแสดงได้ 30 รายการ, เพิ่ม index ฐานข้อมูล, คำศัพท์ประจำวัน, แบบทดสอบ, ตั้งค่าธีมและเสียง, ตัด GetX และแพ็กเกจที่ไม่จำเป็น, workflow build APK |
