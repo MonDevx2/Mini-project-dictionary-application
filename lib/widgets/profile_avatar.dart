@@ -20,6 +20,8 @@ class ProfileAvatar extends StatelessWidget {
     return ValueListenableBuilder<Uint8List?>(
       valueListenable: ProfilePicture.instance,
       builder: (context, picture, _) => Semantics(
+        // Apart from the numbers next to it, for who hears the page.
+        container: true,
         button: true,
         image: picture != null,
         label: picture == null ? s.addProfilePicture : s.changeProfilePicture,
