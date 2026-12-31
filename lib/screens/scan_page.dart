@@ -121,7 +121,8 @@ class _ScanPageState extends State<ScanPage> {
       setState(() {
         _words = words;
         _entries = entries;
-        _worthKnowing = lists.worthKnowing(entries.values);
+        _worthKnowing = lists.worthKnowing(entries.values,
+            level: AppScope.read(context).gameLevel);
       });
     } catch (e) {
       debugPrint('Scan error: $e');

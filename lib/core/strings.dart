@@ -1,6 +1,7 @@
 import 'package:flutter/widgets.dart';
 
 import 'app_state.dart';
+import 'pronunciation.dart';
 
 /// UI strings in Thai and English.
 class S {
@@ -247,6 +248,7 @@ class S {
   String get skillSynonyms => _('คำพ้อง', 'Synonyms');
   String get skillSpelling => _('สะกด', 'Spelling');
   String get skillListening => _('ฟัง', 'Listening');
+  String get skillSpeaking => _('พูด', 'Speaking');
   String get isNew => _('ใหม่', 'New');
 
   String get starTitle => _('กลุ่มดาวคำ', 'Constellations');
@@ -276,6 +278,50 @@ class S {
       _('ตกถึงพื้นก่อน ไม่เป็นไร', 'It landed first. No problem');
   String get comesBack =>
       _('คำนี้จะกลับมาอีกครั้งในรอบนี้', 'This word comes back in this game');
+
+  String get speakTitle => _('ฝึกพูด', 'Say It');
+  String get speakDesc =>
+      _('อ่านออกเสียงแล้วดูว่าชัดแค่ไหน', 'Read words out and see how clear');
+  String get hearIt => _('ฟังตัวอย่าง', 'Hear it');
+  String get sayIt => _('แตะแล้วอ่านออกเสียง', 'Tap and say it');
+  String get listeningNow => _('กำลังฟัง พูดได้เลย', 'Listening, go ahead');
+  String get stopListening => _('หยุดฟัง', 'Stop listening');
+  String get skipWord => _('ข้ามคำนี้', 'Skip this word');
+  String get sayAgain => _('พูดอีกครั้ง', 'Say it again');
+  String get heardNothing => _(
+      'ไม่ได้ยินเสียงคำนี้ ลองพูดดังขึ้น', 'Heard no word. Try a bit louder.');
+  String get noSpeechNetwork => _(
+      'ต้องต่อเน็ต หรือลงภาษาอังกฤษในระบบพิมพ์ด้วยเสียงของเครื่อง',
+      "Go online, or add English to your phone's voice typing.");
+  String get noMicrophone => _(
+      'ใช้ไมโครโฟนไม่ได้ ดูว่าอนุญาตให้แอปใช้แล้ว และเครื่องพิมพ์ด้วยเสียงได้',
+      'No microphone. Allow it for this app, and check that voice typing works on this phone.');
+  String clearness(int percent, {required bool good}) => good
+      ? _('ชัด $percent%', '$percent% clear')
+      : percent >= 50
+          ? _('ชัด $percent% เกือบแล้ว', '$percent% clear, nearly there')
+          : _('ชัด $percent% ลองอีกที', '$percent% clear, try again');
+  String heardAs(String text) => text.isEmpty
+      ? heardNothing
+      : _('ได้ยินเป็น "$text"', 'It sounded like "$text"');
+  String saidWell(int n, int of) =>
+      _('พูดชัด $n จาก $of คำ', 'You said $n of $of words clearly');
+  String tip(Slip slip) => switch (slip) {
+        Slip.r => _('เสียง r: ม้วนลิ้นขึ้น แต่ไม่แตะเพดานปาก',
+            'For r, curl your tongue up without touching the roof of your mouth.'),
+        Slip.l => _('เสียง l: แตะปลายลิ้นไว้หลังฟันบน',
+            'For l, keep the tip of your tongue behind your top teeth.'),
+        Slip.v => _('เสียง v: ฟันบนแตะริมฝีปากล่าง แล้วให้เสียงสั่น',
+            'For v, touch your lower lip with your top teeth and hum.'),
+        Slip.th => _('เสียง th: ปลายลิ้นอยู่ระหว่างฟัน แล้วเป่าลม',
+            'For th, put the tip of your tongue between your teeth and blow.'),
+        Slip.sh => _('เสียง sh: ห่อปากแล้วเป่าลมยาว ไม่กักลม',
+            'For sh, round your lips and let the air flow without a stop.'),
+        Slip.ch => _('เสียง ch: กักลมไว้ก่อน แล้วปล่อยออกสั้น ๆ',
+            'For ch, hold the air for a moment, then let it go.'),
+        Slip.ending => _('ออกเสียงตัวสะกดท้ายคำให้ครบ',
+            'Say the last sound of the word too.'),
+      };
 
   String get listenTitle => _('ฟังแล้วพิมพ์', 'Listen and Type');
   String get listenDesc =>

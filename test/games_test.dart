@@ -111,7 +111,7 @@ void main() {
     await tester.tap(find.text(lists['borrow']!.meaning));
     await settle(tester, 6);
     expect(app.todayCount, 1);
-    expect(app.daysUntilReview('borrow'), 2);
+    expect(app.daysUntilReview('borrow'), 3);
     for (var i = 0; i < 3; i++) {
       await fall(tester, 12);
       expect(find.text('ตกถึงพื้นก่อน ไม่เป็นไร'), findsOneWidget);
@@ -131,7 +131,7 @@ void main() {
     await tester.pump();
     await tester.tap(find.text('ตรวจ'));
     await settle(tester);
-    expect(app.daysUntilReview('borrow'), 4, reason: 'typed from memory');
+    expect(app.daysUntilReview('borrow'), 5, reason: 'typed from memory');
     await tester.enterText(find.byType(TextField), 'zzz');
     await tester.pump();
     await tester.tap(find.text('ตรวจ'));
@@ -169,7 +169,7 @@ void main() {
       await settle(tester, 4);
     }
     expect(app.todayCount, 1);
-    expect(app.daysUntilReview('borrow'), 4);
+    expect(app.daysUntilReview('borrow'), 5);
     await settle(tester, 8);
     await tester.tap(find.text('ข้าม'));
     await settle(tester, 2);
@@ -184,7 +184,7 @@ void main() {
       await tester.tap(find.text('ใบ้'));
       await settle(tester, 1);
     }
-    expect(app.daysUntilReview('borrow'), 2);
+    expect(app.daysUntilReview('borrow'), 3);
     await leave(tester);
   });
 

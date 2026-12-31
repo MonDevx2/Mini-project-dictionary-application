@@ -355,6 +355,8 @@ class TeachCard extends StatelessWidget {
     required this.onNext,
     this.word,
     this.right = false,
+    this.other,
+    this.onOther,
   });
   final String title;
   final List<String> details;
@@ -362,6 +364,10 @@ class TeachCard extends StatelessWidget {
   final String button;
   final VoidCallback onNext;
   final bool right;
+
+  /// Adds a second button.
+  final String? other;
+  final VoidCallback? onOther;
 
   /// Adds a speaker button for this word.
   final Widget? word;
@@ -447,6 +453,14 @@ class TeachCard extends StatelessWidget {
                   onPressed: onNext,
                   child: Text(button),
                 ),
+                if (other != null)
+                  TextButton(
+                    style: TextButton.styleFrom(
+                        foregroundColor: const Color(0xFF353B9E),
+                        minimumSize: const Size.fromHeight(48)),
+                    onPressed: onOther,
+                    child: Text(other!),
+                  ),
               ],
             ),
           ),

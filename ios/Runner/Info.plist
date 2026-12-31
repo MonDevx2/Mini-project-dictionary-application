@@ -28,6 +28,10 @@
 	<true/>
 	<key>NSCameraUsageDescription</key>
 	<string>ใช้ถ่ายรูปเพื่ออ่านคำในรูป (To read the words in a picture)</string>
+	<key>NSMicrophoneUsageDescription</key>
+	<string>ใช้ฟังคำที่คุณฝึกพูด (To hear the words you practise)</string>
+	<key>NSSpeechRecognitionUsageDescription</key>
+	<string>ใช้ดูว่าคุณพูดคำชัดแค่ไหน (To tell how clearly you say a word)</string>
 	<key>NSPhotoLibraryUsageDescription</key>
 	<string>ใช้เลือกรูปเพื่ออ่านคำในรูป (To read the words in a picture)</string>
 	<key>UIApplicationSceneManifest</key>

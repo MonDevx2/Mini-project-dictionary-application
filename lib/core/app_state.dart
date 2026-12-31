@@ -436,6 +436,13 @@ class AppState extends ChangeNotifier {
     notifyListeners();
   }
 
+  /// A word that was read out well. It was on screen, so this says nothing
+  /// about how well it is remembered.
+  void spoken(String word) {
+    _countToday(word);
+    notifyListeners();
+  }
+
   /// A word missed in a game is kept if it was not already, and comes back
   /// tomorrow.
   void missed(String word) {

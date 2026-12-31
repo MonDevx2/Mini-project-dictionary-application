@@ -49,6 +49,11 @@ class GameLook {
       top: Color(0xFF13113B),
       bottom: Color(0xFF55305F),
       glow: Color(0xFFC25A5E));
+  static const speak = GameLook(
+      accent: Color(0xFFC9EE8A),
+      top: Color(0xFF0E1838),
+      bottom: Color(0xFF2B5747),
+      glow: Color(0xFF4E963F));
 }
 
 /// The darker side of something in [color] that has some thickness.
@@ -161,7 +166,7 @@ void drawTail(Canvas canvas, Offset tip, Offset to, double width, Color color) {
             tip - Offset(width / 2, 0), to + Offset(width / 2, 0))));
 }
 
-enum GameArt { stars, rain, sound, letters, choices }
+enum GameArt { stars, rain, sound, letters, choices, voice }
 
 /// The picture of a game: a small scene on a 96 × 96 grid.
 class GamePicture extends StatelessWidget {
@@ -220,6 +225,8 @@ class _PicturePainter extends CustomPainter {
         _letters(canvas);
       case GameArt.choices:
         _choices(canvas);
+      case GameArt.voice:
+        _voice(canvas);
     }
   }
 
@@ -294,6 +301,42 @@ class _PicturePainter extends CustomPainter {
       (58.0, 3.0)
     ]) {
       canvas.drawLine(Offset(x, 48 - h), Offset(x, 48 + h), bar);
+    }
+  }
+
+  void _voice(Canvas canvas) {
+    drawGlow(
+        canvas, const Offset(48, 42), 40, Night.star.withValues(alpha: 0.6));
+    final line = Paint()
+      ..color = Colors.white
+      ..style = PaintingStyle.stroke
+      ..strokeCap = StrokeCap.round
+      ..strokeWidth = 4;
+    canvas
+      ..drawArc(
+          const Rect.fromLTWH(28, 24, 40, 42), 0.15, pi - 0.3, false, line)
+      ..drawLine(const Offset(48, 66), const Offset(48, 78), line)
+      ..drawLine(const Offset(37, 78), const Offset(59, 78), line);
+    final body = RRect.fromRectAndRadius(
+        const Rect.fromLTWH(36, 14, 24, 42), const Radius.circular(12));
+    canvas.drawRRect(
+        body,
+        Paint()
+          ..shader = LinearGradient(
+            begin: Alignment.topLeft,
+            end: Alignment.bottomRight,
+            colors: [
+              Color.lerp(Night.star, Colors.white, 0.6)!,
+              Night.star,
+            ],
+          ).createShader(body.outerRect));
+    line
+      ..color = look.accent
+      ..strokeWidth = 3;
+    for (final (x, h) in const [(18.0, 9.0), (10.0, 4.0)]) {
+      canvas
+        ..drawLine(Offset(x, 38 - h), Offset(x, 38 + h), line)
+        ..drawLine(Offset(96 - x, 38 - h), Offset(96 - x, 38 + h), line);
     }
   }
 

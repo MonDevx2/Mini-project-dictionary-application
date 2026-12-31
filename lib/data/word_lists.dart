@@ -77,13 +77,13 @@ class WordLists {
   GameWord? operator [](String word) => _byWord[word.toLowerCase()];
   StarGroup? groupOf(String word) => _groupOf[word.toLowerCase()];
 
-  /// Those of [hits] that are worth learning, each once: the least common of
-  /// the levelled words first, then words so rare that they have no level.
+  /// Those of [hits] that are worth learning, each once: words of [level] and
+  /// above, the least common first, then words so rare that they have none.
   /// Everyday words such as "which" are left out.
-  List<WordHit> worthKnowing(Iterable<WordHit> hits) {
+  List<WordHit> worthKnowing(Iterable<WordHit> hits, {int level = 1}) {
     final out = [
       for (final h in {for (final h in hits) h.word.toLowerCase(): h}.values)
-        if (this[h.word] != null ||
+        if ((this[h.word]?.level ?? 0) >= level ||
             (h.word.length > 3 && rank(h.word) == _rank.length))
           h
     ];
