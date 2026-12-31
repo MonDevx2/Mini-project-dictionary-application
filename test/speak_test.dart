@@ -208,7 +208,7 @@ void main() {
     Future<void> say(WidgetTester tester, List<String> words) async {
       await tester.tap(find.byIcon(Icons.mic_rounded));
       await settle(tester, 3);
-      expect(find.text('กำลังฟัง พูดได้เลย'), findsOneWidget);
+      expect(find.text('กำลังฟังอยู่ พูดได้เลย'), findsOneWidget);
       ears.hear(words);
       await settle(tester, 5);
     }
@@ -220,7 +220,7 @@ void main() {
       await say(tester, ['bowl']);
       expect(
           find.textContaining('ลองอีกที').evaluate().length +
-              find.textContaining('เกือบแล้ว').evaluate().length,
+              find.textContaining('อีกนิดเดียว').evaluate().length,
           1);
       expect(find.text('ได้ยินเป็น "bowl"'), findsOneWidget);
       expect(app.todayCount, 0);
@@ -253,9 +253,9 @@ void main() {
       phoneSize(tester);
       await play(tester);
       for (final (error, text) in [
-        ('error_no_match', 'ไม่ได้ยินเสียงคำนี้'),
+        ('error_no_match', 'ไม่ได้ยินเสียงเลย'),
         ('error_network', 'ต้องต่อเน็ต'),
-        ('error_permission', 'ใช้ไมโครโฟนไม่ได้'),
+        ('error_permission', 'ใช้ไมค์ไม่ได้'),
       ]) {
         await tester.tap(find.byIcon(Icons.mic_rounded));
         await settle(tester, 3);

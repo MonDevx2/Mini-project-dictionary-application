@@ -111,7 +111,7 @@ void main() {
     testWidgets('gives 5 with a hint, and shows it after a mistake',
         (tester) async {
       final app = await open(tester);
-      await tester.tap(find.text('ใบ้คำแปล เหลือ 5 คะแนน'));
+      await tester.tap(find.text('ขอคำใบ้ (จะได้แค่ 5 คะแนน)'));
       await settle(tester);
       expect(find.textContaining('คำที่หายไปแปลว่า'), findsOneWidget);
       await pick(tester, await answer(tester));

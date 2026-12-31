@@ -130,7 +130,7 @@ void main() {
       await settle(tester, 4);
       expect(find.text('ลบรูป'), findsNothing);
       expect(app.choosingProfile, isTrue);
-      await tester.tap(find.text('เลือกรูปในเครื่อง'));
+      await tester.tap(find.text('เลือกจากคลังรูป'));
       await settle(tester);
       expect(pictures.asked, [ImageSource.gallery]);
       expect(app.choosingProfile, isFalse);
@@ -211,7 +211,7 @@ void main() {
       await settle(tester);
       await tester.tap(find.text('ใช้รูปนี้'));
       await settle(tester);
-      expect(find.textContaining('บันทึกรูปไม่ได้'), findsOneWidget);
+      expect(find.textContaining('บันทึกรูปไม่สำเร็จ'), findsOneWidget);
       expect(find.byType(CropPage), findsOneWidget);
       part.deleteSync();
       await leave(tester);

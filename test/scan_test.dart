@@ -192,7 +192,7 @@ void main() {
           await tester.pumpWidget(appWith(await stateWith(), ScanPage(path)));
           await settle(tester);
           expect(tester.takeException(), isNull);
-          expect(find.text('ไม่พบคำภาษาอังกฤษในรูป'),
+          expect(find.text('ไม่เจอคำภาษาอังกฤษในรูปนี้'),
               words is List && words.isEmpty ? findsOneWidget : findsNothing);
           await leave(tester);
         }
@@ -213,11 +213,11 @@ void main() {
       final bad = (await tester.runAsync(() => picture('bad')))!;
       await tester.pumpWidget(appWith(await stateWith(), ScanPage(bad)));
       await settle(tester);
-      expect(find.text('อ่านรูปนี้ไม่ได้'), findsOneWidget);
+      expect(find.text('อ่านข้อความในรูปนี้ไม่ได้'), findsOneWidget);
       answer = words;
-      await tester.tap(find.byTooltip('ใช้รูปอื่น'));
+      await tester.tap(find.byTooltip('เลือกรูปอื่น'));
       await settle(tester, 4);
-      await tester.tap(find.text('เลือกรูปในเครื่อง'));
+      await tester.tap(find.text('เลือกจากคลังรูป'));
       await settle(tester);
       expect(pictures.asked, [ImageSource.gallery]);
       expect(find.text('happy'), findsOneWidget);
@@ -226,7 +226,7 @@ void main() {
       await tester.pumpWidget(
           appWith(await stateWith(), ScanPage('${dir.path}/none.png')));
       await settle(tester);
-      expect(find.text('อ่านรูปนี้ไม่ได้'), findsOneWidget);
+      expect(find.text('อ่านข้อความในรูปนี้ไม่ได้'), findsOneWidget);
       await leave(tester);
     });
   });
@@ -249,7 +249,7 @@ void main() {
 
       pictures.broken = true;
       await take();
-      expect(find.text('เปิดกล้องหรือรูปไม่ได้'), findsOneWidget);
+      expect(find.text('เปิดกล้องหรือคลังรูปไม่ได้'), findsOneWidget);
       expect(find.byType(ScanPage), findsNothing);
       pictures.broken = false;
       await tester.pump(const Duration(seconds: 5));

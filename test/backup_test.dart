@@ -332,8 +332,8 @@ void main() {
         clipboard(tester, text);
         await tester.tap(find.text('วางและกู้คืน'));
         await settle(tester, 2);
-        expect(
-            find.text('ไม่พบข้อความสำรอง หรือคัดลอกมาไม่ครบ'), findsOneWidget);
+        expect(find.text('ไม่เจอข้อความที่สำรองไว้ หรืออาจคัดลอกมาไม่ครบ'),
+            findsOneWidget);
       }
       await tester.tap(find.text('ยกเลิก'));
       await settle(tester, 4);

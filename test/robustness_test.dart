@@ -114,7 +114,7 @@ void main() {
               .length,
           DictionaryDb.maxQuery);
       expect(find.byType(CircularProgressIndicator), findsNothing);
-      expect(find.text('ไม่พบคำที่ค้นหา'), findsOneWidget);
+      expect(find.text('หาคำนี้ไม่เจอ'), findsOneWidget);
       await leave(tester);
     });
   });
