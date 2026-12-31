@@ -13,34 +13,101 @@ class S {
   String _(String thai, String english) => th ? thai : english;
 
   String get appName => _('พจนานุกรม', 'Dictionary');
-  String get appTagline =>
-      _('อังกฤษ – ไทย ฉบับพกพา', 'English – Thai, in your pocket');
-  String greeting(int hour) => hour < 12
-      ? _('อรุณสวัสดิ์', 'Good morning')
-      : hour < 17
-          ? _('สวัสดีตอนบ่าย', 'Good afternoon')
-          : _('สวัสดีตอนเย็น', 'Good evening');
   String get navSearch => _('ค้นหา', 'Search');
-  String get navSaved => _('ที่ชอบ', 'Saved');
-  String get navHistory => _('ประวัติ', 'History');
-  String get navQuiz => _('เกม', 'Games');
-  String get navSettings => _('ตั้งค่า', 'Settings');
+  String get navWords => _('คำของฉัน', 'My words');
+  String get navGames => _('เกม', 'Games');
+  String get navMe => _('ฉัน', 'Me');
 
   String get searchHint =>
-      _('พิมพ์คำภาษาอังกฤษหรือไทย', 'Type an English or Thai word');
-  String get wordOfDay => _('คำศัพท์ประจำวัน', 'Word of the day');
+      _('พิมพ์คำอังกฤษหรือไทย', 'Type an English or Thai word');
+  String get wordOfDay => _('คำวันนี้', 'Word of the day');
   String get randomWord => _('สุ่มคำ', 'Random word');
-  String get recent => _('ค้นหาล่าสุด', 'Recent searches');
+  String get recent => _('ค้นล่าสุด', 'Recent searches');
   String get clear => _('ล้าง', 'Clear');
   String get noResults => _('ไม่พบคำที่ค้นหา', 'No matching words');
-  String noResultsHint(String q) => _('ลองตรวจตัวสะกดของ "$q" อีกครั้ง',
-      'Check the spelling of "$q" and try again');
-  String get statsWords => _('คำศัพท์', 'words');
-  String get statsSaved => _('คำที่บันทึก', 'saved');
-  String get statsSearched => _('คำที่ค้นหา', 'looked up');
-  String get startPractice => _('เล่นเกมคำศัพท์', 'Play word games');
-  String get startPracticeSub =>
-      _('ฝนคำศัพท์ · สะกดคำ · ควิซ', 'Word Rain · Spell It · Quiz');
+  String noResultsHint(String q) => _(
+      'ลองพิมพ์แค่ต้นคำของ "$q" หรือค้นด้วยอีกภาษา',
+      'Try just the start of "$q", or search in the other language');
+  String didYouMean(String q) =>
+      _('ไม่พบ $q หมายถึงคำนี้ใช่ไหม', 'No match for $q. Did you mean this?');
+  String formOf(String q, String base) =>
+      _('$q เป็นรูปผันของ $base', '$q is a form of $base');
+  String get similarWords => _('คำใกล้เคียง', 'Similar words');
+  // ---------- reviews ----------
+  String wordsFading(int n) => _('$n คำเริ่มเลือนแล้ว',
+      n == 1 ? '1 word is fading' : '$n words are fading');
+  String reviewTime(int n) {
+    final min = (n * 12 / 60).ceil();
+    return _('ทบทวนตอนนี้ ใช้เวลาราว $min นาที',
+        'Review now, about $min ${min == 1 ? 'minute' : 'minutes'}');
+  }
+
+  String get startReview => _('เริ่มทบทวน', 'Start review');
+  String get reviewAction => _('ทบทวน', 'Review');
+  String get allBright =>
+      _('วันนี้ทุกคำยังสว่าง', 'Every word is still bright');
+  String nextReview(int days) =>
+      _('ถึงรอบทบทวน${_inDays(days)}', 'Next review ${_inDays(days)}');
+  String _inDays(int d) => d <= 0
+      ? _('วันนี้', 'today')
+      : d == 1
+          ? _('พรุ่งนี้', 'tomorrow')
+          : _('ในอีก $d วัน', 'in $d days');
+  String dueShort(int d) => d <= 0
+      ? _('วันนี้', 'Today')
+      : d == 1
+          ? _('พรุ่งนี้', 'Tomorrow')
+          : _('อีก $d วัน', 'In $d days');
+  String get noWordsYet => _('ท้องฟ้ายังว่างอยู่', 'Your sky is still empty');
+  String get noWordsYetHint => _(
+      'เก็บคำที่อยากจำ แล้วแต่ละคำจะเป็นดาวหนึ่งดวง ถ้าเริ่มลืม ดาวจะหรี่ลง',
+      'Keep a word and it becomes a star. When it starts to fade, review it.');
+  String get findWord => _('หาคำแรก', 'Find a word');
+  String get memStrong => _('จำแม่น', 'Strong');
+  String get memLearning => _('กำลังจำ', 'Learning');
+  String get memFading => _('เริ่มเลือน', 'Fading');
+  String get viewSky => _('ดาว', 'Sky');
+  String get viewList => _('รายการ', 'List');
+  String get recallEnglish =>
+      _('นึกคำอังกฤษให้ออกก่อนกดเฉลย', 'Recall the English word, then check');
+  String get recallThai =>
+      _('นึกคำไทยให้ออกก่อนกดเฉลย', 'Recall the Thai word, then check');
+  String get reveal => _('เฉลย', 'Show answer');
+  String get rateForgot => _('ลืม', 'Forgot');
+  String get rateUnsure => _('ลังเล', 'Unsure');
+  String get rateRemembered => _('จำได้', 'Got it');
+  String get oneMoreTime => _('ลองอีกที', 'Once more');
+  String get nextWord => _('คำต่อไป', 'Next word');
+  String reviewDone(int bright) => bright == 0
+      ? _('พรุ่งนี้มาลองใหม่', 'Try again tomorrow')
+      : _(
+          'กลับมาสว่าง $bright คำ',
+          bright == 1
+              ? '1 word is bright again'
+              : '$bright words are bright again');
+  String reviewMore(int n) => _('ทบทวนต่ออีก $n คำ',
+      n == 1 ? 'Review 1 more word' : 'Review $n more words');
+  String get goPlay => _('ไปเล่นเกมต่อ', 'Play a game');
+  String get done => _('เสร็จแล้ว', 'Done');
+  String timesReviewed(int n) => n == 0
+      ? _('เก็บไว้ทบทวนแล้ว', 'Kept for review')
+      : _('ทบทวนแล้ว $n รอบ', n == 1 ? 'Reviewed once' : 'Reviewed $n times');
+  String get notKept => _('ยังไม่ได้เก็บคำนี้', 'Not kept yet');
+  String get notKeptHint =>
+      _('เก็บไว้แล้วจะถามให้ทบทวน', 'Keep it and it will come back for review');
+  String get keep => _('เก็บคำนี้', 'Keep');
+  String get kept => _('เก็บแล้ว', 'Kept');
+
+  String get levelBasic => _('พื้นฐาน', 'Basic');
+  String get levelGeneral => _('ทั่วไป', 'General');
+  String get levelAdvanced => _('ขั้นสูง', 'Advanced');
+  String levelName(int l) =>
+      l == 1 ? levelBasic : (l == 2 ? levelGeneral : levelAdvanced);
+
+  String starsOf(String w) => _('กลุ่มดาวของ $w', 'Constellation of $w');
+  String get closeInMeaning => _('ความหมายใกล้กัน', 'Similar');
+  String get oppositeMeaning => _('ตรงข้าม', 'Opposite');
+  String get playFromWord => _('เล่นเกมจากคำนี้', 'Play with this word');
 
   String get meanings => _('ความหมาย', 'Meanings');
   String get synonyms => _('คำพ้อง', 'Synonyms');
@@ -52,23 +119,15 @@ class S {
   String get listen => _('ฟังเสียง', 'Listen');
   String get copy => _('คัดลอก', 'Copy');
   String get share => _('แชร์', 'Share');
-  String get save => _('บันทึก', 'Save');
-  String get saved => _('บันทึกแล้ว', 'Saved');
   String get copied => _('คัดลอกไปยังคลิปบอร์ดแล้ว', 'Copied to clipboard');
-  String addedToSaved(String w) =>
-      _('เพิ่ม "$w" ในรายการที่ชอบแล้ว', 'Added "$w" to saved words');
+  String addedToSaved(String w) => _(
+      'เก็บ "$w" แล้ว เริ่มทบทวนพรุ่งนี้', 'Kept "$w". First review tomorrow');
   String removedFromSaved(String w) =>
-      _('นำ "$w" ออกจากรายการที่ชอบแล้ว', 'Removed "$w" from saved words');
+      _('เอา "$w" ออกจากคำของฉันแล้ว', 'Removed "$w" from my words');
   String get notFound =>
       _('ไม่พบคำนี้ในพจนานุกรม', 'This word is not in the dictionary');
-  String senseCount(int n) =>
-      _('$n ความหมาย', n == 1 ? '1 meaning' : '$n meanings');
 
-  String get savedTitle => _('คำที่ชอบ', 'Saved words');
   String get historyTitle => _('ประวัติการค้นหา', 'Search history');
-  String get savedEmpty => _('ยังไม่มีคำที่บันทึก', 'No saved words yet');
-  String get savedEmptyHint => _('แตะ ☆ ในหน้าคำศัพท์เพื่อบันทึกไว้ทบทวน',
-      'Tap ☆ on any word to keep it here');
   String get historyEmpty =>
       _('ยังไม่มีประวัติการค้นหา', 'No search history yet');
   String get historyEmptyHint =>
@@ -78,7 +137,7 @@ class S {
   String get sortAz => _('เรียง A–Z / ก–ฮ', 'Alphabetical');
   String get clearAll => _('ลบทั้งหมด', 'Clear all');
   String get clearSavedQ =>
-      _('ลบคำที่ชอบทั้งหมดหรือไม่?', 'Remove all saved words?');
+      _('ลบคำของฉันทั้งหมดหรือไม่?', 'Remove all my words?');
   String get clearHistoryQ =>
       _('ลบประวัติการค้นหาทั้งหมดหรือไม่?', 'Clear all search history?');
   String get cannotUndo =>
@@ -90,16 +149,14 @@ class S {
   String get allCleared => _('ลบรายการทั้งหมดแล้ว', 'All items cleared');
   String itemCount(int n) => _('$n รายการ', n == 1 ? '1 item' : '$n items');
 
-  String get quizTitle => _('ทบทวนคำศัพท์', 'Practice');
-  String get quizIntro => _(
-      'เลือกคำแปลที่ถูกต้อง 10 ข้อ จากคำที่คุณบันทึกหรือคำสุ่ม',
-      'Pick the right Thai meaning for 10 words, from your saved list or at random.');
-  String get quizFromSaved => _('จากคำที่บันทึก', 'From saved words');
-  String get quizRandom => _('คำสุ่ม', 'Random words');
+  String get quizTitle => _('ควิซ', 'Quiz');
+  String get quizIntro => _('เลือกคำแปลที่ถูกต้อง 10 ข้อ',
+      'Pick the right Thai meaning for 10 words');
+  String get quizFromSaved => _('เฉพาะคำของฉัน', 'My words only');
+  String get quizRandom => _('คละกับคำใหม่', 'Mixed with new words');
   String get quizNeedSaved => _(
-      'บันทึกอย่างน้อย 4 คำ (ภาษาอังกฤษ) เพื่อใช้โหมดนี้',
-      'Save at least 4 English words to use this mode');
-  String get quizStart => _('เริ่ม', 'Start');
+      'เก็บคำอังกฤษอย่างน้อย 4 คำก่อน จึงจะเลือกแบบนี้ได้',
+      'Keep at least 4 English words to use this mode');
   String quizProgress(int i, int n) => _('ข้อ $i จาก $n', 'Question $i of $n');
   String get quizQuestion => _('คำนี้แปลว่าอะไร?', 'What does this word mean?');
   String get next => _('ถัดไป', 'Next');
@@ -111,12 +168,70 @@ class S {
       _('คุณตอบถูก $s จาก $n ข้อ', 'You got $s out of $n right');
   String get playAgain => _('เล่นอีกครั้ง', 'Play again');
   String get bestScore => _('คะแนนดีที่สุด', 'Best score');
-  String get review => _('ทบทวนข้อที่ผิด', 'Words to review');
 
   // ---------- games ----------
-  String get gamesTitle => _('เกมคำศัพท์', 'Word games');
-  String get gamesSub => _('เล่นสนุก ได้ XP และจำคำศัพท์ได้มากขึ้น',
-      'Play, earn XP and remember more words');
+  String get gamesTitle => _('เกม', 'Games');
+  String goalTitle(int n) =>
+      _('วันนี้ตอบถูกให้ครบ $n คำ', 'Get $n words right today');
+  String goalProgress(int done, int goal) => done >= goal
+      ? _('ครบแล้ว วันนี้ได้ $done คำ', 'Done! $done words today')
+      : _('เล่นเกมไหนก็นับ ได้แล้ว $done คำ', 'Any game counts. $done so far');
+  String levelHint(int l) => l == 1
+      ? _('คำที่ใช้บ่อยที่สุด เช่น happy, journey',
+          'The most used words, such as happy and journey')
+      : l == 2
+          ? _('คำที่เจอในข่าวและหนังสือ เช่น borrow, generous',
+              'Words from news and books, such as borrow and generous')
+          : _('คำที่เจอไม่บ่อย เช่น arduous, affluent',
+              'Less common words, such as arduous and affluent');
+  String get skillMeaning => _('ความหมาย', 'Meaning');
+  String get skillSynonyms => _('คำพ้อง', 'Synonyms');
+  String get skillSpelling => _('สะกด', 'Spelling');
+  String get skillListening => _('ฟัง', 'Listening');
+  String get isNew => _('ใหม่', 'New');
+
+  String get starTitle => _('กลุ่มดาวคำ', 'Constellations');
+  String get starDesc =>
+      _('ต่อคำที่ความหมายใกล้กัน', 'Join words that mean the same');
+  String get starPrompt =>
+      _('แตะคำที่ความหมายใกล้กับ ', 'Tap the words close to ');
+  String starRound(int i, int n) => _('กลุ่มที่ $i/$n', 'Group $i/$n');
+  String starFind(int n) => _('หาให้ครบ $n คำ', 'Find $n words');
+  String get starFindHint =>
+      _('คำตรงข้ามปนอยู่ด้วย ระวังแตะผิด', 'Watch out for opposites');
+  String starRight(String w) => _('$w ใช่แล้ว', 'Yes, $w');
+  String starRightHint(String hub, String t, int left) => _(
+      'ใกล้กับ $hub ในความหมาย $t เหลืออีก $left คำ',
+      'Close to $hub ($t). $left to go');
+  String starOpposite(String hub, String t) =>
+      _('ตรงข้ามกับ $hub ที่แปลว่า $t', 'The opposite of $hub ($t)');
+  String starUnrelated(String hub, String t) =>
+      _('ไม่เกี่ยวกับ $hub ที่แปลว่า $t', 'Not related to $hub ($t)');
+  String starComplete(String w) => _('ครบกลุ่มดาว $w', '$w is complete');
+  String starCompleteHint(String words, String t) =>
+      _('$words ความหมายใกล้กันในแง่ $t', '$words can all mean $t');
+  String get nextGroup => _('กลุ่มต่อไป', 'Next group');
+  String means(String w, String t) => _('$w แปลว่า $t', '$w means $t');
+  String isThe(String t, String w) => _('$t คือ $w', '$t is $w');
+  String get landedFirst =>
+      _('ตกถึงพื้นก่อน ไม่เป็นไร', 'It landed first. No problem');
+  String get comesBack =>
+      _('คำนี้จะกลับมาอีกครั้งในรอบนี้', 'This word comes back in this game');
+
+  String get listenTitle => _('ฟังแล้วพิมพ์', 'Listen and Type');
+  String get listenDesc =>
+      _('ฟังเสียงแล้วพิมพ์คำที่ได้ยิน', 'Type the word you hear');
+  String get listenHint => _('พิมพ์คำที่ได้ยิน', 'Type what you hear');
+  String get listenSlow => _('ฟังช้าๆ', 'Slower');
+  String get check => _('ตรวจ', 'Check');
+  String youTyped(String w) => _('คุณพิมพ์ $w', 'You typed $w');
+  String get noVoice => _(
+      'ถ้าไม่ได้ยินเสียง ให้ติดตั้งเสียงภาษาอังกฤษในการตั้งค่าของเครื่อง',
+      "Can't hear it? Install an English voice in your phone's settings");
+  String get noMistakes => _('ไม่พลาดเลยสักคำ', 'No mistakes at all');
+  String get xpLabel => _('XP ทั้งหมด', 'Total XP');
+  String get statStreak => _('วันติดต่อกัน', 'Day streak');
+  String get statKept => _('คำที่เก็บไว้', 'Words kept');
   String levelLabel(int n) => _('เลเวล $n', 'Level $n');
   String xpToNext(int n) => _('อีก $n XP ถึงเลเวลถัดไป', '$n XP to next level');
   String streakDays(int n) =>
@@ -124,23 +239,22 @@ class S {
   String get play => _('เล่น', 'Play');
   String bestLabel(int n) => _('สูงสุด $n', 'Best $n');
   String get rainTitle => _('ฝนคำศัพท์', 'Word Rain');
-  String get rainDesc => _('แตะฟองคำแปลที่ถูกต้องก่อนตกถึงพื้น',
-      'Pop the right meaning before it hits the ground');
+  String get rainDesc =>
+      _('แตะคำแปลก่อนตกถึงพื้น', 'Tap the right meaning before it lands');
   String get spellTitle => _('สะกดคำ', 'Spell It');
-  String get spellDesc => _('เรียงตัวอักษรให้เป็นคำจากความหมาย ภายใน 60 วินาที',
-      'Unscramble the English word from its meaning in 60 seconds');
+  String get spellDesc =>
+      _('เรียงตัวอักษรให้เป็นคำใน 60 วินาที', 'Unscramble words in 60 seconds');
   String get quizDesc =>
-      _('ปรนัย 4 ตัวเลือก 10 ข้อ', '10 multiple-choice questions');
-  String get ready => _('พร้อมไหม?', 'Ready?');
+      _('เลือกคำแปลจาก 4 ตัวเลือก', 'Pick from four meanings');
   String get go => _('ไป!', 'Go!');
   String get score => _('คะแนน', 'Score');
-  String get combo => _('คอมโบ', 'Combo');
   String levelUp(int n) => _('เลเวล $n!', 'Level $n!');
   String get gameOver => _('จบเกม', 'Game over');
   String get timeUp => _('หมดเวลา!', "Time's up!");
   String get newBest => _('สถิติใหม่!', 'New best!');
   String xpEarned(int n) => _('+$n XP', '+$n XP');
-  String get wordsToReview => _('คำที่ควรทบทวน', 'Words to review');
+  String get wordsToReview =>
+      _('เก็บไว้ทบทวนพรุ่งนี้', 'Kept for review tomorrow');
   String get exit => _('ออก', 'Exit');
   String get paused => _('หยุดชั่วคราว', 'Paused');
   String get resume => _('เล่นต่อ', 'Resume');
@@ -152,7 +266,6 @@ class S {
   String wordsSolved(int n) =>
       _('สะกดถูก $n คำ', n == 1 ? '1 word solved' : '$n words solved');
   String letters(int n) => _('$n ตัวอักษร', '$n letters');
-  String get howToPlay => _('วิธีเล่น', 'How to play');
 
   String get appearance => _('การแสดงผล', 'Appearance');
   String get theme => _('ธีม', 'Theme');
@@ -168,11 +281,12 @@ class S {
   String get data => _('ข้อมูล', 'Data');
   String get saveHistory => _('บันทึกประวัติการค้นหา', 'Keep search history');
   String get resetData => _('ล้างข้อมูลทั้งหมด', 'Reset all data');
-  String get resetDataSub => _('ลบคำที่ชอบ ประวัติ และการตั้งค่า',
-      'Removes saved words, history and settings');
+  String get resetDataSub => _('ลบคำที่เก็บไว้ ประวัติ และการตั้งค่า',
+      'Removes kept words, history and settings');
   String get resetQ => _('ล้างข้อมูลทั้งหมดหรือไม่?', 'Reset all app data?');
   String get about => _('เกี่ยวกับ', 'About');
   String get version => _('เวอร์ชัน', 'Version');
   String get dataSource => _(
-      'ข้อมูลคำศัพท์จาก LEXiTRON (NECTEC)', 'Word data from LEXiTRON (NECTEC)');
+      'คำศัพท์จาก LEXiTRON (NECTEC) ระดับคำจาก wordfreq (CC BY-SA 4.0)',
+      'Words from LEXiTRON (NECTEC), levels from wordfreq (CC BY-SA 4.0)');
 }

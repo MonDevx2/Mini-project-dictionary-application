@@ -57,6 +57,15 @@ class WordHit {
   final bool isEnglish;
 }
 
+/// Why a search shows something other than what was typed.
+enum Correction { none, inflection, spelling }
+
+class SearchResult {
+  const SearchResult(this.hits, [this.correction = Correction.none]);
+  final List<WordHit> hits;
+  final Correction correction;
+}
+
 final RegExp _thai = RegExp(r'[\u0E00-\u0E7F]');
 
 /// Thai text contains characters in the Thai Unicode block; anything else is

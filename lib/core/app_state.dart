@@ -1,11 +1,14 @@
+import 'dart:convert';
 import 'dart:ui' show PlatformDispatcher;
 
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import 'review.dart';
+
 /// Accent colours offered in settings.
 const accentColors = <Color>[
-  Color(0xFF3D5AFE), // indigo
+  Color(0xFF171A3D), // night sky, the app's own look
   Color(0xFF00897B), // teal
   Color(0xFFE53935), // red
   Color(0xFFFB8C00), // orange
@@ -13,8 +16,8 @@ const accentColors = <Color>[
   Color(0xFF43A047), // green
 ];
 
-/// App-wide state: settings, saved words and history, persisted with
-/// SharedPreferences.
+/// App-wide state: settings, saved words with their review schedule, history
+/// and game progress, persisted with SharedPreferences.
 class AppState extends ChangeNotifier {
   AppState._(this._prefs) {
     _load();
@@ -39,6 +42,16 @@ class AppState extends ChangeNotifier {
   static const _kStreak = 'streak';
   static const _kLastPlayed = 'last_played';
   static const _kBestPrefix = 'best_';
+  static const _kCards = 'review_cards';
+  static const _kGameLevel = 'game_level';
+  static const _kTodayDate = 'today_date';
+  static const _kTodayWords = 'today_words';
+
+  /// Today's date; replaced in tests.
+  static DateTime Function() clock = DateTime.now;
+
+  /// Words to answer correctly each day, in any game or review.
+  static const dailyGoal = 10;
 
   /// XP needed per level.
   static const xpPerLevel = 250;
@@ -57,6 +70,13 @@ class AppState extends ChangeNotifier {
   late int _xp;
   late int _streak;
   late String? _lastPlayed;
+  late Map<String, ReviewCard> _cards;
+  late int _gameLevel;
+  late String? _todayDate;
+  late Set<String> _todayWords;
+
+  /// Schedules of words that were just removed, so undo brings them back.
+  final _removedCards = <String, ReviewCard>{};
 
   void _load() {
     _favorites = _prefs.getStringList(_kFavorites) ?? [];
@@ -75,6 +95,34 @@ class AppState extends ChangeNotifier {
     _xp = _prefs.getInt(_kXp) ?? 0;
     _streak = _prefs.getInt(_kStreak) ?? 0;
     _lastPlayed = _prefs.getString(_kLastPlayed);
+    _gameLevel = (_prefs.getInt(_kGameLevel) ?? 1).clamp(1, 3);
+    _todayDate = _prefs.getString(_kTodayDate);
+    _todayWords = {...?_prefs.getStringList(_kTodayWords)};
+    _removedCards.clear();
+    _loadCards();
+  }
+
+  void _loadCards() {
+    _cards = {};
+    try {
+      final raw = jsonDecode(_prefs.getString(_kCards) ?? '{}');
+      if (raw is Map<String, dynamic>) {
+        for (final e in raw.entries) {
+          final card = ReviewCard.fromJson(e.value);
+          if (card != null) _cards[e.key] = card;
+        }
+      }
+    } on FormatException {
+      // Unreadable data: the words themselves are kept and start over below.
+    }
+    _cards.removeWhere((w, _) => !_favorites.contains(w));
+    // Words saved before reviews existed: spread them out, ten a day.
+    final missing =
+        favorites.where((w) => !_cards.containsKey(w)).toList(growable: false);
+    for (final (i, w) in missing.indexed) {
+      _cards[w] = ReviewCard(due: today + i ~/ 10);
+    }
+    if (missing.isNotEmpty) _saveCards();
   }
 
   // ---------- settings ----------
@@ -127,7 +175,7 @@ class AppState extends ChangeNotifier {
   int get level => _xp ~/ xpPerLevel + 1;
   double get levelProgress => (_xp % xpPerLevel) / xpPerLevel;
 
-  /// Days in a row with at least one game; 0 if the streak is broken.
+  /// Days in a row with at least one game or review; 0 if the streak is broken.
   int get streak {
     if (_lastPlayed == null) return 0;
     final last = DateTime.parse(_lastPlayed!);
@@ -165,9 +213,93 @@ class AppState extends ChangeNotifier {
   }
 
   static DateTime _today() {
-    final n = DateTime.now();
+    final n = clock();
     return DateTime(n.year, n.month, n.day);
   }
+
+  /// Which words the games ask about: 1 basic, 2 general, 3 advanced.
+  int get gameLevel => _gameLevel;
+
+  set gameLevel(int v) {
+    _gameLevel = v.clamp(1, 3);
+    _prefs.setInt(_kGameLevel, _gameLevel);
+    notifyListeners();
+  }
+
+  // ---------- reviews ----------
+  int get today => dayNumber(clock());
+
+  ReviewCard? cardOf(String word) => _cards[word];
+
+  Memory memoryOf(String word) =>
+      _cards[word]?.memory(today) ?? Memory.learning;
+
+  /// Days until [word] is reviewed again; 0 when it is due.
+  int daysUntilReview(String word) {
+    final d = (_cards[word]?.due ?? today) - today;
+    return d < 0 ? 0 : d;
+  }
+
+  /// Saved words to review now, the longest overdue first.
+  List<String> get dueWords {
+    final due = favorites.where((w) => _cards[w]?.isDue(today) ?? false);
+    return due.toList()..sort((a, b) => _cards[a]!.due - _cards[b]!.due);
+  }
+
+  /// Distinct words answered correctly today.
+  int get todayCount => _todayDate == _dateKey ? _todayWords.length : 0;
+
+  String get _dateKey => _today().toIso8601String().substring(0, 10);
+
+  /// Records the answer to a review of a saved word.
+  void rateReview(String word, Recall recall) {
+    final card = _cards[word];
+    if (card == null) return;
+    _cards[word] = card.rate(recall, today);
+    if (recall != Recall.forgot) _countToday(word);
+    _saveCards();
+    notifyListeners();
+  }
+
+  /// A correct answer in a game. It counts towards today's goal, and as a
+  /// review if the word is saved and due. Picking an answer from a list is
+  /// weaker proof than producing the word, so only [produced] moves it up.
+  void practised(String word, {bool produced = false}) {
+    _countToday(word);
+    final card = _cards[word];
+    if (card != null && card.isDue(today)) {
+      _cards[word] =
+          card.rate(produced ? Recall.remembered : Recall.unsure, today);
+      _saveCards();
+    }
+    notifyListeners();
+  }
+
+  /// A word missed in a game is kept, or starts over if it was kept already,
+  /// and comes back tomorrow.
+  void missed(String word) {
+    final card = _cards[word];
+    if (card == null) {
+      _favorites.add(word);
+      _cards[word] = ReviewCard(due: today + 1);
+    } else if (card.step > 0 || card.isDue(today)) {
+      _cards[word] = card.rate(Recall.forgot, today);
+    }
+    _saveFavorites();
+  }
+
+  void _countToday(String word) {
+    if (_todayDate != _dateKey) {
+      _todayDate = _dateKey;
+      _todayWords = {};
+      _prefs.setString(_kTodayDate, _dateKey);
+    }
+    if (_todayWords.add(word)) {
+      _prefs.setStringList(_kTodayWords, _todayWords.toList());
+    }
+  }
+
+  void _saveCards() => _prefs.setString(_kCards, jsonEncode(_cards));
 
   // ---------- favorites ----------
   /// Newest first.
@@ -178,13 +310,25 @@ class AppState extends ChangeNotifier {
   /// Returns the new favourite state.
   bool toggleFavorite(String word) {
     final added = !_favorites.remove(word);
-    if (added) _favorites.add(word);
+    if (added) {
+      _favorites.add(word);
+      _cards[word] = _removedCards.remove(word) ?? ReviewCard(due: today + 1);
+    } else {
+      _forgetCard(word);
+    }
     _saveFavorites();
     return added;
   }
 
   void removeFavorite(String word) {
-    if (_favorites.remove(word)) _saveFavorites();
+    if (!_favorites.remove(word)) return;
+    _forgetCard(word);
+    _saveFavorites();
+  }
+
+  void _forgetCard(String word) {
+    final card = _cards.remove(word);
+    if (card != null) _removedCards[word] = card;
   }
 
   /// Puts [word] back at its position in the newest-first list.
@@ -193,16 +337,19 @@ class AppState extends ChangeNotifier {
     final i =
         (_favorites.length - newestFirstIndex).clamp(0, _favorites.length);
     _favorites.insert(i, word);
+    _cards[word] = _removedCards.remove(word) ?? ReviewCard(due: today + 1);
     _saveFavorites();
   }
 
   void clearFavorites() {
     _favorites.clear();
+    _cards.clear();
     _saveFavorites();
   }
 
   void _saveFavorites() {
     _prefs.setStringList(_kFavorites, _favorites);
+    _saveCards();
     notifyListeners();
   }
 

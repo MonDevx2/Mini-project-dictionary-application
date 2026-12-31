@@ -6,8 +6,10 @@ import 'package:flutter/services.dart';
 
 import '../core/app_state.dart';
 import '../core/strings.dart';
+import '../core/theme.dart';
 import '../core/tts.dart';
-import '../data/models.dart';
+import '../data/word_lists.dart';
+import '../widgets/night.dart';
 import 'game_fx.dart';
 import 'game_over_sheet.dart';
 import 'word_pool.dart';
@@ -40,7 +42,6 @@ class SpellGame extends StatefulWidget {
 
 class _SpellGameState extends State<SpellGame> {
   static const _duration = 60;
-  static const _tileSize = 52.0;
 
   final _rnd = Random();
   final _stackKey = GlobalKey();
@@ -51,7 +52,7 @@ class _SpellGameState extends State<SpellGame> {
 
   late WordPool _pool;
   _Phase _phase = _Phase.loading;
-  WordHit? _target;
+  GameWord? _target;
   List<_Tile> _tiles = [];
   List<_Tile?> _slots = [];
   final _flights = <_Flight>[];
@@ -65,6 +66,8 @@ class _SpellGameState extends State<SpellGame> {
   int _xp = 0;
   bool _isBest = false;
   bool _usedHint = false;
+  bool _showing = false; // the answer to a skipped word
+  double _tileSize = 52; // smaller for long words, so they fit in one row
 
   @override
   void initState() {
@@ -89,10 +92,11 @@ class _SpellGameState extends State<SpellGame> {
       _timeLeft = _duration.toDouble();
       _missed.clear();
     });
-    _pool = WordPool(minLen: 3, maxLen: 7, maxMeaning: 30);
-    await _pool.load(AppScope.read(context).favorites);
-    await _nextWord();
-    if (mounted) setState(() => _phase = _Phase.countdown);
+    _pool =
+        await WordPool.load(AppScope.read(context), maxLen: 7, maxMeaning: 30);
+    if (!mounted) return;
+    _nextWord();
+    setState(() => _phase = _Phase.countdown);
   }
 
   void _begin() {
@@ -107,19 +111,19 @@ class _SpellGameState extends State<SpellGame> {
     });
   }
 
-  Future<void> _nextWord() async {
-    final w = await _pool.next();
-    if (!mounted) return;
+  void _nextWord() {
+    final w = _pool.next();
     final letters = w.word.toLowerCase().split('');
     var order = List.generate(letters.length, (i) => i);
     for (var i = 0; i < 10; i++) {
       order.shuffle(_rnd);
-      if (order.map((i) => letters[i]).join() != w.word) break;
+      if (order.map((i) => letters[i]).join() != letters.join()) break;
     }
     setState(() {
       _target = w;
       _result = null;
       _usedHint = false;
+      _showing = false;
       _flights.clear();
       _tiles = [for (final (n, i) in order.indexed) _Tile(n, letters[i])];
       _slots = List.filled(letters.length, null);
@@ -184,6 +188,8 @@ class _SpellGameState extends State<SpellGame> {
     final target = _target!;
     if (guess == target.word.toLowerCase()) {
       HapticFeedback.lightImpact();
+      // With a hint the word was not really recalled.
+      AppScope.read(context).practised(target.word, produced: !_usedHint);
       _solved++;
       _streak++;
       final pts = target.word.length * 10 + _streak * 5 - (_usedHint ? 15 : 0);
@@ -192,7 +198,7 @@ class _SpellGameState extends State<SpellGame> {
       setState(() => _result = true);
       final mid = _posOf(_slotKeys[_slotKeys.length ~/ 2]);
       if (mid != null) {
-        _fieldKey.currentState?.burst(mid + const Offset(_tileSize / 2, 0),
+        _fieldKey.currentState?.burst(mid + Offset(_tileSize / 2, 0),
             count: 40, confetti: true, speed: 420);
       }
       Tts.instance.speak(target.word, rate: AppScope.read(context).speechRate);
@@ -247,9 +253,31 @@ class _SpellGameState extends State<SpellGame> {
   void _skip() {
     if (_phase != _Phase.playing || _result != null) return;
     final t = _target!;
-    _missed.add((t.word, t.preview));
+    _keep(t);
     _streak = 0;
-    _nextWord();
+    // Show the answer before moving on.
+    final letters = t.word.toLowerCase().split('');
+    final rest = [..._tiles];
+    setState(() {
+      _flights.clear();
+      _showing = true;
+      _result = true;
+      for (final (i, l) in letters.indexed) {
+        final tile = rest.firstWhere((x) => x.letter == l);
+        rest.remove(tile);
+        tile.slot = i;
+        _slots[i] = tile;
+      }
+    });
+    Tts.instance.speak(t.word, rate: AppScope.read(context).speechRate);
+    Future.delayed(const Duration(milliseconds: 1500), () {
+      if (mounted && _phase == _Phase.playing) _nextWord();
+    });
+  }
+
+  void _keep(GameWord w) {
+    AppScope.read(context).missed(w.word);
+    if (!_missed.any((m) => m.$1 == w.word)) _missed.add((w.word, w.meaning));
   }
 
   void _shuffleTray() {
@@ -259,7 +287,7 @@ class _SpellGameState extends State<SpellGame> {
 
   void _gameOver() {
     final t = _target;
-    if (t != null && _result != true) _missed.add((t.word, t.preview));
+    if (t != null && _result != true) _keep(t);
     _xp = (_score / 3).round() + _solved * 3;
     _isBest =
         AppScope.read(context).finishGame(SpellGame.id, _score, xpEarned: _xp);
@@ -269,10 +297,9 @@ class _SpellGameState extends State<SpellGame> {
   @override
   Widget build(BuildContext context) {
     final s = S.of(context);
-    return Scaffold(
-      body: AnimatedBlobBackground(
-        colors: const [Color(0xFFFF8A65), Color(0xFFEC407A), Color(0xFF7E57C2)],
-        child: SafeArea(
+    return NightScaffold(
+      child: Stack(children: [
+        SafeArea(
           child: Stack(key: _stackKey, children: [
             Column(children: [
               _topBar(context, s),
@@ -284,64 +311,50 @@ class _SpellGameState extends State<SpellGame> {
               const Center(
                   child: CircularProgressIndicator(color: Colors.white)),
             if (_phase == _Phase.countdown) Countdown(onDone: _begin),
-            if (_phase == _Phase.over)
-              Container(
-                color: Colors.black45,
-                child: GameOverCard(
-                  title: s.timeUp,
-                  subtitle: s.wordsSolved(_solved),
-                  score: _score,
-                  best: AppScope.read(context).bestScore(SpellGame.id),
-                  isBest: _isBest,
-                  xp: _xp,
-                  review: _missed,
-                  onReplay: _start,
-                  onExit: () => Navigator.pop(context),
-                ),
-              ),
           ]),
         ),
-      ),
+        if (_phase == _Phase.over)
+          GameOverCard(
+            title: s.timeUp,
+            subtitle: s.wordsSolved(_solved),
+            score: _score,
+            best: AppScope.read(context).bestScore(SpellGame.id),
+            isBest: _isBest,
+            xp: _xp,
+            review: _missed,
+            onReplay: _start,
+            onExit: () => Navigator.pop(context),
+          ),
+      ]),
     );
   }
 
   Widget _topBar(BuildContext context, S s) {
     final frac = (_timeLeft / _duration).clamp(0.0, 1.0);
-    final low = _timeLeft < 10;
-    return Padding(
-      padding: const EdgeInsets.fromLTRB(4, 4, 16, 0),
-      child: Row(children: [
-        IconButton(
-          color: Colors.white,
-          icon: const Icon(Icons.close_rounded),
-          onPressed: () => Navigator.pop(context),
+    return GameBar(
+      middle: Row(children: [
+        SizedBox(
+          width: 30,
+          child: Text('${max(0, _timeLeft.ceil())}',
+              textAlign: TextAlign.end,
+              style:
+                  const TextStyle(fontSize: 18, fontWeight: FontWeight.w800)),
         ),
-        Icon(Icons.timer_outlined,
-            color: low ? Colors.yellowAccent : Colors.white),
-        const SizedBox(width: 8),
+        const SizedBox(width: 10),
         Expanded(
           child: ClipRRect(
-            borderRadius: BorderRadius.circular(8),
-            child: TweenAnimationBuilder<double>(
-              tween: Tween(end: frac),
-              duration: const Duration(milliseconds: 200),
-              builder: (context, v, _) => LinearProgressIndicator(
-                value: v,
-                minHeight: 10,
-                backgroundColor: Colors.white24,
-                color: Color.lerp(
-                    Colors.yellowAccent, Colors.white, (frac * 3).clamp(0, 1)),
-              ),
+            borderRadius: BorderRadius.circular(5),
+            child: LinearProgressIndicator(
+              value: frac,
+              minHeight: 8,
+              backgroundColor: Night.raised,
+              color: _timeLeft < 10 ? Night.coral : Night.star,
             ),
           ),
         ),
-        const SizedBox(width: 16),
-        AnimatedCount(_score,
-            style: const TextStyle(
-                color: Colors.white,
-                fontSize: 24,
-                fontWeight: FontWeight.w800)),
       ]),
+      score: AnimatedCount(_score,
+          style: const TextStyle(fontSize: 24, fontWeight: FontWeight.w800)),
     );
   }
 
@@ -349,117 +362,115 @@ class _SpellGameState extends State<SpellGame> {
     final t = _target;
     if (t == null) return const SizedBox.shrink();
     final slotColor = switch (_result) {
-      true => const Color(0xFF66BB6A),
-      false => const Color(0xFFEF5350),
+      true => _showing ? Night.soft : Night.star,
+      false => Night.coral,
       null => Colors.white,
     };
-    return LayoutBuilder(
-        builder: (context, box) => SingleChildScrollView(
-            padding: const EdgeInsets.fromLTRB(20, 16, 20, 24),
-            child: ConstrainedBox(
-              constraints: BoxConstraints(minHeight: box.maxHeight - 40),
-              child: Column(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    AnimatedSwitcher(
-                      duration: const Duration(milliseconds: 400),
-                      transitionBuilder: (child, a) => SlideTransition(
-                        position:
-                            Tween(begin: const Offset(0.3, 0), end: Offset.zero)
-                                .animate(CurvedAnimation(
-                                    parent: a, curve: Curves.easeOutCubic)),
-                        child: FadeTransition(opacity: a, child: child),
-                      ),
-                      child: Container(
-                        key: ValueKey(t.word),
-                        width: double.infinity,
-                        padding: const EdgeInsets.all(24),
-                        decoration: BoxDecoration(
-                          color: Colors.white.withValues(alpha: 0.18),
-                          borderRadius: BorderRadius.circular(28),
-                          border: Border.all(color: Colors.white38),
-                        ),
-                        child: Column(children: [
-                          Text(s.spellPrompt,
-                              style: const TextStyle(color: Colors.white70)),
-                          const SizedBox(height: 8),
-                          Text(t.preview,
-                              textAlign: TextAlign.center,
-                              style: const TextStyle(
-                                  color: Colors.white,
-                                  fontSize: 28,
-                                  fontWeight: FontWeight.w700)),
-                          const SizedBox(height: 6),
-                          Text(s.letters(t.word.length),
-                              style: const TextStyle(color: Colors.white60)),
-                        ]),
-                      ),
-                    ),
-                    const SizedBox(height: 32),
-                    Shaker(
-                      key: _shakeKey,
-                      child: Wrap(
-                        alignment: WrapAlignment.center,
-                        spacing: 8,
-                        runSpacing: 8,
-                        children: [
-                          for (var i = 0; i < _slots.length; i++)
-                            GestureDetector(
-                              key: _slotKeys[i],
-                              onTap: () => _tapSlot(i),
-                              child: _slotBox(i, slotColor),
-                            ),
-                        ],
-                      ),
-                    ),
-                    const SizedBox(height: 40),
-                    Wrap(
-                      alignment: WrapAlignment.center,
-                      spacing: 10,
-                      runSpacing: 10,
-                      children: [
-                        for (final tile in _tiles)
-                          SizedBox(
-                            key: _tileKeys[tile.id],
-                            width: _tileSize,
-                            height: _tileSize,
-                            child: AnimatedScale(
-                              scale: tile.slot == null &&
-                                      !_flights.any((f) =>
-                                          f.tile == tile && f.toSlot == null)
-                                  ? 1
-                                  : 0,
-                              duration: const Duration(milliseconds: 180),
-                              child: Pressable(
-                                onTap: () => _tapTile(tile),
-                                child: _LetterTile(tile.letter),
-                              ),
-                            ),
-                          ),
-                      ],
-                    ),
-                    const SizedBox(height: 36),
-                    Row(mainAxisAlignment: MainAxisAlignment.center, children: [
-                      _RoundAction(
-                          icon: Icons.lightbulb_outline_rounded,
-                          label: s.hint,
-                          onTap: _hint),
-                      _RoundAction(
-                          icon: Icons.shuffle_rounded,
-                          label: s.shuffle,
-                          onTap: _shuffleTray),
-                      _RoundAction(
-                          icon: Icons.volume_up_rounded,
-                          label: s.listen,
-                          onTap: () => Tts.instance.speak(t.word,
-                              rate: AppScope.read(context).speechRate)),
-                      _RoundAction(
-                          icon: Icons.skip_next_rounded,
-                          label: s.skip,
-                          onTap: _skip),
-                    ]),
+    return LayoutBuilder(builder: (context, box) {
+      final n = _slots.length;
+      _tileSize = min(52, (box.maxWidth - 40 - 8 * (n - 1)) / n);
+      return SingleChildScrollView(
+          padding: const EdgeInsets.fromLTRB(20, 16, 20, 24),
+          child: ConstrainedBox(
+            constraints: BoxConstraints(minHeight: box.maxHeight - 40),
+            child:
+                Column(mainAxisAlignment: MainAxisAlignment.center, children: [
+              AnimatedSwitcher(
+                duration: const Duration(milliseconds: 400),
+                transitionBuilder: (child, a) => SlideTransition(
+                  position: Tween(begin: const Offset(0.3, 0), end: Offset.zero)
+                      .animate(CurvedAnimation(
+                          parent: a, curve: Curves.easeOutCubic)),
+                  child: FadeTransition(opacity: a, child: child),
+                ),
+                child: Container(
+                  key: ValueKey(t.word),
+                  width: double.infinity,
+                  padding: const EdgeInsets.all(24),
+                  decoration: BoxDecoration(
+                    color: Night.panel,
+                    borderRadius: BorderRadius.circular(28),
+                  ),
+                  child: Column(children: [
+                    Text(s.spellPrompt,
+                        style: const TextStyle(color: Night.soft)),
+                    const SizedBox(height: 8),
+                    Text(t.meaning,
+                        textAlign: TextAlign.center,
+                        style: const TextStyle(
+                            color: Colors.white,
+                            fontSize: 28,
+                            fontWeight: FontWeight.w700)),
+                    const SizedBox(height: 6),
+                    Text(s.letters(t.word.length),
+                        style: const TextStyle(color: Night.soft)),
                   ]),
-            )));
+                ),
+              ),
+              const SizedBox(height: 32),
+              Shaker(
+                key: _shakeKey,
+                child: Wrap(
+                  alignment: WrapAlignment.center,
+                  spacing: 8,
+                  runSpacing: 8,
+                  children: [
+                    for (var i = 0; i < _slots.length; i++)
+                      GestureDetector(
+                        key: _slotKeys[i],
+                        onTap: () => _tapSlot(i),
+                        child: _slotBox(i, slotColor),
+                      ),
+                  ],
+                ),
+              ),
+              const SizedBox(height: 40),
+              Wrap(
+                alignment: WrapAlignment.center,
+                spacing: 8,
+                runSpacing: 10,
+                children: [
+                  for (final tile in _tiles)
+                    SizedBox(
+                      key: _tileKeys[tile.id],
+                      width: _tileSize,
+                      height: _tileSize,
+                      child: AnimatedScale(
+                        scale: tile.slot == null &&
+                                !_flights.any(
+                                    (f) => f.tile == tile && f.toSlot == null)
+                            ? 1
+                            : 0,
+                        duration: const Duration(milliseconds: 180),
+                        child: Pressable(
+                          onTap: () => _tapTile(tile),
+                          child: _LetterTile(tile.letter),
+                        ),
+                      ),
+                    ),
+                ],
+              ),
+              const SizedBox(height: 36),
+              Row(mainAxisAlignment: MainAxisAlignment.center, children: [
+                _RoundAction(
+                    icon: Icons.lightbulb_outline_rounded,
+                    label: s.hint,
+                    onTap: _hint),
+                _RoundAction(
+                    icon: Icons.shuffle_rounded,
+                    label: s.shuffle,
+                    onTap: _shuffleTray),
+                _RoundAction(
+                    icon: Icons.volume_up_rounded,
+                    label: s.listen,
+                    onTap: () => Tts.instance.speak(t.word,
+                        rate: AppScope.read(context).speechRate)),
+                _RoundAction(
+                    icon: Icons.skip_next_rounded, label: s.skip, onTap: _skip),
+              ]),
+            ]),
+          ));
+    });
   }
 
   Widget _slotBox(int i, Color resultColor) {
@@ -473,21 +484,17 @@ class _SpellGameState extends State<SpellGame> {
       height: _tileSize + 6,
       transform: Matrix4.translationValues(0, _result == true ? -10 : 0, 0),
       decoration: BoxDecoration(
-        color: show
-            ? (_result == null ? Colors.white : resultColor)
-            : Colors.white.withValues(alpha: 0.15),
+        color:
+            show ? (_result == null ? Colors.white : resultColor) : Night.panel,
         borderRadius: BorderRadius.circular(14),
-        border: Border.all(
-            color: show ? Colors.transparent : Colors.white54, width: 2),
+        border:
+            Border.all(color: show ? Colors.transparent : Night.line, width: 2),
       ),
       alignment: Alignment.center,
       child: show
           ? Text(tile.letter.toUpperCase(),
               style: TextStyle(
-                  fontSize: 26,
-                  fontWeight: FontWeight.w800,
-                  color:
-                      _result == null ? const Color(0xFF4A2C7A) : Colors.white))
+                  fontSize: 26, fontWeight: FontWeight.w800, color: Night.ink))
           : null,
     );
   }
@@ -525,17 +532,15 @@ class _LetterTile extends StatelessWidget {
     return Container(
       alignment: Alignment.center,
       decoration: BoxDecoration(
-        color: const Color(0xFFFFF3E0),
+        color: Colors.white,
         borderRadius: BorderRadius.circular(14),
         boxShadow: const [
-          BoxShadow(color: Color(0xFFB0507A), offset: Offset(0, 4)),
+          BoxShadow(color: Night.line, offset: Offset(0, 4)),
         ],
       ),
       child: Text(letter.toUpperCase(),
           style: const TextStyle(
-              fontSize: 24,
-              fontWeight: FontWeight.w800,
-              color: Color(0xFF4A2C7A))),
+              fontSize: 24, fontWeight: FontWeight.w800, color: Night.ink)),
     );
   }
 }
@@ -549,25 +554,28 @@ class _RoundAction extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 8),
-      child: Column(children: [
-        Pressable(
-          onTap: onTap,
-          child: Container(
+    return Flexible(
+      child: Pressable(
+        onTap: onTap,
+        child: Column(children: [
+          Container(
             width: 54,
             height: 54,
-            decoration: BoxDecoration(
-              color: Colors.white.withValues(alpha: 0.2),
-              shape: BoxShape.circle,
-              border: Border.all(color: Colors.white38),
-            ),
+            decoration: const BoxDecoration(
+                color: Night.raised, shape: BoxShape.circle),
             child: Icon(icon, color: Colors.white),
           ),
-        ),
-        const SizedBox(height: 4),
-        Text(label, style: const TextStyle(color: Colors.white, fontSize: 12)),
-      ]),
+          const SizedBox(height: 4),
+          SizedBox(
+            width: 72,
+            child: FittedBox(
+              fit: BoxFit.scaleDown,
+              child: Text(label,
+                  style: const TextStyle(color: Night.soft, fontSize: 13)),
+            ),
+          ),
+        ]),
+      ),
     );
   }
 }

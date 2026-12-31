@@ -1,0 +1,2403 @@
+like	1	เท่ากัน	same;equal;equivalent	unlike;unequal
+time	1	เวลา	space;term;interval	
+know	1	เข้าใจ	understand;realize;comprehend	
+see	1	ดู	view;stare;gaze	
+make	1	ทำ	do;create;produce	
+way	1	วิถีชีวิต	convention;tradition;custom	
+really	1	โดยแท้จริง	actually;certainly;truly	
+right	1	ถูกต้อง	true;correct;exact	
+work	1	งาน	job;career;occupation	
+take	1	ได้รับ	win;secure;earn;attain	
+say	1	พูด	tell;speak;announce;utter;pronounce	
+love	1	ความรัก	affection;warmth;fondness;adoration	hate;hatred
+home	1	บ้าน	house;residence;abode	
+long	1	ปรารถนา	wish;desire;yearn	
+come	1	มา	near;approach;advance;arrive	go;leave;depart
+part	1	ส่วน	piece;portion;fragment	whole;total
+game	1	กีฬา	play;sport;contest;recreation	
+give	1	ให้	grant;confer;bestow	take
+place	1	สถานที่	area;space;location	
+next	1	ต่อไป	close;nearby;proximate	distant
+end	1	ขอบเขต	border;limit;boundary	
+show	1	แสดง	present;display;exhibit;manifest	
+sure	1	แน่นอน	certain;undeniable;undoubted	
+keep	1	เก็บ	save;preserve;retain	
+free	1	ปลดปล่อย	release;discharge;liberate	confine
+second	1	อีก	other;additional;extra	
+number	1	ตัวเลข	figure;digit;integer;numeral	
+city	1	เมือง	town;capital;municipality	
+play	1	เล่นสนุก	sport;joke;frisk	mourn;grieve
+company	1	กลุ่มคน	band;gathering;throng	
+different	1	ต่างกัน	separate;distinct;dissimilar	like;similar;alike
+group	1	กลุ่ม	party;type;band;division;gang	
+top	1	จุดสูงสุด	head;tip;peak;summit;apex	
+nothing	1	การไม่มีอะไร	vacancy;emptiness;nothingness	
+person	1	บุคคล	someone;human;individual;soul	
+change	1	ความเปลี่ยนแปลง	switch;shift;variation;modification;alteration	
+enough	1	พอเพียง	sufficient;adequate;ample	
+point	1	จุดประสงค์	purpose;object;aim	
+hard	1	แข็ง	firm;stiff;rigid	soft
+mean	1	ค่าเฉลี่ย	middle;average;median;midpoint	
+support	1	ค้ำ	carry;bear;prop	
+tell	1	บอก	state;explain;inform	
+music	1	เพลง	song;tune;melody	
+stop	1	ปิดกั้น	block;stem;plug;obstruct	
+call	1	โทรศัพท์ไปหา	phone;ring;telephone	
+head	1	หัวหน้า	chief;leader;boss	subordinate
+national	1	ประจำชาติ	state;federal;municipal	
+small	1	เล็ก	little;minute;tiny	
+far	1	ไกล	remote;distant;faraway	
+job	1	งาน	career;occupation;profession	
+side	1	ฝ่าย	party;view;faction	
+order	1	สั่ง	direct;command;decree	
+run	1	คอกล้อมสัตว์	pen;enclosure;coop	
+season	1	ฤดูกาล	time;term;period;occasion;spell	
+law	1	กฎหมาย	rule;regulation;statute	
+war	1	สงคราม	fight;battle;combat	
+story	1	ข่าว	news;report;scoop	
+course	1	เส้นทาง	direction;route;passage	
+hope	1	หวัง	want;wish;expect	
+information	1	ข่าวสาร	news;data;knowledge;intelligence	
+social	1	เกี่ยวกับสังคม	public;group;collective;communal	
+talk	1	พูดคุย	speak;discuss;chat	
+level	1	คงที่	consistent;steady;unchanging	
+mind	1	จิตใจ	soul;spirit;intellect	
+control	1	ตรวจสอบ	see;check;insure	
+death	1	การตาย	dying;passing;departure;demise	life;birth
+guy	1	คนนั้น	man;person;boy	
+pay	1	ค่าแรง	fee;wage;hire;earnings	
+large	1	ใหญ่	huge;massive;enormous;immense;gigantic	small
+lost	1	สิ้นหวัง	desperate;hopeless;distraught	
+research	1	วิจัย	study;explore;investigate	
+room	1	โอกาส	chance;opportunity;scope	
+wrong	1	ผิด	incorrect;inaccurate;erroneous	correct;accurate
+air	1	ท่วงทำนอง	theme;tune;melody	
+hit	1	ตี	beat;strike;pound	
+understand	1	เข้าใจ	know;believe;comprehend;conceive	
+class	1	ประเภทหรือชนิด	group;kind;sort;division;category	
+close	1	ใกล้	near;nearby;adjacent	
+idea	1	แผนการ	plan;design;scheme	
+possible	1	เป็นไปได้	likely;probable;plausible	
+move	1	เคลื่อน	transfer;shift;propel	stop
+question	1	หัวข้อ	issue;topic;proposal	
+series	1	อนุกรม	line;file;row	
+wait	1	รั้งรอ	pause;linger;bide	continue;progress;proceed
+ask	1	เชิญ	suggest;invite;propose	
+watch	1	การเฝ้าดู	guard;surveillance;lookout	
+low	1	ต่ำต้อย	humble;obscure;meek	
+police	1	ควบคุม	control;watch;patrol	
+age	1	สมัย	period;era;epoch	
+report	1	รายงาน	state;inform;recount	
+check	1	การหยุด	stop;stay;halt	
+development	1	การเจริญเติบโต	growth;progress;advancement	
+form	1	รูปทรง	figure;structure;shape	
+heart	1	ส่วนสำคัญ	center;core;kernel	
+act	1	ปฏิบัติตัว	do;perform;behave	
+fire	1	ไล่ออก	discharge;sack;dismiss	engage;employ
+fun	1	ความสนุกสนานครื้นเครง	enjoyment;amusement;merriment	
+easy	1	ง่าย	simple;effortless;facile	
+near	1	ใกล้	close;adjacent;neighboring	
+available	1	ใช้ประโยชน์ได้	accessible;convenient;usable	unavailable
+education	1	การศึกษา	study;instruction;schooling	
+ready	1	รวดเร็ว	quick;alert;prompt	
+street	1	ถนน	road;lane;avenue	
+experience	1	มีประสบการณ์	feel;endure;undergo	
+meet	1	เหมาะสม	right;correct;proper	
+father	1	ผู้ก่อตั้ง	author;founder;creator	
+process	1	แนวทางปฏิบัติ	means;rule;method	
+study	1	การศึกษา	education;reading;learning	
+word	1	ข่าวสาร	news;information;message	
+action	1	การกระทำ	performance;operation;activity	
+cut	1	ตัด	slice;sever;cleave	
+main	1	สำคัญที่สุด	major;chief;principal	unimportant
+moment	1	ชั่วขณะ	second;bit;minute;instant	forever;eternity
+mother	1	แม่	mom;ma;mum;mamma	
+road	1	ถนน	track;lane;pathway	
+department	1	แผนก	group;agency;division;branch	
+energy	1	พลังงาน	power;force;vigor	
+fight	1	การต่อสู้	encounter;riot;clash	yield;retreat
+fine	1	อากาศแจ่มใส	clear;bright;sunny	cloudy;gloomy
+force	1	กำลัง	power;strength;vigor	weakness
+issue	1	ฉบับ	number;edition;copy	
+price	1	ราคา	cost;charge;expense;expenditure	
+rest	1	การหยุดชั่วขณะ	break;pause;cessation	
+space	1	ระยะห่าง	season;term;period	
+term	1	ระยะเวลาที่กำหนด	cycle;span;interval	
+date	1	นัดพบ	see;meet;engage;appoint	
+miss	1	หญิงสาว	girl;maid;lassie	
+project	1	แผนงาน	plan;design;scheme	
+strong	1	แข็งแรง	powerful;robust;muscular	
+account	1	พิจารณา	value;consider;judge	
+period	1	ระยะเวลา	season;term;phase	
+position	1	ตำแหน่ง	place;spot;location	
+club	1	สโมสร	society;association;circle	
+common	1	เกิดขึ้นทุกวัน	usual;everyday;commonplace	unique;unusual
+film	1	ถ่ายภาพยนตร์	shoot;photograph;snap	
+lead	1	แบบอย่าง	example;leadership;precedence	
+security	1	ความมั่นคง	confidence;stability;assurance;surety	
+share	1	แบ่งส่วน	portion;divide;distribute;allot	combine
+center	1	ศูนย์กลาง	heart;middle;centre	
+dead	1	ตายแล้ว	deceased;departed;lifeless	being;living;active
+hold	1	กอด	embrace;cuddle;clasp	
+inside	1	วงใน	private;secret;confidential	
+return	1	ตอบ	answer;reply;retort	
+sense	1	สติสัมปชัญญะ	mind;reason;intellect	idiocy
+view	1	ความคิดเห็น	opinion;belief;viewpoint	
+event	1	ผลลัพธ์	result;outcome;consequence	
+member	1	สมาชิก	element;component;constituent	
+middle	1	ปานกลาง	average;central;halfway	
+result	1	เป็นผล	happen;appear;ensue	
+wish	1	ปรารถนา	want;desire;covet	
+design	1	ออกแบบ	plan;create;plot;scheme	
+guess	1	เดา	predict;presume;speculate;infer	
+average	1	ค่าเฉลี่ย	mean;median;midpoint	
+hot	1	ใหม่	recent;latest;fresh	
+performance	1	การกระทำ	doing;operation;execution	
+role	1	บทบาท	position;function;duty	
+worth	1	คุณค่าทางจิตใจ	goodness;merit;excellence	
+director	1	ผู้อำนวยการ	head;manager;executive;supervisor	
+meeting	1	การพบกัน	call;visit;appointment	
+provide	1	จัดหาให้	give;grant;equip;furnish	
+sound	1	เสียง	noise;tone;resonance	
+value	1	คุณค่า	goodness;merit;usefulness	
+follow	1	ปฏิบัติตาม	observe;obey;conform	disregard
+rate	1	ราคา	cost;price;charge	
+drive	1	ขับรถ	go;ride;journey	
+fast	1	จำกัดอาหาร	diet;starve;abstain	
+feeling	1	ความรู้สึก	mood;emotion;temper;disposition	apathy
+green	1	พื้นที่ที่มีหญ้าปกคลุม	park;reserve;preserve	
+model	1	จำลองแบบ	form;shape;mold	demolish
+picture	1	ภาพวาด	painting;drawing;photograph	
+size	1	ขนาด	area;extent;dimension	
+central	1	สำคัญ	main;chief;principle	
+forward	1	สนับสนุน	advance;promote;assist	
+key	1	สำคัญ	major;significant;crucial	
+hate	1	เกลียด	loathe;detest;abhor	like;love;adore
+natural	1	เป็นธรรมชาติ	true;original;essential;intrinsic	artificial;unnatural
+property	1	ที่ดิน	estate;yard;ranch	
+quality	1	คุณภาพ	potential;ability;capability	
+send	1	ปล่อยออก	fling;propel;hurl	
+style	1	รูปแบบ	way;method;manner	
+amazing	1	น่าประหลาดใจ	astonishing;marvelous;astounding	
+dog	1	สุนัข	puppy;hound;canine	
+related	1	เกี่ยวข้องกัน	associated;connected;linked	
+stage	1	ระยะเวลา	period;step;phase	
+add	1	คิดผลรวม	total;sum;compute	
+article	1	สิ่งของ	item;object;substance	
+attack	1	การโจมตี	charge;strike;assault	
+poor	1	ยากจน	deprived;needy;penniless	wealthy
+situation	1	สถานการณ์	state;place;position;condition	
+choice	1	การเลือก	pick;option;selection	
+door	1	ประตู	entry;gate;portal;doorway	
+increase	1	เพิ่ม	expand;extend;enlarge	reduce;decrease
+race	1	วิ่งอย่างเร็ว	run;hurry;dash	creep
+sign	1	สัญลักษณ์	type;token;emblem	
+simple	1	เรียบๆ	common;plain;ordinary	unusual
+simply	1	อย่างแท้จริง	really;completely;totally	
+staff	1	เสาค้ำ	stick;pole;rod	
+career	1	อาชีพ	work;occupation;vocation	
+crazy	1	บ้า	mad;crazed;demented	
+die	1	ตาย	end;depart;expire	live;exist;survive
+difficult	1	ยาก	hard;heavy;arduous;laborious	easy;simple
+figure	1	ตัวเลข	value;amount;numeral	
+loss	1	ความเสียหาย	disadvantage;deprivation;detriment	
+paper	1	สิ่งพิมพ์	document;essay;newsprint	
+popular	1	เป็นที่นิยม	approved;beloved;stylish	
+safe	1	ปลอดภัย	secure;mild;harmless;inoffensive	dangerous;harmful
+version	1	เรื่องราว	story;report;tale	
+earth	1	พื้นดิน	land;soil;dirt	
+practice	1	ฝึกซ้อม	review;train;exercise;drill	
+sea	1	เกี่ยวกับทะเล	marine;maritime;seafaring	
+success	1	ผู้ประสบผลสำเร็จ	star;winner;celebrity	failure;loser
+access	1	ทางเข้า	way;entrance;passage	
+deep	1	มีใจจดจ่อ	wise;profound;absorbed	
+risk	1	ภัยอันตราย	danger;hazard;insecurity	
+sleep	1	หลับ	nap;snooze;doze	awaken
+table	1	ตาราง	record;schedule;chart	
+dark	1	มืด	dim;shadowy;murky	
+straight	1	ตรง	right;level;direct	
+wall	1	กำแพง	block;barrier;barricade	
+pain	1	ความเจ็บปวด	hurt;discomfort;ache	
+respect	1	ความเคารพ	honour;esteem;admiration	
+river	1	การไหล	flow;rush;flood	
+rock	1	ทำให้ตกใจ	surprise;shock;shake	
+speak	1	สนทนา	state;talk;chat;declare;converse	
+write	1	เขียน	note;pen;jot	
+charge	1	ความดูแล	care;duty;custody	
+cold	1	หนาว	cool;bitter;icy;chilly;glacial	hot;warm;heated
+effect	1	ผลกระทบ	conclusion;outcome;consequence	
+funny	1	น่าขบขัน	amusing;humorous;comical	
+peace	1	ความสงบเรียบร้อย	harmony;concord;conformity	conflict;discord
+store	1	กักตุน	keep;reserve;hoard;stockpile	
+student	1	นักศึกษา	pupil;disciple;learner	
+weight	1	ความหนัก	mass;load;burden	
+association	1	กลุ่ม	society;league;union	
+capital	1	เป็นหลัก	main;chief;principal	
+normal	1	ปกติ	regular;customary;habitual	
+text	1	หนังสือเรียน	handbook;textbook;syllabus	
+certainly	1	อย่างแน่นอน	absolutely;definitely;surely	
+completely	1	อย่างทั้งหมด	totally;entirely;wholly	
+credit	1	ความไว้วางใจ	trust;faith;belief;reliance	
+focus	1	จุดสนใจ	heart;centre;hub	
+join	1	เชื่อม	link;connect;cement	separate;divide
+message	1	ข่าวสาร	new;note;letter;document	
+quickly	1	อย่างรวดเร็ว	fast;swiftly;speedily	slowly
+section	1	เขต	area;district;region;zone	
+sort	1	ชนิด	class;type;genre;genus;caste	
+speed	1	ความรวดเร็ว	activity;hurry;haste	
+consider	1	พิจารณา	think;study;reconsider	
+drop	1	เลิก	end;stop;cease	start;begin
+fair	1	เท่าเทียม	equal;reasonable;unbiased	
+link	1	เชื่อม	league;bond;tie;pin;bind	
+positive	1	ทางบวก	bright;confident;optimistic	pessimistic
+sale	1	การขาย	business;economics;commerce	
+welcome	1	ต้อนรับ	receive;greet;salute	
+nature	1	อุปนิสัย	character;temperament;complexion	
+quick	1	รวดเร็ว	fast;fleet;swift	
+sell	1	ขาย	market;trade;merchandise	get;buy;obtain
+significant	1	มีความหมาย	great;important;major;valuable	petty;trivial
+agree	1	เห็นด้วย	accord;conform;coincide;concur;harmonize	refuse;disagree;differ
+episode	1	ตอน	scene;chapter;passage	
+income	1	รายได้	revenue;wage;earnings	
+manager	1	ผู้จัดการ	director;chief;supervisor;handler	worker;laborer
+movement	1	คณะบุคคล	cause;drive;campaign;effort;crusade	
+scene	1	สถานที่เกิดเหตุ	place;area;site;spot	
+spend	1	ใช้เงิน	give;pay;consume	save
+statement	1	แถลงการณ์	declaration;remark;assertion	
+coach	1	ฝึกกีฬาให้	train;teach;drill;instruct	
+collection	1	การเก็บรวบรวม	gathering;compilation;corpus;assemblage	
+search	1	ค้นหา	look;seek;hunt;examine;inspect	
+subject	1	ประชากร	national;citizen;subordinate	
+wide	1	กว้าง	broad;extensive;vast	narrow
+author	1	ประพันธ์	produce;pen;compose	
+centre	1	ศูนย์กลาง	heart;center;middle	
+claim	1	การเรียกร้อง	call;demand;request	
+fear	1	ความกลัว	horror;terror;dread;fright	courage;dash
+fit	1	นิทาน	story;song;ballad	
+judge	1	ผู้พิพากษา	justice;magistrate;arbiter	
+leader	1	ผู้นำ	head;chief;master	
+material	1	สำคัญ	essential;relevant;crucial	
+opportunity	1	โอกาสที่ดี	chance;opening;occasion	
+product	1	ผลที่เกิดขึ้น	result;output;outcome	
+regular	1	ปกติ	normal;usual;ordinary	
+bar	1	ลูกกรง	stick;pole;rod	
+degree	1	ระดับ	order;step;grade;rank;tier	
+floor	1	ชั้นอาคาร	story;level;tier	
+insurance	1	การประกัน	guarantee;assurance;warranty;indemnity	
+opinion	1	ความเห็น	idea;view;notion	
+physical	1	เกี่ยวกับร่างกาย	bodily;corporal;corporeal	mental;spiritual
+rule	1	การปกครอง	government;control;reign	
+stupid	1	น่าเบื่อหน่าย	foolish;senseless;nonsensical	
+successful	1	มีผลสำเร็จ	prosperous;victorious;flourishing	
+approach	1	การเข้าใกล้	coming;access;advance	
+dance	1	การเต้นรำ	dancing;hop;jig	
+defense	1	การคุ้มครอง	security;protection;offense	
+direction	1	ทิศทาง	trend;bias;bent	
+master	1	เจ้านาย	chief;leader;governor;ruler	
+wonder	1	ความพิศวง	awe;amazement;astonishment	
+worst	1	สิ่งที่เลวที่สุด	ruin;catastrophe;calamity	
+commercial	1	เกี่ยวกับการค้า	business;economic;financial;mercantile	
+effort	1	ความพยายาม	attempt;endeavor;exertion	ease;sloth
+fan	1	พัดลม	blower;vane;ventilator	
+imagine	1	คิดสรุปเอาเอง	think;guess;assume	
+impact	1	การอัด	crash;smash;collision	
+multiple	1	หลายอย่าง	many;complicated;manifold;multiplex	united;simple
+secret	1	เป็นความลับ	private;hidden;underground	known
+senior	1	ผู้มีอาวุโสกว่า	master;superior;elder	
+spring	1	ดีดตัว	jump;bound;leap	
+address	1	หลักแหล่ง	home;residence;dwelling	
+color	1	สี	cast;paint;tone;pigment;tint	
+competition	1	การแข่งขัน	contest;rivalry;contention	
+direct	1	ชี้ทาง	show;lead;guide;conduct	mislead
+finish	1	กิน	eat;consume;devour	store;gather
+rich	1	มีค่า	valuable;costly;luxurious	
+touch	1	สัมผัส	finger;pat;rub;nudge	
+damage	1	ทำความเสียหาย	hurt;harm;ruin	
+directly	1	อย่างตรงไปตรงมา	honestly;openly;frankly	indirectly
+drink	1	เครื่องดื่ม	liquor;beverage;brew	
+grow	1	ปลูก	plant;nurse;nurture	harm;impede
+notice	1	สังเกตเห็น	discover;examine;observe	
+sit	1	ตั้งอยู่	stay;remain;dwell	
+crime	1	อาชญากรรม	offense;violation;outrage	
+effective	1	ได้ผลดี	efficient;sufficient;productive	
+explain	1	อธิบาย	describe;interpret;illustrate	
+fully	1	อย่างเต็มที่	completely;thoroughly;wholly	
+male	1	ผู้ชาย	man;masculinity;manliness	female
+plant	1	พืช	weed;shrub;seedling	
+spot	1	สถานที่	point;site;location	
+award	1	ให้รางวัล	give;grant;confer	
+equipment	1	อุปกรณ์	tool;gear;apparatus	
+nation	1	ประเทศ	state;country;land	
+purpose	1	ความต้องการ	mission;objective;intention	
+sick	1	ป่วย	ill;unwell;ailing	healthy
+cell	1	ห้องเล็กๆ	hold;vault;cubicle	
+coast	1	ชายฝั่ง	beach;shore;strand;shoreline;seaboard	
+drug	1	ยา	medicine;antidote;elixir	
+meaning	1	จุดประสงค์	design;goal;purpose;aim	
+application	1	การใช้	use;employment;utilization	
+evening	1	ตอนเย็น	twilight;dusk;nightfall	
+interview	1	การสัมภาษณ์	meeting;conference;conversation	
+location	1	ตำแหน่งที่ตั้ง	place;section;spot	
+murder	1	ฆาตกรรม	kill;slaughter;slay;assassinate	
+accept	1	รับ	take;admit;acquire	refuse
+actual	1	แท้จริง	real;true;exact	
+appear	1	ดูเหมือนจะ	look;seem;resemble	
+distance	1	ระยะห่าง	reach;length;extent;stretch	
+exchange	1	แลกเปลี่ยน	change;transfer;replace	
+fat	1	อ้วน	overweight;obese;plump	thin;skinny
+powerful	1	มีอิทธิพล	strong;potent;forceful	weak;impotent
+protection	1	การปกป้อง	assurance;safeguard;safekeeping	insecurity
+receive	1	รับ	get;obtain;acquire	
+screen	1	ปกปิด	mask;veil;conceal	
+serve	1	รับใช้	support;service;feed;nurture;nourish	harm;disgrace;dishonor
+species	1	ประเภท	order;class;type;sort;rank	
+wonderful	1	ดีเยี่ยม	excellent;outstanding;admirable	
+engine	1	เครื่องจักร	machine;motor;generator	
+lie	1	ตำแหน่งที่ตั้งอยู่	place;site;location	
+partner	1	หุ้นส่วน	colleague;accessory;accomplice	
+sad	1	เศร้า	sorry;unhappy;sorrowful	
+structure	1	โครงสร้าง	design;frame;layout	
+wind	1	พัน	coil;curl;twine	
+worry	1	ความวิตกกังวล	anxiety;anguish;apprehension	calm;serenity;tranquillity
+count	1	การหาผลรวม	total;sum;tally	
+fresh	1	สดชื่น	energetic;vigorous;spry	
+mouth	1	พูด	talk;speak;utter	silence
+score	1	รอยขีด	number;stock;count	
+separate	1	แยกทาง	isolate;insulate;sequester	reconcile
+smart	1	ฉลาด	quick;bright;clever	stupid;dull
+estate	1	มรดก	property;fortune;inheritance	
+fashion	1	แฟชั่น	style;method;manner	
+feature	1	สารคดีพิเศษ	article;column;editorial	
+fund	1	ของที่สำรองไว้	store;stock;supply	
+generation	1	ยุค	season;age;moment;era	
+hill	1	กอง	pile;mound;heap	
+pull	1	ดึง	draw;drag;tug	
+push	1	ดัน	force;drive;shove	
+target	1	เหยื่อ	victim;prey;quarry	
+village	1	หมู่บ้าน	community;settlement;hamlet	
+authority	1	ผู้ที่รอบรู้	professional;expert;specialist;scholar	
+draw	1	ชัก	move;pull;tow	
+gain	1	ได้รับ	receive;earn;obtain;procure	lose
+memory	1	การจำได้	recall;retention;remembrance	
+ring	1	กลุ่มคณะ	group;band;gang	
+rise	1	การเลื่อนขึ้น	progress;promotion;advancement	
+silver	1	ประกอบด้วยเงิน	white;bright;silvery;lustrous	
+soul	1	วิญญาณ	spirit;ghost;phantom	
+supply	1	จัดหาให้	provide;contribute;furnish	
+waste	1	ของเสีย	trash;garbage;rubbish	
+adult	1	เป็นผู้ใหญ่	developed;grown;mature	
+artist	1	นักแสดง	actor;actress;performer;entertainer	
+grade	1	ระดับ	class;standard;category;rank	
+healthy	1	มีสุขภาพสมบูรณ์	fit;robust;vigorous	ill;sickly
+method	1	วิธี	way;standard;mode;manner	
+strength	1	ความต้านทาน	resistance;durability;toughness	
+cast	1	ชนิด	kind;style;sort	
+dangerous	1	เป็นอันตราย	hazardous;unsafe;perilous	
+firm	1	แข็ง	hard;solid;rigid	soft
+improve	1	ดีขึ้น	enhance;mend;ameliorate	
+dinner	1	งานเลี้ยงอาหารค่ำ	affair;gala;banquet;festivity	
+eastern	1	เกี่ยวกับทิศตะวันออก	orient;eastward;easterly	
+function	1	การทำงาน	working;performance;operation	
+influence	1	อำนาจ	power;authority;domination	
+progress	1	การเดินไปข้างหน้า	advance;motion;progression	regression
+proud	1	ทะนงตัว	arrogant;conceited;haughty	
+require	1	ต้องการ	want;need;wish	forgo
+shut	1	ปิดเสียงดัง	close;lock;seal	
+journal	1	บันทึกประจำวัน	log;diary;chronicle	
+labor	1	งานที่ใช้พละกำลัง	work;toil;exertion	leisure;sloth
+rare	1	มีค่า	fine;excellent;valuable	
+alive	1	มีชีวิตอยู่	live;living;breathing;animate	dead;lifeless;inanimate
+fellow	1	เพื่อน	friend;associate;companion	
+magic	1	วิเศษ	wonderful;charming;miraculous	
+map	1	แผนที่	chart;sketch;diagram	
+vehicle	1	สื่อกลาง	means;channel;medium	
+wake	1	ตื่นนอน	awaken;rouse;arouse	
+aid	1	ความช่วยเหลือ	help;support;assistance	
+develop	1	พัฒนา	improve;progress;advance;expand;strengthen	
+driver	1	คนขับรถ	operator;conductor;motorist	
+farm	1	ทำนา	garden;cultivate;plow	
+file	1	แถว	line;row;column	
+fix	1	ซ่อมแซม	correct;repair;mend	damage;spoil
+fly	1	ฉลาด	clever;keen;ingenious	stupid;fool
+suggest	1	แนะนำ	recommend;advise;propose	
+surprise	1	ความประหลาดใจ	wonder;shock;astonishment	
+variety	1	ความหลากหลาย	range;collection;array	
+appreciate	1	ยกย่อง	value;esteem;cherish	despise;disdain
+edge	1	ขอบ	border;boundary;frontier	
+evil	1	ชั่วร้าย	wicked;immoral;sinful	
+injury	1	การทำให้เสียหาย	wrong;damage;offense	
+lovely	1	น่ารัก	pretty;attractive;charming	
+magazine	1	นิตยสาร	journal;mag;periodical	
+strategy	1	แผนการ	plan;policy;scheme	
+description	1	การพรรณา	report;record;article;narrative	
+exist	1	มีชีวิต	live;survive;breathe	
+guard	1	คุ้มกัน	protect;secure;defend	neglect;disregard
+medicine	1	ยารักษาโรค	drug;medication;pill;antidote	
+mountain	1	กองมหึมา	pile;stack;heap	
+shoot	1	ปฏิบัติการอย่างรวดเร็ว	rush;hasten;spurt	
+solid	1	แข็ง	hard;substantial;compact	
+stress	1	ความตึงเครียด	pressure;tension;strain	
+emergency	1	ภาวะเร่งด่วน	accident;crisis;urgency	
+entirely	1	โดยสิ้นเชิง	fully;totally;wholly	
+festival	1	เทศกาล	celebration;gala;festivity	
+fuel	1	เชื้อเพลิง	oil;gas;coal	
+ill	1	เกลียดชัง	hostile;unfriendly;unkind	kind;friendly
+initial	1	ชั้นต้น	beginning;primary;introductory	
+massive	1	ใหญ่โต หนักและแข็งมาก	huge;heavy;immense;gigantic;weighty	little;small;tiny
+pair	1	จับคู่	couple;match;marry;combine;unite	divorce
+plane	1	ระดับ	level;stage;stratum	
+quarter	1	เขต	part;area;district;neighborhood	
+session	1	การประชุม	assembly;gathering;concourse	
+shape	1	รูปร่าง	form;figure;frame;outline	
+discussion	1	การสนทนา	conference;argument;seminar	
+duty	1	ภาษี	assessment;customs;tariff	
+governor	1	ผู้ว่าการรัฐ	director;officer;ruler	
+mix	1	ผสม	blend;merge;fuse	
+path	1	ทางเดิน	lane;trail;pathway;footpath	
+command	1	สั่งการ	tell;order;direct;demand;bid	
+crowd	1	เบียดเสียด	jam;squeeze;throng	
+enemy	1	ศัตรู	opponent;foe;antagonist	friend
+ensure	1	ทำให้แน่ใจ	secure;guarantee;certify	
+intelligence	1	ความฉลาด	brain;mentality;intellect	
+labour	1	งานที่ใช้พละกำลัง	work;toil;exertion	leisure;inertia;sloth
+limit	1	ขอบเขต	boundary;frontier;bounds;confine	
+moon	1	คิดคำนึงถึง	imagine;dream;fantasize	
+proof	1	การพิสูจน์	test;trial;assay	
+suit	1	ชุดเสื้อผ้า	clothes;outfit;costume	
+appearance	1	รูปร่างหน้าตา	look;looks;aspect	
+behavior	1	พฤติกรรม	conduct;behaviour;manners	
+debt	1	หนี้สิน	liability;debit;arrears;indebtedness	
+jump	1	ตกใจง่าย	nervous;anxious;jittery	bold;fearless
+launch	1	ปล่อย	fire;send;release	
+originally	1	อย่างเป็นอันแรก	first;initially;primarily	
+suddenly	1	อย่างกะทันหัน	quickly;unexpectedly;abruptly;swiftly	
+supreme	1	สุด	extreme;ultimate;utmost	
+survey	1	ทำแผนที่	map;measure;plot	
+ancient	1	เก่า	old;aged;antique	
+exercise	1	แบบฝึกหัด	test;lesson;drill	
+express	1	แสดงออก โดยใช้คำพูด	show;reveal;manifest	
+flow	1	ไหล	roll;circulate;gush	stop
+joke	1	พูดตลก	tease;banter;jest	
+planet	1	โลก	earth;globe;sphere	
+soft	1	อ่อนโยน	weak;adjustable;adaptable	stubborn
+appropriate	1	เหมาะสม	fit;proper;suitable	
+era	1	ยุค	time;age;period	
+grant	1	ยินยอม	allow;award;bestow	disallow
+pool	1	รวมกลุ่ม	combine;blend;merge	
+smoke	1	สูบบุหรี่	suck;puff;inhale	
+squad	1	กลุ่มคน	team;group;band	
+comfortable	1	สะดวกสบาย	easy;convenient;cozy;snug;restful	uneasy;cramped
+concern	1	ทำให้กังวล	worry;trouble;disturb	
+discuss	1	สนทนา	consult;analyze;criticize	
+emotional	1	ถืออารมณ์เป็นใหญ่	sensitive;sentimental;sensational	
+internal	1	ภายใน	inside;interior;inner	
+laugh	1	เสียงหัวเราะ	smile;grin;chuckle	
+perform	1	ปฏิบัติหน้าที่	do;function;execute;discharge	ignore;neglect
+storm	1	พายุ	hurricane;gale;tempest	
+strike	1	ตี	hit;beat;knock;punch	
+weak	1	ไม่แข็งแรง	frail;feeble;puny	strong;robust;vigorous
+advance	1	ทำให้เคลื่อนไปข้างหน้า	drive;launch;propel	
+confidence	1	ความไว้เนื้อเชื่อใจ	trust;belief;reliance	
+cook	1	ทำอาหาร	make;fix;prepare	
+cute	1	เฉลียวฉลาด	sharp;clever;shrewd	
+fake	1	ของปลอม	copy;imitation;phony	
+finance	1	การคลัง	money;commercial;banking	
+journey	1	เดินทาง	travel;wander;roam	
+measure	1	ขนาด	part;portion;quantum	
+numerous	1	มากมาย	many;various;diverse;copious	
+quiet	1	เงียบ	calm;mute;tranquil	
+split	1	ผ่า	separate;crack;divide	
+debate	1	โต้แย้ง	discuss;argue;dispute	
+escape	1	หนี	leave;fly;flee	
+fault	1	ข้อผิดพลาด	mistake;error;defect;flaw	virtue
+fill	1	เติม	stuff;pack;load;fulfill	empty;drain
+phase	1	ขั้นตอน	age;moment;era	
+secure	1	รับประกัน	guarantee;confirm;warrant;assure;insure	
+strange	1	แปลก	odd;uncommon;abnormal	
+talent	1	ความสามารถพิเศษ	skill;genius;aptitude	
+determine	1	ตัดสินใจ	purpose;decide;settle;intend	
+display	1	แสดง	show;demonstrate;exhibit	hide;conceal
+false	1	เท็จ	wrong;incorrect;inaccurate	correct;accurate
+meat	1	เนื้อหา	heart;center;core;kernel	
+mode	1	วิธีการ	way;means;method	
+obvious	1	ชัดเจน	clear;apparent;distinct	obscure;ambiguous
+slowly	1	อย่างช้าๆ	gradually;gently;moderately	
+champion	1	นักรบ	fighter;knight;warrior;cavalier	coward
+jail	1	จำคุก	detain;confine;imprison	free;release
+mayor	1	นายกเทศมนตรี	governor;alderman;councilor	
+minor	1	ผู้เยาว์	girl;child;boy;lad	
+selection	1	ตัวเลือก	list;range;choice;assortment	
+stream	1	ไหล	flow;spout;gush	
+struggle	1	ต่อสู้	fight;battle;combat	
+theme	1	บทความ	report;paper;composition;essay	
+usual	1	เป็นปกติ	common;normal;typical;ordinary	
+wave	1	โบกไปมา	flap;flutter;wag	
+alcohol	1	เหล้า	drink;spirits;liquor	
+assembly	1	การรวมกลุ่ม	meeting;association;assemblage	
+capable	1	ทำได้ดี	ability;skilled;competent	
+combination	1	พันธมิตร	league;union;association;organization;alliance	
+customer	1	ลูกค้า	consumer;client;buyer	
+desire	1	ความปรารถนา	hope;wish;dun	dislike;distaste
+familiar	1	เพื่อนสนิท	friend;intimate;comrade	enemy;foe
+guilty	1	สำนึกผิด	sorry;ashamed;remorseful	
+medium	1	สายกลาง	mean;average;centre	
+recommend	1	รับรอง	approve;endorse;commend	
+seek	1	สอบถาม	request;investigate;examine;inquire	
+ticket	1	ตั๋ว	card;slip;coupon	
+wing	1	กลุ่มย่อย	department;division;subdivision	
+extreme	1	ร้ายแรงมาก	severe;strict;rigorous	
+goods	1	สินค้า	materials;merchandise;ware	
+newspaper	1	หนังสือพิมพ์	press;publication;tabloid	
+painting	1	ภาพวาด	picture;portrait;sketch	
+reserve	1	สำรอง	keep;hold;store	
+row	1	ทะเลาะวิวาท	argue;dispute;quarrel	
+switch	1	เปลี่ยน	change;shift;substitute	
+threat	1	การคุกคาม	menace;peril;intimidation	
+affect	2	แสร้งทำ	assume;pretend;feign	
+deserve	2	สมควรได้รับ	rate;earn;warrant;merit	
+empty	2	ไม่จริงใจ	hollow;vain;insincere	
+motion	2	การเคลื่อนไหว	change;action;mobility	rest;quiet
+nick	2	รอยบาก	cut;incision;gash	
+prize	2	รางวัล	award;honor;reward	
+register	2	ทะเบียน	list;file;roster	
+universe	2	จักรวาล	life;world;nature;creation;existence	
+attitude	2	ลักษณะท่าทาง	stand;stance;posture	
+flag	2	ธง	standard;banner;ensign	
+frame	2	วางแผน	plan;prepare;organize	
+possibility	2	สิ่งที่เป็นไปได้	chance;occasion;occurrence;circumstance	
+rent	2	ค่าเช่า	payment;fee;hire	
+senator	2	วุฒิสมาชิก	politician;statesman;legislator	
+sentence	2	พิพากษา	fine;punish;doom;penalize	
+understood	2	ละไว้ในฐานที่เข้าใจ	implied;implicit;tacit	
+achieve	2	สำเร็จ	complete;finish;execute	
+afford	2	ให้	give;provide;furnish	
+chat	2	พูดคุย	visit;jaw;gossip;chatter	
+diet	2	อาหาร	nutrition;intake;fare	
+index	2	ดัชนี	list;register;inventory;directory	
+parent	2	เลี้ยงดู	feed;maintain;nurse	
+scheme	2	รายการ	project;design;plot	
+shift	2	ช่วงเวลาการทำงาน	turn;period;stint	
+tend	2	โน้มเอียง	point;lead;direct	
+combat	2	ต่อสู้	fight;battle;struggle;contend	
+crown	2	ตีหัว	hit;strike;knock	
+depression	2	การยุบตัวลงไป	hole;dent;cavity	hill;bump
+describe	2	บรรยาย	report;express;quote	
+employment	2	การงาน	work;job;occupation	
+excuse	2	ให้อภัย	release;forgive;pardon	
+expert	2	เชี่ยวชาญ	practiced;proficient;skillful	
+frequently	2	บ่อยๆ	often;regularly;repeatedly	rarely;seldom
+importance	2	ความสำคัญ	significance;excellence;prominence	
+object	2	วัตถุประสงค์	goal;purpose;aim	
+pattern	2	ลอกแบบ	model;copy;imitate	
+perspective	2	ทัศนคติ	attitude;aspect;outlook	
+promote	2	ช่วยเหลือให้ดีขึ้น	push;boost;nurture;nourish	discourage;weaken
+revolution	2	การปฏิวัติ	rebellion;revolt;mutiny	
+severe	2	รุนแรง	cruel;rigid;earnest;oppressive;resolute	
+suppose	2	สมมุติ	guess;assume;presume;conjecture	
+victim	2	เหยื่อ	fool;prey;gull;sufferer;dupe	
+arrest	2	การจับกุม	imprisonment;seizure;confinement	release
+circle	2	วงกลม	ring;wheel;loop	
+deliver	2	ปล่อย	save;release;rescue	intern;imprison
+error	2	ข้อผิดพลาด	mistake;fault;oversight	
+existence	2	การดำรงอยู่	being;living;survival	
+interior	2	ภายใน	inside;internal;inner;inward	
+joy	2	ความสุขสันต์	pleasure;delight;bliss	sadness;sorrow
+maintenance	2	การรักษาสภาพ	preservation;continuation;upkeep	
+nearby	2	แค่เอื้อม	next;close;handy	distant
+plate	2	อาหารในจาน	course;helping;serving	
+roof	2	หลังคา	dome;thatch;cupola	
+absolute	2	เต็มที่	total;perfect;complete	
+expansion	2	การขยายออก	extension;enlargement;augmentation	
+hide	2	หนังสัตว์	skin;leather;pelt	
+incident	2	เหตุการณ์	experience;event;occasion	
+widely	2	อย่างกว้างขวาง	broad;extensively;vastly	narrowly
+contest	2	การแข่งขัน	match;competition;trial	
+loud	2	บาดตา	flashy;gaudy;showy	
+motor	2	เครื่องยนต์	machine;apparatus;appliance	
+portion	2	ส่วนแบ่งของอาหาร	part;share;serving	
+reform	2	ปฏิรูป	improve;amend;rectify	
+retirement	2	การปลดเกษียณ	withdrawal;resignation;seclusion	entrance
+sample	2	ตัวอย่าง	example;instance;illustration;specimen	
+somehow	2	ด้วยวิธีใดก็ตาม	however;anyway;anyhow	
+conduct	2	จัดการ	control;direct;manage	
+destroy	2	ทำลาย	ruin;demolish;annihilate	
+immediate	2	ทันทีทันใด	sudden;instant;prompt	later
+license	2	อนุญาต	allow;permit;approve;endorse;authorize	
+paint	2	วาดรูป	picture;draw;sketch;portray	
+pink	2	มีสีชมพู	reddish;rosy;pinkish	
+therapy	2	การบำบัดโรค	treatment;remedy;therapeutics	
+witness	2	พยาน	observer;eyewitness;beholder	
+aim	2	ตั้งใจ	propose;strive;endeavor	
+cap	2	ฝาครอบ	top;cover;lid	
+comedy	2	ความตลกขบขัน	fun;humor;humour	
+commander	2	ผู้บังคับบัญชา	head;chief;leader;captain;ruler	
+defeat	2	ทำให้พ่ายแพ้	overcome;crush;conquer;overwhelm;rout	lose;submit;yield
+exact	2	ต้องการ	force;compel;extort	
+injured	2	ได้รับบาดเจ็บ	hurt;broken;wounded	
+lock	2	กุญแจ	hook;barrier;latch	
+musical	2	ไพเราะ	sweet;pleasing;harmonious	harsh
+quote	2	อ้างมาจากหนังสือ	extract;cite;excerpt;recite	
+suspect	2	สงสัย	doubt;distrust;mistrust	
+swear	2	สาบาน	testify;vow;attest;affirm	
+tie	2	ผูกให้แน่น	bind;knot;fasten	
+wise	2	เฉลียวฉลาด	sage;prudent;judicious	stupid;unwise
+contain	2	จุ	hold;carry;bear	
+document	2	เอกสาร	report;note;message;bulletin	
+gang	2	แก๊ง	crowd;clique;cabal	
+inner	2	ข้างใน	inside;middle;secret;interior	outer
+neighborhood	2	บริเวณใกล้เคียง	proximity;vicinity;locality	
+operate	2	ปฏิบัติ	work;act;perform	
+shoulder	2	ใช้ไหล่ดัน	hold;carry;shove	
+appointment	2	การแต่งตั้ง	election;nomination;designation	
+colour	2	สี	cast;paint;tone;pigment;tint	
+extensive	2	กว้างขวาง	wide;vast;expanded	
+formation	2	การก่อรูปแบบ	build;construction;constitution	
+gallery	2	เฉลียง	upstairs;balcony;arcade	
+initially	2	ในขั้นต้น	originally;primarily;firstly	
+monster	2	สัตว์ประหลาด	giant;beast;jumbo	
+settlement	2	การจัดการ	contract;arrangement;covenant	
+speaker	2	ผู้พูด	lecturer;preacher;orator	
+tone	2	คุณภาพของเสียง	nature;trend;temper	
+topic	2	หัวข้อ	point;subject;theme;theorem	
+vast	2	ใหญ่โต	big;huge;enormous;boundless	little;small;tiny
+auto	2	รถ	car;vehicle;automobile	
+earn	2	ได้รับรายได้	receive;gain;obtain	
+finger	2	แตะด้วยนิ้ว	feel;touch;handle	
+rush	2	รีบเร่ง	push;hurry;hustle	
+sharp	2	เสียดแทง	cutting;intense;fierce	
+stable	2	คอกม้า	pen;shelter;corral	
+chamber	2	จัดห้องให้	house;harbor;haven	
+defend	2	ปกป้อง	protect;guard;shield	
+everyday	2	ไม่น่าสนใจ	normal;ordinary;commonplace	
+format	2	รูปแบบ	plan;design;layout	
+gap	2	ช่องว่าง	break;aperture;cleft	
+impressive	2	น่าประทับใจ	striking;notable;admirable	
+mount	2	เพิ่มขึ้น	increase;rise;ascend	reduce;decrease
+proposal	2	ข้อเสนอ	program;project;scheme;outline	
+province	2	อาณาเขต	area;region;territory	
+technique	2	เทคนิค	way;system;method;procedure	
+awful	2	น่ากลัว	terrible;dreadful;appalling	
+element	2	องค์ประกอบ	portion;component;constituent	
+gear	2	อุปกรณ์	equipment;kit;apparatus	
+hip	2	คนตามแฟชั่น	stylish;fashionable;trendy	
+loose	2	ยิง	fire;shoot;discharge	
+package	2	หีบห่อ	pack;container;packet	
+poverty	2	การขาดสารอาหาร	lack;absence;defect;paucity	abundance
+ridiculous	2	น่าขัน	absurd;ludicrous;laughable	
+soldier	2	ทหาร	fighter;warrior;militant;combatant	
+superior	2	ผู้บังคับบัญชา	director;chief;manager;senior;supervisor	
+anxiety	2	ความวิตกกังวล	worry;concern;uneasiness	relief
+duke	2	ท่านดยุค	peer;nobleman;aristocrat	citizen;commoner
+pet	2	กอดด้วยความรัก	cuddle;caress;fondle	hit;beat;slap
+select	2	คัดเลือก	pick;choose;elect	
+suffer	2	ทนทุกข์ทรมาน	hurt;undergo;ache	
+trail	2	ตามรอย	track;hunt;trace	
+arrival	2	การมาถึง	coming;entrance;advent	
+chase	2	ไล่ตาม	dog;track;trail;tag;tail	
+deeply	2	อย่างสุดซึ้ง	greatly;thoroughly;intensely;profoundly	
+happiness	2	ความสุข	delight;felicity;merriment	sadness;unhappiness
+horrible	2	น่าเกลียดน่ากลัว	horrific;ghastly;frightful	lovely;pleasant
+ideal	2	อยู่ในความคิด	abstract;imaginary;fanciful	
+legend	2	ตำนาน	myth;saga;fable	
+mood	2	อารมณ์	humor;temper;disposition	
+muscle	2	กล้ามเนื้อ	meat;flesh;fiber	
+rank	2	ยศ	order;degree;nobility	
+sand	2	ทราย	soil;dust;sandy;gravel	
+tag	2	แถบป้ายบอกข้อมูล	card;label;stamp;badge;tab	
+thread	2	ด้าย	cotton;fiber;wool;filament	
+avenue	2	ถนนใหญ่	street;road;boulevard	
+custom	2	กิจวัตร	practice;routine;habit	
+desk	2	แผนก	department;agency;branch;bureau	
+horror	2	ความหวาดกลัว	fear;terror;dread	
+label	2	ป้าย	brand;sticker;marque	
+pitch	2	ขว้าง	flip;toss;fling	
+reveal	2	แสดงให้เห็น	show;display;unveil	
+wire	2	สายไฟ	fiber;strand;filament	
+capture	2	จับกุม	take;seize;apprehend	
+comic	2	ตลกขบขัน	funny;laughing;ridiculous;ironic;humorous	
+designer	2	นักออกแบบ	founder;architect;planner	
+efficient	2	มีประสิทธิภาพ	productive;competent;proficient	
+nervous	2	กระวนกระวาย	sensitive;agitated;excitable	calm;relaxed
+prayer	2	การสวดมนต์	request;praise;petition	
+soil	2	ดิน	earth;clay;dirt	
+stomach	2	ทน	tolerate;endure;abide	
+suck	2	ดูด	swallow;absorb;engulf	
+aspect	2	มุมมอง	view;perspective;viewpoint	
+comfort	2	ปลอบประโลม	console;cheer;revive;reassure;solace	distress;discourage
+deck	2	ตกแต่ง	dress;outfit;array;trim;decorate	
+institution	2	ธรรมเนียม	practice;convention;custom	
+repair	2	ซ่อมแซม	fix;heal;mend	
+root	2	รากฐาน	cause;basic;essence	
+alliance	2	สหพันธ์	league;union;federation	
+decline	2	แย่ลง	fail;decrease;decay;weaken;diminish	increase;improve;strengthen
+delay	2	ล่าช้า	postpone;hinder;defer	hurry;hasten
+forth	2	ไปข้างหน้า	forward;ahead;onward	
+insane	2	ขาดสติ	crazy;mad;foolish	sane
+layer	2	ชั้น	bed;tier;stratum	
+marry	2	จับเข้าคู่กัน	match;join;wed	
+recall	2	เรียกกลับ	repeal;revoke;retract	
+sake	2	วัตถุประสงค์	cause;reason;motive	
+smooth	2	เรียบ	level;flat;plane	
+string	2	เชือก	rope;cord;fibre	
+sudden	2	ทันทีทันใด	immediate;unexpected;abrupt	
+discover	2	ค้นพบ	find;meet;encounter	
+entrance	2	ทางเข้า	door;entry;gate	
+intense	2	เข้มข้น	great;strong;extreme	
+liquid	2	ใส	clear;bright;transparent	
+medal	2	เหรียญรางวัล	award;badge;emblem	
+narrative	2	เรื่องเล่า	tale;yarn;narration;anecdote	
+reflect	2	ไตร่ตรอง	consider;muse;ponder	
+refuse	2	ปฏิเสธ	decline;deny;reject	
+silly	2	โง่	stupid;foolish;unreasonable;senseless	
+visible	2	เด่น	clear;obvious;noticeable	
+angle	2	แง่มุมในการพิจารณา	perspective;outlook;standpoint	
+arrive	2	มาถึง	come;reach;enter	leave;depart
+connect	2	เชื่อมต่อ	join;combine;unite;attach	
+enterprise	2	บริษัท	company;business;firm	
+experiment	2	ทดลอง	test;verify;analyze	
+occasion	2	โอกาส	chance;opportunity;opening	
+rapid	2	รวดเร็ว	fast;quick;speedy	
+regulation	2	กฎข้อบังคับ	order;law;rule	
+resident	2	ผู้พักอาศัย	native;occupant;inhabitant	
+suitable	2	เหมาะสม	proper;appropriate;fitting	
+valid	2	ถูกต้องตามกฎหมาย	official;legal;lawful	invalid;erroneous;fallacious
+collect	2	เก็บรวบรวม	gather;assemble;garner;compile;embody	
+exhibition	2	งานแสดง	showing;display;presentation	
+fraud	2	การโกง	trick;cheat;deception	
+monitor	2	ดูแล	control;watch;observe	
+remind	2	เตือน	hint;warn;prompt	
+reverse	2	ความล้มเหลว	failure;misfortune;setback	
+routine	2	เป็นประจำ	usual;everyday;habitual	
+seed	2	ต้นกำเนิด	source;beginning;origin	
+settle	2	เข้ามาอาศัยอยู่	lodge;locate;reside	
+sin	2	กระทำบาป	wrong;err;trespass	
+spell	2	ช่วงเวลา	season;term;interval	
+summary	2	ใจความสรุป	brief;outline;compendium	
+ward	2	ป้องกัน	protect;guard;safeguard	
+behaviour	2	พฤติกรรม	behavior;conduct;manners	
+coat	2	เสื้อนอก	jacket;cloak;tuxedo;overcoat;parka	
+divorce	2	แยกออก	part;split;divide	connect;unite
+fate	2	โชคชะตา	fortune;destination;destiny	
+heritage	2	มรดก	legacy;inheritance;patrimony	
+landscape	2	ภูมิประเทศ	view;prospect;vista;scenery	
+objective	2	ไม่ลำเอียง	fair;impartial;unbiased	partial;unfair
+regard	2	พิจารณา	think;consider;judge	
+script	2	งานเขียน	book;dialogue;scenario	
+removal	2	การเคลื่อนย้ายได้	discharge;extraction;dismissal	
+sequence	2	ลำดับ	series;chain;string	
+contribute	2	ให้	give;provide;donate	
+contribution	2	สิ่งที่บริจาค	present;gift;donation	
+delicious	2	อร่อย	tasty;yummy;appetizing	tasteless
+extend	2	ยื่น	reach;spread;stretch	
+fame	2	ชื่อเสียง	reputation;renown;repute	oblivion
+rapidly	2	อย่างรวดเร็ว	quickly;swiftly;speedily	
+sum	2	สาระสำคัญ	meaning;substance;essence;gist	
+swing	2	แขวน	hang;suspend;dangle	
+upcoming	2	กำลังจะเกิดขึ้น	prospective;forthcoming;impending	
+alert	2	การเตือนภัย	signal;warning;alarm	
+arena	2	สนามกีฬา	field;ground;coliseum	
+column	2	เสา	support;standard;prop;pillar;mast	
+difficulty	2	ความยากลำบาก	problem;trouble;annoyance	
+fundamental	2	เกี่ยวกับรากฐาน	basic;underlying;basal	
+genius	2	อัจฉริยะ	scholar;sage;prodigy;virtuoso	
+guidance	2	การแนะแนว	direction;instruction;supervision	
+intention	2	ความตั้งใจ	purpose;aim;objective	
+premium	2	รางวัล	prize;bonus;reward	
+pretend	2	แกล้งทำว่าเป็นจริง	falsely;simulate;feign	
+reward	2	รางวัล	bonus;repayment;recompense	
+shore	2	ชายฝั่ง	beach;coast;strand	
+substantial	2	มากมาย	large;significant;considerable;ample	
+desperate	2	รุนแรง	severe;radical;drastic	
+fighter	2	นักสู้	warrior;contender;combatant	
+painful	2	เจ็บปวด	sore;damaging;injurious	healthy;comfortable
+pound	2	ที่ขังสัตว์	cage;coop;doghouse	
+chip	2	เบี้ย	piece;counter;token	
+dare	2	กล้า	challenge;brave;venture	
+domain	2	อาณาเขต	land;estate;territory	
+investigate	2	สืบสวน	examine;probe;inquire	
+midnight	2	ตอนกลางคืน	night;evening;nocturnal	daily
+praise	2	ชมเชย	cheer;admire;laud	
+presentation	2	การแสดง	show;performance;portrayal	
+relation	2	ญาติ	relative;kindred;kinship	
+rocket	2	เพิ่มขึ้นอย่างรวดเร็ว	rise;soar;ascend	
+ruin	2	ทำให้พินาศ	destroy;defeat;devastate	
+symbol	2	สัญลักษณ์	sign;image;logo;emblem	
+terminal	2	ส่วนท้าย	limit;terminus;extremity	
+toilet	2	ห้องน้ำ	restroom;lavatory;washroom	
+agenda	2	กำหนดการ	plan;program;schedule	
+collective	2	มีส่วนร่วมโดยทุกคน	common;corporate;mutual;cooperative	distributive
+edit	2	แก้ไข	correct;revise;rewrite	
+fortune	2	โชคชะตา	fate;destiny;karma	
+intellectual	2	ผู้มีสติปัญญาสูง	sage;guru;pundit	
+invite	2	เชิญ	ask;request;summon	
+petition	2	อ้อนวอน	request;appeal;solicit	
+phrase	2	โวหาร	saying;expression;idiom	
+seal	2	ตราประทับ	symbol;stamp;sticker;emblem;fastener	
+slide	2	ลื่น	skate;glide;skim	
+summit	2	ระดับสูงสุด	top;peak;apex;acme	
+throat	2	ช่องคอ	neck;larynx;trachea	
+drag	2	ลาก	pull;tug;yank;heave	push;shove;prod
+estimate	2	ประมาณ	guess;evaluate;appraise	
+fool	2	ตัวตลก	clown;jester;buffoon	
+intelligent	2	มีไหวพริบ	smart;bright;sharp;clever	stupid;dull
+loop	2	ห่วง	ring;circle;spiral	
+mall	2	ทางเดินเท้า	road;walk;lane	
+succeed	2	สำเร็จ	achieve;accomplish;prosper	fail
+alarm	2	ทำให้กลัว	fear;scare;frighten	
+con	2	หลอกลวง	cheat;deceive;swindle	
+crucial	2	สำคัญมาก	critical;importance;decisive	
+filter	2	กรอง	penetrate;leach;ooze;seep;permeate	
+intent	2	เจตนา	purpose;aim;intention	
+involve	2	เกี่ยวพัน	imply;entail;necessitate	disengage
+judgment	2	การประเมิน	estimate;judgement;appraisal	
+spare	2	มากเกินความจำเป็น	extra;redundant;superfluous	
+specialist	2	ผู้ชำนาญเฉพาะทาง	master;expert;scholar;devotee	amateur;novice
+submit	2	ยอม	agree;surrender;comply	
+copper	2	ตำรวจ	cop;bull;pig	
+dawn	2	รุ่งอรุณ	sunlight;daylight;sunrise;daybreak	sunset;dusk
+dispute	2	โต้เถียง	challenge;argue;antagonize	support;agree
+earnings	2	รายได้	income;wage;salary;remuneration	
+frequent	2	เป็นประจำ	regular;repeated;chronic	occasional;sporadic
+hilarious	2	ตลกขบขัน	funny;lively;amusing	
+margin	2	ขอบ	edge;border;perimeter	
+mechanism	2	ชิ้นส่วนของเครื่องจักร	apparatus;gadget;appliance	
+moderate	2	ปานกลาง	average;fair;medium;temperate	heavy;excessive
+quest	2	การสำรวจ	search;hunt;crusade	
+stroke	2	ลูบ	pet;caress;fondle	
+stunning	2	น่าประหลาดใจ	remarkable;striking;astonishing	
+vessel	2	เรือเดินสมุทรขนาดใหญ่	ship;boat;craft	
+controversy	2	การโต้เถียงอย่างรุนแรง	debate;contention;quarrel	
+encounter	2	เผชิญหน้า	face;meet;confront	
+equality	2	ความเท่าเทียม	balance;parity;uniformity	
+rip	2	ฉีก	cut;split;tear	
+segment	2	กลุ่ม	part;piece;section;sector;fragment	
+terror	2	ความหวาดกลัว	horror;panic;fright	
+warren	2	โพรงกระต่าย	hole;tunnel;burrow	
+emperor	2	จักรพรรดิ์	king;ruler;dictator	
+enormous	2	ชั่วร้าย	evil;wicked;outrageous	
+mercy	2	ความเมตตา	excuse;forgiveness;pardon	condemnation
+poem	2	บทกวี	poetry;verse;lyric	
+powder	2	ทำให้เป็นผง	crush;crumble;mince	
+screw	2	ตะปูควง	pin;bolt;spiral;worm	
+shelter	2	ที่กำบัง	screen;shield;tent;asylum;hut	
+signature	2	ลายเซ็น	sign;mark;stamp;autograph	
+vary	2	เปลี่ยนแปลง	change;alter;diverge	retain;stabilize
+conversion	2	การเปลี่ยนแปลง	change;changeover;alternation	
+destination	2	จุดหมายปลายทาง	end;goal;mission;target	
+dirt	2	ดิน	soil;clay;loam	
+divine	2	เกี่ยวกับสวรรค์	holy;almighty;godly	mortal
+gather	2	ชุมนุม	group;band;flock	divide;scatter
+naval	2	เกี่ยวกับเรือ	marine;aquatic;nautical	
+neutral	2	เป็นกลาง	moderate;impartial;nonpartisan;middling	extreme
+noble	2	ชั้นสูง	solid;worthy;upstanding	dishonorable
+pat	2	ตรงประเด็น	exactly;perfectly;apt	
+relate	2	เล่า	tell;describe;narrate	
+spy	2	สืบ	observe;scout;snoop	
+warrant	2	รับรอง	guarantee;assure;insure	
+wound	2	บาดแผล	cut;injury;lesion	
+charter	2	เช่า	rent;hire;lease	
+coalition	2	การรวมเป็นหนึ่งเดียว	league;combination;partnership;cooperation	
+discipline	2	อบรม	train;coach;tutor	
+essay	2	ความพยายาม	trial;attempt;endeavor	
+expense	2	ค่าใช้จ่าย	cost;price;charge	
+maker	2	ผู้ผลิต	producer;creator;manufacturer	break;undo
+palm	2	ค่อยๆ หยิบขึ้น	take;carry;handle;lift	put
+photograph	2	ภาพถ่าย	picture;photo;painting;portrait;snapshot	
+serial	2	พิมพ์ต่อเนื่อง	following;continued;consecutive	
+strict	2	เข้มงวด	severe;stern;stringent	
+substance	2	เนื้อหาสาระ	meaning;essence;gist	
+suggestion	2	ร่องรอย	trace;hint;indication	
+completion	2	การทำเสร็จ	finish;conclusion;fulfillment	
+custody	2	การคุ้มครอง	care;protection;guardianship	
+dig	2	ขุด	shove;poke;jab;spade	
+employer	2	นายจ้าง	manager;owner;boss	
+nasty	2	อันตราย	mean;abusive;malicious	
+pension	2	บำนาญ	grant;payment;premium;annuity	
+pleasant	2	น่าคบ	friendly;charming;personable	nasty;disagreeable
+portrait	2	รูปคน	picture;figure;image	
+slight	2	เล็กน้อยมาก	petty;feeble;puny	substantial
+tension	2	ความเครียด	pressure;stress;anxiety	
+clever	2	เฉลียวฉลาด	smart;bright;intelligent	
+creator	2	ผู้ประดิษฐ์	producer;inventor;originator	
+dish	2	อาหาร	food;recipe;fare	
+duck	2	ดำน้ำ	slip;evade;elude	
+fence	2	รั้ว	wall;barrier;barricade	
+holder	2	เจ้าของ	owner;proprietor;possessor	
+identical	2	เหมือนกัน	like;same;alike	different
+manufacturer	2	ผู้ผลิต	maker;builder;constructor	
+scientist	2	นักวิทยาศาสตร์	expert;specialist;investigator	
+sink	2	จม	fall;drop;plunge	rise
+skip	2	กระโดด	jump;hop;leap	
+snap	2	แตกและมีเสียงดังแหลม	part;crack;cleave	
+swim	2	ว่ายน้ำ	dive;splash;bathe	
+wealthy	2	ร่ำรวย	rich;prosperous;affluent	poor;destitute;indigent
+cave	2	ถ้ำ	hole;hollow;cavern	
+demonstrate	2	พิสูจน์	show;prove;confirm	
+diagnosis	2	การวินิจฉัยโรค	analysis;pathology;prognosis	
+generous	2	ใจกว้าง	good;charitable;benevolent	
+implement	2	ทำให้มีผล	achieve;execute;fulfill	
+occupation	2	อาชีพ	job;calling;profession	
+opponent	2	คู่ต่อสู้	rival;foe;antagonist	friend;companion;ally
+villa	2	บ้านพักตากอากาศ	residence;suburban;dwelling	
+coin	2	สร้าง	mint;invent;fabricate	
+destiny	2	ชะตากรรม	fortune;karma;doom	
+emotion	2	อารมณ์	feeling;sentiment;sensation	
+emphasis	2	ความสำคัญ	stress;importance;significance	
+poster	2	ป้าย	bill;sign;banner;billboard	
+preserve	2	ถนอมอาหาร	salt;pickle;conserve	waste
+scenario	2	บทภาพยนตร์	plot;script;outline	
+taxi	2	รถแท็กซี่	hack;cab;taxicab	
+widespread	2	แพร่หลาย	common;popular;prevalent	unpopular
+chill	2	ความกลัว	thrill;shiver;quiver	
+clue	2	ร่องรอย	evidence;key;sign;mark;suggestion	
+collapse	2	พังทลาย	break;damage;destroy;crack;wreck	
+compound	2	ผสม	mix;combine;blend	
+costume	2	เครื่องแต่งกาย	dress;clothes;attire	
+mixture	2	การผสม	variety;fusion;blend	
+patent	2	เปิดโล่ง	clear;obvious;conspicuous;palpable	hidden;obscure;dim
+proceed	2	ดำเนินการ	move;continue;progress	
+restore	2	ซ่อมแซม	fix;repair;mend	
+verse	2	ร้อยกรอง	poetry;poem;rhyme	prose
+crush	2	บดละเอียด	pound;smash;grind	
+decrease	2	ลดลง	drop;reduce;decline;ease;diminish	increase
+genre	2	ชนิด	kind;type;style;sort	
+jam	2	แออัด	crowd;pack;cram	separate;scatter
+magnetic	2	มีเสน่ห์ดึงดูด	attractive;charismatic;captivating	
+mysterious	2	ลี้ลับ	secret;mystic;mystical;occult	open;deep;direct
+notion	2	ความคิด	idea;concept;belief	
+substitute	2	เข้าแทนที่	exchange;replace;swap	
+surveillance	2	การตรวจตรา	inspection;observation;supervision	
+underlying	2	จำเป็น	basic;essential;fundamental	
+exhibit	2	จัดแสดง	show;present;display	
+indigenous	2	เกี่ยวกับชนพื้นเมือง	original;domestic;native	
+retain	2	เก็บไว้	keep;hold;maintain	lose;loose
+shade	2	ร่ม	screen;blind;covering	expose
+convenient	2	สะดวก	ready;suitable;favorable	
+crop	2	ผลผลิตที่เก็บเกี่ยว	produce;yield;harvest	
+inform	2	แจ้งให้ทราบ	communicate;advise;notify;instruct	
+medication	2	การรักษาด้วยยา	treatment;medicine;remedy	
+strain	2	ความตึงเครียด	pressure;stress;tension	
+swift	2	ว่องไว	fast;quick;rapid;speedy	
+abstract	2	ถอน	separate;remove;withdraw	
+accent	2	การเน้น	weight;stress;emphasis	
+inflation	2	การขยายตัว	increase;expansion;enlargement	
+inventory	2	รายการสิ่งของ	list;account;catalogue	
+invitation	2	การเชิญ	call;request;summons	denial;refusal
+lean	2	ผอม	thin;skinny;lanky	fat
+patrol	2	หน่วยลาดตระเวน	guard;lookout;watchdog;watchman	
+peer	2	มองหา	look;watch;observe	
+stairs	2	บันได	ladder;staircase;stairway	
+sweat	2	ทำงานหนัก	slave;toil;drudge	
+tattoo	2	รอยสัก	design;mark;symbol;emblem	
+accordance	2	การยอมรับร่วมกัน	agreement;harmony;conformity	
+acquire	2	ได้รับ	get;take;obtain	lose
+alike	2	เหมือนกัน	like;same;similar	
+combine	2	รวมกัน	couple;join;mix;concentrate;organize	separate;divide
+companion	2	เพื่อน	friend;mate;comrade	
+guilt	2	ความรู้สึกผิด	guilty;shame;conscience;remorse	
+keen	2	กระตือรือร้น	eager;enthusiastic;avid	dull
+miracle	2	เรื่องมหัศจรรย์	marvel;revelation;supernatural;occurrence	
+mud	2	โคลน	slime;sludge;muck;mire	
+phenomenon	2	สิ่งหรือคนพิสดาร	marvel;miracle;prodigy	
+precise	2	แม่นยำ	correct;accurate;explicit	
+valve	2	ลิ้นปิดเปิด	plug;lid;flap	
+athletic	2	มีร่างกายเหมือนนักกีฬา	strong;fit;muscular	
+colony	2	กลุ่ม	group;community;swarm	
+dive	2	ดำน้ำ	sink;dip;immerse	surface;emerge
+divide	2	แบ่ง	part;split;detach	join;unite
+heal	2	รักษา	cure;recover;recuperate	fail;relapse;worsen
+rap	2	เคาะถี่ๆ	hit;knock;tap	
+reminder	2	สิ่งช่วยเตือนความจำ	note;notice;warning;memo	
+babe	2	เด็กสาวมีเสน่ห์	girl;suckling;wench	
+freeze	2	แช่แข็ง	ice;frost;refrigerate	
+grip	2	ยึด	catch;grasp;seize	
+harmony	2	ความสามัคคี	concord;conformity;concurrence	conflict;disagreement;discord
+mild	2	อบอุ่น	calm;peaceful;tropical	
+molecular	2	เกี่ยวกับโมเลกุล	atomic;microscopic;subatomic	
+pathetic	2	น่าสงสาร	touching;affecting;miserable;sympathetic	
+restoration	2	การกลับสู่สภาพปกติ	return;recovery;revival	
+selfish	2	เห็นแก่ตัว	mean;greedy;vain	
+declaration	2	การยืนยัน	statement;testimony;assertion;deposition	denial;negation
+import	2	มีความหมายว่า	convey;imply;denote	
+jurisdiction	2	อำนาจในการตัดสินคดี	power;control;authority	
+pour	2	ปล่อยออกอย่างมาก	drain;discharge;emit	
+publish	2	จัดพิมพ์	issue;distribute;reprint	
+severely	2	อย่างรุนแรง	critically;harshly;rigorously	
+anxious	2	วิตกกังวล	concerned;worried;uneasy	calm;relaxed
+darling	2	บุคคลอันเป็นที่รัก	love;dear;beloved;sweetheart	
+disagree	2	ไม่เห็นด้วย	differ;oppose;discord	agree
+intend	2	ตั้งใจ	plan;purpose;aim	
+lawsuit	2	คดีความ	action;suit;prosecution	
+leak	2	รอยรั่ว	hole;crack;fissure	
+meter	2	จังหวะในเพลง	beat;pulse;rhythm	
+passionate	2	รุนแรง	excited;burning;glowing;fervent	cool;calm
+riot	2	การจลาจล	disorder;disturbance;turmoil	
+servant	2	คนรับใช้	slave;attendant;helper;lackey	
+slot	2	ช่องเปิดที่แคบยาว	opening;hole;gap;rift	
+suspicious	2	น่าสงสัย	questionable;doubtful;distrustful	
+tender	2	เสนอให้	present;offer;propose	
+approve	2	เห็นด้วย	support;affirm;ratify	veto
+chick	2	สาวน้อย	bird;doll;skirt	
+inevitable	2	หลีกเลี่ยงไม่ได้	certain;unavoidable;inescapable	optional
+lodge	2	สมาคม	club;society;association	
+merchant	2	พ่อค้า	trader;salesman;shopkeeper	
+merit	2	คุณความดี	worth;virtue;valuation	
+pastor	2	พระ	priest;rector;clergyman	
+poison	2	ทำให้เป็นพิษ	ruin;pollute;contaminate	
+rotation	2	การหมุนรอบ	turning;revolution;spinning	
+subtle	2	มีเล่ห์เหลี่ยม	cunning;ingenious;shrewd	
+toll	2	ตีระฆัง	ring;strike;knell	
+warehouse	2	โกดังสินค้า	repository;depository;storehouse	
+drain	2	หมด	empty;void;evacuate	fill;replenish
+flame	2	ลุกไหม้	burn;glow;blaze	extinguish;smother
+hint	2	การพูดเป็นนัย	signal;clue;indication	
+hostile	2	เป็นศัตรู	opposed;unfriendly;antagonistic	friendly
+inn	2	โรงแรมเล็กๆ	hotel;lodging;hostel	
+nationwide	2	ทั่วประเทศ	public;general;universal	
+obligation	2	สัญญาผูกมัด	promise;bond;pledge	
+petty	2	เล็กน้อย	trivial;unimportant;paltry	significant;crucial
+scare	2	ความหวาดกลัว	alarm;terror;fright	
+span	2	ระยะเวลา	term;lifetime;duration	
+sunny	2	ร่าเริงแจ่มใส	happy;cheerful;joyful;cheery	
+supporter	2	ผู้สนับสนุน	sponsor;patron;helper;adherent	
+testament	2	ข้อพิสูจน์ชัดแจ้ง	evidence;proof;testimonial	
+cheat	2	หลอกลวง	deceive;defraud;swindle	
+cheer	2	การส่งเสียงเชียร์	applause;bravo;roar	
+compact	2	อัดแน่น	solid;dense;compressed	
+indication	2	สัญญาณ	sign;signal;symptom;implication	
+observe	2	สังเกต	see;note;notice	miss;overlook
+presumably	2	น่าเป็นไปได้	likely;reasonable;credible	
+realm	2	ขอบเขต	kingdom;empire;domain	
+rope	2	เชือก	cable;cord;strand	
+spectacular	2	น่าตื่นเต้น	dramatic;striking;sensational	
+accomplish	2	ทำสำเร็จ	complete;reach;perform	
+alter	2	ปรับเปลี่ยน	adjust;modify;remodel	
+declare	2	ประกาศ	announce;pronounce;proclaim	
+detect	2	ค้นหา	hear;learn;ascertain	
+dip	2	จุ่ม	sink;collapse;plunge;droop	surface;emerge
+foul	2	น่ารังเกียจ	disgusting;repulsive;revolting	
+hack	2	รถรับจ้าง	taxi;cab;taxicab	
+medieval	2	เกี่ยวกับสมัยกลาง	heroic;prehistoric;mediaeval	
+savage	2	โหดร้าย	crude;barbaric;uncivilized	
+tablet	2	ยาเม็ดแบน	medicine;pill;capsule	
+warfare	2	ความขัดแย้ง	conflict;struggle;strife	
+audit	2	ตรวจสอบบัญชี	check;examine;inspect	
+collar	2	ลากคอเข้าคุก	catch;arrest;grab;capture;seize	
+finale	2	ฉากสุดท้ายในละคร	ending;climax;epilogue	prologue
+shallow	2	ไม่ลึกซึ้ง	simple;silly;superficial	profound
+container	2	ภาชนะใส่ของ	box;package;holder	
+differ	2	ไม่เห็นด้วย	conflict;disagree;discord	agree
+essence	2	แก่น	nature;basis;core	
+harvest	2	ผลผลิต	produce;yield;crop	
+junk	2	กำจัด	ditch;discard;jettison	keep;retain
+mob	2	รุมล้อม	crowd;swarm;throng	
+modest	2	เรียบร้อย	simple;decent;demure	loose
+orbit	2	วิถีโคจร	path;circle;rotation	
+paragraph	2	ย่อหน้า	article;section;passage	
+reject	2	ปฏิเสธ	decline;refuse;deny	
+sentiment	2	อารมณ์	feeling;emotion;sensibility	
+supplement	2	ผนวก	add;extend;reinforce;annex	
+abandon	2	ทิ้ง	quit;renounce;relinquish	restraint;constraint
+accommodate	2	จัดให้เหมาะ	fit;adjust;adapt	confuse;disrupt
+anchor	2	สมอ	stay;tie;cramp	
+arch	2	โครงสร้างที่มีรูปโค้ง	arc;curve;vault	
+axis	2	แกน	pole;shaft;axle	
+dimension	2	หามิติ	size;survey;measure	
+enthusiasm	2	สิ่งกระตุ้นความสนใจ	passion;craze;fad	
+extract	2	คัดลอกหรือตัดทอน	quote;cite;excerpt	
+instructor	2	ครูผู้สอน	teacher;trainer;educator	
+isolation	2	ความโดดเดี่ยว	solitude;desolation;seclusion	
+machinery	2	เครื่องจักร	machine;engine;motor	
+den	2	ถ้ำสัตว์	hole;shelter;tunnel;cave	
+evaluate	2	ประเมินผล	judge;assess;appraise	
+liquor	2	สุราที่ได้จากการกลั่น	alcohol;spirits;whisky;liqueur	
+musician	2	นักดนตรี	player;composer;performer	
+preservation	2	การสงวน	security;safety;conservation	
+sail	2	เดินเรือ	leave;cruise;voyage	
+seller	2	สินค้า	merchant;vendor;salesman;shopkeeper	
+whip	2	หวด	beat;lash;thrash	
+chin	2	คาง	button;jaw;mandible	
+civic	2	เกี่ยวกับเมือง	public;community;civil	
+dash	2	ทำให้ผิดหวัง	disappoint;discourage;depress	support;courage
+escort	2	คนที่ไปเป็นเพื่อน	guard;attendant;bodyguard	
+jerk	2	กระตุก	twist;thrust;yank	
+kindly	2	อ่อนโยน	pleasant;mild;tender	aggressive
+pause	2	หยุดชะงักชั่วคราว	stop;rest;freeze	continue
+pledge	2	ข้อผูกมัด	agreement;commitment;oath	
+slice	2	ตัดเป็นแผ่นบาง	cut;segment;cleave	unite;fuse
+accurately	2	อย่างแม่นยำ	exactly;certainly;correctly	
+asylum	2	ที่หลบภัย	safety;shelter;refuge	
+cluster	2	กลุ่ม	group;bunch;batch;flock;clump	
+dock	2	อู่เรือ	marina;pier;wharf	
+expedition	2	คณะเดินทาง	team;company;party	
+interference	2	สิ่งรบกวน	obstruction;impediment;hindrance	
+pal	2	เพื่อนฝูง	fellow;mate;associate;companion	
+propose	2	เสนอ	move;offer;suggest;advance	oppose
+sneak	2	ทำลับๆ ล่อๆ	creep;glide;tiptoe	
+spark	2	เกิดประกายไฟ	flash;flame;blaze	
+successor	2	ผู้สืบตำแหน่ง	replacement;heir;follower	
+atomic	2	เล็กมาก	minute;tiny;microscopic	
+cart	2	ลาก	draw;drag;haul	
+expose	2	เผยความลับของคนอื่น	reveal;disclose;unveil	
+furious	2	โกรธจัด	mad;raging;infuriated	calm;serene;placid
+hazard	2	สิ่งที่เป็นอันตราย	risk;danger;peril	safety;safeguard
+lawn	2	สนามหญ้า	park;green;garden	
+needle	2	ยั่วยุ	bother;annoy;nag	
+satisfy	2	้ตอบสนองความต้องการ	content;cheer;delight;rejoice	
+sequel	2	เรื่องราวที่ติดตามมา	result;consequence;progression;continuation	
+whale	2	ตี	beat;whip;thrash	
+admire	2	นับถือ	respect;regard;praise	
+caution	2	การตักเตือน	sign;warning;alarm	
+delight	2	ความยินดี	pleasure;joy;enjoyment	misery;sadness;woe
+explosive	2	สิ่งที่ระเบิดได้	bomb;ammunition;detonator	
+frontier	2	ชายแดน	border;boundary;borderline	
+grasp	2	จับ	grab;embrace;cuddle	
+harmful	2	ให้โทษ	damaging;hurtful;injurious	useful;beneficial
+licence	2	อนุญาต	allow;permit;approve;endorse;authorize	
+memorable	2	มีค่าน่าจดจำ	interesting;critical;momentous	
+resign	2	ลาออก	leave;quit;vacate	
+robbery	2	การปล้น	burglary;larceny;thievery	
+slap	2	ตบ	punch;rap;smack;smite	
+succession	2	การต่อเนื่องกัน	series;chain;sequence	
+suspicion	2	ความคลางแคลงใจ	doubt;distrust;mistrust	
+sweep	2	กวาด	dust;brush;broom	
+canyon	2	หุบเขาลึก	valley;gorge;gully	
+coincidence	2	การเกิดขึ้นพร้อมกัน	conjunction;concurrency;concurrence	
+comedian	2	ตัวตลก	comic;clown;entertainer;jester	
+employ	2	ใช้	use;operate;manipulate	
+fraction	2	ชิ้นส่วน	part;portion;element	
+integral	2	เป็นส่วนประกอบสำคัญ	critical;vital;crucial	disposable
+maritime	2	ทางทะเล	marine;naval;nautical	
+offence	2	การทำให้ขุ่นเคือง	upset;insult;outrage	pleasure
+scholar	2	นักวิชาการ	professor;philosopher;pundit;savant	
+stir	2	ปลุกเร้า	wake;excite;arouse	
+superb	2	ดีเลิศ	excellent;magnificent;splendid	
+viable	2	ใช้การได้	feasible;workable;practicable	
+wreck	2	ทำให้เสียหาย	destroy;ruin;demolish	
+collision	2	การขัดแย้ง	conflict;clash;contention;disagreement;discord	
+compassion	2	ความเห็นใจ	sympathy;pity;empathy	
+distress	2	ความกังวลใจ	worry;concern;anxiety;unease	confidence;relief
+execute	2	ดำเนินการ	do;perform;administer	
+feast	2	งานฉลอง	festival;carnival;banquet	
+hike	2	เพิ่มขึ้นอย่างรวดเร็ว	increase;rise;escalate	reduce;decrease;deflate
+lame	2	ไม่ได้เรื่อง	weak;inadequate;clumsy	
+lily	2	บอบบาง	weak;pale;fragile	
+pencil	2	ดินสอ	lead;chalk;charcoal;crayon	
+purse	2	กระเป๋าใส่เงินขนาดเล็ก	clutch;pouch;handbag	
+supervisor	2	ผู้ควบคุมดูแล	manager;boss;foreman;overseer	
+wilderness	2	บริเวณรกร้างว่างเปล่า	waste;barren;wasteland	
+aggregate	2	ผลรวม	whole;total;sum	
+automobile	2	รถยนต์	car;vehicle;auto	
+dull	2	น่าเบื่อ	boring;tedious;tiresome	exciting;fascinating
+fare	2	ค่าโดยสาร	charge;expense;token	
+float	2	ลอยบนผิวน้ำหรือในอากาศ	sail;drift;glide	sink
+grind	2	ทำงานหนัก	labor;routine;drudgery	
+leap	2	กระโดด	spring;jump;bound	
+motive	2	จุดมุ่งหมาย	goal;purpose;aim	
+oppose	2	ต่อต้าน	check;withstand;obstruct	agree;endorse
+robust	2	แข็งแรง	strong;healthy;muscular	frail
+squeeze	2	คั้น	press;crush;squash	
+supervision	2	การดูแลตรวจตรา	control;management;direction;guidance	
+swap	2	แลกเปลี่ยน	trade;exchange;barter	
+terrain	2	ภูมิประเทศ	ground;region;territory	
+workforce	2	แรงงาน	staff;labor;manpower	
+clown	2	ตัวตลก	comedian;joker;wag;jester;harlequin	
+dial	2	หมุนโทรศัพท์	phone;ring;telephone	
+directory	2	สมุดรายนาม	list;file;register;catalogue	
+discharge	2	ไล่ออก	fire;release;dismiss	
+guild	2	สมาคม	society;association;organization	
+jar	2	ขัดแย้ง	conflict;disagree;clash	accord;concur
+mentor	2	ผู้ให้คำปรึกษา	coach;guide;trainer;adviser	
+monk	2	พระสงฆ์	brother;hermit;friar	
+occupy	2	ยึดครอง	capture;seize;invade	free;liberate
+prone	2	มีแนวโน้ม	likely;inclined;apt	
+sanctuary	2	สถานที่ศักดิ์สิทธิ์	temple;shrine;sanctum;chancel	
+sustain	2	ประสบ	experience;suffer;undergo	
+tenure	2	การครอบครอง	ownership;occupation;occupancy	
+affection	2	ความรัก	love;liking;fondness	
+competent	2	มีความสามารถ	fit;capable;skilled	
+donor	2	ผู้บริจาค	supporter;patron;giver;benefactor	
+fierce	2	ดุร้าย	wild;mad;vicious	gentle;tender
+illustration	2	ภาพประกอบ	picture;painting;drawing	
+impose	2	กำหนด	enforce;levy;inflict	
+indicator	2	ตัวบอก	notice;symbol;pointer	
+lounge	2	เอกเขนก	rest;relax;recline	
+polite	2	ได้รับการอบรมมา	refined;cultivated;cultured	
+sculpture	2	รูปแกะสลัก	model;figure;statue	
+enjoyable	2	พอใจ	pleasant;satisfying;delightful;agreeable	boring;unpleasant;hateful
+exterior	2	ภายนอก	outside;outer;outermost	
+refuge	2	ที่หลบภัย	protection;shelter;asylum	
+sack	2	กระสอบ	pocket;sac;pouch	
+shortage	2	ความขาดแคลน	deficit;deficiency;inadequacy	sufficiency;adequacy
+sphere	2	สิ่งแวดล้อม	environment;background;atmosphere	
+terribly	2	อย่างเลวร้าย	badly;horribly;fatally	
+chorus	2	บทเพลงท่อนที่ร้องซ้ำ	theme;melody;refrain	
+ditch	2	ทิ้ง	eliminate;toss;discord	keep;preserve;retain
+esteem	2	ความเคารพ	respect;regard;appreciation	
+gesture	2	การแสดงท่าทาง	sign;signal;motion	
+horizontal	2	ตามแนวนอน	level;plane;flush	vertical
+hostage	2	ตัวประกัน	prisoner;captive;pawn	
+monument	2	อนุสาวรีย์	memorial;token;shrine;headstone	
+particle	2	อนุภาค	bit;scrap;atom;shred	
+rejection	2	การปฏิเสธ	denial;refusal;dismissal	
+reservoir	2	อ่างเก็บน้ำ	lake;tank;basin	
+scrap	2	เศษเล็กๆ	bit;piece;particle;atom;fragment	
+shaft	2	ด้าม	bar;handle;stem;pole;cylinder	
+shepherd	2	ชี้นำ	lead;guide;conduct	
+slope	2	ลาดเอียง	fall;drop;incline	rise;ascend
+terrific	2	อย่างมาก	great;tremendous;immense	
+vault	2	กระโดดโดยเอามือยันพื้น	spring;jump;leap	
+dislike	2	ความไม่ชอบ	aversion;distaste;antipathy	approval;admiration
+foolish	2	โง่	silly;senseless;unwise	wise;clever
+fry	2	เด็กๆ	children;young;offspring	
+midst	2	ตรงกลาง	center;middle;midpoint	
+solidarity	2	ความสามัคคี	unity;loyalty;coherence	
+supernatural	2	เกี่ยวกับเวทมนตร์	magical;mystic;occult	
+tomb	2	หลุมฝังศพ	grave;vault;mausoleum	
+clutch	2	การยึด	catch;grasp;snatch;clasp	
+haul	2	ลาก	pull;drag;tug	push;shove;nudge
+immense	2	มโหฬาร	enormous;gigantic;colossal	
+interfere	2	รบกวน	hinder;impede;obstruct	
+sadness	2	ความเศร้า	depression;misery;sorrow;unhappiness	
+terrace	2	เนินที่ลาดเอียง	green;plot;lawn	
+calculate	2	คาดการณ์ว่า	judge;estimate;gauge	
+dominate	2	ปกครอง	rule;govern;overshadow	
+forgiveness	2	การให้อภัย	pardon;amnesty;remission	
+informal	2	เป็นกันเอง	ordinary;casual;relaxed	formal
+marker	2	เครื่องหมาย	mark;ticket;label	
+marsh	2	บึง	swamp;bog;quagmire	
+renaissance	2	การฟื้นฟูใหม่	revival;renewal;rebirth	
+roast	2	ย่าง	heat;toast;grill	
+rubbish	2	ขยะ	waste;trash;garbage	
+surplus	2	เกิน	extra;excess;superfluous	
+swallow	2	กลืน	eat;consume;devour	
+antique	2	เป็นของโบราณ	old;ancient;archaic	
+commodity	2	สินค้า	stock;goods;wares	
+envelope	2	ซอง	cover;folder;wrapper	
+fringe	2	ใส่ขอบ	edge;trim;rim	
+irony	2	ถ้อยคำแดกดัน	satire;sarcasm;mockery	
+judgement	2	พิพากษา	ruling;verdict;decree	
+prompt	2	กระตุ้น	urge;inspire;provoke;arouse	
+thrust	2	ผลัก	push;pierce;stab;poke	
+carriage	2	ท่าทาง	manner;bearing;posture	
+clarify	2	ทำให้ใสสะอาด	filter;refine;purify	
+diagram	2	แผนภาพ	chart;layout;sketch	
+dismiss	2	อนุญาตให้ออกไปได้	excuse;justify;pardon	
+favorable	2	เป็นที่ชื่นชอบ	welcome;desirable;pleasing	
+mock	2	เยาะเย้ย	ridicule;scorn;scoff	honour;praise;applaud
+obscure	2	คลุมเครือ	vague;ambiguous;indistinct	clear;apparent
+porch	2	ชานบ้าน	gallery;doorstep;piazza;veranda	
+proposition	2	ข้อเสนอ	project;scheme;proposal	
+rim	2	ขอบ	edge;margin;lip	center
+successive	2	ต่อเนื่องกัน	following;serial;consecutive	
+therapeutic	2	เกี่ยวกับการรักษาโรค	corrective;remedial;curative	
+disclose	2	เปิดเผย	reveal;uncover;unveil	
+grill	2	ตะแกรง	grid;rack;griddle	
+monopoly	2	ระบบผูกขาด	trust;copyright;patent;syndicate	
+sincere	2	จริงใจ	honest;faithful;trustworthy;truthful	closed;secretive
+swamp	2	หนองน้ำ	marsh;bog;slough;fen	desert
+synthesis	2	การปะติดปะต่อ	organization;combination;integration	separation
+decay	2	ย่อยสลาย	spoil;rot;degenerate;wither;decompose	
+entertain	2	รับพิจารณา	think;consider;contemplate	
+exploit	2	เอาเปรียบ	use;employ;utilize	
+imply	2	บอกเป็นนัย	suggest;indicate;hint	
+inland	2	อยู่ภายในประเทศ	domestic;interior;onshore	border;coastal;frontier
+obey	2	เชื่อฟัง	comply;conform;accede	disobey
+outright	2	โดยสมบูรณ์	total;complete;absolute	incomplete;imperfect
+prototype	2	สิ่งที่เป็นต้นแบบ	model;ideal;archetype	
+sickness	2	ความเจ็บป่วย	infection;disorder;ailment	
+wholly	2	ทั้งหมด	completely;totally;entirely	partially;piecemeal
+broadly	2	อย่างกว้างขวาง	largely;widely;extensively	
+collectively	2	โดยส่วนรวม	together;altogether;jointly	
+decoration	2	เครื่องราชอิสริยาภรณ์	award;badge;ribbon;emblem;medallion	
+decree	2	พระราชกฤษฎีกา	order;command;edict	
+deliberate	2	คิดรอบคอบ	judge;weigh;ponder	
+despair	2	สิ้นหวัง	quit;surrender;concede	resist;oppose
+dividend	2	เงินปันผล	interest;profit;bonus	
+drift	2	ลอย	sail;float;breeze	
+dye	2	ย้อม	paint;stain;enamel	bleach
+guru	2	ครู	leader;teacher;mentor	
+lace	2	เฆี่ยนให้เป็นแนว	beat;lash;thrash	
+maiden	2	สาวโสด	virgin;maid;damsel	
+murderer	2	ฆาตกร	criminal;killer;assassin;cutthroat	
+nap	2	การงีบ	snooze;doze;siesta	
+pardon	2	ยกโทษ	forgive;overlook;absolve	
+persuade	2	ชักชวน	influence;convince;urge	dissuade
+predecessor	2	บรรพบุรุษ	ancestor;forerunner;antecedent	
+reckless	2	สะเพร่า	rash;careless;thoughtless	
+scent	2	กลิ่น	fragrance;odor;aroma	
+advancement	2	การเลื่อนตำแหน่ง	raise;promotion;elevation	
+competitor	2	ผู้แข่งขัน	opponent;rival;contender	
+flee	2	หลบหนี	escape;shun;elude	
+honorable	2	มีเกียรติ	moral;upright;scrupulous	dishonest;unethical;unscrupulous
+inferior	2	ผู้น้อย	assistant;junior;subsidiary;subordinate	superior
+injustice	2	ความอยุติธรรม	prejudice;unfairness;favoritism	right;fairness
+lid	2	ฝาปิดภาชนะ	top;cover;cap	
+memo	2	กระดาษจดบันทึก	record;notice;memorandum	
+rotten	2	เลวร้าย	nasty;foul;inferior	
+spoil	2	ทำให้เสียหาย	damage;ruin;impair	
+temper	2	อารมณ์โกรธ	anger;rage;sensitivity;impatience;furor	patience
+undergo	2	ประสบ	experience;bear;tolerate;endure	
+colorful	2	มีชีวิตชีวา	bright;lively;vivid;cheerful;colourful	
+conductor	2	ผู้ควบคุม	manager;leader;guide	
+decisive	2	เด็ดเดี่ยว	positive;firm;determined;absolute;definite	
+epidemic	2	โรคระบาด	outbreak;plague;contagion	
+inheritance	2	การรับมรดก	legacy;heritage;bequest;patrimony	
+restrict	2	จำกัด	limit;restrain;confine	free
+seize	2	ฉกฉวย	take;catch;grasp;halt	leave
+skeleton	2	โครงสร้าง	design;draft;outline	
+tick	2	เสียงดังติ๊กๆ	beat;click;tap	
+vent	2	ช่องลม	opening;outlet;duct;ventilator	
+distribute	2	แจกจ่าย	offer;sell;carry	buy;purchase
+modify	2	เปลี่ยนแปลง	change;vary;adjust;alter	
+strap	2	สายหนัง	belt;leash;thong	
+surround	2	ล้อมรอบ	encompass;enclose;encircle	desert;abandon
+distraction	2	สิ่งที่ทำให้ไขว้เขว	confusion;diversion;daze	
+drawer	2	ลิ้นชัก	closet;shelf;cupboard	
+exempt	2	ยกเว้น	release;grant;immunity	
+foam	2	ทำให้เกิดฟอง	bubble;froth;lather	
+forge	2	ปลอมแปลง	fake;duplicate;counterfeit	
+invalid	2	ทุพพลภาพ	sick;disabled;infirm	healthy;valid;robust
+parody	2	การเขียนล้อเลียน	satire;caricature;travesty	truth
+phantom	2	ผี	ghost;specter;apparition	
+prom	2	งานเต้นตำ	ball;dance;gala	
+questionable	2	น่าสงสัย	uncertain;doubtful;dubious	
+queue	2	คิว	line;file;chain;tail	
+render	2	แสดง	play;act;perform	
+specify	2	กำหนด	indicate;cite;designate	
+stab	2	แทง	knife;pierce;thrust	
+variant	2	สิ่งที่ผันแปร	alternative;variation;modification	
+conquer	2	ชนะ	win;defeat;overcome	
+herd	2	ฝูงสัตว์	group;pack;flock	
+immortal	2	เป็นอมตะ	eternal;everlasting;undying	mortal
+literal	2	ตามที่เป็นจริง	exact;reliable;truthful	
+mold	2	หล่อแบบ	form;cast;shape	
+pathway	2	ทาง	way;course;path;route	
+relieve	2	ผ่อนคลาย	comfort;ease;relax	
+undercover	2	ลึกลับ	secret;spy;espionage	
+worm	2	คืบคลาน	creep;crawl;slither	
+activate	2	กระตุ้น	initiate;stimulate;arouse	
+corpse	2	ซากศพ	clay;stiff;cadaver	
+designation	2	ชื่อ	name;tag;label	
+dice	2	เล่นพนันโดยใช้ลูกเต๋า	throw;bet;stake	
+heavenly	2	วิเศษ	delightful;splendid;sublime	average;terrible;ordinary
+horrific	2	น่ากลัว	hideous;frightful;lurid	pleasant
+pinch	2	รัดแน่นเกินไป	hurt;compression;torment	
+stellar	2	เหมือนดาว	heavenly;celestial;spherical	
+stubborn	2	ดื้อรั้น	dogged;obstinate;headstrong	
+gore	2	แทง	cut;slash;slit	
+merge	2	กลืน	mix;blend;fuse	
+migrant	2	ผู้อพยพ	wanderer;vagabond;vagrant	
+noticeable	2	โดดเด่น	prominent;manifest;eminent	unclear
+perfume	2	กลิ่นหอม	scent;incense;aroma	stench
+utilize	2	ทำให้เป็นประโยชน์	apply;employ;consume	
+violate	2	ฝ่าฝืน	break;outrage;infringe	legitimate;obey
+auxiliary	3	เครื่องสนับสนุน	assistant;supplement;helper	
+challenger	3	คู่แข่ง	competition;rival;competitor	
+comfortably	3	อย่างเพียงพอ	sufficiently;adequately;amply	
+folder	3	ที่เก็บเอกสาร	file;portfolio;binder	
+groove	3	ร่อง	channel;notch;trench	
+ingredient	3	ส่วนผสม	element;component;constituent	
+initiate	3	ริเริ่ม	begin;introduce;commence	end;finish;terminate
+nod	3	พยักหน้ารับ	agree;greet;salaam	deny;dissent
+potent	3	มีอำนาจ	great;mighty;influential	weak;powerless
+seizure	3	การจับกุม	taking;arrest;capture	
+singular	3	่ผิดธรรมดา	strange;uncommon;peculiar	average;normal
+skate	3	เล่นเสก็ต	slide;slip;glide	
+vanity	3	ความหยิ่งยะโส	pride;arrogance;conceit	humility;modesty
+whisper	3	กระซิบ	murmur;mumble;mutter	articulate
+anticipate	3	ทำนาย	forecast;predict;foresee	
+coil	3	ขด	ring;roll;loop;twist;scroll	
+contention	3	การโต้แย้ง	argument;controversy;disagreement	
+covenant	3	ข้อตกลงร่วมกัน	contract;agreement;compact	
+dilemma	3	สภาวะลำบาก	problem;crisis;mess	
+disgrace	3	ความเสื่อมเสีย	discredit;dishonor;infamy;disrepute	honor;grace
+excel	3	ดีเยี่ยม	exceed;surpass;transcend	
+flavour	3	รสชาติ	taste;aroma;gusto	
+genus	3	ตระกูลของพืชและสัตว์	order;kind;class;sort;rank	
+pact	3	ข้อสัญญา	settlement;treaty;compact;accord	
+paramount	3	อยู่สูงสุด	supreme;eminent;predominant	
+patron	3	ผู้อุปถัมภ์	supporter;sponsor;promoter	
+regain	3	ได้คืน	recover;retrieve;recapture	
+renew	3	ทำใหม่	rebuild;remake;redo	
+revolt	3	ปฏิวัติ	resist;rebel;mutiny	
+solitary	3	โดดเดี่ยว	alone;sole;lonely	social
+sorrow	3	ความเศร้าใจ	grief;pity;sensitivity	
+termination	3	การสิ้นสุด	end;finish;terminus	
+atom	3	ปริมาณที่น้อยมาก	particle;fragment;mite	
+choke	3	สำลัก	stifle;suffocate;smother	
+disguise	3	ปลอมตัว	hide;conceal;repress	reveal;expose
+feasible	3	เป็นไปได้	possible;imaginable;practicable	impossible
+impulse	3	แรงกระตุ้น	drive;urge;whim;caprice	
+integrate	3	ผสมผสาน	join;combine;incorporate	
+intentional	3	กระทำอย่างตั้งใจ	intended;voluntary;deliberate	
+miniature	3	เล็กมาก	small;tiny;diminutive	
+obstacle	3	อุปสรรค	bar;barrier;hindrance	clearance
+perceive	3	รับรู้	know;experience;sense	
+persecution	3	การก่อกวน	exile;affliction;banishment	
+philosopher	3	นักปราชญ์	sage;guru;thinker	
+plantation	3	สวน	estate;ranch;manor	
+specimen	3	ตัวอย่าง	example;model;instance	anomaly
+strive	3	ต่อสู้	battle;flight;contend	
+temptation	3	การล่อ	attraction;lure;fascination;inducement	
+tow	3	พ่วง	pull;drag;haul	
+disadvantage	3	ข้อเสีย	difficulty;disruption;annoyance	advantage
+energetic	3	มีพลัง	active;vigorous;forceful	
+hazardous	3	เป็นอันตราย	dangerous;risky;perilous	safe;secure
+illustrate	3	แสดงตัวอย่าง	explain;demonstrate;exemplify	
+magistrate	3	เจ้าหน้าที่ฝ่ายปกครอง	officer;justice;jurist	
+salute	3	สดุดี	praise;compliment;commemorate	denounce
+spontaneous	3	เป็นไปตามธรรมชาติ	natural;unconscious;instinctive	studied;cautious
+stove	3	ห้องอบ	oven;furnace;kiln	
+vista	3	ทิวทัศน์	view;scene;prospect	
+appoint	3	มอบหมาย	name;select;elect;designate	
+chronicle	3	เหตุการณ์ในอดีต	story;history;account	
+crisp	3	ชัดเจน	clear;sharp;brisk	
+dissertation	3	ปริญญานิพนธ์	report;essay;thesis	
+fin	3	ครีบ	ridge;spine;paddle;flipper	
+idle	3	ไม่มีประโยชน์	silly;trivial;frivolous	
+irregular	3	ไม่เรียบ	crooked;uneven;bumpy	regular
+peek	3	แอบดู	glance;glimpse;peep	stare
+pottery	3	เครื่องปั้นดินเผา	porcelain;ceramics;earthenware	
+prairie	3	ทุ่งหญ้า	grassland;savanna;steppe	
+prank	3	การล้อเล่น	game;joke;escapade	
+psychiatrist	3	จิตแพทย์	analyst;therapist;shrink	
+spear	3	หอก	lance;pike;javelin	
+stain	3	คราบ	mark;spot;blot	
+stylish	3	นำสมัย	smart;chic;fashionable	
+wrath	3	ความโกรธเคือง	anger;rage;fury	love;affection;fondness
+emphasize	3	ให้ความสำคัญ	stress;highlight;accentuate	
+flock	3	ูแห่กันไปป	mass;crowd;gather	spread;scatter
+helpless	3	หมดหนทาง	vulnerable;powerless;impotent	powerful;invulnerable
+monarch	3	พระมหากษัตริย์	king;queen;emperor	
+plaque	3	แผ่นเหล็กหรือหินสลัก	plate;tablet;slab	
+solicitor	3	ทนาย	attorney;lawyer;counselor	
+takeover	3	การยึด	revolution;coup;mutiny;insurrection	compliance
+defect	3	ข้อบกพร่อง	deficiency;flaw;blemish	strength;adequate
+drown	3	จมน้ำ	sink;dive;dip	
+manifest	3	เป็นที่เข้าใจแจ่มแจ้ง	clear;obvious;visible;evident	
+protector	3	ผู้ปกป้อง	guardian;sponsor;safeguard	
+reel	3	ม้วน	roll;spin;whirl	
+rehearsal	3	การฝึกซ้อม	practice;exercise;drill	
+revive	3	ฟื้นคืนสติ	recover;refresh;revitalize	
+staple	3	สำคัญ	main;chief;essential;principal	
+strand	3	ชายฝั่ง	beach;coast;shore	
+suppression	3	การอดกลั้น	restraint;repression;constraint	
+cite	3	อ้าง	mention;quote;refer	
+dent	3	แอ่ง	hole;hollow;cavity	hill;bump
+depart	3	เบี่ยงเบน	change;vary;deviate;diverge	agree;concur
+govern	3	ปกครอง	rule;dominate;supervise	
+lure	3	ล่อใจ	attract;seduce;tempt;entice;allure	repel
+mist	3	หมอก	smoke;cloud;fog	
+mole	3	กำแพงหินที่สร้างในทะเล	groin;jetty;bulwark;breakwater	
+molecule	3	โมเลกุล	bit;particle;atom	mass
+parcel	3	พัสดุ	portion;package;container;bundle;batch	
+partition	3	การแบ่งแยก	separation;detachment;rupture	union;merger
+peculiar	3	ประหลาด	unique;strange;singular	average;normal
+protagonist	3	ตัวเอก	hero;warrior;heroine	
+stimulate	3	กระตุ้น	encourage;provoke;arouse	
+susceptible	3	มีจิตใจที่อ่อนแอ	vulnerable;liable;inclined	
+verge	3	ริม	edge;margin;rim;kerb	body;center;inside
+vibrant	3	มีชีวิตชีวา	exciting;energetic;vigorous	
+advertise	3	ลงโฆษณา	sell;promote;publicize	
+dominion	3	การควบคุม	power;control;rule;authority	anarchy;bondage
+erase	3	ลบ	delete;rub;obliterate	
+forbid	3	ห้าม	ban;prohibit;disallow	allow;permit
+imperative	3	จำเป็น	necessary;crucial;unavoidable	
+ineffective	3	ใช้การไม่ได้	incompetent;impractical;ineffectual	capable;efficient;productive
+manly	3	เป็นลูกผู้ชาย	strong;brave;fearless	
+mute	3	ใบ้	dumb;silent;speechless	
+peripheral	3	อยู่ที่เส้นรอบวง	surface;external;outer;roundabout	
+remark	3	สังเกต	notice;observe;perceive	
+suppress	3	อดกลั้น	contain;restrain;repress	
+tangible	3	ชัดเจน	real;concrete;visible	intangible
+veil	3	คลุม	cover;hide;mask;disguise	reveal;uncover
+chord	3	ผสมผสาน	arrange;blend;harmonize	
+crest	3	ยอด	top;tip;peak	
+discomfort	3	ความไม่สะดวกสบาย	pain;misery;ache	
+fetch	3	ไปเอามา	take;bring;carry;retrieve	
+formidable	3	ยากที่จะจัดการ	hard;difficult;tough	easy;simple
+maze	3	ทางวกวน	puzzle;labyrinth;tangle	
+narrowly	3	อย่างแคบๆ	limited;shallow;biased	widely;broad
+panther	3	เสือดำ	jaguar;puma;wildcat	
+salvage	3	กอบกู้	save;rescue;recover	
+speedy	3	รวดเร็ว	quick;rapid;nimble	
+standpoint	3	ทัศนคติ	opinion;attitude;viewpoint	
+sway	3	ครอบงำ	influence;affect;persuade;induce	
+undermine	3	ทำให้กร่อน	wreck;sabotage;subvert	reinforce
+veto	3	ห้าม	ban;forbid;prohibit	
+withstand	3	ทนต่อ	resist;oppose;endure	
+woodland	3	ป่าไม้	forest;woods;jungle	
+accustomed	3	คุ้นเคย	usual;customary;habitual	
+dread	3	ความน่ากลัว	horror;panic;terror	courage;bravery
+dub	3	ขนานนาม	name;nickname;surname;designate	
+lever	3	งัด	prize;jimmy;pry	
+mileage	3	ระยะทางเป็นไมล์	distance;extent;span	
+sewer	3	ท่อน้ำเสีย	tube;drain;conduit	
+smack	3	การตบ	hit;pat;spank	
+sultan	3	สุลต่าน	king;emperor;ruler	
+supremacy	3	อำนาจสูงสุด	sovereignty;domination;mastery	
+swell	3	ทันสมัย	grand;stylish;fashionable	
+symptom	3	เครื่องแสดง	sign;mark;indication	
+align	3	จัดให้เป็นแนวเดียวกัน	arrange;straighten;aline	
+amnesty	3	นิรโทษกรรม	forgiveness;pardon;reprieve	
+flick	3	หวด	hit;strike;flip	
+hash	3	สับ	grind;crunch;mince	
+inactive	3	เกียจคร้าน	lazy;idle;sluggish	active
+paradox	3	สิ่งผิดปกติ	puzzle;anomaly;riddle	
+periodic	3	เป็นช่วงเวลา	seasonal;recurrent;periodical	
+plead	3	สารภาพ	present;answer;declare	
+portray	3	วาดภาพ	picture;draw;paint;sketch;illustrate	
+refrain	3	งดเว้น	avoid;cease;abstain	
+reproduce	3	สืบพันธุ์	breed;spawn;procreate	
+squash	3	บด	press;crush;compress	
+temporal	3	เกี่ยวกับทางโลก	secular;mundane;earthly	
+warp	3	ทำให้บิดงอ	twist;bend;distort	
+aquatic	3	เกี่ยวกับทะเล	marine;oceanic;saltwater	
+damp	3	ทำให้บรรเทา	reduce;diminish;allay	
+dim	3	มัว	thick;foggy;hazy	clear;bright;distinct
+fuse	3	รวมเข้าด้วยกัน	combine;blend;unite	
+gale	3	ลมแรง	wind;draft;blast	breeze
+tally	3	นับ	total;count;sum	
+unanimously	3	อย่างเป็นเอกฉันท์	collectively;universally;harmoniously	
+unfamiliar	3	ไม่คุ้นเคย	different;strange;unusual	regular;usual;familiar
+vile	3	ไร้ค่า	foul;worthless;loathsome	
+affinity	3	ความรู้สึกชอบพอ	sympathy;liking;fondness	
+chap	3	ผู้ชาย	man;boy;fellow	
+crank	3	ข้อเหวี่ยง	handle;arm;lever	
+disgust	3	ความขยะแขยง	dislike;loathing;distaste	
+exquisite	3	สวยงาม	beautiful;delicate;elegant	
+factual	3	เกี่ยวกับข้อเท็จจริง	real;true;actual;exact	
+handicap	3	อุปสรรค	disadvantage;impediment;hindrance	benefit;advantage
+infringement	3	การฝ่าฝืน	violation;disobedience;encroachment	
+invade	3	เหยียบย่ำ	overrun;permeate;infest	
+paradigm	3	ตัวอย่าง	model;prototype;mold	
+perpetual	3	์ตลอดไป	eternal;everlasting;unending;ageless	temporary
+resentment	3	ความไม่พอใจ	offense;bitterness;displeasure	
+stint	3	จำกัด	limit;restrain;confine	
+storey	3	ชั้นของตึกหรืออาคาร	story;level;floor	
+symposium	3	การประชุมสัมมนา	conference;discussion;parley	
+waiter	3	บริกรชาย	server;attendant;steward	
+weary	3	เหนื่อยอ่อน	spent;tired;exhausted	
+accusation	3	ข้อกล่าวหา	charge;indictment;allegation	
+agony	3	ความทรมาน	suffering;torture;distress	
+caste	3	ชนชั้นหรือกลุ่มในสังคม	level;class;rank	
+contender	3	คู่ต่อสู้	rival;competitor;challenger	
+flaw	3	ตำหนิ	crack;breach;fissure	
+meadow	3	ทุ่งหญ้า	field;lea;pasture	
+motivate	3	กระตุ้น	move;cause;prompt;stimulate;induce	discourage;soothe
+ordinance	3	กฎหมาย	order;law;rule	
+poke	3	เข้าไปยุ่ง	nose;meddle;intrude	
+quarry	3	เหยื่อ	victim;chase;prey	
+restless	3	กระสับกระส่าย	nervous;unstable;unsettled	
+sarcastic	3	ช่างเสียดสี	ironic;satirical;sardonic	
+scholarly	3	คงแก่เรียน	cultured;erudite;studious	
+strait	3	ความทุกข์ยากลำบาก	difficulty;distress;hardship	
+abide	3	ทน	stand;tolerate;endure	
+admiration	3	การชื่นชม	respect;regard;praise	
+avail	3	ให้ประโยชน์	benefit;profit;assist	
+disrupt	3	ทำให้ยุ่งเหยิง	disorder;confuse;interrupt;disturb	order;organize
+duplicate	3	สำเนา	copy;replica;photocopy	original
+economical	3	ประหยัด	prudent;frugal;thrifty	
+elastic	3	ยืดหยุ่น	spring;flexible;stretchy	
+fluffy	3	นุ่มและเบา	soft;fuzzy;downy	hard;stiff
+garment	3	แต่งตัว	dress;clad;clothe	undress
+heap	3	กอง	pile;stack;mound	
+muse	3	ตรึกตรอง	think;deliberate;contemplate;ponder;meditate	
+nucleus	3	ใจกลาง	heart;center;core;essence;nub	
+sermon	3	การเทศนา	address;lecture;doctrine	
+slender	3	มีน้อย	little;scant;meagre	
+sloppy	3	ยุ่งเหยิง	messy;disorderly;untidy	neat;tidy;orderly
+competence	3	ความสามารถ	skill;capability;proficiency;competency	
+constituent	3	องค์ประกอบ	element;component;ingredient	
+dictate	3	ควบคุม	rule;command;compel	
+drip	3	หยดน้ำ	drop;drain;trickle	
+emblem	3	สัญลักษณ์	sign;symbol;badge	
+fearful	3	น่าเกรงกลัว	afraid;nervous;apprehensive	brave;courageous
+rotate	3	หมุน	spin;reel;whirl	
+seaside	3	ชายทะเล	beach;coast;strand;waterfront;waterside	
+swipe	3	ตีอย่างแรง	hit;strike;slap	
+cashier	3	ไล่ออก	reject;dismiss;discard	
+combustion	3	ความวุ่นวาย	disturbance;turmoil;tumult	
+dwell	3	อาศัย	live;lodge;reside	go;leave;depart
+fiery	3	ลุกเป็นไฟ	glowing;blazing;flaming	
+intercept	3	สกัด	stop;block;seize;obstruct	
+invent	3	สร้างสรรค์	create;originate;devise	
+jolly	3	ร่าเริง	happy;cheerful;jovial	unhappy
+majestic	3	ยิ่งใหญ่	grand;dignified;exalted;sumptuous	
+satisfactory	3	เพียงพอ	enough;sufficient;adequate	
+secrecy	3	ความลับ	secret;silence;mystery	
+wary	3	ระมัดระวัง	alert;cautious;watchful	careless;unguarded
+commute	3	แลกเปลี่ยน	change;exchange;interchange	
+contend	3	โต้เถียง	debate;argue;fence	
+din	3	เสียงอึกทึก	uproar;clatter;clamor	
+disturb	3	รบกวน	worry;upset;distress	calm;comfort
+endeavor	3	ความพยายาม	try;effort;attempt	
+follower	3	ผู้ติดตาม	supporter;disciple;adherent	objector
+fraternity	3	สมาคม	club;association;fellowship	
+implication	3	ความหมายโดยนัย	assumption;inference;connotation	
+induce	3	ชักชวน	influence;convince;persuade	
+irrational	3	ไม่มีเหตุผล	absurd;unreasonable;illogical	logical;rational
+promoter	3	ผู้สนับสนุน	agent;booster;advertiser	
+rue	3	รู้สึกเสียใจ	regret;repent;lament	
+savvy	3	ปัญญา	understand;ability;wisdom;judgment;diplomatic	
+vapor	3	ไอน้ำ	steam;fog;mist;smog	
+acquaintance	3	คนรู้จัก	associate;neighbor;colleague	
+amend	3	ทำให้ถูกต้อง	correct;revise;mend	
+cater	3	จัดหาให้	provide;supply;provision	
+colourful	3	มีชีวิตชีวา	bright;lively;colorful;vivid;cheerful	
+comrade	3	เพื่อนสนิท	associate;companion;intimate	
+deity	3	พระเจ้า	god;goddess;deva	
+fearless	3	กล้าหาญ	brave;resolute;unafraid	cowardly
+luxurious	3	หรูหรา	rich;lavish;sumptuous	squalid
+portrayal	3	การวาดภาพคน	painting;drawing;photograph;sketch	
+retaliation	3	การแก้แค้น	revenge;vengeance;reprisal	
+wonderfully	3	อย่างน่าประหลาดใจ	remarkably;admirably;excellently	
+administer	3	จัดการ	control;conduct;govern	
+descriptive	3	พรรณา	literary;imaginary;figurative	
+expire	3	ตาย	die;depart;perish	
+flair	3	เก๋	style;chic;panache	
+invaluable	3	ประมาณค่ามิได้	valuable;precious;priceless	cheap;worthless
+menace	3	ภัยอันตราย	risk;danger;hazard	protection
+mitigate	3	ทำให้ลดน้อยลง	moderate;alleviate;lessen	
+nausea	3	อาการคลื่นไส้	contempt;disgust;aversion	liking;willingness;readiness
+prominence	3	คุณสมบัติเด่น	influence;distinction;renown	
+prosecute	3	ปฏิบัติให้ลุล่วง	continue;finish;execute	
+sect	3	นิกาย	group;party;division;branch;denomination	
+stroll	3	เดินเล่น	wander;promenade;ramble	
+vase	3	แจกัน	jar;pottery;urn	
+vat	3	ภาชนะขนาดใหญ่	tank;barrel;keg;cistern	
+evacuate	3	ถ่าย ออก	clear;empty;void	
+fragrance	3	กลิ่นหอม	scent;balm;aroma	stink;stench
+overlook	3	พลาดไป	miss;pass;omit	watch;notice
+quota	3	โควตา	rate;portion;ration	
+reap	3	ได้รับผลตอบแทน	gain;obtain;acquire	
+rebound	3	สะท้อนกลับ	bounce;recoil;ricochet	
+recess	3	การหยุดพักผ่อน	rest;pause;interlude	
+sentimental	3	รู้สึกมากกว่าปกติ	emotional;susceptible;idealistic	
+snatch	3	คว้า	grab;seize;nab	release;drop
+spooky	3	น่ากลัว	weird;scary;ominous	
+suspense	3	ความไม่แน่นอนใจ	doubt;uncertainty;apprehension	
+alleviate	3	ทำให้บรรเทา	relieve;soothe;allay	
+conceal	3	ปกปิด	cover;hide;secrete	
+eruption	3	การระเบิด	explosion;burst;outburst	
+fidelity	3	ความจงรักภักดี	honesty;allegiance;fealty	
+forefront	3	แถวหน้า	front;beginning;fore	back;rear
+inherit	3	สืบต่อ	obtain;acquire;accede	miss
+initiation	3	การริเริ่ม	introduction;entrance;installation	
+jeopardy	3	การเสี่ยงอันตราย	risk;hazard;peril	security;safety
+mediocre	3	ธรรมดา	average;plain;ordinary	
+practise	3	ฝึกซ้อม	review;train;exercise;drill	
+sensational	3	น่าดึงดูดใจ	exciting;dramatic;marvelous	
+socket	3	เบ้าปลั๊กตัวเมีย	opening;holder;outlet	
+tyranny	3	ผู้ปกครองซึ่งกดขี่	oppression;cruelty;severity	
+uphold	3	สนับสนุน	back;support;aid	
+anterior	3	อยู่ข้างหน้า	front;forward;fore	backward
+appendix	3	ภาคผนวก	supplement;attachment;addendum	
+derive	3	กลายมาจาก	stem;arise;descend;originate	
+empower	3	ให้อำนาจ	grant;permit;authorize	
+foe	3	ศัตรู	enemy;opponent;adversary	friend;ally
+introductory	3	เป็นการเกริ่นนำ	first;initial;preliminary	
+outlaw	3	ทำให้เป็นสิ่งผิดกฎหมาย	ban;forbid;prohibit	
+parachute	3	กระโดดร่ม	jump;leap;glide	
+perennial	3	ยาวนาน	constant;continual;incessant	
+quotation	3	สิ่งที่อ้างอิงถึง	quote;citation;excerpt	
+ridiculously	3	อย่างน่าขำ	insanely;absurdly;humorously	
+symmetry	3	การมีสัดส่วนที่รับกัน	balance;proportion;harmony	
+syndicate	3	สมาคม	company;union;association;organization	
+annex	3	เพิ่มเข้าไป	join;attach;append;affix	
+hind	3	ด้านหลัง	rear;posterior;hinder	
+mixer	3	เครื่องผสม	blender;shaker;juicer	
+paycheck	3	เช็คเงินค่าจ้าง	income;wage;earnings	
+picturesque	3	สวย	graphic;scenic;pictorial	
+synonymous	3	มีความหมายเหมือนกัน	similar;equivalent;parallel	contrary
+catchy	3	โกง	tricky;misleading;deceptive	
+coincide	3	พ้องกัน	match;agree;square;admit;accord	differ;contradict
+commemorate	3	ฉลอง	remember;honor;celebrate;honour;admire	
+intellect	3	ปัญญา	mind;brain;mentality	
+interchange	3	สับกัน	exchange;switch;swap	
+lapse	3	การพลาดพลั้ง	failure;mistake;fault	
+loot	3	ปล้นสะดม	rob;sack;spoil;plunder	
+peg	3	ตอกหมุด	hold;clip;staple	
+slab	3	แผ่นหนา	bit;slice;chunk	
+tariff	3	พิกัดอัตราภาษีศุลกากร	rate;tax;charge;duty	
+accumulate	3	เก็บสะสม	store;collect;heap	
+avalanche	3	ปริมาณมาก	plenty;flood;deluge	
+blueprint	3	พิมพ์เขียว	plan;design;draft	
+disposition	3	แนวโน้มที่จะทำบางสิ่ง	bias;bent;inclination	
+ecstasy	3	ความปิติยินดี	joy;delight;rapture	
+fascination	3	ความหลงใหล	charm;attraction;enchantment	repulsion
+revise	3	แก้ไข	correct;update;modify	
+rinse	3	ชำระล้าง	clean;wash;bath	
+sublime	3	สูงส่ง	noble;majestic;exalted	
+terrestrial	3	เกี่ยวกับโลก	physical;worldly;earthly	
+wharf	3	ท่าเรือ	pier;quay;jetty	
+anomaly	3	ความผิดปกติ	abnormality;oddity;peculiarity	
+crate	3	กล่องขนาดใหญ่	box;cage;carton	
+crave	3	ปรารถนา	need;desire;covet	
+eddy	3	กระแสวน	swirl;whirlpool;whirl	
+guise	3	ปลอมตัว	hide;disguise;conceal	
+intrinsic	3	เนื้อแท้	real;natural;congenital	extrinsic
+memorandum	3	บันทึกข้อความ	record;note;message;notice;memo	
+moderation	3	ความพอประมาณ	controlling;limiting;temperance	
+unmarried	3	ยังไม่ได้แต่งงาน	single;virgin;bachelor;maiden	married
+despicable	3	เลวทราม	mean;abject;contemptible	
+disconnect	3	ตัดขาดจากกัน	part;break;divide	join;unite
+immoral	3	ผิดทำนองคลองธรรม	wicked;sinful;unethical	pure;moral;pious
+inefficient	3	ไร้ประสิทธิภาพ	incapable;ineffective;incompetent	
+mitigation	3	การผ่อนคลาย	reduction;moderation;alleviation	
+serpent	3	สัตว์เลื้อยคลานจำพวกงู	snake;viper;reptile	
+simplify	3	ทำให้ง่ายขึ้น	ease;facilitate;clarify;interpret	confuse;hinder;complicate
+siren	3	เสียงหวอ	signal;horn;whistle	
+smear	3	ละเลง	spread;wipe;rub	
+stalk	3	ลำต้น	stem;trunk;axis	
+stormy	3	รุนแรง	violent;savage;turbulent	
+swat	3	ตีอย่างแรง	hit;blow;slap;smack;swipe	
+vigorous	3	กระฉับกระเฉง	active;lively;energetic	
+wrongly	3	อย่างผิดพลาด	badly;unfairly;wrongfully	
+cunning	3	เจ้าเล่ห์	tricky;sly;crafty	
+dorsal	3	เกี่ยวกับส่วนหลัง	back;spinal;posterior;lumbar	
+endeavour	3	พยายาม	try;attempt;strive	
+enroll	3	สมัคร	join;enter;register	
+greasy	3	เป็นน้ำมัน	dirty;fatty;spotty	clean
+hideous	3	น่ากลัว	dreadful;horrendous;ghastly	attractive;pleasant;appealing
+inlet	3	ช่อง	mouth;passage;valve;intake	
+kudos	3	การสรรเสริญ	honor;praise;prestige	
+mould	3	หล่อแบบ	form;cast;shape	
+oppressive	3	ปกครองอย่างกดขี่	cruel;unjust;tyrannical	
+patronage	3	การอุปถัมภ์	contribution;backing;donation	
+pinnacle	3	จุดสุดยอด	peak;summit;zenith	bottom;nadir
+sew	3	เย็บ	bind;stitch;seam	rip;ravel
+stout	3	กล้าหาญ	brave;bold;courageous	cowardly;timid
+stump	3	ตอไม้	butt;snag;shrub	
+subordinate	3	ผู้ใต้บังคับบัญชา	assistant;junior;inferior	
+unfold	3	เปิดเผย	show;reveal;disclose	
+daft	3	โง่	stupid;silly;foolish	
+everlasting	3	ตลอดกาล	eternal;perpetual;unending	
+frenzy	3	ความบ้าคลั่ง	rage;craze;furor	peace
+indifferent	3	เป็นกลาง	neutral;detached;impartial	partial;biased
+mania	3	ความคลั่งไคล้	madness;craze;lunacy	
+patio	3	นอกชาน	deck;terrace;porch;courtyard;veranda	
+seam	3	ชั้นหินบางๆ	layer;vein;stringer;lode	
+simulate	3	เลียนแบบ	copy;fake;imitate	
+sturdy	3	แข็งแกร่ง	robust;hardy;durable	
+collusion	3	การสมรู้ร่วมคิด	trick;conspiracy;intrigue;complicity	
+discreet	3	สุขุมรอบคอบ	cautious;prudent;tactful	rash
+dizzy	3	โง่	stupid;absurd;ludicrous	sensible
+grit	3	ความอดทน	courage;bravery;pluck	
+horrendous	3	น่ากลัว	horror;scary;dreadful	lovely;pleasant
+limp	3	เหนื่อยอ่อน	tired;weary;fatigued	
+lunatic	3	บ้า	crazy;insane;demented	
+miraculous	3	น่าอัศจรรย์	amazing;wonderful;astonishing	
+mourn	3	เศร้าโศก	regret;sorrow;grieve	celebrate;rejoice
+mundane	3	เกี่ยวกับโลก	normal;ordinary;earthly	
+sanction	3	การอนุมัติ	approval;permission;permit	rejection;refusal
+shack	3	กระท่อม	shed;hut;shanty	
+sire	3	บิดา	father;dad;daddy	
+stride	3	การก้าวหน้า	development;progress;advancement	
+stringent	3	เข้มงวด	severe;strict;rigorous;restrictive	
+torrent	3	กระแสน้ำเชี่ยว	flood;overflow;deluge	
+camouflage	3	อำพราง	cover;disguise;conceal	
+chiefly	3	อย่างสำคัญที่สุด	mainly;primarily;principally	
+cultivate	3	เพาะปลูก	grow;plant;farm	
+defy	3	ฝ่าฝืน	break;violate;disobey	obey
+divert	3	เบี่ยงเบน	shift;distract;deviate;diverge	
+hitch	3	ผูก	chain;bind;fasten	free;loose
+intrusion	3	การบุกรุก	invasion;trespass;encroachment	
+inverse	3	ตรงกันข้าม	opposite;reverse;contrary	direct
+irritation	3	ความขุ่นเคือง	anger;annoyance;indignation	pleasure
+override	3	มีโอกาสเหนือกว่า	exceed;outweigh;predominate	
+solitude	3	การอยู่โดดเดี่ยว	privacy;withdrawal;isolation	
+stumble	3	การผิดพลาด	mistake;error;blunder	
+agile	3	กระฉับกระเฉง	quick;nimble;spry	
+awfully	3	อย่างเลวร้าย	badly;poorly;horribly	
+embarrass	3	ทำให้ลำบาก	hinder;hamper;obstruct	
+expulsion	3	การขับไล่	dismissal;purge;ejection	
+hoop	3	ห่วง	ring;circle;loop	
+monstrous	3	ชั่วร้าย	cruel;brutal;beastly	kindly
+sentinel	3	ผู้เฝ้ายาม	guard;sentry;watchman	
+solemn	3	เอาจริงเอาจัง	serious;practical;nonsense	frivolous;nonsensical
+substantive	3	มากมาย	large;significant;ample	
+unleash	3	ปล่อย	release;loose;unlock;undo;loosen	chain;lock;bind
+untrue	3	ไม่ถูกต้อง	wrong;incorrect;inaccurate	correct;accurate
+verbally	3	ทางคำพูด	literally;spoken;orally	
+cohort	3	เพื่อนร่วมงาน	partner;companion;ally	
+cuddle	3	กอดด้วยความรักใคร่	hold;embrace;hug	
+distrust	3	คลางแคลงใจ	doubt;contest;beware	believe;trust
+etiquette	3	มารยาท	custom;manners;decorum	
+familiarity	3	ความเชี่ยวชาญ	experience;knowledge;mastery	
+gorge	3	ช่องเขา	canyon;ravine;chasm	
+joyful	3	เปี่ยมไปด้วยความสุข	happy;joyous;elated	sad;unhappy
+motif	3	บรรทัดฐาน	subject;theme;topic	
+peril	3	การตกอยู่ในอันตราย	risk;hazard;jeopardy	
+shear	3	ตัด	shave;shorten;sever;cleave	lengthen
+strife	3	การแข่งขันกัน	competition;conflict;struggle;rivalry	peace
+fab	3	ดีมาก	wonderful;fabulous;marvellous	
+graceful	3	นุ่มนวล	fine;elaborate;exquisite	
+heartbreak	3	อาการไข้ใจ	grief;sorrow;heartache	
+hinder	3	ขัดขวาง	block;impede;obstruct	advance;promote
+inhibition	3	การขัดขวาง	restraint;repression;hindrance	
+misty	3	ปกคลุมด้วยหมอก	dim;foggy;hazy	clear
+preface	3	เขียนคำนำ	begin;introduce;precede	
+soar	3	บินสูงขึ้นไปในอากาศ	rise;fly;wing;tower;sail	
+spruce	3	เรียบร้อยงดงาม	smart;neat;trim;dapper	
+thinker	3	นักคิด	intellectual;sage;philosopher;savant	
+visibly	3	อย่างชัดแจ้ง	clearly;obviously;noticeably	
+adversity	3	เคราะห์กรรม	trouble;reverse;misfortune	
+compile	3	รวบรวม	collect;gather;amass	
+deceive	3	หลอกลวง	trick;betray;mislead	
+downright	3	โดยสิ้นเชิง	clear;obvious;visible;distinct;vivid	invisible;unclear;indistinct
+elevate	3	ยกระดับขึ้น	advance;promote;upgrade	
+expansive	3	ขยายออกได	broad;extensive;widespread	
+gutter	3	รางน้ำ	drain;ditch;trench	hill
+inquire	3	สืบหาความจริง	investigate;examine;inspect	
+jumbo	3	ขนาดใหญ่	huge;giant;immense	
+lash	3	เฆี่ยน	hit;beat;strike	
+rumour	3	ข่าวลือ	scandal;gossip;hearsay	
+slime	3	เลน	mud;sludge;ooze	
+sow	3	หว่านเมล็ดพืช	plant;seed;disseminate	
+surrogate	3	ตัวแทน	deputy;substitute;proxy	
+synopsis	3	สาระสำคัญ	summary;outline;compendium	
+conserve	3	ทำให้ปลอดภัย	save;maintain;preserve	
+designate	3	กำหนด	mark;detail;indicate	
+douche	3	ฉีดล้างร่างกาย	clean;flush;cleanse	pollute
+enlist	3	สมัครเป็นทหาร	join;register;enroll	
+inward	3	ในใจ	inside;internal;inner	outward
+microscopic	3	มีขนาดเล็กมาก	minute;invisible;diminutive	
+midday	3	เที่ยงวัน	afternoon;noon;meridian	
+moan	3	คราง	cry;groan;wail	
+opaque	3	มัว	dim;cloudy;murky	transparent;translucent
+roadway	3	ถนน	road;path;highway	
+saturation	3	การทำให้อิ่มตัว	overload;soaking;fullness	
+scarcity	3	ความขาดแคลน	deficiency;rarity;inadequacy	
+stun	3	ทำให้ตะลึงงัน	shock;amaze;daze	
+tack	3	ติดหรือเกี่ยวกับ	pin;nail;fasten	
+weep	3	ร้องไห้	cry;sob;whimper	
+adolescence	3	ช่วงวัยรุ่น	youth;teens;puberty	
+analogous	3	คล้ายกัน	like;similar;comparable	
+decorate	3	ประดับ	grace;deck;array;ornament;garnish	
+dresser	3	ตู้ที่มีลิ้นชัก	chest;closet;wardrobe	
+glare	3	ถลึงตา	stare;gaze;gape	
+infect	3	ทำให้ติดเชื้อ	affect;pollute;contaminate	
+interruption	3	การขัดจังหวะ	break;suspension;pause	
+itch	3	ปรารถนา	long;crave;yearn	dislike;repulse
+mastermind	3	ผู้ริเริ่มโครงการ	leader;expert;organizer	
+mischief	3	ความเสียหาย	damage;injury;harm	
+pasture	3	ปล่อยให้สัตว์เล็มหญ้า	eat;feed;graze	
+pertinent	3	เข้าเรื่อง	appropriate;relevant;apt	irrelevant
+plentiful	3	มากมาย	ample;fruitful;copious	rare
+soften	3	อ่อนนุ่มลง	dissolve;diminish;lessen	solidify
+souvenir	3	ของที่ระลึก	remainder;token;relic	
+temperament	3	อารมณ์	mood;temper;disposition	
+affectionate	3	รักใคร่	loving;tender;fond	
+appliance	3	เครื่องใช้	instrument;implement;apparatus	
+enamel	3	เคลือบ	coat;veneer;varnish	
+escalate	3	ทำให้เพิ่มขึ้น	increase;intensify;heighten	
+fiercely	3	อย่างดุร้าย	wildly;violently;horribly	reasonably;mildly
+ingenious	3	ชาญฉลาด	bright;intelligent;clever	
+jab	3	แทง	thrust;stab;poke	
+maroon	3	ปล่อยทิ้งไว้	leave;abandon;isolate	
+phony	3	ของปลอม	fake;fraud;counterfeit	
+ponder	3	ครุ่นคิด	consider;deliberate;meditate	
+prowess	3	ความกล้าหาญ	courage;bravery;valor	
+slay	3	ฆ่าทารุณ	murder;slaughter;assassinate	
+unavoidable	3	ไม่สามารถหลีกเลี่ยงได้	inevitable;impending;inescapable	
+vie	3	แข่งขัน	compete;rival;strive	
+acidic	3	เป็นกรด	acid;biting;corrosive	
+capitalize	3	ได้ผลประโยชน์	benefit;gain;profit	
+cognition	3	การรับรู้	knowing;insight;perception	
+deem	3	คิดว่า	think;believe;regard	
+inhibit	3	ยับยั้ง	hinder;restrain;obstruct	reveal
+latch	3	ใส่กลอน	close;secure;hook;bolt;fasten	
+ludicrous	3	น่าเย้ยหยัน	absurd;comical;laughable	
+perseverance	3	ความพยายาม	endurance;stamina;fortitude	weakness
+populace	3	ประชาชน	people;population;masses;multitude	
+ridicule	3	การเยาะเย้ย	laughter;sarcasm;mockery	
+sheen	3	ความสว่างไสว	shine;glow;glaze;radiance	
+sincerity	3	ความจริงใจ	honesty;openness;frankness	cunning;deceit
+sinful	3	ชั่วร้าย	bad;corrupt;immoral	pure;moral;pious
+sleek	3	ทำให้มันเงา	smooth;polish;shine;glaze	erode;tarnish
+vigilant	3	ระแวดระวัง	aware;alert;watchful	unaware
+dun	3	ทวงหนี้	bill;sue;invoice	
+eerie	3	น่ากลัว	weird;spooky;uncanny;ghostly	
+excursion	3	การเดินทางในระยะสั้นๆ	trip;outing;jaunt	
+hectic	3	วุ่นวาย	frantic;bustling;frenetic	calm
+informant	3	ผู้บอก	source;witness;informer	
+inhabit	3	อยู่อาศัย	live;occupy;reside	
+mace	3	คทา	baton;wand;scepter	
+mane	3	แผงขนบนคอสัตว์	fur;fleece;ruff	
+mend	3	แก้ไข	improve;correct;repair	
+persuasion	3	ความเชื่อ	belief;doctrine;creed	
+spade	3	ขุดดินด้วยพลั่ว	dig;scoop;shovel;burrow	
+uncanny	3	แปลก	weird;mysterious;supernatural	
+weirdo	3	คนประหลาด	freak;crank;crackpot	
+wrongful	3	ไม่ถูกต้อง	illegal;unlawful;illicit	legal;lawful
+gunman	3	มือปืน	killer;sniper;gunner	
+manifold	3	หลากหลาย	various;numerous;diverse	
+meek	3	นอบน้อม	plain;mild;unassuming	
+nip	3	หนีบ	snap;pinch;nibble	
+pamphlet	3	แผ่นพับ	booklet;brochure;pocketbook	
+perish	3	ตาย	die;disappear;expire	appear
+relapse	3	ทรุด	weaken;deteriorate;worsen	
+relish	3	เครื่องปรุงรส	sauce;seasoning;condiment	
+supervise	3	ตรวจตรา	control;manage;oversee	
+barb	3	เงี่ยงปลา	arrow;spike;thorn	
+commando	3	สมาชิกของหน่วยจู่โจม	soldier;raider;paratrooper	
+illustrious	3	ซี่งมีชื่อเสียง	famous;renowned;eminent	
+instruct	3	สั่งสอน	train;teach;educate	
+intimidate	3	ขู่	cow;threaten;frighten	encourage;animate
+overt	3	ชัดเจน	open;obvious;manifest	covert
+proprietor	3	เจ้าของ	master;owner;proprietary	
+quarrel	3	โต้เถียง	brawl;spat;bicker	
+stagnant	3	ซึมเซา	dull;inactive;sluggish	
+valiant	3	กล้าหาญ	brave;bold;courageous	coward;fearful;craven
+woe	3	ความเศร้าโศก	grief;distress;sorrow;misfortune	pleasure;joy;happiness
+aspiration	3	ความทะเยอทะยาน	ambition;yearning;eagerness	
+attentive	3	ใส่ใจ	intent;mindful;observant	
+enrich	3	ประดับ	decorate;adorn;embellish	
+illuminate	3	ชี้แจง	explain;clarify;interpret	
+jog	3	กระตุกเบาๆ	shake;prod;nudge	
+satanic	3	เกี่ยวกับซาตาน	evil;vicious;malicious	
+toxin	3	พิษ	virus;poison;venom	
+acclaim	3	สรรเสริญ	celebrate;praise;laud	
+collide	3	ขัดแย้งกัน	conflict;dispute;disagree;clash;oppose	
+hasty	3	รีบเร่ง	quick;rapid;hurry	slow
+mediator	3	ผู้เป็นสื่อกลาง	medium;negotiator;peacemaker	
+sequential	3	ต่อเนื่องกัน	later;subsequent;steady;persistent	
+tempest	3	พายุ	gale;typhoon;blizzard	
+wacky	3	ประหลาด	crazy;mad;eccentric	normal
+ardent	3	ร้อนแรง	passionate;fervent;impassioned	
+conduit	3	ท่อ	channel;pipe;duct	
+diffuse	3	กระจาย	spread;scatter;disperse	
+dignified	3	สง่างาม	reserved;solemn;stately;somber	silly
+fishy	3	น่าสงสัย	odd;suspicious;dubious	sure;certain
+frail	3	แบบบาง	weak;feeble;infirm	healthy;robust;vigorous
+harass	3	รบกวน	bother;badger;annoy	
+horrid	3	น่ากลัว	horrible;dreadful;ghastly	pleasant
+predominant	3	มีอำนาจเหนือกว่า	supreme;mighty;almighty	
+recollection	3	ความทรงจำ	recall;remembrance;reminiscence	
+rosy	3	มีความหวัง	bright;promising;optimistic;hopeful	
+rupture	3	แตกออก	break;tear;burst	
+skid	3	ลื่น	move;slip;glide	
+solace	3	สิ่งปลอบใจ	support;comfort;cheer;consolation	
+whine	3	ครวญคราง	moan;groan;wail	
+competency	3	ความสามารถ	skill;capability;competence;proficiency	
+fret	3	ทำให้กลัดกลุ้ม	worry;trouble;bother	calm;comfort;console
+gruesome	3	น่ากลัว	horrid;ghastly;grisly	pleasant
+impetus	3	แรงกระตุ้น	force;drive;spur	
+injure	3	ทำร้าย	hurt;damage;harm;wound	heal
+pendulum	3	ลูกตุ้ม	swing;pendant;oscillator	
+potency	3	ศักยภาพ	power;control;energy;influence;vigor	weakness
+proclaim	3	ประกาศอย่างเป็นทางการ	announce;declare;advertise	secret;hide
+secession	3	การแยกตัวออก	separation;withdrawal;dissent;breakaway;schism	
+sob	3	สะอื้นสะอื้น	cry;weep;lament	
+unsuitable	3	ไม่เหมาะสม	inadequate;improper;disagreeable;discordant	
+culmination	3	จุดที่สูงที่สุด	top;peak;climax;acme	
+expel	3	ไล่ออก	discharge;dismiss;oust	
+legalize	3	ทำให้ถูกกฎหมาย	legislation;validity;enactment	
+morbid	3	เป็นโรค	sick;unhealthy;diseased	healthy
+sunken	3	โบ๋	drawn;hollow;haggard	
+flashy	3	ฉูดฉาด	flamboyant;gaudy;showy	dull;colourless
+heinous	3	เลวร้าย	wicked;monstrous;atrocious	
+impeccable	3	สมบูรณ์แบบ	pure;flawless;faultless	
+inference	3	การอนุมาน	sequence;reasoning;implication	fact
+platter	3	จานตื้นขนาดใหญ่	plate;dish;tray	
+stag	3	กวางตัวผู้	deer;hart;buck	
+widen	3	ขยายออก	stretch;broaden;enlarge	contract;narrow
+denounce	3	ประณาม	condemn;criticize;impeach	praise;compliment
+forceful	3	มีพลัง	powerful;convincing;cogent	
+forte	3	จุดแข็ง	flair;knack;aptitude	
+grassy	3	ปกคลุมด้วยหญ้า	woody;shady;leafy	
+malnutrition	3	ภาวะขาดสารอาหาร	illness;hunger;starvation	
+plethora	3	การมีมากเกินไป	plenty;excess;surplus	
+recount	3	เล่า	tell;describe;narrate	
+secluded	3	เป็นส่วนตัว	private;hidden;isolated;withdrawn	
+seduce	3	ยั่วยวน	attract;persuade;lure;tempt;allure	
+unload	3	ขนสินค้าออก	empty;dump;drain;discharge;unpack	pack;load
+volley	3	การระดมยิง	gunfire;barrage;bombardment	
+aroma	3	กลิ่นหอม	smell;perfume;odor	
+clout	3	การตี	hit;blow;bump;cuff	
+comical	3	ตลกขบขัน	funny;laughing;ridiculous;comic;ironic	
+dung	3	มูลสัตว์	feces;manure;excrement	
+hoard	3	กักตุน	store;cache;stockpile	spend;scatter
+horde	3	โขยง	crowd;herd;throng	
+itinerary	3	แผนการการเดินทาง	schedule;route;programme	
+lair	3	ถ้ำของสัตว์	hole;den;covert	
+lifeless	3	ไม่มีชีวิตชีวา	dull;inactive;inert	
+moot	3	น่าโต้แย้ง	doubtful;unsettled;debatable	certain;proved;definite
+partake	3	เข้าร่วม	take;share;participate	abstain;forgo
+renegade	3	ทรยศ	unfaithful;disloyal;apostate;traitorous	
+seductive	3	ยั่วยวน	tempting;provocative;alluring	
+sludge	3	โคลน	slap;muck;ooze	
+vernacular	3	ภาษาที่ใช้ประจำวัน	slang;dialect;idiom	
+calamity	3	เหตุการณ์ที่เลวร้าย	disaster;distress;cataclysm	
+enactment	3	กฎหมาย	law;legislation;regulation	
+enlighten	3	สอน	tell;inform;acquaint	
+memorize	3	ท่องจำ	study;learn;retain	
+momentarily	3	ในเวลาอันใกล้นี้	soon;immediately;instantly	
+nudge	3	ถอง	tap;bump;poke	
+shaman	3	หมอ	doctor;magician;sorcerer	
+shatter	3	แตกละเอียด	crush;disrupt;rupture	
+sketchy	3	คร่าวๆ	preliminary;crude;coarse	
+squirt	3	พ่นออกมาเป็นฝอย	jet;spout;gush	
+whiff	3	สูดดม	smell;sniff;inhale	
+whopping	3	ใหญ่มาก	huge;enormous;colossal	small;tiny
+carcass	3	ร่างกายมนุษย์	body;remains;corpse	
+clutter	3	กองระเกะระกะ	mess;disorder;jumble	
+crafty	3	ทำเล่ห์เหลี่ยมหลอกลวง	cunning;sly;wily	
+detain	3	กักขัง	hold;retain;confine	lose;discard
+eminence	3	การมีตำแหน่งสูง	important;distinction;prominence	
+gallant	3	บุรุษที่กล้าหาญ	hero;champion;knight;heroine	coward
+jingle	3	เสียงกระทบกันของโลหะ	ringing;clang;clink	
+preferential	3	ให้สิทธิพิเศษ	special;favored;advantageous	
+rowdy	3	เอะอะตึงตัง	loud;disorderly;unruly	
+schoolboy	3	เด็กนักเรียนชาย	student;lad;pupil;learner	
+suggestive	3	เป็นนัยถึงเรื่องทะลึ่ง	vulgar;provocative;indecent	
+vertex	3	จุดสูงสุด	point;peak;summit;zenith	
+wield	3	ใช้อาวุธหรือเครื่องมือ	use;handle;manipulate	
+affirm	3	ยืนยัน	repeat;insist;assert	
+airy	3	บางเบาเหมือนอากาศ	thin;fragile;frail	
+anecdote	3	เรื่องราว	story;episode;tale	
+aptitude	3	ความถนัด	gift;capacity;talent	
+detour	3	เลี้ยว	circle;skirt;bypass	cross
+heartache	3	ความเสียใจ	grief;misery;sadness	pleasure;joy;happiness
+manure	3	ปุ๋ยธรรมชาติ	drug;organic;fertilizer	
+recurrence	3	การกลับมาใหม่	frequency;renewal;continuation;relapse	
+staunch	3	ซื่อสัตย์	constant;loyal;faithful;trusty	
+swoop	3	โฉบลงอย่างรวดเร็ว	descend;stoop;pounce	
+whoop	3	ร้องด้วยความดีใจ	cry;shout;bellow	
+augment	3	เพิ่มพูน	increase;expand;enlarge	
+foggy	3	มีหมอกมาก	dim;misty;hazy	clear
+groundwork	3	พื้นฐาน	base;bottom;basis;foundation	
+obedient	3	เชื่อฟัง	compliant;submissive;docile	unruly;disobedient
+palpable	3	ชัดเจน	plain;evident;manifest;tangible	
+perk	3	ผลประโยชน์เพิ่มเติม	tip;bonus;reward	drawback
+perverse	3	ดื้อรั้น	stubborn;wayward;headstrong	
+redo	3	ทำใหม่	repeat;revise;revamp	
+scourge	3	แส้	stick;whip;cord;strap	
+demolish	3	รื้อถอน	destroy;wreck;devastate	
+nag	3	ดุด่า	badger;annoy;vex;pester	
+nativity	3	การกำเนิด	birth;genesis;conception	
+perilous	3	เต็มไปด้วยอันตราย	dangerous;hazardous;precarious	save;secure
+respite	3	การหยุดพักชั่วคราว	break;pause;recess	
+slant	3	เอน	slope;incline;veer	plane
+tacky	3	โกโรโกโส	cheap;vulgar;shabby;shoddy	
+terminus	3	ปลายทาง	end;limit;conclusion	
+animosity	3	ความเกลียดชัง	dislike;hostility;enmity	
+devour	3	เผาผลาญ	spoil;ravage;raze	
+grate	3	ตะแกรง	grit;lattice;grille	
+mutilation	3	การทำให้พิการ	variation;modification;deviation	
+rapture	3	ความปิติยินดีอย่างยิ่ง	pleasure;happiness;satisfaction	
+screenwriter	3	ผู้เขียนบทภาพยนตร์	author;writer;playwright;dramatist	
+shawl	3	ผ้าคลุมไหล่	stole;tucker;cloak	
+shroud	3	ซ่อน	cover;mask;shield;shade	expose
+uncharted	3	ไม่คุ้นเคย	strange;unknown;unfamiliar	familiar
+vendetta	3	ความพยาบาท	rivalry;contention;feud	
+cumbersome	3	อุ้ยอ้าย	heavy;burdensome;unwieldy	
+infer	3	อนุมาน	assume;imply;deduce	
+intensify	3	ทำให้รุนแรงขึ้น	increase;strengthen;heighten	decrease;diminish
+procure	3	จัดหามา	get;buy;secure;obtain	
+seniority	3	ระดับอาวุโส	status;priority;precedence	
+severance	3	การตัดขาด	section;split;separation	connection;attachment
+strut	3	ไม้ค้ำ	beam;prop;brace	
+thong	3	สายหนัง	string;whip;strap	
+walkway	3	ทางเดินเท้า	sidewalk;pavement;footpath	
+circumvent	3	หลีกเลี่ยง	avoid;bypass;elude	
+drizzle	3	ตกปรอยๆ	drop;spray;sprinkle	
+embankment	3	เขื่อน	dam;dike;bulwark	
+formality	3	พิธี	rule;convention;custom	
+ply	3	ความหนาหนึ่งชั้น	fold;thickness;overlay	
+ravine	3	หุบเขาลึก	valley;canyon;gully	
+redress	3	แก้ไข	correct;adjust;amend	
+sever	3	แยกออก	part;separate;split	
+sickle	3	เคียว	hook;crescent;machete	
+temperance	3	การควบคุมอารมณ์	restraint;moderation;abstinence	
+zenith	3	จุดสุดยอด	top;summit;pinnacle	
+animate	3	มีชีวิต	alive;breathing;animated	
+furnish	3	จัดหาให้	provide;supply;equip	
+hazy	3	พร่ามัว	unclear;obscure;cloudy	clear;distinct
+impede	3	กีดขวาง	hinder;hamper;obstruct	
+inhumane	3	ขาดมนุษยธรรม	brutal;heartless;unkind	humane
+lark	3	การเล่นสนุก	play;leisure;amusement	
+proverb	3	ภาษิต	motto;maxim;adage;precept	
+soggy	3	เปียกโชก	wet;saturated;mushy	dry
+vacate	3	พ้นตำแหน่ง	leave;quit;resign	
+whit	3	จำนวนเล็กน้อย	bit;mite;iota	mass;hunk
+abode	3	บ้าน	house;residence;dwelling	
+abomination	3	ความชัง	hatred;aversion;loathing	
+commotion	3	ความสับสนวุ่นวาย	disorder;confusion;ruckus	
+endearing	3	เป็นที่รัก	appealing;lovable;likable	
+mediate	3	ไกล่เกลี่ย	compromise;reconcile;harmonize	
+modernism	3	ความทันสมัย	innovation;novelty;newness	
+preposterous	3	ผิดปกติ	impossible;absurd;outrageous	
+stampede	3	ความแตกตื่นโกลาหล	flight;rush;panic;rout	
+stately	3	สง่าผ่าเผย	noble;elegant;dignified	
+upheaval	3	ความวุ่นวาย	disorder;disruption;turmoil	
+cipher	3	ศูนย์	zero;blank;cypher	
+forage	3	ค้นหา	search;explore;rummage	
+hoist	3	ยกขึ้น	lift;boost;heave	
+incite	3	กระตุ้น	provoke;rouse;arouse	
+inhalation	3	การหายใจเข้า	breathing;gasp;respiration	
+nab	3	จับ	catch;grab;clutch;snatch	release;drop
+patsy	3	ผู้ถูกควบคุมได้ง่าย	tool;dummy;dupe	
+relinquish	3	สละ	surrender;renounce;cede	
+retainer	3	ผู้คอยติดตาม	servant;attendant;lackey	
+salient	3	สำคัญที่สุด	remarkable;striking;notable	
+sentient	3	มีความรู้สึก	aware;alert;conscious;perceptive	
+stockpile	3	คลังสินค้า	store;mass;heap	
+strenuous	3	ต้องใช้กำลังมาก	hard;uphill;laborious	
+wondrous	3	มหัศจรรย์	wonderful;splendid;marvelous	average;ordinary
+wrinkle	3	รอยย่นบนใบหน้า	fold;crease;furrow	
+discontinue	3	ทำให้หยุด	end;stop;terminate	start;begin
+enigmatic	3	ยากที่จะเข้าใจ	mysterious;obscure;unfathomable	
+gully	3	ห้วย	ditch;ravine;chasm	
+occupant	3	ผู้ที่อาศัยอยู่	resident;tenant;inhabitant	
+pneumatic	3	เกี่ยวกับอากาศหรือลม	atmospheric;airy;breezy	
+scapegoat	3	ผู้รับเคราะห์แทนคนอื่น	sacrifice;substitute;dupe	
+secretion	3	การหลั่ง	discharge;ejection;excretion	
+shambles	3	ความยุ่งเหยิง	mess;chaos;confusion	order
+shrewd	3	หลักแหลม	sharp;keen;acute;astute	
+solder	3	เชื่อมโลหะ	patch;combine;unite;mend	disconnect
+sprout	3	แตกหน่อ	grow;shoot;bud	
+sully	3	ทำให้มีมลทิน	disgrace;dishonor;blemish;defile	
+undeveloped	3	ไม่ได้พัฒนา	developed;primitive;archaic	
+unwarranted	3	ไม่รับประกัน	illegal;unfair;undue	
+astute	3	ฉลาด	cunning;crafty;shrewd	
+flimsy	3	ไม่แข็งแรง	fragile;frail;rickety	strong;firm
+gambit	3	กลเม็ด	trick;bluff;artifice	
+oblige	3	บังคับ	force;drive;compel	bar;hamper
+scant	3	ขาดแคลน	limited;insufficient;scarce	
+schoolgirl	3	นักเรียนหญิง	girl;student;scholar	
+semblance	3	รูปลักษณ์ภายนอก	look;appearance;veneer	
+sporty	3	หรูหรา	smart;dashing;flashy	
+tactile	3	รับรู้ได้ด้วยการสัมผัส	physical;sensory;palpable	
+tangle	3	ยุ่งเหยิง	involve;confuse;complicate	
+warlord	3	ผู้นำทหาร	boss;dictator;bandit	
+coherence	3	การอยู่ติดกัน	attachment;adherence;cohesion;adhesion	
+deduct	3	ทำให้ลดลง	subtract;detract;abate	add;increase
+filament	3	เส้นใย	thread;fiber;fibre	
+gait	3	ท่าเดิน	step;walk;pace	
+lonesome	3	หงอยเหงา	alone;lonely;forlorn	
+lukewarm	3	ค่อนข้างอุ่น	warm;temperate;tepid	
+obstruct	3	ขวางทาง	bar;block;oppose	further;advance
+outcast	3	คนที่สังคมไม่ยอมรับ	exile;leper;pariah	
+remit	3	ส่ง ทางไปรษณีย์	send;dispatch;transmit	retain
+resumption	3	การกลับสู่สภาพเดิม	recovery;revival;renewal	
+revere	3	เคารพนับถือ	respect;honour;worship	despise
+rout	3	ตีแตกพ่าย	beat;defeat;conquer	
+watchful	3	เฝ้ามองอย่างะมัดระวัง	alert;wary;vigilant	careless;unguarded
+ailing	3	เจ็บป่วย	sick;ill;sickly	
+cavern	3	ถ้ำ	hole;cave;hollow	
+certify	3	รับรอง	attest;affirm;vouch	
+dreary	3	เศร้าซึม	depressing;gloomy;somber	happy;joyful
+hobo	3	คนจรจัด	bum;wanderer;vagrant	
+ingrained	3	ติดแน่น	fixed;inherent;indelible	
+jive	3	หลอก	kid;fool;tease	
+lull	3	ทำให้นิ่ง	quiet;calm;appease;pacify	
+metaphysics	3	อภิปรัชญา	cosmology;ontology;epistemology	
+mite	3	ตัวเห็บ	bug;tick;parasite	
+momentary	3	ชั่วขณะ	passing;brief;fleeting	eternal;continual
+munch	3	เคี้ยวเสียงดัง	grind;crunch;mash	
+sentry	3	ยาม	protector;sentinel;watchdog	
+sexton	3	ผู้ดูแลโบสถ์	servant;warden;janitor	
+specter	3	วิญญาณ	soul;spirit;ghost;phantom	
+tact	3	ประสาทสัมผัส	sense;perception;discernment	
+venomous	3	มีพิษ	toxic;poisonous;noxious;virulent	
+dainty	3	งดงาม	charming;delicate;exquisite	
+ejection	3	การขับออกมา	exile;expulsion;banishment	
+gymnast	3	นักกายบริหาร	athlete;jumper;acrobat	
+mogul	3	ผู้มีอำนาจ	dictator;magnate;czar	
+penchant	3	ความชอบอย่างมาก	love;affection;devotion	hate;dislike;aversion
+tenancy	3	การเช่า	hold;possession;tenure	
+testimonial	3	หนังสือรับรอง	certificate;voucher;credential	
+unify	3	ทำให้เป็นหน่วยเดียวกัน	unite;coordinate;mesh;integrate;correlate	separate;divide
+detonation	3	การระเบิด	blast;burst;discharge;eruption	
+jest	3	พูดตลก	kid;joke;quip	
+mime	3	ตัวตลก	comedian;clown;jester	
+palatable	3	เป็นที่พอใจ	acceptable;pleasant;delectable	unacceptable;unpleasant
+skirmish	3	การต่อสู้กันเล็กน้อย	conflict;encounter;clash	
+solicit	3	เรียกร้อง	request;beg;beseech	
+spar	3	เสาหรือไม้ค้ำยึดใบเรือ	pole;rod;shaft;mast	
+subdue	3	ปราบ	beat;defeat;overcome;conquer	
+succumb	3	จำนน	submit;yield;surrender;accede	
+thwart	3	ขัดขวาง	stop;obstruct;frustrate	
+unclean	3	สกปรก	dirty;corrupt;filthy;polluted	clean
+vibrate	3	สั่น	swing;shake;tremble;quiver	
+desist	3	หยุดการกระทำ	stop;hold;cease;refrain	
+expedite	3	เร่ง	speed;hurry;hasten	
+heartwarming	3	อบอุ่นใจ	cordial;gratifying;genial	
+observant	3	ช่างสังเกต	attentive;watchful;perceptive	
+renovate	3	ปฏิสังขรณ์	repair;restore;rebuild	
+shiver	3	สั่น	shake;quake;tremble	
+splendor	3	ความงดงาม	brightness;brilliance;luster	
+cramp	3	ตะคริว	pang;spasm;crick	
+decoy	3	ล่อลวง	bait;lure;deceive;allure;entice	
+extinguish	3	ทำลาย	destroy;exterminate;annihilate	
+garnish	3	ประดับ	deck;trim;embellish	
+headway	3	ความคืบหน้า	progress;advance;progression	regression;setback
+intrepid	3	กล้าหาญ	brave;bold;fearless	cowardly;craven
+shoddy	3	คุณภาพต่ำ	poor;cheap;inferior	excellent;superior
+stalemate	3	การคุมเชิงกันอยู่	standstill;deadlock;impasse	
+strangle	3	บีบบังคับ	suppress;inhibit;restrain	
+apprehensive	3	ประหวั่น	worried;anxious;fearful	
+daybreak	3	ฟ้าสาง	morning;dawn;sunrise	dusk
+deviant	3	แตกต่างจากปกติ	unusual;abnormal;peculiar	average;normal
+disseminate	3	เผยแพร่	spread;diffuse;circulate	
+gallop	3	ควบม้า	speed;hurry;hasten	creep;crawl
+magnetism	3	อำนาจแม่เหล็ก	energy;influence;lure	
+modernize	3	ทำให้ทันสมัย	improve;update;rebuild	
+postponement	3	การเลื่อนเวลาออกไป	delay;respite;adjournment	
+schooner	3	เรือใบ	vessel;yacht;clipper	
+scion	3	กิ่งตอน	shoot;bud;implant;sprout;splice	
+servitude	3	ความเป็นทาส	slavery;bondage;confinement	
+sufficiency	3	จำนวนที่พอเพียง	enough;capacity;completion	
+toil	3	ทำงานหนัก	labor;slave;sweat	
+varnish	3	น้ำมันขัดเงา	wax;enamel;lacquer	
+wag	3	แกว่งไปมา	swing;shake;sway	
+watcher	3	องครักษ์	guard;guardian;protector	
+wraith	3	ภูตผีปีศาจ	ghost;specter;apparition	
+incandescent	3	ส่องแสง	glowing;radiant;fluorescent	
+indistinct	3	คลุมเครือ	unclear;fuzzy;blurred	clear
+jolt	3	กระตุก	shake;jerk;jog	
+mince	3	สับ	divide;dice;hash	
+nobleman	3	ขุนนาง	noble;peer;aristocrat	
+speck	3	แต้ม	bit;spot;dot;jot	heap;hunk
+sumptuous	3	หรูหรา	magnificent;splendid;luxurious	
+vapour	3	ไอน้ำ	steam;fog;mist;haze	
+veer	3	หันเห	turn;deviate;diverge	
+adorn	3	ตกแต่ง	ornament;embellish;beautify	
+cheery	3	มีความสุข	bright;lively;cheerful	
+dissimilar	3	ไม่เหมือนกัน	different;unlike;diverse	
+evaporate	3	ค่อยๆ เลือนหายไป	disappear;fade;vanish	
+exorbitant	3	มากเกินไป	excessive;extravagant;inordinate	
+flagrant	3	ปรากฏชัด	obvious;blatant;glaring	obscure;latent
+garb	3	แต่งตัว	dress;garment;clothe	
+hindrance	3	เครื่องกีดขวาง	obstacle;barricade;impediment	opening;aid;assistance
+matron	3	หญิงที่มีสามีแล้ว	wife;lady;dame;dowager	
+meaty	3	ซึ่งเต็มไปด้วยสาระ	important;significant;weighty	
+restructure	3	เปลี่ยนโครงสร้างใหม่	restore;remodel;reorganize	
+schism	3	ความแตกแยก	section;split;cabal	
+skew	3	เอียง	angle;bias;slant	
+stipend	3	เงินเดือน	wage;salary;allowance	
+veritable	3	จริง	real;true;genuine	
+watchman	3	ยาม	guard;patrol;sentinel	
+foxy	3	ฉลาดแกมโกง	cunning;sly;crafty	honest;forthright
+gull	3	หลอกลวง	trick;cheat;deceive;dupe	
+gusto	3	ความเพลิดเพลิน	pleasure;enthusiasm;delight;enjoyment	
+infernal	3	เกี่ยวกับนรก	satanic;hellish;devilish	heavenly
+jazzy	3	สีสันบาดตา	fancy;flashy;gaudy	simple;plain
+portage	3	การขนย้าย	transport;delivery;carriage	
+quell	3	ปราบปราม	stop;defeat;silence	
+stifle	3	หายใจไม่ออก	choke;suffocate;smother	
+succulent	3	หวานฉ่ำ	tasty;juicy;luscious	
+superfluous	3	มากเกินไป	extra;excessive;redundant	lacking
+tasteful	3	มีรสนิยม	nice;fine;delicate;cultivated	tasteless
+accuser	3	ผู้กล่าวหา	prosecutor;plaintiff;objector	
+apologetic	3	แสดงถึงการขออภัย	sorry;remorseful;regretful	
+aristocrat	3	สมาชิกของชนชั้นสูง	noble;peer;nobleman	
+infringe	3	ฝ่าฝืน	violate;trespass;disobey	
+luscious	3	หอมหวาน	sweet;tasty;pleasing;palatable;delectable	disgusting
+mush	3	บด	crush;squeeze;crunch	
+onus	3	หน้าที่	task;load;burden	freedom
+preside	3	รับผิดชอบ	control;direct;manage	
+sliver	3	เศษไม้	clip;splinter;shiver	
+sultry	3	ร้อนอบอ้าว	hot;sticky;muggy	
+swivel	3	หมุน	spin;rotate;pivot	
+arbitrator	3	ผู้ตัดสิน	referee;mediator;arbiter	
+daydream	3	ฝันกลางวัน	imagine;dream;muse;fantasize	true;verify
+fasten	3	ติด	fix;pin;freeze;peg	
+flatten	3	ทำให้แบน	level;smooth;compress	
+habitation	3	ที่อยู่อาศัย	dwelling;abode;domicile	
+noose	3	ห่วงหรือบ่วง	loop;gin;snare	
+paladin	3	อัศวิน	hero;champion;fighter;knight;heroine	
+savor	3	รสชาติ	taste;scent;smack;tang;odor	
+taint	3	ทำให้มีรอยเปื้อน	spoil;infect;contaminate	
+aviator	3	นักบิน	pilot;flyer;airman	
+evict	3	ขับไล่	remove;expel;eject	
+exuberant	3	ร่าเริง	enthusiastic;joyous;vivacious	
+garter	3	สายรัดถุงเท้า	band;tie;strap	
+lightness	3	ความสว่าง	glow;brightness;illumination	gloom;obscurity
+pessimism	3	การหมดอาลัยตายอยาก	despair;gloom;hopelessness	
+pounce	3	กระโจน	jump;bounce;leap	
+scathing	3	เสียดแทง	harsh;cruel;brutal;ironic	
+scour	3	ขัดให้สะอาด	rub;scrub;cleanse	
+talon	3	เล็บของสัตว์	hook;nail;spur;claw	
+ventilator	3	เครื่องระบายอากาศ	fan;cooler;blower	
+coax	3	เกลี้ยกล่อม	urge;persuade;induce	
+maw	3	พุงปลา	stomach;gut;tummy	
+odour	3	กลิ่น	smell;scent;aroma	
+persevere	3	พยายาม	continue;endure;persist	stop;desist
+playfully	3	อย่างสนุกสนาน	happily;cheerfully;humorously	seriously
+restorative	3	กลับสู่สภาพปกติ	medicinal;corrective;remedial	detrimental
+taunt	3	พูดส่อเสียด	insult;mock;tease	
+tether	3	เชือกล่าม	chain;rope;leash	
+coincidental	3	เกิดขึ้นพร้อมกัน	common;contemporary;simultaneous;synchronous;concomitant	
+dissipate	3	ค่อยๆ น้อยลง	dissolve;disperse;dispel	
+monotonous	3	น่าเบื่อหน่าย	boring;dull;tiresome	interesting;fascinating
+quotient	3	ผลลัพธ์ของการหาร	outcome;remainder;computation	
+subvert	3	ล้มล้าง	undermine;sabotage;overturn	
+swerve	3	ทำให้เปลี่ยนทิศทาง	turn;deviate;veer	
+topple	3	โค่น	overthrow;plunge;tumble	
+unending	3	ไม่มีที่สิ้นสุด	endless;eternal;incessant;perceptual;undying	
+anomalous	3	ต่างไปจากปกติ	abnormal;irregular;atypical	
+censure	3	ตำหนิ	blame;rebuke;reprimand	
+clump	3	ก้อน	mass;cluster;knot;lump;heap	
+embed	3	ฝังลงไป	plant;root;bury	
+immerse	3	จุ่ม	steep;soak;submerge	
+mausoleum	3	สุสาน	grave;vault;tomb	
+mull	3	ครุ่นคิด	reflect;ponder;meditate	
+oust	3	ขับไล่	expel;dislodge;depose	retain
+ratify	3	ยืนยัน	confirm;approve;endorse	
+serenade	3	เพลงรักในยามราตรี	music;song;melody	
+awry	3	ผิดพลาด	wrong;astray;amiss	
+colloquial	3	ไม่เป็นทางการ	common;natural;ordinary;casual;informal	formal
+docile	3	เชื่อง	weak;feeble;obedient	strong
+echelon	3	ระดับตำแหน่ง	position;status;rank	
+guardianship	3	ความคุ้มครอง	care;protection;conservation	
+hasten	3	รีบเร่ง	speed;rush;hurry	creep;crawl
+milieu	3	สภาพแวดล้อมทางสังคม	background;setting;surroundings	
+pall	3	เนือยลง	tire;bore;exhaust	interest;excite
+patchy	3	กระท่อนกระแท่น	inconsistent;irregular;uneven	consistent
+pique	3	ทำให้โกรธ	sting;offend;vex	
+smite	3	ทำให้เจ็บแปลบ	affect;plague;scourge	comfort
+unfulfilled	3	ไม่น่าพอใจ	wanting;unfinished;dissatisfied	
+apostasy	3	การเลิกเชื่อ	abandonment;secession;defection	
+combatant	3	นักรบ	soldier;fighter;warrior;gladiator;belligerent	
+concealment	3	การปกปิด	covering;hiding;secretion	
+exquisitely	3	อย่างสวยงาม	beautifully;delicately;elegantly	
+flinch	3	ผงะ	shrink;recoil;wince	face;confront
+malevolent	3	เป็นอันตราย	harmful;vicious;malignant	
+murmur	3	บ่นพึมพำ	whisper;babble;meander	noise;clang
+onerous	3	ยาก	difficult;heavy;burdensome	light;easy
+schoolhouse	3	อาคารเรียน	house;structure;institution	
+seashore	3	ชายฝั่งทะเล	beach;coast;seaside;seaboard	
+seclusion	3	การเก็บตัวเงียบๆ	privacy;isolation;solitude	
+siphon	3	ถ่ายน้ำโดยวิธีกาลักน้ำ	conduct;pipe;transmit	
+admirably	3	อย่างน่าชื่นชม	perfectly;wonderfully;excellently	
+approachable	3	เข้าถึงได้ง่าย	friendly;sanction;receptive	
+enquire	3	สืบสวน	investigate;analyze;inquire	
+forsake	3	ละทิ้ง	desert;abandon;relinquish	
+lunacy	3	ความวิกลจริต	madness;mania;craziness;aberration	
+opulent	3	มั่งคั่ง	rich;wealthy;lavish	poor;insolvent
+seaport	3	เมืองท่า	port;harbor;dock	
+stalwart	3	แข็งแกร่ง	strong;robust;vigorous	
+undying	3	ไม่รู้จักตาย	classic;eternal;immortal;everlasting	
+unequivocal	3	ชัดเจน	clear;certain;absolute;definite	unclear;ambiguous
+destruct	3	ทำลาย	ruin;demolish;exterminate;devastate	
+disengage	3	เป็นอิสระ	release;loose;undo	lock;bind;fasten
+exertion	3	การทุ่มเท	effort;attempt;endeavor	
+garret	3	ห้องใต้หลังคา	attic;loft;belfry	
+heave	3	ลาก	pull;drag;haul	push;shove;nudge
+infatuation	3	ความหลงใหล	passion;obsession;fondness	
+inkling	3	ความเฉลียวใจ	hint;indication;suspicion	
+interrogate	3	ซักถาม	question;investigate;query	answer;reply
+nourish	3	เลี้ยงดู	supply;feed;sustain	starve
+protectorate	3	ดินแดนในอารักขา	colony;mandate;dominion	
+reprimand	3	ตำหนิ	blame;rebuke;scold	
+snub	3	การดูแคลน	denial;rejection;dismissal	welcome;acceptance
+squeak	3	ลั่นเอี๊ยดๆ	screech;squeal;creak	
+stucco	3	ปูนฉาบผนัง	concrete;cement;plaster	
+suave	3	อ่อนโยน	smooth;charming;polite;bland	
+succinct	3	สั้นกระชับ	brief;concise;terse	
+wail	3	ร้องไห้คร่ำครวญ	moan;whine;lament;groan	
+whiz	3	ทำเสียงดังหวือ	buzz;drone;hum	

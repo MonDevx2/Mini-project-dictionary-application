@@ -1,18 +1,23 @@
 import 'dart:async';
-import 'dart:math';
 
 import 'package:flutter/material.dart';
 
 import '../core/app_state.dart';
+import '../core/review.dart';
 import '../core/strings.dart';
+import '../core/theme.dart';
 import '../data/dictionary_db.dart';
 import '../data/models.dart';
-import '../games/game_fx.dart';
+import '../data/word_lists.dart';
 import '../widgets/common.dart';
+import '../widgets/night.dart';
+import 'review_page.dart';
 
 class SearchPage extends StatefulWidget {
-  const SearchPage({super.key, required this.onOpenPractice});
-  final VoidCallback onOpenPractice;
+  const SearchPage(
+      {super.key, required this.onOpenWords, required this.onOpenGames});
+  final VoidCallback onOpenWords;
+  final VoidCallback onOpenGames;
 
   @override
   State<SearchPage> createState() => _SearchPageState();
@@ -23,16 +28,17 @@ class _SearchPageState extends State<SearchPage> {
   final _focus = FocusNode();
   Timer? _debounce;
   String _query = '';
-  List<WordHit> _hits = const [];
+  SearchResult _result = const SearchResult([]);
+  String _resultFor = '';
   bool _loading = false;
-  late Future<WordEntry?> _wordOfDay;
+  WordLists? _lists;
 
   @override
   void initState() {
     super.initState();
-    final now = DateTime.now();
-    _wordOfDay = DictionaryDb.instance
-        .randomEntry(seed: now.year * 10000 + now.month * 100 + now.day);
+    WordLists.load().then((l) {
+      if (mounted) setState(() => _lists = l);
+    });
   }
 
   @override
@@ -52,10 +58,11 @@ class _SearchPageState extends State<SearchPage> {
     if (_query.isEmpty) return;
     _debounce = Timer(const Duration(milliseconds: 180), () async {
       final q = _query;
-      final hits = await DictionaryDb.instance.search(q);
+      final result = await DictionaryDb.instance.search(q);
       if (!mounted || q != _query) return;
       setState(() {
-        _hits = hits;
+        _result = result;
+        _resultFor = q;
         _loading = false;
       });
     });
@@ -72,9 +79,8 @@ class _SearchPageState extends State<SearchPage> {
     await openWord(context, word);
   }
 
-  Future<void> _openRandom() async {
-    final e = await DictionaryDb.instance.randomEntry();
-    if (e != null && mounted) _open(e.word);
+  Future<void> _review() async {
+    if (await openReview(context)) widget.onOpenGames();
   }
 
   @override
@@ -88,45 +94,13 @@ class _SearchPageState extends State<SearchPage> {
         slivers: [
           SliverToBoxAdapter(
             child: Padding(
-              padding: const EdgeInsets.fromLTRB(20, 20, 20, 8),
-              child: Row(
-                children: [
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        FadeSlideIn(
-                          child: Text(s.greeting(DateTime.now().hour),
-                              style: TextStyle(color: scheme.onSurfaceVariant)),
-                        ),
-                        FadeSlideIn(
-                          delay: const Duration(milliseconds: 60),
-                          child: ShaderMask(
-                            shaderCallback: (r) => LinearGradient(colors: [
-                              scheme.primary,
-                              scheme.tertiary,
-                            ]).createShader(r),
-                            child: Text(s.appName,
-                                style: Theme.of(context)
-                                    .textTheme
-                                    .headlineLarge
-                                    ?.copyWith(
-                                        fontWeight: FontWeight.w800,
-                                        color: Colors.white)),
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-                  _LevelBadge(onTap: widget.onOpenPractice),
-                  const SizedBox(width: 8),
-                  IconButton.filledTonal(
-                    tooltip: s.randomWord,
-                    onPressed: _openRandom,
-                    icon: const Icon(Icons.casino_outlined),
-                  ),
-                ],
-              ),
+              padding: const EdgeInsets.fromLTRB(20, 20, 20, 4),
+              child: Row(children: [
+                Expanded(
+                  child: ScreenTitle(s.appName),
+                ),
+                const StreakChip(),
+              ]),
             ),
           ),
           SliverPersistentHeader(
@@ -139,154 +113,351 @@ class _SearchPageState extends State<SearchPage> {
                 onChanged: _onChanged,
                 textInputAction: TextInputAction.search,
                 onSubmitted: (v) {
-                  if (_hits.isNotEmpty) _open(_hits.first.word);
+                  if (_result.hits.isNotEmpty) _open(_result.hits.first.word);
                 },
                 decoration: InputDecoration(
                   hintText: s.searchHint,
-                  prefixIcon: const Icon(Icons.search),
+                  border: _border(scheme),
+                  enabledBorder: _border(scheme),
+                  focusedBorder: _border(scheme),
+                  prefixIcon: Padding(
+                    padding: const EdgeInsets.only(left: 8),
+                    child: Icon(Icons.search_rounded, color: scheme.onSurface),
+                  ),
                   suffixIcon: _query.isEmpty
                       ? null
                       : IconButton(
-                          icon: const Icon(Icons.close),
+                          tooltip: s.clear,
+                          icon: const Icon(Icons.close_rounded),
                           onPressed: () => _setQuery(''),
                         ),
                 ),
               ),
             ),
           ),
-          if (_query.isEmpty)
-            ..._dashboard(context, s)
-          else
-            ..._results(context, s),
+          if (_query.isEmpty) _home(s) else ..._results(s),
           const SliverToBoxAdapter(child: SizedBox(height: 24)),
         ],
       ),
     );
   }
 
-  List<Widget> _results(BuildContext context, S s) {
-    if (_loading && _hits.isEmpty) {
-      return const [
-        SliverToBoxAdapter(
-          child: Padding(
-            padding: EdgeInsets.all(32),
-            child: Center(child: CircularProgressIndicator()),
-          ),
-        )
-      ];
-    }
-    if (_hits.isEmpty) {
+  OutlineInputBorder _border(ColorScheme scheme) => OutlineInputBorder(
+        borderRadius: BorderRadius.circular(28),
+        borderSide: BorderSide(color: scheme.onSurface, width: 2),
+      );
+
+  // ---------- results ----------
+  List<Widget> _results(S s) {
+    final hits = _result.hits;
+    if (hits.isEmpty) {
       return [
-        SliverFillRemaining(
-          hasScrollBody: false,
-          child: EmptyState(
-            icon: Icons.search_off_rounded,
-            title: s.noResults,
-            subtitle: s.noResultsHint(_query),
+        if (_loading)
+          const SliverToBoxAdapter(
+            child: Padding(
+              padding: EdgeInsets.all(32),
+              child: Center(child: CircularProgressIndicator()),
+            ),
+          )
+        else
+          SliverFillRemaining(
+            hasScrollBody: false,
+            child: EmptyState(
+              icon: Icons.search_off_rounded,
+              title: s.noResults,
+              subtitle: s.noResultsHint(_query),
+            ),
           ),
-        )
       ];
     }
     final scheme = Theme.of(context).colorScheme;
+    final note = switch (_result.correction) {
+      Correction.none => null,
+      Correction.inflection => s.formOf(_resultFor, hits.first.word),
+      Correction.spelling => s.didYouMean(_resultFor),
+    };
     return [
       SliverPadding(
-        padding: const EdgeInsets.symmetric(horizontal: 12),
-        sliver: SliverList.builder(
-          itemCount: _hits.length,
+        padding: const EdgeInsets.symmetric(horizontal: 20),
+        sliver: SliverList.list(children: [
+          if (note != null)
+            Padding(
+              padding: const EdgeInsets.fromLTRB(4, 0, 4, 10),
+              child: Text(note,
+                  style:
+                      TextStyle(fontSize: 15, color: scheme.onSurfaceVariant)),
+            ),
+          _TopHit(
+              hit: hits.first,
+              known: _lists?[hits.first.word],
+              onTap: () => _open(hits.first.word)),
+          if (hits.length > 1)
+            Padding(
+              padding: const EdgeInsets.fromLTRB(4, 18, 4, 4),
+              child: Text(s.similarWords,
+                  style: const TextStyle(
+                      fontSize: 14, fontWeight: FontWeight.w700)),
+            ),
+        ]),
+      ),
+      SliverPadding(
+        padding: const EdgeInsets.symmetric(horizontal: 20),
+        sliver: SliverList.separated(
+          itemCount: hits.length - 1,
+          separatorBuilder: (context, i) => Divider(
+              height: 1, indent: 4, endIndent: 4, color: scheme.outlineVariant),
           itemBuilder: (context, i) {
-            final h = _hits[i];
-            return FadeSlideIn(
-                key: ValueKey('${_query}_${h.word}'),
-                delay: Duration(milliseconds: min(i, 10) * 25),
-                offset: const Offset(0, 12),
-                child: ListTile(
-                  leading: CircleAvatar(
-                    backgroundColor: scheme.secondaryContainer,
-                    foregroundColor: scheme.onSecondaryContainer,
-                    child: Text(h.isEnglish ? 'EN' : 'TH',
-                        style: const TextStyle(
-                            fontSize: 12, fontWeight: FontWeight.w600)),
-                  ),
-                  title: _Highlighted(text: h.word, query: _query),
-                  subtitle: Text(h.preview,
-                      maxLines: 1, overflow: TextOverflow.ellipsis),
-                  trailing: const Icon(Icons.chevron_right),
-                  onTap: () => _open(h.word),
-                ));
+            final h = hits[i + 1];
+            return ListTile(
+              contentPadding: const EdgeInsets.symmetric(horizontal: 4),
+              title: _Highlighted(text: h.word, query: _resultFor),
+              subtitle:
+                  Text(h.preview, maxLines: 1, overflow: TextOverflow.ellipsis),
+              trailing: const Icon(Icons.chevron_right_rounded),
+              onTap: () => _open(h.word),
+            );
           },
         ),
       ),
     ];
   }
 
-  List<Widget> _dashboard(BuildContext context, S s) {
+  // ---------- home ----------
+  Widget _home(S s) {
     final app = AppScope.of(context);
     final recent = app.history.take(12).toList();
-    final text = Theme.of(context).textTheme;
-    return [
-      SliverPadding(
-        padding: const EdgeInsets.fromLTRB(20, 8, 20, 0),
-        sliver: SliverList.list(children: [
-          FadeSlideIn(
-            delay: const Duration(milliseconds: 100),
-            child: _WordOfDayCard(future: _wordOfDay, onOpen: _open),
-          ),
+    final scheme = Theme.of(context).colorScheme;
+    return SliverPadding(
+      padding: const EdgeInsets.fromLTRB(20, 4, 20, 0),
+      sliver: SliverList.list(children: [
+        _ReviewCard(
+            onReview: _review,
+            onOpenWords: widget.onOpenWords,
+            onFindWord: _focus.requestFocus),
+        const SizedBox(height: 16),
+        _WordOfDayCard(lists: _lists, onOpen: _open),
+        if (recent.isNotEmpty) ...[
           const SizedBox(height: 16),
-          FadeSlideIn(
-            delay: const Duration(milliseconds: 180),
-            child: Row(children: [
-              Expanded(
-                  child: _StatTile(
-                      icon: Icons.star_rounded,
-                      value: app.favoriteCount,
-                      label: s.statsSaved)),
-              const SizedBox(width: 12),
-              Expanded(
-                  child: _StatTile(
-                      icon: Icons.history_rounded,
-                      value: app.historyCount,
-                      label: s.statsSearched)),
-              const SizedBox(width: 12),
-              Expanded(
-                  child: _StatTile(
-                      icon: Icons.bolt_rounded, value: app.xp, label: 'XP')),
+          Row(children: [
+            Expanded(
+                child: Text(s.recent,
+                    style: const TextStyle(
+                        fontSize: 14, fontWeight: FontWeight.w700))),
+            TextButton(
+                onPressed: () => AppScope.read(context).clearHistory(),
+                child: Text(s.clear)),
+          ]),
+          Wrap(spacing: 8, children: [
+            for (final w in recent)
+              ActionChip(
+                backgroundColor: scheme.secondaryContainer,
+                side: BorderSide.none,
+                padding:
+                    const EdgeInsets.symmetric(horizontal: 8, vertical: 10),
+                label: Text(w,
+                    style: TextStyle(fontSize: 15, color: scheme.onSurface)),
+                onPressed: () => _open(w),
+              ),
+          ]),
+        ],
+      ]),
+    );
+  }
+}
+
+/// The best match, large.
+class _TopHit extends StatelessWidget {
+  const _TopHit({required this.hit, required this.known, required this.onTap});
+  final WordHit hit;
+  final GameWord? known;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final s = S.of(context);
+    return NightCard(
+      onTap: onTap,
+      child: Padding(
+        padding: const EdgeInsets.fromLTRB(20, 14, 12, 16),
+        child: Row(children: [
+          Expanded(
+            child:
+                Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              Text(hit.word,
+                  style: const TextStyle(
+                      fontSize: 28, height: 1.4, fontWeight: FontWeight.w800)),
+              Text(hit.preview,
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
+                  style: const TextStyle(fontSize: 16)),
+              if (known case final k?)
+                Text('${posLabel(k.pos, s.th)} · ${s.levelName(k.level)}',
+                    style: const TextStyle(fontSize: 14, color: Night.soft)),
             ]),
           ),
-          const SizedBox(height: 12),
-          FadeSlideIn(
-            delay: const Duration(milliseconds: 260),
-            child: _GamesBanner(onTap: widget.onOpenPractice),
-          ),
-          if (recent.isNotEmpty) ...[
-            const SizedBox(height: 24),
-            Row(children: [
-              Expanded(
-                  child: Text(s.recent,
-                      style: text.titleMedium
-                          ?.copyWith(fontWeight: FontWeight.w600))),
-              TextButton(
-                  onPressed: () => AppScope.read(context).clearHistory(),
-                  child: Text(s.clear)),
-            ]),
-            Wrap(
-              spacing: 8,
-              runSpacing: 8,
-              children: [
-                for (final (i, w) in recent.indexed)
-                  FadeSlideIn(
-                      delay: Duration(milliseconds: 300 + i * 30),
-                      offset: const Offset(0, 10),
-                      child: ActionChip(
-                        avatar: const Icon(Icons.history, size: 18),
-                        label: Text(w),
-                        onPressed: () => _open(w),
-                      )),
-              ],
-            ),
-          ],
+          SpeakButton(hit.word, tooltip: s.listen),
         ]),
       ),
-    ];
+    );
+  }
+}
+
+/// What to do today with the saved words: review them, or start saving.
+class _ReviewCard extends StatelessWidget {
+  const _ReviewCard(
+      {required this.onReview,
+      required this.onOpenWords,
+      required this.onFindWord});
+  final VoidCallback onReview;
+  final VoidCallback onOpenWords;
+  final VoidCallback onFindWord;
+
+  static const _spots = [
+    Offset(0.40, 0.12),
+    Offset(0.17, 0.38),
+    Offset(0.84, 0.10),
+    Offset(0.60, 0.36),
+    Offset(0.80, 0.62),
+  ];
+
+  @override
+  Widget build(BuildContext context) {
+    final s = S.of(context);
+    final app = AppScope.of(context);
+    final due = app.dueWords;
+    final words = [
+      ...due.take(3),
+      ...app.favorites.where((w) => !due.contains(w)),
+      ...due.skip(3),
+    ].take(5).toList();
+    final next = app.favorites
+        .map(app.daysUntilReview)
+        .fold<int?>(null, (a, b) => a == null || b < a ? b : a);
+    final (title, hint, button, action) = words.isEmpty
+        ? (s.noWordsYet, s.noWordsYetHint, s.findWord, onFindWord)
+        : due.isNotEmpty
+            ? (
+                s.wordsFading(due.length),
+                s.reviewTime(due.length),
+                s.startReview,
+                onReview
+              )
+            : (s.allBright, s.nextReview(next!), s.navWords, onOpenWords);
+    return NightCard(
+      dust: const StarDust(count: 24, seed: 4),
+      child: Padding(
+        padding: const EdgeInsets.all(20),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            if (words.isNotEmpty)
+              SizedBox(
+                height: 168,
+                child: StarMap(
+                  labelWidth: 100,
+                  stars: [
+                    for (final (i, w) in words.indexed)
+                      MapStar(w, _spots[i], StarDot(app.memoryOf(w)),
+                          bold: app.memoryOf(w) != Memory.fading,
+                          color: app.memoryOf(w) == Memory.fading
+                              ? Night.soft
+                              : Colors.white),
+                  ],
+                  lines: [
+                    for (final (a, b) in const [(0, 1), (0, 3), (3, 2), (3, 4)])
+                      if (a < words.length && b < words.length)
+                        MapLine(a, b, Night.line),
+                  ],
+                ),
+              ),
+            Text(title,
+                style: const TextStyle(
+                    fontSize: 24, height: 1.4, fontWeight: FontWeight.w800)),
+            const SizedBox(height: 2),
+            Text(hint, style: const TextStyle(fontSize: 15, color: Night.soft)),
+            const SizedBox(height: 14),
+            FilledButton(
+              style: FilledButton.styleFrom(
+                minimumSize: const Size.fromHeight(50),
+                backgroundColor:
+                    words.isNotEmpty && due.isEmpty ? Night.raised : null,
+                foregroundColor:
+                    words.isNotEmpty && due.isEmpty ? Colors.white : null,
+              ),
+              onPressed: action,
+              child: Text(button),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _WordOfDayCard extends StatefulWidget {
+  const _WordOfDayCard({required this.lists, required this.onOpen});
+  final WordLists? lists;
+  final void Function(String) onOpen;
+
+  @override
+  State<_WordOfDayCard> createState() => _WordOfDayCardState();
+}
+
+class _WordOfDayCardState extends State<_WordOfDayCard> {
+  /// Set once the user asks for another word.
+  GameWord? _random;
+
+  @override
+  Widget build(BuildContext context) {
+    final s = S.of(context);
+    final scheme = Theme.of(context).colorScheme;
+    final lists = widget.lists;
+    if (lists == null) return const SizedBox(height: 132);
+    final w = _random ?? lists.wordOfDay(AppState.clock());
+    return Card(
+      clipBehavior: Clip.antiAlias,
+      child: InkWell(
+        onTap: () => widget.onOpen(w.word),
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(20, 8, 12, 16),
+          child:
+              Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            Row(children: [
+              Expanded(
+                child: Text(_random == null ? s.wordOfDay : s.randomWord,
+                    style: TextStyle(
+                        fontSize: 13, color: scheme.onSurfaceVariant)),
+              ),
+              IconButton(
+                tooltip: s.randomWord,
+                icon: const Icon(Icons.casino_outlined),
+                onPressed: () => setState(() => _random = lists.random()),
+              ),
+            ]),
+            Row(children: [
+              Expanded(
+                child: Text(w.word,
+                    style: const TextStyle(
+                        fontSize: 26,
+                        height: 1.4,
+                        fontWeight: FontWeight.w800)),
+              ),
+              SpeakButton(w.word, tooltip: s.listen, filled: true),
+            ]),
+            Text.rich(TextSpan(
+                text: w.meaning,
+                style: const TextStyle(fontSize: 16),
+                children: [
+                  TextSpan(
+                      text:
+                          '  ${posLabel(w.pos, s.th)} · ${s.levelName(w.level)}',
+                      style: TextStyle(
+                          fontSize: 14, color: scheme.onSurfaceVariant)),
+                ])),
+          ]),
+        ),
+      ),
+    );
   }
 }
 
@@ -335,224 +506,5 @@ class _Highlighted extends StatelessWidget {
           style: style.copyWith(color: primary, fontWeight: FontWeight.w700)),
       TextSpan(text: text.substring(n)),
     ]));
-  }
-}
-
-class _StatTile extends StatelessWidget {
-  const _StatTile(
-      {required this.icon, required this.value, required this.label});
-  final IconData icon;
-  final int value;
-  final String label;
-
-  @override
-  Widget build(BuildContext context) {
-    final scheme = Theme.of(context).colorScheme;
-    return Card(
-      child: Padding(
-        padding: const EdgeInsets.all(14),
-        child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-          Icon(icon, color: scheme.primary, size: 22),
-          const SizedBox(height: 6),
-          AnimatedCount(value,
-              style: Theme.of(context)
-                  .textTheme
-                  .titleLarge
-                  ?.copyWith(fontWeight: FontWeight.w700)),
-          Text(label,
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-              style: TextStyle(color: scheme.onSurfaceVariant, fontSize: 12)),
-        ]),
-      ),
-    );
-  }
-}
-
-class _WordOfDayCard extends StatelessWidget {
-  const _WordOfDayCard({required this.future, required this.onOpen});
-  final Future<WordEntry?> future;
-  final void Function(String) onOpen;
-
-  @override
-  Widget build(BuildContext context) {
-    final s = S.of(context);
-    final scheme = Theme.of(context).colorScheme;
-    final text = Theme.of(context).textTheme;
-    return FutureBuilder<WordEntry?>(
-      future: future,
-      builder: (context, snap) {
-        final e = snap.data;
-        return Container(
-          decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(24),
-            gradient: LinearGradient(
-              colors: [
-                scheme.primary,
-                Color.alphaBlend(
-                    scheme.tertiary.withValues(alpha: 0.45), scheme.primary),
-              ],
-              begin: Alignment.topLeft,
-              end: Alignment.bottomRight,
-            ),
-          ),
-          child: Material(
-            type: MaterialType.transparency,
-            child: InkWell(
-              borderRadius: BorderRadius.circular(24),
-              onTap: e == null ? null : () => onOpen(e.word),
-              child: Padding(
-                padding: const EdgeInsets.all(22),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Row(children: [
-                      Icon(Icons.auto_awesome,
-                          size: 18, color: scheme.onPrimary),
-                      const SizedBox(width: 8),
-                      Text(s.wordOfDay.toUpperCase(),
-                          style: text.labelMedium?.copyWith(
-                              color: scheme.onPrimary,
-                              letterSpacing: 1.2,
-                              fontWeight: FontWeight.w600)),
-                      const Spacer(),
-                      if (e != null)
-                        IconTheme(
-                          data: IconThemeData(color: scheme.onPrimary),
-                          child: SpeakButton(e.word),
-                        ),
-                    ]),
-                    const SizedBox(height: 4),
-                    if (e == null)
-                      SizedBox(
-                        height: 72,
-                        child: Center(
-                          child: snap.connectionState == ConnectionState.done
-                              ? const SizedBox.shrink()
-                              : CircularProgressIndicator(
-                                  color: scheme.onPrimary),
-                        ),
-                      )
-                    else ...[
-                      Text(e.word,
-                          style: text.headlineMedium?.copyWith(
-                              color: scheme.onPrimary,
-                              fontWeight: FontWeight.w700)),
-                      if (e.partsOfSpeech.isNotEmpty)
-                        Text(
-                            e.partsOfSpeech
-                                .map((p) => posLabel(p, s.th))
-                                .join(' · '),
-                            style: text.bodySmall?.copyWith(
-                                color:
-                                    scheme.onPrimary.withValues(alpha: 0.8))),
-                      const SizedBox(height: 8),
-                      Text(e.summary,
-                          maxLines: 2,
-                          overflow: TextOverflow.ellipsis,
-                          style: text.titleMedium
-                              ?.copyWith(color: scheme.onPrimary)),
-                    ],
-                  ],
-                ),
-              ),
-            ),
-          ),
-        );
-      },
-    );
-  }
-}
-
-class _LevelBadge extends StatelessWidget {
-  const _LevelBadge({required this.onTap});
-  final VoidCallback onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    final app = AppScope.of(context);
-    final scheme = Theme.of(context).colorScheme;
-    return Pressable(
-      onTap: onTap,
-      child: Container(
-        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-        decoration: BoxDecoration(
-          color: scheme.secondaryContainer,
-          borderRadius: BorderRadius.circular(20),
-        ),
-        child: Row(mainAxisSize: MainAxisSize.min, children: [
-          Icon(Icons.local_fire_department_rounded,
-              size: 18,
-              color: app.streak > 0 ? Colors.deepOrange : scheme.outline),
-          Text(' ${app.streak}  ',
-              style: const TextStyle(fontWeight: FontWeight.w700)),
-          Text('Lv ${app.level}',
-              style: TextStyle(
-                  fontWeight: FontWeight.w700,
-                  color: scheme.onSecondaryContainer)),
-        ]),
-      ),
-    );
-  }
-}
-
-class _GamesBanner extends StatefulWidget {
-  const _GamesBanner({required this.onTap});
-  final VoidCallback onTap;
-
-  @override
-  State<_GamesBanner> createState() => _GamesBannerState();
-}
-
-class _GamesBannerState extends State<_GamesBanner>
-    with SingleTickerProviderStateMixin {
-  late final _c =
-      AnimationController(vsync: this, duration: const Duration(seconds: 2))
-        ..repeat(reverse: true);
-
-  @override
-  void dispose() {
-    _c.dispose();
-    super.dispose();
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    final s = S.of(context);
-    return Pressable(
-      onTap: widget.onTap,
-      child: Container(
-        padding: const EdgeInsets.fromLTRB(20, 16, 16, 16),
-        decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(24),
-          gradient: const LinearGradient(
-              colors: [Color(0xFFFF7A59), Color(0xFFE63E8C)]),
-        ),
-        child: Row(children: [
-          AnimatedBuilder(
-            animation: _c,
-            builder: (context, child) =>
-                Transform.rotate(angle: (_c.value - 0.5) * 0.4, child: child),
-            child: const Icon(Icons.sports_esports_rounded,
-                color: Colors.white, size: 36),
-          ),
-          const SizedBox(width: 16),
-          Expanded(
-            child:
-                Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-              Text(s.startPractice,
-                  style: const TextStyle(
-                      color: Colors.white,
-                      fontSize: 17,
-                      fontWeight: FontWeight.w700)),
-              Text(s.startPracticeSub,
-                  style:
-                      TextStyle(color: Colors.white.withValues(alpha: 0.85))),
-            ]),
-          ),
-          const Icon(Icons.arrow_forward_rounded, color: Colors.white),
-        ]),
-      ),
-    );
   }
 }

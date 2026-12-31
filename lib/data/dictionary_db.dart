@@ -1,11 +1,12 @@
 import 'dart:io';
-import 'dart:math';
 
 import 'package:flutter/services.dart';
 import 'package:path/path.dart' as p;
 import 'package:sqflite/sqflite.dart';
 
 import 'models.dart';
+import 'spelling.dart';
+import 'word_lists.dart';
 
 /// Access to the bundled LEXiTRON English–Thai dictionary.
 class DictionaryDb {
@@ -51,9 +52,104 @@ class DictionaryDb {
   /// Ensures the database is copied and opened.
   Future<void> warmUp() => _database;
 
-  /// Suggestions whose headword starts with [query]; exact match first.
-  Future<List<WordHit>> search(String query, {int limit = 30}) async {
+  /// Looks [query] up as it is being typed: words that start with it, the
+  /// word it is a form of (studies → study), or, when there is nothing else,
+  /// words spelled almost like it.
+  Future<SearchResult> search(String query) async {
     final q = query.trim();
+    final hits = await _startingWith(q);
+    if (hits.isNotEmpty && hits.first.word.toLowerCase() == q.toLowerCase()) {
+      return SearchResult(hits);
+    }
+    final lists = await WordLists.load();
+    for (final base in baseForms(q)) {
+      // With other suggestions on screen, only trust a base word that takes
+      // this ending: "thes" is someone typing "these", not a form of "the".
+      final fits = base.pos.contains(lists[base.word]?.pos);
+      if (hits.isNotEmpty && !fits) continue;
+      final found = await _hitsFor([base.word], english: true);
+      if (found.isEmpty) continue;
+      return SearchResult(
+          [...found, ...hits.where((h) => h.word != found.first.word)],
+          Correction.inflection);
+    }
+    final english = !isThaiText(q);
+    // With only a few suggestions, add what a slip of the finger may have
+    // missed: "beautifull" starts "beautifully" but is closer to "beautiful".
+    if (hits.length >= 5) return SearchResult(hits);
+    final close =
+        closestWords(q, await _headwords(english), rank: lists.rank, limit: 6);
+    if (hits.isNotEmpty) {
+      final shown = {for (final h in hits) h.word};
+      final more = close.where((w) => editDistance(q, w, limit: 1) == 1);
+      return SearchResult([
+        ...hits,
+        ...await _hitsFor(more.where((w) => !shown.contains(w)).toList(),
+            english: english),
+      ]);
+    }
+    return SearchResult(await _hitsFor(close, english: english),
+        close.isEmpty ? Correction.none : Correction.spelling);
+  }
+
+  final _headwordCache = <bool, List<String>>{};
+
+  /// Every single-word headword, read once and kept for spelling checks.
+  Future<List<String>> _headwords(bool english) async {
+    final cached = _headwordCache[english];
+    if (cached != null) return cached;
+    final db = await _database;
+    final (table, col) =
+        english ? ('eng2th', 'esearch') : ('th2eng', 'tsearch');
+    final rows = await db.rawQuery('SELECT DISTINCT $col AS w FROM $table '
+        "WHERE length($col) BETWEEN 2 AND 24 AND $col NOT LIKE '% %'");
+    return _headwordCache[english] = [for (final r in rows) r['w'] as String];
+  }
+
+  /// Rows for exactly these [words], in the same order.
+  Future<List<WordHit>> _hitsFor(List<String> words,
+      {required bool english}) async {
+    if (words.isEmpty) return const [];
+    final db = await _database;
+    final (table, col, to) = english
+        ? ('eng2th', 'esearch', 'tentry')
+        : ('th2eng', 'tsearch', 'eentry');
+    final marks = List.filled(words.length, '?').join(', ');
+    final rows = await db.rawQuery(
+      "SELECT $col AS w, group_concat($to, ', ') AS t FROM $table "
+      'WHERE $col IN ($marks) GROUP BY $col',
+      words,
+    );
+    final byWord = {for (final r in rows) r['w']: _hit(r, english)};
+    return [
+      for (final w in words)
+        if (byWord[w] case final hit?) hit,
+    ];
+  }
+
+  /// A short meaning for each word, for lists of saved words.
+  Future<Map<String, String>> meaningsOf(Iterable<String> words) async {
+    final lists = await WordLists.load();
+    final out = <String, String>{};
+    final rest = <bool, List<String>>{true: [], false: []};
+    for (final w in words) {
+      final known = lists[w];
+      known != null ? out[w] = known.meaning : rest[!isThaiText(w)]!.add(w);
+    }
+    for (final e in rest.entries) {
+      // SQLite takes a limited number of values in one statement.
+      for (var i = 0; i < e.value.length; i += 400) {
+        final part = e.value.skip(i).take(400).toList();
+        for (final h in await _hitsFor(part, english: e.key)) {
+          out[h.word] = h.preview.split(', ').first;
+        }
+      }
+    }
+    return out;
+  }
+
+  /// Suggestions whose headword starts with [q]; exact match first.
+  Future<List<WordHit>> _startingWith(String q, {int limit = 30}) async {
     if (q.isEmpty) return const [];
     final db = await _database;
     final like = '${_escapeLike(q)}%';
@@ -70,9 +166,19 @@ class DictionaryDb {
       "SELECT esearch AS w, group_concat(tentry, ', ') AS t FROM eng2th "
       "WHERE esearch LIKE ? ESCAPE '\\' COLLATE NOCASE GROUP BY esearch "
       'ORDER BY (lower(esearch) = lower(?)) DESC, length(esearch), esearch LIMIT ?',
-      [like, q, limit],
+      [like, q, 300],
     );
-    return rows.map((r) => _hit(r, true)).toList();
+    // Common words first: "sma" suggests small and smart before smack.
+    final lists = await WordLists.load();
+    final hits = rows.map((r) => _hit(r, true)).toList();
+    final order = {for (final (i, h) in hits.indexed) h: i};
+    int rank(WordHit h) =>
+        h.word.toLowerCase() == q.toLowerCase() ? -1 : lists.rank(h.word);
+    hits.sort((a, b) {
+      final d = rank(a) - rank(b);
+      return d != 0 ? d : order[a]! - order[b]!;
+    });
+    return hits.take(limit).toList();
   }
 
   WordHit _hit(Map<String, Object?> r, bool english) {
@@ -110,84 +216,21 @@ class DictionaryDb {
     );
   }
 
-  /// A random headword. When [seed] is given the result is deterministic
-  /// (used for "word of the day").
-  Future<WordEntry?> randomEntry({int? seed, bool english = true}) async {
-    final db = await _database;
-    final table = english ? 'eng2th' : 'th2eng';
-    final col = english ? 'esearch' : 'tsearch';
-    final maxId = Sqflite.firstIntValue(
-            await db.rawQuery('SELECT max(id) FROM $table')) ??
-        1;
-    final rnd = seed == null ? Random() : Random(seed);
-    for (var attempt = 0; attempt < 10; attempt++) {
-      final id = rnd.nextInt(maxId) + 1;
-      final rows = await db.rawQuery(
-        'SELECT $col AS w FROM $table WHERE id >= ? '
-        "AND $col NOT LIKE '% %' AND length($col) > 2 ORDER BY id LIMIT 1",
-        [id],
-      );
-      if (rows.isEmpty) continue;
-      final entry = await lookup(rows.first['w'] as String);
-      if (entry != null && entry.senses.isNotEmpty) return entry;
-    }
-    return null;
-  }
-
-  /// Random English headwords with their first Thai translation, used as
-  /// quiz distractors.
-  Future<List<WordHit>> randomHits(int count) async {
-    final db = await _database;
-    final rows = await db.rawQuery(
-      'SELECT esearch AS w, tentry AS t FROM eng2th '
-      'WHERE id IN (SELECT abs(random()) % (SELECT max(id) FROM eng2th) + 1 '
-      'FROM eng2th LIMIT ?) AND tentry IS NOT NULL',
-      [count * 3],
-    );
-    final seen = <String>{};
-    final out = <WordHit>[];
-    for (final r in rows) {
-      final w = r['w'] as String;
-      if (seen.add(w)) out.add(WordHit(w, r['t'] as String, true));
-      if (out.length == count) break;
-    }
-    return out;
-  }
-
-  /// English words with a short Thai meaning, suitable for games.
-  /// Only lower-case a–z words between [minLen] and [maxLen] letters.
-  Future<List<WordHit>> gamePairs(int count,
-      {int minLen = 3, int maxLen = 7, int maxMeaning = 18}) async {
-    final db = await _database;
-    final rows = await db.rawQuery(
-      'SELECT esearch AS w, tentry AS t FROM eng2th '
-      'WHERE length(esearch) BETWEEN ? AND ? '
-      "AND esearch NOT GLOB '*[^a-z]*' "
-      'AND tentry IS NOT NULL AND length(tentry) BETWEEN 2 AND ? '
-      "AND tentry NOT LIKE '%(%' AND tentry NOT LIKE '%ของ %' "
-      "AND ecat IN ('N','ADJ','VT','VI','ADV','V') "
-      'ORDER BY random() LIMIT ?',
-      [minLen, maxLen, maxMeaning, count * 2],
-    );
-    final words = <String>{};
-    final meanings = <String>{};
-    final out = <WordHit>[];
-    for (final r in rows) {
-      final w = r['w'] as String;
-      final t = (r['t'] as String).trim();
-      if (words.add(w) && meanings.add(t)) out.add(WordHit(w, t, true));
-      if (out.length == count) break;
-    }
-    return out;
-  }
-
   /// A short Thai meaning for each English word in [words] that is in the
   /// dictionary (used to mix saved words into games).
   Future<List<WordHit>> pairsFor(Iterable<String> words,
       {int maxMeaning = 22}) async {
     final db = await _database;
+    final lists = await WordLists.load();
     final out = <WordHit>[];
     for (final w in words) {
+      final known = lists[w];
+      if (known != null) {
+        if (known.meaning.length <= maxMeaning) {
+          out.add(WordHit(w, known.meaning, true));
+        }
+        continue;
+      }
       final rows = await db.rawQuery(
         'SELECT esearch AS w, tentry AS t FROM eng2th '
         'WHERE esearch = ? COLLATE NOCASE AND tentry IS NOT NULL '
@@ -201,6 +244,20 @@ class DictionaryDb {
       }
     }
     return out;
+  }
+
+  /// Everything [word] can mean and every word listed as its synonym or
+  /// antonym. Games use it so that no "wrong" answer is in fact right.
+  Future<Set<String>> relatedTo(String word) async {
+    final entry = await lookup(word);
+    return {
+      for (final s in entry?.senses ?? const <Sense>[]) ...[
+        s.translation,
+        ...s.relatedTranslations,
+        ...s.synonyms.map((w) => w.toLowerCase()),
+        ...s.antonyms.map((w) => w.toLowerCase()),
+      ],
+    };
   }
 
   static Sense _enSense(Map<String, Object?> r) => Sense(

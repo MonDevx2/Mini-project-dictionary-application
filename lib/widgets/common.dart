@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../core/app_state.dart';
+import '../core/strings.dart';
 import '../core/tts.dart';
 import '../screens/word_detail_page.dart';
 
@@ -49,6 +50,20 @@ class SpeakButton extends StatelessWidget {
       },
     );
   }
+}
+
+/// Large one-line title at the top of a tab; shrinks if there is no room.
+class ScreenTitle extends StatelessWidget {
+  const ScreenTitle(this.text, {super.key});
+  final String text;
+
+  @override
+  Widget build(BuildContext context) => FittedBox(
+        fit: BoxFit.scaleDown,
+        alignment: Alignment.centerLeft,
+        child: Text(text,
+            style: const TextStyle(fontSize: 30, fontWeight: FontWeight.w800)),
+      );
 }
 
 class EmptyState extends StatelessWidget {
@@ -158,4 +173,55 @@ String posLabel(String pos, bool thai) {
     'CLAS': 'ลักษณนาม',
   };
   return (thai ? th : en)[pos] ?? pos;
+}
+
+/// List row that can be swiped away, with undo handled by the caller.
+class SwipeToDelete extends StatelessWidget {
+  const SwipeToDelete(
+      {required Key super.key, required this.child, required this.onDelete});
+  final Widget child;
+  final VoidCallback onDelete;
+
+  @override
+  Widget build(BuildContext context) {
+    final scheme = Theme.of(context).colorScheme;
+    return Dismissible(
+      key: key!,
+      direction: DismissDirection.endToStart,
+      background: Container(
+        alignment: Alignment.centerRight,
+        padding: const EdgeInsets.symmetric(horizontal: 24),
+        margin: const EdgeInsets.symmetric(vertical: 2),
+        decoration: BoxDecoration(
+          color: scheme.errorContainer,
+          borderRadius: BorderRadius.circular(16),
+        ),
+        child: Icon(Icons.delete_outline, color: scheme.onErrorContainer),
+      ),
+      onDismissed: (_) => onDelete(),
+      child: child,
+    );
+  }
+}
+
+/// Asks before deleting a whole list; true when the user agrees.
+Future<bool> confirmDelete(BuildContext context, String question) async {
+  final s = S.of(context);
+  final ok = await showDialog<bool>(
+    context: context,
+    builder: (context) => AlertDialog(
+      icon: const Icon(Icons.delete_sweep_outlined),
+      title: Text(question),
+      content: Text(s.cannotUndo),
+      actions: [
+        TextButton(
+            onPressed: () => Navigator.pop(context, false),
+            child: Text(s.cancel)),
+        FilledButton(
+            onPressed: () => Navigator.pop(context, true),
+            child: Text(s.delete)),
+      ],
+    ),
+  );
+  return ok == true;
 }

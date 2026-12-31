@@ -1,7 +1,10 @@
 import 'package:flutter/material.dart';
 
+import '../core/review.dart';
 import '../core/strings.dart';
+import '../core/theme.dart';
 import '../widgets/common.dart';
+import '../widgets/night.dart';
 import 'game_fx.dart';
 
 /// Animated end-of-game card shared by the arcade games.
@@ -34,102 +37,101 @@ class GameOverCard extends StatelessWidget {
     final s = S.of(context);
     final scheme = Theme.of(context).colorScheme;
     final text = Theme.of(context).textTheme;
-    return TweenAnimationBuilder<double>(
-      tween: Tween(begin: 0, end: 1),
-      duration: const Duration(milliseconds: 550),
-      curve: Curves.elasticOut,
-      builder: (context, v, child) =>
-          Transform.scale(scale: 0.6 + 0.4 * v, child: child),
-      child: Center(
-        child: ConstrainedBox(
-          constraints: const BoxConstraints(maxWidth: 420, maxHeight: 620),
-          child: Card(
-            elevation: 12,
-            color: scheme.surface,
-            margin: const EdgeInsets.all(24),
-            child: ListView(
-              shrinkWrap: true,
-              padding: const EdgeInsets.all(24),
-              children: [
-                Icon(isBest ? Icons.emoji_events_rounded : Icons.flag_rounded,
-                    size: 56, color: isBest ? Colors.amber : scheme.primary),
-                const SizedBox(height: 8),
-                Text(title,
-                    textAlign: TextAlign.center,
-                    style: text.headlineSmall
-                        ?.copyWith(fontWeight: FontWeight.w700)),
-                if (subtitle != null)
-                  Text(subtitle!,
-                      textAlign: TextAlign.center,
-                      style: TextStyle(color: scheme.onSurfaceVariant)),
-                const SizedBox(height: 16),
-                Center(
-                  child: AnimatedCount(score,
-                      style: text.displayMedium?.copyWith(
-                          fontWeight: FontWeight.w800, color: scheme.primary)),
-                ),
-                Text(s.score,
-                    textAlign: TextAlign.center,
-                    style: TextStyle(color: scheme.onSurfaceVariant)),
-                const SizedBox(height: 12),
-                Wrap(
-                  alignment: WrapAlignment.center,
-                  spacing: 8,
-                  runSpacing: 8,
+    return ColoredBox(
+      color: Night.sky.withValues(alpha: 0.86),
+      child: TweenAnimationBuilder<double>(
+        tween: Tween(begin: 0, end: 1),
+        duration: const Duration(milliseconds: 450),
+        curve: Curves.easeOutCubic,
+        builder: (context, v, child) => Opacity(
+            opacity: v,
+            child: Transform.translate(
+                offset: Offset(0, 40 * (1 - v)), child: child)),
+        child: SafeArea(
+          child: Center(
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(maxWidth: 420),
+              child: Card(
+                margin: const EdgeInsets.all(20),
+                child: ListView(
+                  shrinkWrap: true,
+                  padding: const EdgeInsets.fromLTRB(24, 28, 24, 24),
                   children: [
-                    if (isBest)
-                      Chip(
-                        avatar: const Icon(Icons.star_rounded,
-                            color: Colors.amber, size: 18),
-                        label: Text(s.newBest),
-                      )
-                    else
-                      Chip(label: Text(s.bestLabel(best))),
-                    Chip(
-                      avatar: Icon(Icons.bolt_rounded,
-                          color: scheme.tertiary, size: 18),
-                      label: Text(s.xpEarned(xp)),
+                    Text(title,
+                        textAlign: TextAlign.center,
+                        style: text.headlineSmall
+                            ?.copyWith(fontWeight: FontWeight.w800)),
+                    if (subtitle != null)
+                      Text(subtitle!,
+                          textAlign: TextAlign.center,
+                          style: TextStyle(color: scheme.onSurfaceVariant)),
+                    const SizedBox(height: 8),
+                    Center(
+                      child: AnimatedCount(score,
+                          style: text.displayLarge?.copyWith(
+                              height: 1.2,
+                              fontWeight: FontWeight.w800,
+                              color: Night.star)),
                     ),
-                  ],
-                ),
-                if (review.isNotEmpty) ...[
-                  const SizedBox(height: 16),
-                  Text(s.wordsToReview,
-                      style: text.titleSmall
-                          ?.copyWith(fontWeight: FontWeight.w600)),
-                  for (final (w, m) in review.take(6))
-                    ListTile(
-                      dense: true,
-                      contentPadding: EdgeInsets.zero,
-                      title: Text(w,
-                          style: const TextStyle(fontWeight: FontWeight.w600)),
-                      subtitle: Text(m),
-                      trailing: const Icon(Icons.chevron_right),
-                      onTap: () => openWord(context, w),
+                    Text(
+                        [
+                          isBest ? s.newBest : s.bestLabel(best),
+                          s.xpEarned(xp),
+                        ].join(' · '),
+                        textAlign: TextAlign.center,
+                        style: TextStyle(color: scheme.onSurfaceVariant)),
+                    const SizedBox(height: 20),
+                    Text(review.isEmpty ? s.noMistakes : s.wordsToReview,
+                        textAlign:
+                            review.isEmpty ? TextAlign.center : TextAlign.start,
+                        style: text.titleSmall
+                            ?.copyWith(fontWeight: FontWeight.w700)),
+                    for (final (w, m) in review)
+                      InkWell(
+                        onTap: () => openWord(context, w),
+                        child: Padding(
+                          padding: const EdgeInsets.symmetric(vertical: 8),
+                          child: Row(children: [
+                            const StarDot(Memory.learning, size: 10),
+                            const SizedBox(width: 8),
+                            Expanded(
+                              child: Text.rich(TextSpan(
+                                  text: '$w  ',
+                                  style: const TextStyle(
+                                      fontSize: 16,
+                                      fontWeight: FontWeight.w700),
+                                  children: [
+                                    TextSpan(
+                                        text: m,
+                                        style: TextStyle(
+                                            fontSize: 15,
+                                            fontWeight: FontWeight.w400,
+                                            color: scheme.onSurfaceVariant)),
+                                  ])),
+                            ),
+                            Icon(Icons.chevron_right_rounded,
+                                color: scheme.onSurfaceVariant),
+                          ]),
+                        ),
+                      ),
+                    const SizedBox(height: 20),
+                    FilledButton(
+                      style: FilledButton.styleFrom(
+                          minimumSize: const Size.fromHeight(54)),
+                      onPressed: onReplay,
+                      child: Text(s.playAgain),
                     ),
-                ],
-                const SizedBox(height: 16),
-                Row(children: [
-                  Expanded(
-                    child: OutlinedButton(
-                      style: OutlinedButton.styleFrom(
-                          minimumSize: const Size.fromHeight(50)),
+                    const SizedBox(height: 4),
+                    TextButton(
+                      style: TextButton.styleFrom(
+                          foregroundColor: Colors.white,
+                          minimumSize: const Size.fromHeight(48)),
                       onPressed: onExit,
                       child: Text(s.exit),
                     ),
-                  ),
-                  const SizedBox(width: 12),
-                  Expanded(
-                    child: FilledButton.icon(
-                      style: FilledButton.styleFrom(
-                          minimumSize: const Size.fromHeight(50)),
-                      onPressed: onReplay,
-                      icon: const Icon(Icons.replay_rounded),
-                      label: Text(s.playAgain),
-                    ),
-                  ),
-                ]),
-              ],
+                  ],
+                ),
+              ),
             ),
           ),
         ),

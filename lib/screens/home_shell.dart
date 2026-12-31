@@ -2,10 +2,12 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 import '../core/strings.dart';
+import '../core/theme.dart';
 import '../games/games_hub_page.dart';
+import '../widgets/night.dart';
+import 'my_words_page.dart';
 import 'search_page.dart';
 import 'settings_page.dart';
-import 'word_list_page.dart';
 
 class HomeShell extends StatefulWidget {
   const HomeShell({super.key});
@@ -19,16 +21,28 @@ class _HomeShellState extends State<HomeShell> {
 
   void _go(int i) => setState(() => _index = i);
 
+  /// The night-sky tabs: my words and games.
+  bool get _night => _index == 1 || _index == 2;
+
   @override
   Widget build(BuildContext context) {
     final s = S.of(context);
     final pages = [
-      SearchPage(onOpenPractice: () => _go(3)),
-      const WordListPage(kind: WordListKind.saved),
-      const WordListPage(kind: WordListKind.history),
+      SearchPage(onOpenWords: () => _go(1), onOpenGames: () => _go(2)),
+      MyWordsPage(onFindWord: () => _go(0), onOpenGames: () => _go(2)),
       const GamesHubPage(),
       const SettingsPage(),
     ];
+    final bar = FloatingNavBar(
+      index: _index,
+      onSelect: _go,
+      items: [
+        NavItem(Icons.search_rounded, s.navSearch),
+        NavItem(Icons.auto_awesome_rounded, s.navWords),
+        NavItem(Icons.sports_esports_rounded, s.navGames),
+        NavItem(Icons.person_rounded, s.navMe),
+      ],
+    );
     return PopScope(
       canPop: _index == 0,
       onPopInvokedWithResult: (didPop, _) {
@@ -52,33 +66,20 @@ class _HomeShellState extends State<HomeShell> {
               ),
           ],
         ),
-        bottomNavigationBar: FloatingNavBar(
-          index: _index,
-          onSelect: _go,
-          items: [
-            NavItem(Icons.search_rounded, Icons.search_rounded, s.navSearch),
-            NavItem(Icons.star_outline_rounded, Icons.star_rounded, s.navSaved),
-            NavItem(Icons.history_rounded, Icons.history_rounded, s.navHistory),
-            NavItem(Icons.sports_esports_outlined, Icons.sports_esports_rounded,
-                s.navQuiz),
-            NavItem(
-                Icons.settings_outlined, Icons.settings_rounded, s.navSettings),
-          ],
-        ),
+        backgroundColor: _night ? Night.sky : null,
+        bottomNavigationBar: _night ? NightTheme(child: bar) : bar,
       ),
     );
   }
 }
 
 class NavItem {
-  const NavItem(this.icon, this.selectedIcon, this.label);
+  const NavItem(this.icon, this.label);
   final IconData icon;
-  final IconData selectedIcon;
   final String label;
 }
 
-/// Floating pill-shaped navigation bar. The selected tab grows to show its
-/// label on a tinted capsule; the others show only their icon.
+/// Floating pill-shaped navigation bar.
 class FloatingNavBar extends StatelessWidget {
   const FloatingNavBar({
     super.key,
@@ -93,146 +94,73 @@ class FloatingNavBar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
-    final dark = Theme.of(context).brightness == Brightness.dark;
     return SafeArea(
       top: false,
       minimum: const EdgeInsets.only(bottom: 12),
       child: Padding(
         padding: const EdgeInsets.fromLTRB(16, 4, 16, 0),
         child: Container(
-          height: 66,
-          padding: const EdgeInsets.all(7),
+          height: 64,
+          padding: const EdgeInsets.all(6),
           decoration: BoxDecoration(
-            color: dark ? scheme.surfaceContainerHigh : scheme.surface,
-            borderRadius: BorderRadius.circular(33),
-            border: Border.all(
-                color:
-                    scheme.outlineVariant.withValues(alpha: dark ? 0.4 : 0.6)),
-            boxShadow: [
+            color: scheme.surfaceContainerLow,
+            borderRadius: BorderRadius.circular(32),
+            boxShadow: const [
               BoxShadow(
-                color: (dark ? Colors.black : scheme.primary)
-                    .withValues(alpha: dark ? 0.35 : 0.12),
-                blurRadius: 24,
-                offset: const Offset(0, 8),
-              ),
+                  color: Color(0x2412143A),
+                  blurRadius: 24,
+                  offset: Offset(0, 8)),
             ],
           ),
-          child: LayoutBuilder(builder: (context, box) {
-            // Selected tab gets 2.5x the width of the others.
-            const big = 2.5;
-            final unit = box.maxWidth / (items.length - 1 + big);
-            return Row(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  for (final (i, item) in items.indexed)
-                    AnimatedContainer(
-                      duration: const Duration(milliseconds: 380),
-                      curve: Curves.easeOutCubic,
-                      width: unit * (i == index ? big : 1),
-                      child: _NavButton(
-                        item: item,
-                        selected: i == index,
-                        onTap: () {
-                          if (i != index) HapticFeedback.selectionClick();
-                          onSelect(i);
-                        },
-                      ),
-                    ),
-                ]);
-          }),
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              for (final (i, item) in items.indexed)
+                Expanded(child: _button(scheme, item, i)),
+            ],
+          ),
         ),
       ),
     );
   }
-}
 
-class _NavButton extends StatelessWidget {
-  const _NavButton(
-      {required this.item, required this.selected, required this.onTap});
-  final NavItem item;
-  final bool selected;
-  final VoidCallback onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    final scheme = Theme.of(context).colorScheme;
-    const duration = Duration(milliseconds: 380);
-    const curve = Curves.easeOutCubic;
+  Widget _button(ColorScheme scheme, NavItem item, int i) {
+    final selected = i == index;
+    final color = selected ? scheme.onPrimary : scheme.onSurfaceVariant;
     return Semantics(
       button: true,
       selected: selected,
-      label: item.label,
-      child: Tooltip(
-        message: selected ? '' : item.label,
-        child: GestureDetector(
-          behavior: HitTestBehavior.opaque,
-          onTap: onTap,
-          child: AnimatedContainer(
-            duration: duration,
-            curve: curve,
-            margin: const EdgeInsets.symmetric(horizontal: 2),
-            decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(26),
-              gradient: selected
-                  ? LinearGradient(colors: [
-                      scheme.primary,
-                      Color.alphaBlend(scheme.tertiary.withValues(alpha: 0.5),
-                          scheme.primary),
-                    ])
-                  : null,
-              boxShadow: selected
-                  ? [
-                      BoxShadow(
-                        color: scheme.primary.withValues(alpha: 0.35),
-                        blurRadius: 12,
-                        offset: const Offset(0, 4),
-                      )
-                    ]
-                  : null,
-            ),
-            child: ClipRect(
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  TweenAnimationBuilder<double>(
-                    tween: Tween(end: selected ? 1 : 0),
-                    duration: const Duration(milliseconds: 500),
-                    curve: Curves.elasticOut,
-                    builder: (context, v, _) => Transform.scale(
-                      scale: 1 + 0.12 * v,
-                      child: Icon(
-                        selected ? item.selectedIcon : item.icon,
-                        size: 24,
-                        color: Color.lerp(scheme.onSurfaceVariant,
-                            scheme.onPrimary, v.clamp(0.0, 1.0)),
-                      ),
-                    ),
-                  ),
-                  Flexible(
-                    child: AnimatedSize(
-                      duration: duration,
-                      curve: curve,
-                      child: selected
-                          ? Padding(
-                              padding: const EdgeInsets.only(left: 8),
-                              child: Text(
-                                item.label,
-                                maxLines: 1,
-                                overflow: TextOverflow.fade,
-                                softWrap: false,
-                                style: TextStyle(
-                                  color: scheme.onPrimary,
-                                  fontWeight: FontWeight.w600,
-                                  fontSize: 14,
-                                ),
-                              ),
-                            )
-                          : const SizedBox.shrink(),
-                    ),
-                  ),
-                ],
+      child: GestureDetector(
+        behavior: HitTestBehavior.opaque,
+        onTap: () {
+          if (!selected) HapticFeedback.selectionClick();
+          onSelect(i);
+        },
+        child: AnimatedContainer(
+          duration: const Duration(milliseconds: 220),
+          curve: Curves.easeOut,
+          margin: const EdgeInsets.symmetric(horizontal: 2),
+          padding: const EdgeInsets.symmetric(horizontal: 4),
+          decoration: BoxDecoration(
+            color:
+                selected ? scheme.primary : scheme.primary.withValues(alpha: 0),
+            borderRadius: BorderRadius.circular(26),
+          ),
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              Icon(item.icon, size: 22, color: color),
+              FittedBox(
+                fit: BoxFit.scaleDown,
+                child: Text(item.label,
+                    style: TextStyle(
+                      fontSize: 12,
+                      height: 1.35,
+                      color: color,
+                      fontWeight: selected ? FontWeight.w700 : FontWeight.w400,
+                    )),
               ),
-            ),
+            ],
           ),
         ),
       ),
