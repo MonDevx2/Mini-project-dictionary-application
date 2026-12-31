@@ -111,6 +111,7 @@ void main() {
       expect(
           split('It’s well-known, 3 times!'), ['It’s', 'well-known', 'times']);
       expect(split('เรากิน rice ทุกวัน'), ['เรา', 'กิน', 'rice', 'ทุก', 'วัน']);
+      expect(split('a café in Köln'), ['a', 'café', 'in', 'Köln']);
       expect(split('😀 123'), isEmpty);
     });
   });

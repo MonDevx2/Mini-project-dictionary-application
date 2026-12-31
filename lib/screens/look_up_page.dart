@@ -31,7 +31,7 @@ Future<Widget> pageFor(String text) async {
 }
 
 final _around =
-    RegExp(r'^[^A-Za-z0-9\u0E00-\u0E7F]+|[^A-Za-z0-9\u0E00-\u0E7F]+$');
+    RegExp(r'^[^\p{L}\p{M}\p{N}]+|[^\p{L}\p{M}\p{N}]+$', unicode: true);
 
 /// The entry for [word] as it is written, or for the word it is a form of.
 Future<WordHit?> _find(String word) async {
@@ -42,11 +42,13 @@ Future<WordHit?> _find(String word) async {
   return (await DictionaryDb.instance.headwordsOf([base]))[base];
 }
 
+final _english = RegExp("[A-Za-zÀ-ÖØ-öø-ÿ]+(?:[-'’][A-Za-zÀ-ÖØ-öø-ÿ]+)*");
+
 /// Where each word of [text] starts and ends. Thai puts no spaces between
 /// words, so there the phone decides.
 List<TextRange> wordsIn(String text) {
   final out = [
-    for (final m in RegExp("[A-Za-z]+(?:[-'’][A-Za-z]+)*").allMatches(text))
+    for (final m in _english.allMatches(text))
       TextRange(start: m.start, end: m.end)
   ];
   final painter =
