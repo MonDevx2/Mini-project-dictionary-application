@@ -39,6 +39,7 @@ jobs:
           (yes | "$SDK/sdkmanager" emulator platform-tools "system-images;android-34;google_apis;x86_64" > sdk.log 2>&1) &
           if [[ -n "$APK_RUN" ]]; then
             gh run download "$APK_RUN" -n android-apk -D build/app/outputs/flutter-apk
+            ls -l build/app/outputs/flutter-apk; mv build/app/outputs/flutter-apk/*.apk build/app/outputs/flutter-apk/app-release.apk
           else
             flutter pub get
             flutter build apk --release --target-platform android-x64
