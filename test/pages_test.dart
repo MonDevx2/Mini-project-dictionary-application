@@ -119,7 +119,7 @@ void main() {
       await tester.scrollUntilVisible(find.text(app.appVersion), 300,
           scrollable: find.byType(Scrollable).first);
       await tap(tester, find.text('ล้างข้อมูลทั้งหมด'));
-      expect(find.text('ล้างข้อมูลทั้งหมดหรือไม่?'), findsOneWidget);
+      expect(find.text('ล้างข้อมูลทั้งหมดเลยไหม'), findsOneWidget);
       await tap(tester, find.text('ยกเลิก'));
       expect(state.favorites, ['happy']);
       await tap(tester, find.text('ล้างข้อมูลทั้งหมด'));
@@ -203,7 +203,7 @@ void main() {
           .arguments['text'] as String;
       expect(copied, startsWith('smart\n1. ('));
       expect(copied.split('\n').length, lessThanOrEqualTo(9));
-      expect(find.text('คัดลอกไปยังคลิปบอร์ดแล้ว'), findsOneWidget);
+      expect(find.text('คัดลอกแล้ว'), findsOneWidget);
 
       final share = sent(tester, 'dev.fluttercommunity.plus/share',
           const StandardMethodCodec());
@@ -249,7 +249,7 @@ void main() {
 
     testWidgets('that does not exist says so', (tester) async {
       final state = await open(tester, const WordDetailPage(word: 'zzzz'));
-      expect(find.text('ไม่พบคำนี้ในพจนานุกรม'), findsOneWidget);
+      expect(find.text('ไม่มีคำนี้ในพจนานุกรม'), findsOneWidget);
       expect(state.history, isEmpty);
       await leave(tester);
     });
@@ -263,7 +263,7 @@ void main() {
       expect(state.history.first, 'clever');
       await tester.binding.handlePopRoute();
       await settle(tester);
-      await tap(tester, find.text('เล่นเกมจากคำนี้'));
+      await tap(tester, find.text('เล่นเกมกับคำนี้'));
       expect(find.text('กลุ่มที่ 1/5'), findsOneWidget);
       await leave(tester);
     });
@@ -319,9 +319,9 @@ void main() {
     testWidgets('the first word is found from the empty sky', (tester) async {
       await open(tester, const HomeShell());
       await tap(tester, find.text('คำของฉัน'));
-      await tap(tester, find.text('หาคำแรก').last);
+      await tap(tester, find.text('หาคำแรกเลย').last);
       expect(find.text('คำวันนี้'), findsOneWidget);
-      await tap(tester, find.text('หาคำแรก').first);
+      await tap(tester, find.text('หาคำแรกเลย').first);
       expect(tester.testTextInput.isVisible, isTrue);
       await leave(tester);
     });

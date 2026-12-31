@@ -135,7 +135,7 @@ void main() {
       expect(calls.map((c) => c.method), contains('cancelAll'));
       expect(planned(), hasLength(AppState.reminderDays));
       final first = planned().first;
-      expect(first['title'], '2 คำเริ่มเลือนแล้ว');
+      expect(first['title'], 'ได้เวลาทบทวน 2 คำ');
       expect(first['body'], contains('1 นาที'));
       expect(first['timeZoneName'], 'Etc/UTC');
       expect(
@@ -175,7 +175,7 @@ void main() {
       await settle(tester);
       calls.clear();
       await leave(tester);
-      expect(planned()[1]['title'], '2 คำเริ่มเลือนแล้ว',
+      expect(planned()[1]['title'], 'ได้เวลาทบทวน 2 คำ',
           reason: 'after a review too');
       calls.clear();
       for (final state in [
@@ -186,8 +186,8 @@ void main() {
         tester.binding.handleAppLifecycleStateChanged(state);
       }
       await tester.pump();
-      expect(planned()[0]['title'], '1 คำเริ่มเลือนแล้ว');
-      expect(planned()[1]['title'], '2 คำเริ่มเลือนแล้ว');
+      expect(planned()[0]['title'], 'ได้เวลาทบทวน 1 คำ');
+      expect(planned()[1]['title'], 'ได้เวลาทบทวน 2 คำ');
       for (final state in [
         AppLifecycleState.hidden,
         AppLifecycleState.inactive,
@@ -301,7 +301,7 @@ void main() {
       await tester.tap(find.text('เตือนให้ทบทวน'));
       await settle(tester, 4);
       expect(app.remind, isTrue);
-      expect(find.textContaining('จะเตือนราว'), findsOneWidget);
+      expect(find.textContaining('จะเตือนประมาณ'), findsOneWidget);
       expect(planned(), hasLength(AppState.reminderDays));
 
       await tester.tap(find.text('เวลาเตือน'));
@@ -349,17 +349,17 @@ void main() {
       await settle(tester, 3);
       await tester.tap(find.text('จำได้'));
       await settle(tester, 3);
-      expect(find.text('ให้เตือนเมื่อมีคำถึงรอบไหม'), findsOneWidget);
+      expect(find.text('ให้แอปเตือนเมื่อถึงเวลาทบทวนไหม'), findsOneWidget);
       await tester.tap(find.text('เปิดเตือน'));
       await settle(tester, 4);
       expect(app.remind, isTrue);
-      expect(find.text('ให้เตือนเมื่อมีคำถึงรอบไหม'), findsNothing);
+      expect(find.text('ให้แอปเตือนเมื่อถึงเวลาทบทวนไหม'), findsNothing);
       await leave(tester);
 
       app.remind = false;
       await tester.pumpWidget(appWith(app, const ReviewPage()));
       await settle(tester);
-      expect(find.text('ให้เตือนเมื่อมีคำถึงรอบไหม'), findsNothing);
+      expect(find.text('ให้แอปเตือนเมื่อถึงเวลาทบทวนไหม'), findsNothing);
       await leave(tester);
     });
   });

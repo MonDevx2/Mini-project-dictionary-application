@@ -178,7 +178,7 @@ void main() {
           ('😀 ' * 9, find.text('ไม่มีคำให้แปล')),
           (
             'A generous habit. สวัสดี ' * 300,
-            find.text('ข้อความยาว แสดงแค่ 4000 ตัวอักษรแรก',
+            find.text('ข้อความยาวเกินไป เลยแสดงแค่ 4000 ตัวอักษรแรก',
                 skipOffstage: false)
           ),
         ]) {
@@ -292,7 +292,7 @@ void main() {
       final days = content['days']! as List;
       expect(days, hasLength(WordWidget.days));
       expect([for (final d in days.take(4)) (d as List)[2]],
-          ['1 คำรอทบทวน', '1 คำรอทบทวน', '2 คำรอทบทวน', '2 คำรอทบทวน']);
+          ['รอทบทวน 1 คำ', 'รอทบทวน 1 คำ', 'รอทบทวน 2 คำ', 'รอทบทวน 2 คำ']);
       // The same words as in the app, into the next month.
       for (final (i, date) in [
         DateTime(2027, 1, 30),
@@ -349,7 +349,7 @@ void main() {
       expect(find.byType(SnackBar), findsNothing);
       for (offered in [false, PlatformException(code: 'no')]) {
         await add();
-        expect(find.textContaining('แตะหน้าจอหลักค้างไว้'), findsOneWidget);
+        expect(find.textContaining('แตะค้างที่หน้าจอหลัก'), findsOneWidget);
         await tester.pump(const Duration(seconds: 4));
         await settle(tester);
       }

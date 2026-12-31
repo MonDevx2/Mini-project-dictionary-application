@@ -384,6 +384,39 @@ void main() {
       expect(asks().last, 'install');
     });
 
+    test('goes on after Android closed the app in its settings', () async {
+      allowed = false;
+      await updater.update();
+      await updater.openSettings();
+      expect(state.wantsUpdate, isTrue);
+
+      // Opened again, without having allowed it: nothing starts by itself.
+      await updater.start(await AppState.load(), '3.4.0');
+      expect(updater.found, isNotNull);
+      expect(asks(), isNot(contains('install')));
+      await updater.start(await AppState.load(), '3.4.0');
+      allowed = true;
+      await updater.start(await AppState.load(), '3.4.0');
+      expect(asks(), isNot(contains('install')), reason: 'that was long ago');
+
+      allowed = false;
+      await updater.update();
+      await updater.openSettings();
+      allowed = true;
+      final app = await AppState.load();
+      app
+        ..checkUpdates = false
+        ..skippedVersion = '9.0.0';
+      final told = <bool>{};
+      void listen() => told.add(updater.worthTelling);
+      updater.addListener(listen);
+      await updater.start(app, '3.4.0');
+      updater.removeListener(listen);
+      expect(asks().last, 'install');
+      expect(told, contains(true), reason: 'the first page shows it');
+      expect(app.wantsUpdate, isFalse);
+    });
+
     test('is not downloaded if it could not go over this version', () async {
       temporaryKey = true;
       await updater.update();

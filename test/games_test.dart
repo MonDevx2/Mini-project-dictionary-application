@@ -114,7 +114,7 @@ void main() {
     expect(app.daysUntilReview('borrow'), 3);
     for (var i = 0; i < 3; i++) {
       await fall(tester, 12);
-      expect(find.text('ตกถึงพื้นก่อน ไม่เป็นไร'), findsOneWidget);
+      expect(find.text('ช้าไปนิดเดียว ไม่เป็นไร'), findsOneWidget);
       await tester.tap(find.text(i < 2 ? 'เล่นต่อ' : 'ดูผล'));
       await settle(tester, 6);
     }
@@ -148,7 +148,7 @@ void main() {
     }
     await tester.tap(find.text('ดูผล'));
     await settle(tester, 4);
-    expect(find.text('คุณตอบถูก 1 จาก 10 ข้อ'), findsOneWidget);
+    expect(find.text('ตอบถูก 1 จาก 10 ข้อ'), findsOneWidget);
     expect(app.bestScore(ListenGame.id), 10);
     await leave(tester);
   });
@@ -275,7 +275,7 @@ void main() {
     await fall(tester, 5);
     await tester.tap(find.byIcon(Icons.pause_rounded));
     await tester.pump();
-    expect(find.text('หยุดชั่วคราว'), findsOneWidget);
+    expect(find.text('พักเกม'), findsOneWidget);
     final star = find.text(lists['borrow']!.meaning);
     final before = tester.getCenter(star);
     await fall(tester, 20);

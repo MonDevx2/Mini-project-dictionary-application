@@ -315,7 +315,7 @@ void main() {
       final app = await stateWith(saved: ['borrow']);
       await tester.pumpWidget(appWith(app, const MemoryPage()));
       await settle(tester, 3);
-      expect(find.text('ยังไม่มีผลทบทวน'), findsOneWidget);
+      expect(find.text('ยังไม่เคยทบทวน'), findsOneWidget);
       expect(find.text('คำที่ลืมบ่อย'), findsNothing);
     });
 
@@ -348,7 +348,7 @@ void main() {
       await tester.pump();
       await tester.tap(find.text('borrow'));
       await settle(tester);
-      expect(find.textContaining('น่าจะจำได้'), findsOneWidget);
+      expect(find.textContaining('โอกาสจำได้'), findsOneWidget);
       await tester.pumpWidget(const SizedBox());
       await tester.pump(const Duration(seconds: 4));
     });
