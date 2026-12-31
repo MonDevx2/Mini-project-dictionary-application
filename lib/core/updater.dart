@@ -74,6 +74,10 @@ enum UpdateProblem {
   /// The new version is signed with another key: it cannot go over this one.
   otherKey,
   download,
+
+  /// The user, or something that guards the phone, said no to Android's
+  /// question.
+  cancelled,
   install,
 }
 
@@ -123,7 +127,10 @@ class Updater extends ChangeNotifier {
 
   /// Whether to tell the user on the first page.
   bool get worthTelling =>
-      _found != null && _found!.version != _app?.skippedVersion;
+      _found != null &&
+      (_progress != null ||
+          _installing ||
+          _found!.version != _app?.skippedVersion);
 
   Future<void> start(AppState app, String current) async {
     _app = app;
@@ -133,7 +140,11 @@ class Updater extends ChangeNotifier {
     _installing = false;
     _lifecycle?.dispose();
     _lifecycle = AppLifecycleListener(onShow: _backFromSettings);
-    if (app.checkUpdates) await check();
+    final wanted = app.wantsUpdate;
+    if (wanted) await app.keepWantsUpdate(false);
+    if (wanted || app.checkUpdates) await check();
+    // Goes on where Android closed the app.
+    if (wanted && await _ask('allowed')) await update();
   }
 
   /// Asks GitHub for the latest version. False if there was no answer.
@@ -202,7 +213,7 @@ class Updater extends ChangeNotifier {
       debugPrint('Updater error: $e');
       set(
           why: switch (e.code) {
-        'cancelled' => null,
+        'cancelled' => UpdateProblem.cancelled,
         'otherKey' => UpdateProblem.otherKey,
         _ => UpdateProblem.install,
       });
@@ -219,17 +230,22 @@ class Updater extends ChangeNotifier {
     notifyListeners();
   }
 
-  /// Opens the phone's setting that lets this app install apps.
-  Future<void> openSettings() => _open('openSettings');
+  /// Opens the phone's setting that lets this app install apps. Android closes
+  /// the app as soon as the user turns it on.
+  Future<void> openSettings() async {
+    await _app?.keepWantsUpdate(true);
+    await _open('openSettings');
+  }
 
   /// Opens the page with all versions in the browser.
   Future<void> openPage() => _open('openPage');
 
-  /// Goes on with the update once the user has allowed it.
+  /// Goes on with the update once the user has allowed it, on a phone that
+  /// left the app open meanwhile.
   Future<void> _backFromSettings() async {
-    if (_problem == UpdateProblem.notAllowed && await _ask('allowed')) {
-      await update();
-    }
+    if (_problem != UpdateProblem.notAllowed) return;
+    await _app?.keepWantsUpdate(false);
+    if (await _ask('allowed')) await update();
   }
 
   Future<void> _open(String what) async {

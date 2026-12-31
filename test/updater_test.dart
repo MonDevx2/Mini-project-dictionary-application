@@ -384,6 +384,39 @@ void main() {
       expect(asks().last, 'install');
     });
 
+    test('goes on after Android closed the app in its settings', () async {
+      allowed = false;
+      await updater.update();
+      await updater.openSettings();
+      expect(state.wantsUpdate, isTrue);
+
+      // Opened again, without having allowed it: nothing starts by itself.
+      await updater.start(await AppState.load(), '3.4.0');
+      expect(updater.found, isNotNull);
+      expect(asks(), isNot(contains('install')));
+      await updater.start(await AppState.load(), '3.4.0');
+      allowed = true;
+      await updater.start(await AppState.load(), '3.4.0');
+      expect(asks(), isNot(contains('install')), reason: 'that was long ago');
+
+      allowed = false;
+      await updater.update();
+      await updater.openSettings();
+      allowed = true;
+      final app = await AppState.load();
+      app
+        ..checkUpdates = false
+        ..skippedVersion = '9.0.0';
+      final told = <bool>{};
+      void listen() => told.add(updater.worthTelling);
+      updater.addListener(listen);
+      await updater.start(app, '3.4.0');
+      updater.removeListener(listen);
+      expect(asks().last, 'install');
+      expect(told, contains(true), reason: 'the first page shows it');
+      expect(app.wantsUpdate, isFalse);
+    });
+
     test('is not downloaded if it could not go over this version', () async {
       temporaryKey = true;
       await updater.update();
@@ -397,7 +430,7 @@ void main() {
       for (final (code, why) in [
         ('otherKey', UpdateProblem.otherKey),
         ('failed', UpdateProblem.install),
-        ('cancelled', null),
+        ('cancelled', UpdateProblem.cancelled),
       ]) {
         install = () => throw PlatformException(code: code);
         await updater.update();
@@ -451,11 +484,18 @@ void main() {
       await tester.pump(const Duration(seconds: 4));
     }
 
-    Future<void> tap(WidgetTester tester, Finder f) async {
+    /// What comes over the connection takes as long as the computer needs, so
+    /// this waits [until] it is there.
+    Future<void> tap(WidgetTester tester, Finder f, {Finder? until}) async {
       await tester.ensureVisible(f);
       await tester.pump();
       await tester.tap(f);
       await settle(tester, 20);
+      for (var i = 0; i < 1000 && until?.evaluate().isEmpty == true; i++) {
+        await tester
+            .runAsync(() => Future.delayed(const Duration(milliseconds: 10)));
+        await tester.pump();
+      }
     }
 
     testWidgets('the first page tells about it until it is put away',
@@ -500,8 +540,9 @@ void main() {
         ..online = true
         ..stopAt = 150000
         ..goOn = Completer();
-      await tap(tester, find.text('Try again'));
-      expect(find.textContaining('Downloading'), findsOneWidget);
+      final downloading = find.textContaining('Downloading');
+      await tap(tester, find.text('Try again'), until: downloading);
+      expect(downloading, findsOneWidget);
       expect(find.byType(LinearProgressIndicator), findsOneWidget);
       await tap(tester, find.text('Stop'));
       expect(find.text('Update'), findsOneWidget);
@@ -513,11 +554,30 @@ void main() {
         if (call.method == 'install') await busy.future;
         return call.method == 'allowed';
       });
-      await tap(tester, find.text('Update'));
-      expect(find.textContaining('Installing'), findsOneWidget);
+      final installing = find.textContaining('Installing');
+      await tap(tester, find.text('Update'), until: installing);
+      expect(installing, findsOneWidget);
       busy.completeError(PlatformException(code: 'failed'));
       await settle(tester);
       expect(find.textContaining('could not install'), findsOneWidget);
+      messenger.setMockMethodCallHandler(_channel, (call) async {
+        if (call.method == 'install') {
+          throw PlatformException(code: 'cancelled');
+        }
+        return call.method == 'allowed';
+      });
+      await tester.runAsync(updater.update);
+      await tester.pump();
+      expect(find.textContaining('was cancelled'), findsOneWidget);
+      expect(find.text('Try again'), findsOneWidget);
+      await tester.runAsync(() async {
+        messenger.setMockMethodCallHandler(_channel, (call) async {
+          if (call.method == 'install') throw PlatformException(code: 'failed');
+          return call.method == 'allowed';
+        });
+        await updater.update();
+      });
+      await tester.pump();
       expect(find.text('Open the download page'), findsOneWidget);
       await leave(tester);
     });
@@ -529,18 +589,19 @@ void main() {
       final check = find.text('Check for a new version');
       await tester.scrollUntilVisible(check, 300,
           scrollable: find.byType(Scrollable).first);
-      await tap(tester, check);
-      expect(find.text('This is the latest'), findsOneWidget);
+      final latest = find.text('This is the latest');
+      await tap(tester, check, until: latest);
+      expect(latest, findsOneWidget);
       gitHub.online = false;
-      await tap(tester, check);
-      expect(
-          find.text('Could not check. Try again when online'), findsOneWidget);
+      final noAnswer = find.text('Could not check. Try again when online');
+      await tap(tester, check, until: noAnswer);
+      expect(noAnswer, findsOneWidget);
       gitHub
         ..online = true
         ..tag = 'v9.0.0';
-      await tap(tester, check);
-      expect(find.text('Version 9.0.0 is out', skipOffstage: false),
-          findsOneWidget);
+      final found = find.text('Version 9.0.0 is out', skipOffstage: false);
+      await tap(tester, check, until: found);
+      expect(found, findsOneWidget);
       await tap(tester, find.text('Check when the app opens'));
       expect(state.checkUpdates, isFalse);
 

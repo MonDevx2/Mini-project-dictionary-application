@@ -5,12 +5,14 @@ import 'package:share_plus/share_plus.dart';
 import '../core/app_state.dart';
 import '../core/backup.dart';
 import '../core/outside.dart';
+import '../core/profile_picture.dart';
 import '../core/strings.dart';
 import '../core/tts.dart';
 import '../core/updater.dart';
 import '../core/word_widget.dart';
 import '../main.dart' show appVersion;
 import '../widgets/common.dart';
+import '../widgets/profile_avatar.dart';
 import '../widgets/update_card.dart';
 import 'history_page.dart';
 import 'memory_page.dart';
@@ -38,6 +40,7 @@ class SettingsPage extends StatelessWidget {
     );
     if (ok == true) {
       await app.resetAll();
+      await ProfilePicture.instance.remove();
       if (context.mounted) showToast(context, s.allCleared);
     }
   }
@@ -460,26 +463,33 @@ class ProgressCard extends StatelessWidget {
         padding: const EdgeInsets.all(20),
         child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
           Row(children: [
+            const ProfileAvatar(),
+            const SizedBox(width: 16),
             Expanded(
-              child: Text(s.levelLabel(app.level),
-                  style: const TextStyle(
-                      fontSize: 22, fontWeight: FontWeight.w800)),
+              child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(s.levelLabel(app.level),
+                        style: const TextStyle(
+                            fontSize: 22, fontWeight: FontWeight.w800)),
+                    Text(s.xpToNext(toNext),
+                        style: TextStyle(
+                            fontSize: 14, color: scheme.onSurfaceVariant)),
+                    const SizedBox(height: 8),
+                    ClipRRect(
+                      borderRadius: BorderRadius.circular(5),
+                      child: LinearProgressIndicator(
+                        value: app.levelProgress,
+                        minHeight: 10,
+                        color: const Color(0xFFF2B21B),
+                        backgroundColor: scheme.surfaceContainerHighest,
+                      ),
+                    ),
+                  ]),
             ),
-            Text(s.xpToNext(toNext),
-                style: TextStyle(fontSize: 14, color: scheme.onSurfaceVariant)),
           ]),
-          const SizedBox(height: 10),
-          ClipRRect(
-            borderRadius: BorderRadius.circular(5),
-            child: LinearProgressIndicator(
-              value: app.levelProgress,
-              minHeight: 10,
-              color: const Color(0xFFF2B21B),
-              backgroundColor: scheme.surfaceContainerHighest,
-            ),
-          ),
           const SizedBox(height: 18),
-          Row(children: [
+          Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
             stat(app.streak, s.statStreak),
             stat(app.favoriteCount, s.statKept),
             stat(app.xp, s.xpLabel),

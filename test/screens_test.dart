@@ -31,18 +31,19 @@ void main() {
     final app = await stateWith();
     await tester.pumpWidget(appWith(app, const HomeShell()));
     await settle(tester);
-    expect(find.text('ท้องฟ้ายังว่างอยู่'), findsOneWidget);
+    expect(find.text('ยังไม่มีคำที่เก็บไว้'), findsOneWidget);
 
     await tester.enterText(find.byType(TextField).first, 'recieve');
     await settle(tester);
-    expect(find.text('ไม่พบ recieve หมายถึงคำนี้ใช่ไหม'), findsOneWidget);
+    expect(
+        find.text('ไม่มีคำว่า recieve หมายถึงคำนี้หรือเปล่า'), findsOneWidget);
     await tester.tap(find.text('receive'));
     await settle(tester);
     expect(find.text('ยังไม่ได้เก็บคำนี้'), findsOneWidget);
     await tester.tap(find.text('เก็บคำนี้'));
     await settle(tester, 4);
     expect(app.favorites, ['receive']);
-    expect(find.text('ถึงรอบทบทวนพรุ่งนี้'), findsOneWidget);
+    expect(find.text('ทบทวนครั้งต่อไปพรุ่งนี้'), findsOneWidget);
     await leave(tester);
   });
 
@@ -52,11 +53,11 @@ void main() {
     final app = await stateWith(saved: _saved);
     await tester.pumpWidget(appWith(app, const HomeShell()));
     await settle(tester);
-    expect(find.text('6 คำเริ่มเลือนแล้ว'), findsOneWidget);
+    expect(find.text('ได้เวลาทบทวน 6 คำ'), findsOneWidget);
     await tester.tap(find.text('เริ่มทบทวน'));
     await settle(tester);
 
-    const answers = ['ลืม', 'ลังเล', 'จำได้', 'จำได้', 'จำได้', 'จำได้'];
+    const answers = ['ลืม', 'ไม่แน่ใจ', 'จำได้', 'จำได้', 'จำได้', 'จำได้'];
     for (final (i, a) in answers.indexed) {
       expect(find.text('${i + 1}/6'), findsOneWidget);
       await tester.tap(find.text('เฉลย'));
@@ -70,7 +71,7 @@ void main() {
     await tester.tap(find.text('คำต่อไป'));
     await settle(tester, 3);
 
-    expect(find.text('กลับมาสว่าง 4 คำ'), findsOneWidget);
+    expect(find.text('เก่งมาก จำได้ 4 คำ'), findsOneWidget);
     expect(app.dueWords, isEmpty);
     expect(app.todayCount, 5);
     expect(app.streak, 1);
@@ -78,7 +79,7 @@ void main() {
         [1, 3, 4, 4, 4, 4]);
     await tester.tap(find.text('ไปเล่นเกมต่อ'));
     await settle(tester);
-    expect(find.text('วันนี้ตอบถูกให้ครบ 10 คำ'), findsOneWidget);
+    expect(find.text('เป้าหมายวันนี้ ตอบถูก 10 คำ'), findsOneWidget);
     await leave(tester);
   });
 
@@ -94,7 +95,7 @@ void main() {
     await settle(tester);
     await tester.tap(find.text('smart'));
     await settle(tester, 3);
-    expect(find.text('ถึงรอบทบทวนในอีก 9 วัน'), findsOneWidget);
+    expect(find.text('ทบทวนครั้งต่อไปในอีก 9 วัน'), findsOneWidget);
 
     await tester.tap(find.text('จำแม่น'));
     await settle(tester, 3);

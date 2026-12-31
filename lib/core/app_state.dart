@@ -53,6 +53,8 @@ class AppState extends ChangeNotifier {
   static const _kRemindAt = 'remind_at';
   static const _kCheckUpdates = 'check_updates';
   static const _kSkippedVersion = 'skipped_version';
+  static const _kWantsUpdate = 'wants_update';
+  static const _kChoosingProfile = 'choosing_profile';
 
   /// Today's date; replaced in tests.
   static DateTime Function() clock = DateTime.now;
@@ -241,12 +243,25 @@ class AppState extends ChangeNotifier {
     notifyListeners();
   }
 
+  /// True while a profile picture is being chosen, also after Android closed
+  /// the app meanwhile.
+  bool get choosingProfile => _read<bool>(_kChoosingProfile) ?? false;
+  set choosingProfile(bool v) => v
+      ? _prefs.setBool(_kChoosingProfile, v)
+      : _prefs.remove(_kChoosingProfile);
+
   // ---------- new versions of the app ----------
   /// Whether to look for a new version when the app opens.
   bool get checkUpdates => _checkUpdates;
 
   /// The version the user does not want to hear about on the first page.
   String? get skippedVersion => _skippedVersion;
+
+  /// Whether the user went to the settings to let the app install an update.
+  /// Android closes the app there, so this has to be stored first.
+  bool get wantsUpdate => _read<bool>(_kWantsUpdate) ?? false;
+  Future<void> keepWantsUpdate(bool v) =>
+      v ? _prefs.setBool(_kWantsUpdate, true) : _prefs.remove(_kWantsUpdate);
 
   set checkUpdates(bool v) {
     _checkUpdates = v;
