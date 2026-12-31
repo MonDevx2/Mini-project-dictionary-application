@@ -3,7 +3,12 @@ import 'dart:math';
 import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
 
-/// A single confetti / spark particle.
+import 'game_art.dart';
+
+enum ParticleShape { dot, sparkle, paper, ring }
+
+/// A single confetti / spark particle. A ring stays in place and widens to
+/// its [size].
 class Particle {
   Particle({
     required this.pos,
@@ -12,7 +17,7 @@ class Particle {
     required this.size,
     required this.life,
     this.spin = 0,
-    this.square = false,
+    this.shape = ParticleShape.dot,
   });
   Offset pos;
   Offset vel;
@@ -22,7 +27,7 @@ class Particle {
   double age = 0;
   double angle = 0;
   final double spin;
-  final bool square;
+  final ParticleShape shape;
 
   double get t => (age / life).clamp(0.0, 1.0);
   bool get dead => age >= life;
@@ -55,6 +60,7 @@ class ParticleFieldState extends State<ParticleField>
     _last = now;
     for (final p in _particles) {
       p.age += dt;
+      if (p.shape == ParticleShape.ring) continue;
       p.vel = p.vel + Offset(0, widget.gravity * dt);
       p.vel = p.vel * (1 - 0.8 * dt);
       p.pos = p.pos + p.vel * dt;
@@ -68,12 +74,14 @@ class ParticleFieldState extends State<ParticleField>
     setState(() {});
   }
 
-  /// Spawns [count] particles at [origin] (local coordinates).
+  /// Spawns [count] particles at [origin] (local coordinates), and with
+  /// [ring] a wave of light around them.
   void burst(Offset origin,
       {int count = 28,
       List<Color>? colors,
       double speed = 380,
-      bool confetti = false}) {
+      bool confetti = false,
+      bool ring = false}) {
     final palette = colors ??
         const [
           Color(0xFFFFD54F),
@@ -82,6 +90,17 @@ class ParticleFieldState extends State<ParticleField>
           Color(0xFF81C784),
           Color(0xFFBA68C8),
         ];
+    if (ring) {
+      for (final (size, life) in const [(92.0, 0.5), (64.0, 0.4)]) {
+        _particles.add(Particle(
+            pos: origin,
+            vel: Offset.zero,
+            color: palette.first,
+            size: size,
+            life: life,
+            shape: ParticleShape.ring));
+      }
+    }
     for (var i = 0; i < count; i++) {
       final a = _rnd.nextDouble() * pi * 2;
       final v = speed * (0.35 + _rnd.nextDouble() * 0.65);
@@ -92,7 +111,11 @@ class ParticleFieldState extends State<ParticleField>
         size: confetti ? 6 + _rnd.nextDouble() * 6 : 3 + _rnd.nextDouble() * 5,
         life: 0.6 + _rnd.nextDouble() * (confetti ? 1.4 : 0.6),
         spin: (_rnd.nextDouble() - 0.5) * 12,
-        square: confetti && _rnd.nextBool(),
+        shape: confetti && _rnd.nextBool()
+            ? ParticleShape.paper
+            : _rnd.nextInt(3) == 0
+                ? ParticleShape.sparkle
+                : ParticleShape.dot,
       ));
     }
     if (!_ticker.isActive) _ticker.start();
@@ -125,16 +148,28 @@ class _ParticlePainter extends CustomPainter {
     for (final p in particles) {
       paint.color = p.color.withValues(alpha: 1 - p.t * p.t);
       final s = p.size * (1 - p.t * 0.4);
-      if (p.square) {
-        canvas.save();
-        canvas.translate(p.pos.dx, p.pos.dy);
-        canvas.rotate(p.angle);
-        canvas.drawRect(
-            Rect.fromCenter(center: Offset.zero, width: s, height: s * 0.6),
-            paint);
-        canvas.restore();
-      } else {
-        canvas.drawCircle(p.pos, s / 2, paint);
+      switch (p.shape) {
+        case ParticleShape.dot:
+          canvas.drawCircle(p.pos, s / 2, paint);
+        case ParticleShape.sparkle:
+          canvas.drawPath(sparklePath(p.pos, s * 1.3, 0.2), paint);
+        case ParticleShape.paper:
+          canvas.save();
+          canvas.translate(p.pos.dx, p.pos.dy);
+          canvas.rotate(p.angle);
+          canvas.drawRect(
+              Rect.fromCenter(center: Offset.zero, width: s, height: s * 0.6),
+              paint);
+          canvas.restore();
+        case ParticleShape.ring:
+          final grown = Curves.easeOutCubic.transform(p.t);
+          canvas.drawCircle(
+              p.pos,
+              p.size * (0.4 + 0.6 * grown),
+              Paint()
+                ..color = p.color.withValues(alpha: 0.8 * (1 - p.t))
+                ..style = PaintingStyle.stroke
+                ..strokeWidth = 1 + 7 * (1 - p.t));
       }
     }
   }
@@ -226,23 +261,6 @@ class _FadeSlideInState extends State<FadeSlideIn>
         ),
       ),
       child: widget.child,
-    );
-  }
-}
-
-/// Number that counts up/down smoothly when its value changes.
-class AnimatedCount extends StatelessWidget {
-  const AnimatedCount(this.value, {super.key, this.style});
-  final int value;
-  final TextStyle? style;
-
-  @override
-  Widget build(BuildContext context) {
-    return TweenAnimationBuilder<double>(
-      tween: Tween(end: value.toDouble()),
-      duration: const Duration(milliseconds: 500),
-      curve: Curves.easeOutCubic,
-      builder: (context, v, _) => Text('${v.round()}', style: style),
     );
   }
 }

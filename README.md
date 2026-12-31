@@ -6,7 +6,7 @@
 [![Dart](https://img.shields.io/badge/Dart-3-0175C2?logo=dart&logoColor=white)](pubspec.yaml)
 [![SQLite](https://img.shields.io/badge/SQLite-LEXiTRON-003B57?logo=sqlite&logoColor=white)](assets/db)
 [![Release](https://img.shields.io/badge/Release-GitHub%20Actions-2088FF?logo=githubactions&logoColor=white)](.github/workflows/release-apk.yml)
-[![Version](https://img.shields.io/badge/Version-3.0.0-171A3D)](pubspec.yaml)
+[![Version](https://img.shields.io/badge/Version-3.1.0-171A3D)](pubspec.yaml)
 [![License](https://img.shields.io/badge/License-MIT-blue)](LICENSE)
 
 [ภาพรวม](#ภาพรวม) · [ฟีเจอร์](#ฟีเจอร์หลัก) · [เริ่มต้นใช้งาน](#เริ่มต้นใช้งาน) · [การตั้งค่า](#การตั้งค่า) · [ทดสอบ](#การทดสอบและ-build) · [เอกสาร](#เอกสารประกอบ)
@@ -66,6 +66,7 @@
 **การแสดงผล**
 - ธีมสว่าง มืด หรือตามระบบ, สีหลัก 6 สี และปรับขนาดตัวอักษรได้
 - หน้าจอภาษาไทยและอังกฤษ
+- แต่ละเกมมีฉากและสีของตัวเอง วาดด้วยโค้ดทั้งหมด และหยุดเคลื่อนไหวเมื่อเครื่องตั้งค่าลดการเคลื่อนไหวไว้
 - ใช้ได้ทั้ง Android และ iOS
 
 ## เทคโนโลยีที่ใช้
@@ -101,13 +102,17 @@ Mini-project-dictionary-application/
 │   │   ├── word_lists.dart      # ระดับคำและกลุ่มคำพ้องสำหรับเกม
 │   │   └── models.dart
 │   ├── games/                   # ศูนย์รวมเกม, 4 เกม, ตัวเลือกคำ, หน้าสรุปผล
+│   │   ├── game_sky.dart        # ท้องฟ้าและฉากของแต่ละเกม
+│   │   ├── game_art.dart        # สีประจำเกมและภาพวาด
+│   │   ├── game_ui.dart         # ปุ่ม แถบคะแนน และการ์ดเฉลย
+│   │   └── game_fx.dart         # เอฟเฟกต์และแอนิเมชัน
 │   ├── screens/                 # แถบนำทาง, ค้นหา, รายละเอียดคำ, คำของฉัน, ทบทวน, ควิซ, ประวัติ, ตั้งค่า
 │   └── widgets/                 # ชิ้นส่วนที่ใช้ร่วมกัน และฉากกลางคืน (night.dart)
 ├── assets/
 │   ├── db/lexitron.sqlite       # ฐานข้อมูลคำศัพท์
 │   ├── words/                   # ระดับคำและกลุ่มคำพ้อง พร้อมที่มา
 │   └── fonts/LINESeedSansTH/
-├── test/                        # เทสต์ระบบทบทวน การค้นหา เกม และหน้าจอ
+├── test/                        # เทสต์ระบบทบทวน การค้นหา เกม หน้าจอ และข้อมูลที่เสียหาย
 ├── tool/build_word_levels.py    # สร้างไฟล์ใน assets/words
 ├── screenshot/v3/               # ภาพหน้าจอเวอร์ชัน 3
 ├── docs/                        # เอกสาร PDF
@@ -166,12 +171,42 @@ open ios/Runner.xcworkspace
 **Build และ Release อัตโนมัติ** (ดู `.github/workflows/release-apk.yml`)
 
 - **merge หรือ push เข้า `master`**: GitHub Actions จะ build APK และ IPA แล้วอ่านเวอร์ชันจาก `version:` ใน `pubspec.yaml` ถ้ายังไม่มี tag `v<เวอร์ชัน>` จะสร้าง tag และ GitHub Release พร้อมไฟล์ให้อัตโนมัติ
-- ถ้าเวอร์ชันนั้นมี Release อยู่แล้ว จะ build อย่างเดียว ไม่สร้าง Release ซ้ำ ดังนั้นก่อน merge งานที่ต้องการออกเวอร์ชันใหม่ ให้เพิ่มเลขเวอร์ชันก่อน เช่น `3.0.0+5` → `3.1.0+6`
+- ถ้าเวอร์ชันนั้นมี Release อยู่แล้ว จะ build อย่างเดียว ไม่สร้าง Release ซ้ำ ดังนั้นก่อน merge งานที่ต้องการออกเวอร์ชันใหม่ ให้เพิ่มเลขเวอร์ชันก่อน เช่น `3.1.0+6` → `3.2.0+7`
 - push tag `v*` เองก็ยังใช้ได้ ส่วน push เข้า branch `claude/**` จะ build อย่างเดียว เก็บไฟล์ไว้เป็น artifact
 
 - Release จะเผยแพร่ทันทีที่ build Android ผ่าน ถ้า build iOS ล้มเหลว ให้กด re-run job นั้นในแท็บ Actions แล้ว IPA จะถูกเพิ่มเข้า Release เดิม
-- APK เซ็นด้วย debug key ต้องเปลี่ยนเป็น keystore ของตัวเองก่อนขึ้น Google Play
+- APK ของ Release เซ็นด้วยกุญแจของแอปซึ่งเก็บใน GitHub Secrets ถ้ายังไม่ได้ใส่กุญแจ job Android จะหยุดและไม่ออก Release ส่วน APK ของ branch อื่นเซ็นด้วยกุญแจชั่วคราว ใช้ลองเท่านั้น
 - IPA ไม่ได้เซ็น ติดตั้งบน iPhone ตรง ๆ ไม่ได้ ต้องเซ็นด้วย Apple ID (เช่น Sideloadly หรือ AltStore) หรือ build จาก Xcode ด้วยบัญชี Apple Developer
+
+**กุญแจเซ็น APK** (ทำครั้งเดียว)
+
+Android ติดตั้งเวอร์ชันใหม่ทับของเดิมได้ก็ต่อเมื่อเซ็นด้วยกุญแจดอกเดิม ถ้าไฟล์กุญแจหรือรหัสผ่านหาย ผู้ใช้จะต้องลบแอปแล้วลงใหม่ จึงควรสำรองทั้งสองอย่างไว้ และอย่า commit ขึ้น repo
+
+1. สร้างกุญแจในโฟลเดอร์ที่อยู่นอก repo แล้วตั้งรหัสผ่านเมื่อโปรแกรมถาม
+
+   ```bash
+   keytool -genkeypair -keystore dictionary.jks -alias dictionary -keyalg RSA -keysize 4096 -validity 10000 -dname "CN=Dictionary"
+   ```
+
+   ถ้าไม่พบคำสั่ง `keytool` ให้ใช้ตัวที่อยู่ในโฟลเดอร์เดียวกับ `java` ซึ่ง `flutter doctor -v` แสดงไว้ในหัวข้อ Android toolchain
+
+2. คัดลอกไฟล์กุญแจเป็นข้อความ
+
+   ```bash
+   # macOS
+   base64 -i dictionary.jks | pbcopy
+   ```
+
+   ```powershell
+   # Windows PowerShell
+   [Convert]::ToBase64String([IO.File]::ReadAllBytes("$PWD\dictionary.jks")) | Set-Clipboard
+   ```
+
+3. ใน GitHub เปิด Settings → Secrets and variables → Actions → New repository secret แล้วเพิ่ม 2 ค่า
+   - `ANDROID_KEYSTORE_BASE64` คือข้อความจากข้อ 2
+   - `ANDROID_KEYSTORE_PASSWORD` คือรหัสผ่านจากข้อ 1
+
+ตั้งแต่ 3.1.0 แอปใช้รหัส `com.mondevx2.dictionary` แทน `com.example.mini_project` ผู้ที่มี 3.0.0 หรือก่อนหน้านั้นจึงได้แอปใหม่แยกอีกแอป คำที่เก็บไว้ไม่ย้ายมาด้วย และลบแอปเดิมได้เอง
 
 ## เอกสารประกอบ
 
@@ -181,10 +216,11 @@ open ios/Runner.xcworkspace
 
 ## ประวัติเวอร์ชัน
 
-เวอร์ชันปัจจุบัน: **3.0.0+5**
+เวอร์ชันปัจจุบัน: **3.1.0+6**
 
 | เวอร์ชัน | การเปลี่ยนแปลงหลัก |
 | :--- | :--- |
+| v3.1.0 | ออกแบบหน้าตาเกมใหม่ทั้ง 5 เกม แต่ละเกมมีฉาก สี และแอนิเมชันของตัวเอง, หน้ารวมเกมและหน้าสรุปผลแบบใหม่, ควิซใช้หน้าตาเดียวกับเกมอื่น, หยุดเคลื่อนไหวตามการตั้งค่าของเครื่อง, รหัสแอปใหม่ `com.mondevx2.dictionary` และเซ็น APK ด้วยกุญแจถาวร |
 | v3.0.0 | ระบบทบทวนตามรอบ, หน้าคำของฉันแบบดาว, เกมใหม่กลุ่มดาวคำและฟังแล้วพิมพ์, ฝนคำศัพท์หยุดเฉลยเมื่อพลาด, เก็บคำที่ตอบผิดให้อัตโนมัติ, ระดับคำ 3 ระดับ, ค้นหาได้แม้พิมพ์ผิดหรือพิมพ์รูปผัน, ออกแบบหน้าจอใหม่ เมนูล่างเหลือ 4 ปุ่ม, เพิ่มเทสต์ |
 | v2.1.0 | แท็บเกม (Word Rain, Spell It), XP เลเวลและสถิติรายวัน, Floating Pill Navbar, เปลี่ยนฟอนต์เป็น LINE Seed Sans TH, เพิ่มโปรเจค iOS และ build IPA ใน CI, ปรับแอนิเมชันทั้งแอป |
 | v2.0.0 | ออกแบบใหม่ด้วย Material 3 และ Dark mode, ย้ายไป Flutter 3 / Dart 3, แสดงทุกความหมายของคำ, แก้การค้นหาให้ค้นจากต้นคำและแสดงได้ 30 รายการ, เพิ่ม index ฐานข้อมูล, คำศัพท์ประจำวัน, แบบทดสอบ, ตั้งค่าธีมและเสียง, ตัด GetX และแพ็กเกจที่ไม่จำเป็น, workflow build APK |

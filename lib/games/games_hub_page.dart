@@ -9,7 +9,10 @@ import '../screens/quiz_page.dart';
 import '../widgets/common.dart';
 import '../widgets/night.dart';
 import 'constellation_game.dart';
+import 'game_art.dart';
 import 'game_fx.dart';
+import 'game_sky.dart';
+import 'game_ui.dart';
 import 'listen_game.dart';
 import 'spell_game.dart';
 import 'word_rain_game.dart';
@@ -40,21 +43,22 @@ class GamesHubPage extends StatelessWidget {
     final app = AppScope.of(context);
 
     final games = [
-      _Game(s.starTitle, s.starDesc, s.skillSynonyms, _Art.stars,
-          ConstellationGame.id, const ConstellationGame(),
+      _Game(s.starTitle, s.starDesc, s.skillSynonyms, GameArt.stars,
+          GameLook.stars, ConstellationGame.id, const ConstellationGame(),
           isNew: true),
-      _Game(s.rainTitle, s.rainDesc, s.skillMeaning, _Art.rain, WordRainGame.id,
-          const WordRainGame()),
-      _Game(s.listenTitle, s.listenDesc, s.skillListening, _Art.sound,
-          ListenGame.id, const ListenGame(),
+      _Game(s.rainTitle, s.rainDesc, s.skillMeaning, GameArt.rain,
+          GameLook.rain, WordRainGame.id, const WordRainGame()),
+      _Game(s.listenTitle, s.listenDesc, s.skillListening, GameArt.sound,
+          GameLook.listen, ListenGame.id, const ListenGame(),
           isNew: true),
-      _Game(s.spellTitle, s.spellDesc, s.skillSpelling, _Art.letters,
-          SpellGame.id, const SpellGame()),
-      _Game(s.quizTitle, s.quizDesc, s.skillMeaning, _Art.choices, QuizPage.id,
-          const QuizPage()),
+      _Game(s.spellTitle, s.spellDesc, s.skillSpelling, GameArt.letters,
+          GameLook.spell, SpellGame.id, const SpellGame()),
+      _Game(s.quizTitle, s.quizDesc, s.skillMeaning, GameArt.choices,
+          GameLook.quiz, QuizPage.id, const QuizPage()),
     ];
 
-    return NightScaffold(
+    return GameScaffold(
+      look: GameLook.hub,
       child: SafeArea(
         bottom: false,
         child: ListView(
@@ -72,14 +76,14 @@ class GamesHubPage extends StatelessWidget {
             _LevelPicker(
                 level: app.gameLevel, onPick: (l) => app.gameLevel = l),
             Padding(
-              padding: const EdgeInsets.fromLTRB(4, 8, 4, 8),
+              padding: const EdgeInsets.fromLTRB(4, 8, 4, 14),
               child: Text(s.levelHint(app.gameLevel),
                   style: const TextStyle(fontSize: 14, color: Night.soft)),
             ),
             for (final (i, g) in games.indexed)
               FadeSlideIn(
                 delay: Duration(milliseconds: 60 * i),
-                child: _GameRow(g, best: app.bestScore(g.id)),
+                child: _GameCard(g, best: app.bestScore(g.id)),
               ),
           ],
         ),
@@ -98,32 +102,69 @@ class DailyGoalCard extends StatelessWidget {
     final done = AppScope.of(context).todayCount;
     const goal = AppState.dailyGoal;
     return Container(
-      padding: const EdgeInsets.fromLTRB(20, 18, 20, 18),
       decoration: BoxDecoration(
-          color: Night.star, borderRadius: BorderRadius.circular(28)),
-      child: DefaultTextStyle.merge(
-        style: const TextStyle(color: Night.ink),
-        child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-          Text(s.goalTitle(goal),
-              style: const TextStyle(
-                  fontSize: 21, height: 1.4, fontWeight: FontWeight.w800)),
-          Text(s.goalProgress(done, goal),
-              style: const TextStyle(fontSize: 14, height: 1.4)),
-          const SizedBox(height: 14),
-          TweenAnimationBuilder<double>(
-            tween: Tween(end: min(done, goal).toDouble()),
-            duration: const Duration(milliseconds: 700),
-            curve: Curves.easeOutCubic,
-            builder: (context, v, _) => CustomPaint(
-                size: const Size(double.infinity, 20),
-                painter: _GoalPainter(v, goal)),
+        borderRadius: BorderRadius.circular(28),
+        gradient: const LinearGradient(
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
+          colors: [Color(0xFFFFE9A6), Night.star, Color(0xFFFFBC55)],
+          stops: [0, 0.5, 1],
+        ),
+        boxShadow: const [
+          BoxShadow(
+              color: Color(0x40FFD66B), blurRadius: 26, offset: Offset(0, 8)),
+        ],
+      ),
+      clipBehavior: Clip.antiAlias,
+      child: CustomPaint(
+        painter: const _GoalSky(),
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(20, 18, 20, 16),
+          child: DefaultTextStyle.merge(
+            style: const TextStyle(color: Night.ink),
+            child:
+                Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              Text(s.goalTitle(goal),
+                  style: const TextStyle(
+                      fontSize: 21, height: 1.4, fontWeight: FontWeight.w800)),
+              Text(s.goalProgress(done, goal),
+                  style: const TextStyle(fontSize: 14, height: 1.4)),
+              const SizedBox(height: 12),
+              TweenAnimationBuilder<double>(
+                tween: Tween(begin: 0, end: min(done, goal).toDouble()),
+                duration: const Duration(milliseconds: 900),
+                curve: Curves.easeOutCubic,
+                builder: (context, v, _) => CustomPaint(
+                    size: const Size(double.infinity, 28),
+                    painter: _GoalPainter(v, goal)),
+              ),
+            ]),
           ),
-        ]),
+        ),
       ),
     );
   }
 }
 
+/// Large pale stars in the corner of the goal card.
+class _GoalSky extends CustomPainter {
+  const _GoalSky();
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final light = Paint()..color = Colors.white.withValues(alpha: 0.26);
+    canvas.drawPath(
+        starPath(Offset(size.width - 34, 28), 46, turn: 0.3), light);
+    canvas.drawPath(
+        starPath(Offset(size.width - 98, 16), 12, turn: -0.2), light);
+    canvas.drawPath(sparklePath(Offset(size.width - 78, 52), 9, 0.2), light);
+  }
+
+  @override
+  bool shouldRepaint(_GoalSky old) => false;
+}
+
+/// A star for each word of the goal; those reached are dark.
 class _GoalPainter extends CustomPainter {
   const _GoalPainter(this.done, this.goal);
   final double done;
@@ -131,25 +172,25 @@ class _GoalPainter extends CustomPainter {
 
   @override
   void paint(Canvas canvas, Size size) {
-    const r = 7.0;
+    final r = min(13.0, size.width / goal / 2);
     final y = size.height / 2;
-    double x(num i) => r + 1 + i * (size.width - 2 * r - 2) / (goal - 1);
-    drawStarLine(canvas, Offset(x(0), y), Offset(x(goal - 1), y), Night.ink,
+    double x(num i) => r + i * (size.width - 2 * r) / (goal - 1);
+    drawStarLine(canvas, Offset(x(0), y), Offset(x(goal - 1), y),
+        Night.ink.withValues(alpha: 0.35),
         dashed: true);
     if (done > 1) {
       drawStarLine(canvas, Offset(x(0), y), Offset(x(done - 1), y), Night.ink,
-          width: 2.5);
+          width: 3);
     }
-    final fill = Paint()..color = Night.star;
-    final ink = Paint()..color = Night.ink;
-    final ring = Paint()
-      ..color = Night.ink
-      ..style = PaintingStyle.stroke
-      ..strokeWidth = 2;
     for (var i = 0; i < goal; i++) {
       final c = Offset(x(i), y);
-      canvas.drawCircle(c, r, i < done.round() ? ink : fill);
-      canvas.drawCircle(c, r, ring);
+      final v = (done - i).clamp(0.0, 1.0);
+      canvas.drawPath(starPath(c, r), Paint()..color = const Color(0xFFB9791C));
+      canvas.drawPath(
+          starPath(c, r * 0.78), Paint()..color = const Color(0xFFFFEFC2));
+      if (v == 0) continue;
+      canvas.drawPath(starPath(c, r * (0.4 + 0.6 * v), turn: (1 - v) * 1.2),
+          Paint()..color = const Color(0xFF2B2F8A));
     }
   }
 
@@ -226,172 +267,131 @@ class PillTabs extends StatelessWidget {
 }
 
 class _Game {
-  const _Game(this.title, this.desc, this.skill, this.art, this.id, this.page,
+  const _Game(this.title, this.desc, this.skill, this.art, this.look, this.id,
+      this.page,
       {this.isNew = false});
   final String title;
   final String desc;
   final String skill;
-  final _Art art;
+  final GameArt art;
+  final GameLook look;
   final String id;
   final Widget page;
   final bool isNew;
 }
 
-class _GameRow extends StatelessWidget {
-  const _GameRow(this.game, {required this.best});
+class _GameCard extends StatelessWidget {
+  const _GameCard(this.game, {required this.best});
   final _Game game;
   final int best;
 
   @override
   Widget build(BuildContext context) {
     final s = S.of(context);
-    return Pressable(
-      onTap: () => openGame(context, game.page),
-      child: Container(
-        padding: const EdgeInsets.symmetric(vertical: 11),
-        decoration: const BoxDecoration(
-          color: Colors.transparent,
-          border: Border(bottom: BorderSide(color: Night.raised)),
-        ),
-        child: Row(children: [
-          Container(
-            width: 64,
-            height: 64,
-            decoration: BoxDecoration(
-                color: Night.raised, borderRadius: BorderRadius.circular(20)),
-            child: CustomPaint(painter: _ArtPainter(game.art)),
+    final look = game.look;
+    final roomy = MediaQuery.sizeOf(context).width >=
+        MediaQuery.textScalerOf(context).scale(350);
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 12),
+      child: Pressable(
+        onTap: () => openGame(context, game.page),
+        child: Container(
+          padding: const EdgeInsets.all(10),
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(30),
+            gradient: LinearGradient(
+              begin: Alignment.centerLeft,
+              end: Alignment.centerRight,
+              colors: [
+                Color.lerp(look.bottom, look.glow, 0.25)!,
+                Color.lerp(look.top, look.bottom, 0.55)!,
+              ],
+            ),
+            border: Border.all(color: look.accent.withValues(alpha: 0.3)),
+            boxShadow: const [
+              BoxShadow(
+                  color: Color(0x4D060824),
+                  blurRadius: 14,
+                  offset: Offset(0, 6)),
+            ],
           ),
-          const SizedBox(width: 14),
-          Expanded(
-            child:
-                Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-              Row(children: [
-                Flexible(
-                  child: Text(game.title,
-                      style: const TextStyle(
-                          fontSize: 18,
-                          height: 1.4,
-                          fontWeight: FontWeight.w800)),
-                ),
-                if (game.isNew && best == 0) ...[
-                  const SizedBox(width: 8),
-                  Container(
-                    padding: const EdgeInsets.symmetric(horizontal: 9),
-                    decoration: BoxDecoration(
-                        color: Night.star,
-                        borderRadius: BorderRadius.circular(10)),
-                    child: Text(s.isNew,
+          child: Row(children: [
+            GamePicture(game.art, look),
+            const SizedBox(width: 14),
+            Expanded(
+              child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Row(children: [
+                      Flexible(
+                        child: FittedBox(
+                          fit: BoxFit.scaleDown,
+                          alignment: Alignment.centerLeft,
+                          child: Text(game.title,
+                              style: const TextStyle(
+                                  fontSize: 19,
+                                  height: 1.35,
+                                  fontWeight: FontWeight.w800)),
+                        ),
+                      ),
+                      if (game.isNew && best == 0) ...[
+                        const SizedBox(width: 8),
+                        _newBadge(s),
+                      ],
+                    ]),
+                    Text(game.desc,
                         style: const TextStyle(
-                            fontSize: 12,
-                            height: 1.7,
-                            fontWeight: FontWeight.w700,
-                            color: Night.ink)),
-                  ),
-                ],
-              ]),
-              Text(game.desc,
-                  style: const TextStyle(
-                      fontSize: 14, height: 1.4, color: Night.soft)),
-            ]),
-          ),
-          const SizedBox(width: 10),
-          Column(crossAxisAlignment: CrossAxisAlignment.end, children: [
-            Text(game.skill,
-                style: const TextStyle(
-                    fontSize: 13,
-                    fontWeight: FontWeight.w700,
-                    color: Night.star)),
-            if (best > 0)
-              Text(s.bestLabel(best),
-                  style: const TextStyle(fontSize: 13, color: Night.soft)),
+                            fontSize: 14, height: 1.35, color: Night.soft)),
+                    const SizedBox(height: 6),
+                    Wrap(spacing: 12, runSpacing: 2, children: [
+                      _fact(
+                          Icons.auto_awesome_rounded, game.skill, look.accent),
+                      if (best > 0)
+                        _fact(Icons.emoji_events_rounded, s.bestLabel(best),
+                            Night.star),
+                    ]),
+                  ]),
+            ),
+            if (roomy) ...[
+              const SizedBox(width: 8),
+              Container(
+                width: 40,
+                height: 40,
+                margin: const EdgeInsets.only(right: 4, bottom: 4),
+                decoration: raised(look.accent, radius: 20, depth: 4),
+                child: const Icon(Icons.play_arrow_rounded,
+                    size: 26, color: Night.ink),
+              ),
+            ],
           ]),
-        ]),
+        ),
       ),
     );
   }
-}
 
-enum _Art { stars, rain, sound, letters, choices }
+  Widget _newBadge(S s) => Container(
+        padding: const EdgeInsets.symmetric(horizontal: 9),
+        decoration: BoxDecoration(
+            color: Night.star, borderRadius: BorderRadius.circular(10)),
+        child: Text(s.isNew,
+            style: const TextStyle(
+                fontSize: 12,
+                height: 1.7,
+                fontWeight: FontWeight.w700,
+                color: Night.ink)),
+      );
 
-/// Small drawings of what each game looks like, on a 64 × 64 grid.
-class _ArtPainter extends CustomPainter {
-  const _ArtPainter(this.art);
-  final _Art art;
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    canvas.scale(size.width / 64);
-    final star = Paint()..color = Night.star;
-    final white = Paint()..color = Colors.white;
-    Paint line(Color c, double w) => Paint()
-      ..color = c
-      ..strokeWidth = w
-      ..strokeCap = StrokeCap.round
-      ..style = PaintingStyle.stroke;
-    void letter(String t, Offset c, Color color) {
-      final p = TextPainter(
-        text: TextSpan(
-            text: t,
-            style: TextStyle(
-                fontFamily: 'LINESeedSansTH',
-                fontSize: 11,
-                fontWeight: FontWeight.w800,
-                color: color)),
-        textDirection: TextDirection.ltr,
-      )..layout();
-      p.paint(canvas, c - Offset(p.width / 2, p.height / 2));
-    }
-
-    switch (art) {
-      case _Art.stars:
-        const points = [
-          Offset(14, 42),
-          Offset(30, 18),
-          Offset(50, 26),
-          Offset(40, 48)
-        ];
-        canvas.drawPath(
-            Path()..addPolygon(points, true), line(Night.star, 1.5));
-        for (final (i, p) in points.indexed) {
-          canvas.drawCircle(p, i == 1 ? 5 : 4, star);
-        }
-      case _Art.rain:
-        final tail = line(Night.outline, 2);
-        canvas.drawLine(const Offset(18, 8), const Offset(18, 21), tail);
-        canvas.drawLine(const Offset(33, 6), const Offset(33, 28), tail);
-        canvas.drawLine(const Offset(48, 10), const Offset(48, 22), tail);
-        canvas.drawCircle(const Offset(18, 31), 7, white);
-        canvas.drawCircle(const Offset(48, 31), 7, white);
-        canvas.drawCircle(const Offset(33, 41), 9, star);
-      case _Art.sound:
-        const bars = [(12.0, 4.0), (20.0, 12.0), (28.0, 18.0)];
-        for (final (x, h) in [
-          ...bars,
-          (36.0, 8.0),
-          (44.0, 12.0),
-          (52.0, 4.0)
-        ]) {
-          canvas.drawLine(Offset(x, 32 - h), Offset(x, 32 + h),
-              line(x == 28 || x == 36 ? Night.star : Colors.white, 2.5));
-        }
-      case _Art.letters:
-        RRect box(double x, double y) => RRect.fromRectAndRadius(
-            Rect.fromLTWH(x, y, 14, 16), const Radius.circular(4));
-        canvas.drawRRect(box(8, 26), line(Colors.white, 2));
-        canvas.drawRRect(box(42, 26), line(Colors.white, 2));
-        canvas.drawRRect(box(25, 20), star);
-        letter('a', const Offset(15, 33.5), Colors.white);
-        letter('b', const Offset(32, 27.5), Night.ink);
-        letter('c', const Offset(49, 33.5), Colors.white);
-      case _Art.choices:
-        for (final (i, y) in const [16.0, 28.0, 40.0].indexed) {
-          final r = RRect.fromRectAndRadius(
-              Rect.fromLTWH(14, y, 36, 8), const Radius.circular(4));
-          canvas.drawRRect(r, i == 1 ? star : line(Colors.white, 2));
-        }
-    }
-  }
-
-  @override
-  bool shouldRepaint(_ArtPainter old) => old.art != art;
+  Widget _fact(IconData icon, String text, Color color) =>
+      Row(mainAxisSize: MainAxisSize.min, children: [
+        Icon(icon, size: 14, color: color),
+        const SizedBox(width: 4),
+        Flexible(
+          child: Text(text,
+              style: TextStyle(
+                  fontSize: 13,
+                  height: 1.4,
+                  fontWeight: FontWeight.w700,
+                  color: color)),
+        ),
+      ]);
 }

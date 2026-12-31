@@ -3,11 +3,12 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:mini_project/core/app_state.dart';
 import 'package:mini_project/data/word_lists.dart';
 import 'package:mini_project/games/constellation_game.dart';
+import 'package:mini_project/games/game_ui.dart';
 import 'package:mini_project/games/listen_game.dart';
 import 'package:mini_project/games/spell_game.dart';
+import 'package:mini_project/games/word_pool.dart';
 import 'package:mini_project/games/word_rain_game.dart';
 import 'package:mini_project/screens/quiz_page.dart';
-import 'package:mini_project/widgets/night.dart';
 
 import 'support.dart';
 
@@ -187,6 +188,143 @@ void main() {
     await leave(tester);
   });
 
+  testWidgets('spell: letters go back, a wrong word clears', (tester) async {
+    final app = await play(tester, const SpellGame());
+    await settle(tester, 30);
+    int placed() => _tray(tester).fold(6, (n, _) => n - 1);
+    await tester.tap(find.text('สลับ'));
+    await settle(tester, 2);
+    expect(_tray(tester), hasLength(6));
+
+    await tester.tap(_tray(tester).first);
+    await settle(tester, 4);
+    expect(placed(), 1);
+    // The placed letter is the topmost one with that text.
+    await tester.tapAt(_slot(tester, 0));
+    await settle(tester, 8);
+    expect(placed(), 0);
+
+    // "w" comes last in borrow, so starting with it is wrong.
+    await tester.tap(
+        _tray(tester).firstWhere((f) => (tester.widget<Text>(f)).data == 'W'));
+    await settle(tester, 4);
+    while (_tray(tester).isNotEmpty) {
+      await tester.tap(_tray(tester).first);
+      await settle(tester, 3);
+    }
+    await settle(tester);
+    expect(_tray(tester), hasLength(6), reason: 'start again');
+    expect(app.todayCount, 0);
+
+    // A hint replaces a wrong letter.
+    await tester.tap(
+        _tray(tester).firstWhere((f) => (tester.widget<Text>(f)).data == 'W'));
+    await settle(tester, 4);
+    await tester.tap(find.text('ใบ้'));
+    await settle(tester, 4);
+    expect(
+        _tray(tester).map((f) => tester.widget<Text>(f).data), contains('W'));
+    expect(_tray(tester).map((f) => tester.widget<Text>(f).data),
+        isNot(contains('B')));
+    await leave(tester);
+  });
+
+  testWidgets('spell: when the time is up the word is kept, then play again',
+      (tester) async {
+    final app = await play(tester, const SpellGame(), saved: []);
+    await settle(tester, 30);
+    await fall(tester, 62);
+    await settle(tester);
+    expect(find.text('หมดเวลา!'), findsOneWidget);
+    expect(find.text('สะกดถูก 0 คำ'), findsOneWidget);
+    expect(app.favoriteCount, 1);
+    expect(app.streak, 1);
+    await tester.tap(find.text('เล่นอีกครั้ง'));
+    await settle(tester);
+    await fall(tester, 5);
+    expect(find.text('หมดเวลา!'), findsNothing);
+    expect(find.text('60'), findsNothing, reason: 'the clock runs');
+    await leave(tester);
+  });
+
+  testWidgets('rain: five in a row reach level 2', (tester) async {
+    final app = await play(tester, const WordRainGame());
+    await fall(tester, 4);
+    for (var i = 1; i <= 5; i++) {
+      for (var k = 0; k < 60 && app.todayCount < i; k++) {
+        final asked = lists.words
+            .where((w) => find.text(w.word).evaluate().isNotEmpty)
+            .firstOrNull;
+        final star = find.text(asked?.meaning ?? '').hitTestable();
+        if (star.evaluate().isNotEmpty) await tester.tap(star.first);
+        await settle(tester, 1);
+      }
+      expect(app.todayCount, i);
+      if (i > 1) expect(find.text('x$i'), findsOneWidget);
+      if (i == 5) expect(find.text('เลเวล 2!'), findsOneWidget);
+      await settle(tester, 6);
+    }
+    expect(find.byIcon(Icons.favorite_rounded), findsNWidgets(3));
+    await fall(tester, 2);
+    expect(find.text('เลเวล 2!'), findsNothing);
+    await leave(tester);
+  });
+
+  testWidgets('rain: nothing falls while it is paused', (tester) async {
+    final app = await play(tester, const WordRainGame());
+    await fall(tester, 5);
+    await tester.tap(find.byIcon(Icons.pause_rounded));
+    await tester.pump();
+    expect(find.text('หยุดชั่วคราว'), findsOneWidget);
+    final star = find.text(lists['borrow']!.meaning);
+    final before = tester.getCenter(star);
+    await fall(tester, 20);
+    expect(tester.getCenter(star), before);
+    expect(app.favorites, ['borrow']);
+    await tester.tap(find.text('เล่นต่อ'));
+    await fall(tester, 1);
+    expect(tester.getCenter(star).dy, greaterThan(before.dy));
+    await tester.tap(find.byIcon(Icons.pause_rounded));
+    await tester.pump();
+    await tester.tap(find.text('ออก'));
+    await leave(tester);
+  });
+
+  testWidgets('a pool that ran out of words starts over', (tester) async {
+    final app = await stateWith(saved: ['borrow']);
+    final pool = await tester
+        .runAsync(() => WordPool.load(app, maxLen: 6, maxMeaning: 12));
+    final asked = [for (var i = 0; i < 3000; i++) pool!.next().word];
+    expect(asked.first, 'borrow');
+    expect(asked.toSet().length, lessThan(asked.length));
+    expect(asked.every((w) => w.length <= 6), isTrue);
+  });
+
+  testWidgets('quiz: new words, and a wrong answer shows the right one',
+      (tester) async {
+    final app = await play(tester, const QuizPage(), saved: ['smart']);
+    expect(find.textContaining('อย่างน้อย 4 คำ'), findsOneWidget);
+    await tester.tap(find.text('คละกับคำใหม่'));
+    await settle(tester);
+    for (var i = 1; i <= 10; i++) {
+      final asked = lists.words
+          .firstWhere((w) => find.text(w.word).evaluate().isNotEmpty);
+      final wrong = lists.words.firstWhere((w) =>
+          w.meaning != asked.meaning &&
+          find.text(w.meaning).evaluate().isNotEmpty);
+      await tester.tap(find.text(wrong.meaning));
+      await settle(tester, 2);
+      expect(find.text('ยังไม่ถูก'), findsOneWidget);
+      expect(find.text(asked.meaning), findsOneWidget);
+      expect(app.isFavorite(asked.word), isTrue);
+      await tester.tap(find.byType(FilledButton));
+      await settle(tester, 4);
+    }
+    expect(find.text('0/10'), findsOneWidget);
+    expect(app.todayCount, 0);
+    await leave(tester);
+  });
+
   testWidgets('quiz: ten questions from my words', (tester) async {
     final saved = ['borrow', 'smart', 'quiet', 'journey', 'happy'];
     final app = await play(tester, const QuizPage(), saved: saved);
@@ -209,6 +347,25 @@ void main() {
     await leave(tester);
   });
 }
+
+/// The letters still in the tray of the spelling game. Used ones stay there
+/// but shrink to nothing.
+List<Finder> _tray(WidgetTester tester) {
+  final tray = find.descendant(
+      of: find.byType(Wrap).last,
+      matching: find.byWidgetPredicate(
+          (w) => w is Text && RegExp(r'^[A-Z]$').hasMatch(w.data ?? '')));
+  return [
+    for (var i = 0; i < tray.evaluate().length; i++)
+      if (tester.getRect(tray.at(i)).width > 1) tray.at(i)
+  ];
+}
+
+/// Centre of the slot for letter [i].
+Offset _slot(WidgetTester tester, int i) => tester.getCenter(find
+    .descendant(
+        of: find.byType(Wrap).first, matching: find.byType(GestureDetector))
+    .at(i));
 
 /// Lets a running game go on for [seconds].
 Future<void> fall(WidgetTester tester, int seconds) async {

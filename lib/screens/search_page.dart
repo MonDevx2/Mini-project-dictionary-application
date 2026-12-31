@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 
 import '../core/app_state.dart';
 import '../core/review.dart';
@@ -112,6 +113,9 @@ class _SearchPageState extends State<SearchPage> {
                 focusNode: _focus,
                 onChanged: _onChanged,
                 textInputAction: TextInputAction.search,
+                inputFormatters: [
+                  LengthLimitingTextInputFormatter(DictionaryDb.maxQuery),
+                ],
                 onSubmitted: (v) {
                   if (_result.hits.isNotEmpty) _open(_result.hits.first.word);
                 },
@@ -473,8 +477,10 @@ class _SearchBarDelegate extends SliverPersistentHeaderDelegate {
 
   @override
   Widget build(BuildContext context, double shrinkOffset, bool overlaps) {
+    // Fills the whole height, also around a field made low by small text.
     return Container(
       color: color,
+      alignment: Alignment.center,
       padding: const EdgeInsets.fromLTRB(16, 12, 16, 12),
       child: child,
     );

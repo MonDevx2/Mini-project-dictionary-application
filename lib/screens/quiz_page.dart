@@ -1,3 +1,5 @@
+import 'dart:math';
+
 import 'package:flutter/material.dart';
 
 import '../core/app_state.dart';
@@ -5,9 +7,13 @@ import '../core/strings.dart';
 import '../core/theme.dart';
 import '../data/models.dart';
 import '../data/word_lists.dart';
+import '../games/game_art.dart';
+import '../games/game_fx.dart';
+import '../games/game_over_sheet.dart';
+import '../games/game_sky.dart';
+import '../games/game_ui.dart';
 import '../games/word_pool.dart';
 import '../widgets/common.dart';
-import '../widgets/night.dart';
 
 class _Question {
   _Question(this.word, this.options, this.answer);
@@ -15,6 +21,8 @@ class _Question {
   final List<String> options;
   final int answer;
   int? picked;
+  final shaker = GlobalKey<ShakerState>();
+  final rightTile = GlobalKey();
 }
 
 /// Multiple-choice vocabulary practice.
@@ -32,6 +40,7 @@ class _QuizPageState extends State<QuizPage> {
   int _current = 0;
   bool _loading = false;
   bool _newBest = false;
+  final _fieldKey = GlobalKey<ParticleFieldState>();
 
   int get _score => _questions?.where((q) => q.picked == q.answer).length ?? 0;
 
@@ -57,12 +66,27 @@ class _QuizPageState extends State<QuizPage> {
     });
   }
 
-  void _pick(int i) {
+  void _pick(int i, Offset at) {
     final q = _questions![_current];
     if (q.picked != null) return;
     final app = AppScope.read(context);
     i == q.answer ? app.practised(q.word.word) : app.missed(q.word.word);
+    if (i == q.answer) {
+      _fieldKey.currentState?.burst(at,
+          count: 30,
+          colors: const [Night.star, Colors.white, Color(0xFFFFC093)],
+          ring: true);
+    } else {
+      q.shaker.currentState?.shake();
+    }
     setState(() => q.picked = i);
+    // On a short screen the right answer may be out of sight.
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      final tile = q.rightTile.currentContext;
+      if (tile == null) return;
+      Scrollable.ensureVisible(tile,
+          alignment: 0.5, duration: const Duration(milliseconds: 300));
+    });
   }
 
   void _next() {
@@ -75,293 +99,335 @@ class _QuizPageState extends State<QuizPage> {
     });
   }
 
-  @override
-  Widget build(BuildContext context) =>
-      NightTheme(child: Builder(builder: _page));
+  void _toIntro() => setState(() => _questions = null);
 
-  Widget _page(BuildContext context) {
+  @override
+  Widget build(BuildContext context) {
     final s = S.of(context);
     final q = _questions;
+    final over = q != null && _current >= q.length;
     Widget body;
     if (_loading) {
       body = const Center(child: CircularProgressIndicator());
     } else if (q == null) {
       body = _intro(context, s);
-    } else if (_current >= q.length) {
-      body = _result(context, s, q);
     } else {
-      body = _question(context, s, q);
+      // The last question stays behind the result.
+      body = _question(s, q, over ? q.length - 1 : _current);
     }
-    return Scaffold(
-      appBar: AppBar(
-        title: Text(s.quizTitle),
-        actions: [
-          if (q != null && !_loading)
-            IconButton(
-              icon: const Icon(Icons.close),
-              onPressed: () => setState(() => _questions = null),
-            ),
-        ],
-      ),
-      body: AnimatedSwitcher(
-        duration: const Duration(milliseconds: 250),
-        child: KeyedSubtree(
-            key: ValueKey('${q == null}-$_current-$_loading'), child: body),
-      ),
+    final shown = over ? _current - 1 : _current;
+    return GameScaffold(
+      look: GameLook.quiz,
+      scenery: Scenery.horizon,
+      child: Stack(children: [
+        SafeArea(
+          child: AnimatedSwitcher(
+            duration: const Duration(milliseconds: 250),
+            child: KeyedSubtree(
+                key: ValueKey('${q == null}-$shown-$_loading'), child: body),
+          ),
+        ),
+        ParticleField(key: _fieldKey),
+        if (over)
+          GameOverCard(
+            title: s.quizDone,
+            subtitle: s.quizScore(_score, q.length),
+            score: _score,
+            total: q.length,
+            best: AppScope.of(context).bestScore(QuizPage.id),
+            isBest: _newBest,
+            xp: _score * 5,
+            review: [
+              for (final m in q)
+                if (m.picked != m.answer) (m.word.word, m.word.meaning)
+            ],
+            onReplay: _toIntro,
+            onExit: () => Navigator.pop(context),
+          ),
+      ]),
     );
   }
 
   Widget _intro(BuildContext context, S s) {
     final app = AppScope.of(context);
-    final scheme = Theme.of(context).colorScheme;
-    final text = Theme.of(context).textTheme;
     final savedEnglish = app.favorites.where((w) => !isThaiText(w)).length;
-    return ListView(
-      padding: const EdgeInsets.all(24),
-      children: [
-        Icon(Icons.school_rounded, size: 72, color: scheme.primary),
-        const SizedBox(height: 16),
-        Text(s.quizTitle,
-            textAlign: TextAlign.center,
-            style: text.headlineSmall?.copyWith(fontWeight: FontWeight.w700)),
-        const SizedBox(height: 8),
-        Text(s.quizIntro,
-            textAlign: TextAlign.center,
-            style: TextStyle(color: scheme.onSurfaceVariant)),
-        const SizedBox(height: 24),
-        Card(
-          child: ListTile(
-            leading: const Icon(Icons.emoji_events_outlined),
-            title: Text(s.bestScore),
-            trailing: Text('${app.bestScore(QuizPage.id)} / $_length',
-                style: text.titleMedium?.copyWith(fontWeight: FontWeight.w700)),
-          ),
-        ),
-        const SizedBox(height: 24),
-        FilledButton.icon(
-          style: FilledButton.styleFrom(minimumSize: const Size.fromHeight(52)),
-          onPressed: savedEnglish >= 4 ? () => _start(fromSaved: true) : null,
-          icon: const Icon(Icons.star_rounded),
-          label: Text(s.quizFromSaved),
-        ),
-        if (savedEnglish < 4)
-          Padding(
-            padding: const EdgeInsets.only(top: 6),
-            child: Text(s.quizNeedSaved,
-                textAlign: TextAlign.center,
-                style:
-                    text.bodySmall?.copyWith(color: scheme.onSurfaceVariant)),
-          ),
-        const SizedBox(height: 12),
-        FilledButton.tonalIcon(
-          style: FilledButton.styleFrom(minimumSize: const Size.fromHeight(52)),
-          onPressed: () => _start(fromSaved: false),
-          icon: const Icon(Icons.shuffle_rounded),
-          label: Text(s.quizRandom),
-        ),
-      ],
-    );
-  }
-
-  Widget _question(BuildContext context, S s, List<_Question> qs) {
-    final q = qs[_current];
-    final scheme = Theme.of(context).colorScheme;
-    final text = Theme.of(context).textTheme;
-    final answered = q.picked != null;
-    return ListView(
-      padding: const EdgeInsets.all(20),
-      children: [
-        Text(s.quizProgress(_current + 1, qs.length),
-            style: TextStyle(color: scheme.onSurfaceVariant)),
-        const SizedBox(height: 8),
-        ClipRRect(
-          borderRadius: BorderRadius.circular(8),
-          child: LinearProgressIndicator(
-              value: (_current + (answered ? 1 : 0)) / qs.length, minHeight: 8),
-        ),
-        const SizedBox(height: 24),
-        Card(
-          color: scheme.primaryContainer,
-          child: Padding(
-            padding: const EdgeInsets.symmetric(vertical: 32, horizontal: 20),
-            child: Column(children: [
-              Text(s.quizQuestion,
-                  style: TextStyle(color: scheme.onPrimaryContainer)),
-              const SizedBox(height: 8),
-              Row(mainAxisAlignment: MainAxisAlignment.center, children: [
-                Flexible(
-                  child: Text(q.word.word,
+    return Column(children: [
+      const GameBar(),
+      Expanded(
+        child: LayoutBuilder(
+          builder: (context, box) => SingleChildScrollView(
+            padding: const EdgeInsets.fromLTRB(20, 12, 20, 24),
+            child: ConstrainedBox(
+              constraints: BoxConstraints(minHeight: box.maxHeight - 36),
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  const _Emblem(),
+                  const SizedBox(height: 18),
+                  Text(s.quizTitle,
                       textAlign: TextAlign.center,
-                      style: text.headlineMedium?.copyWith(
-                          color: scheme.onPrimaryContainer,
-                          fontWeight: FontWeight.w700)),
-                ),
-                SpeakButton(q.word.word),
-              ]),
-            ]),
-          ),
-        ),
-        const SizedBox(height: 20),
-        for (final (i, opt) in q.options.indexed)
-          Padding(
-            padding: const EdgeInsets.only(bottom: 10),
-            child: _OptionTile(
-              label: opt,
-              state: !answered
-                  ? _OptState.idle
-                  : i == q.answer
-                      ? _OptState.correct
-                      : i == q.picked
-                          ? _OptState.wrong
-                          : _OptState.dimmed,
-              onTap: () => _pick(i),
+                      style: const TextStyle(
+                          fontSize: 32,
+                          height: 1.35,
+                          fontWeight: FontWeight.w800)),
+                  Text(s.quizIntro,
+                      textAlign: TextAlign.center,
+                      style: const TextStyle(fontSize: 16, color: Night.soft)),
+                  const SizedBox(height: 16),
+                  GlassPill(
+                    icon: Icons.emoji_events_rounded,
+                    color: Night.star,
+                    height: 40,
+                    child: Text(
+                        '${s.bestScore} '
+                        '${app.bestScore(QuizPage.id)} / $_length',
+                        style: const TextStyle(fontSize: 15)),
+                  ),
+                  const SizedBox(height: 32),
+                  FilledButton.icon(
+                    style: gameButton(),
+                    onPressed: savedEnglish >= 4
+                        ? () => _start(fromSaved: true)
+                        : null,
+                    icon: const Icon(Icons.star_rounded),
+                    label: Text(s.quizFromSaved),
+                  ),
+                  if (savedEnglish < 4)
+                    Padding(
+                      padding: const EdgeInsets.only(top: 6),
+                      child: Text(s.quizNeedSaved,
+                          textAlign: TextAlign.center,
+                          style:
+                              const TextStyle(fontSize: 13, color: Night.soft)),
+                    ),
+                  const SizedBox(height: 14),
+                  FilledButton.icon(
+                    style: gameButton(color: GameLook.quiz.accent),
+                    onPressed: () => _start(fromSaved: false),
+                    icon: const Icon(Icons.shuffle_rounded),
+                    label: Text(s.quizRandom),
+                  ),
+                ],
+              ),
             ),
           ),
-        if (answered) ...[
-          const SizedBox(height: 8),
-          Text(
-            q.picked == q.answer ? s.correct : s.wrong,
-            textAlign: TextAlign.center,
-            style: text.titleMedium?.copyWith(
-                fontWeight: FontWeight.w700,
-                color: q.picked == q.answer ? Night.star : Night.coral),
-          ),
-          const SizedBox(height: 12),
-          FilledButton(
-            style:
-                FilledButton.styleFrom(minimumSize: const Size.fromHeight(52)),
-            onPressed: _next,
-            child: Text(_current == qs.length - 1 ? s.finish : s.next),
-          ),
-        ],
-      ],
-    );
+        ),
+      ),
+    ]);
   }
 
-  Widget _result(BuildContext context, S s, List<_Question> qs) {
-    final scheme = Theme.of(context).colorScheme;
-    final text = Theme.of(context).textTheme;
-    final missed = qs.where((q) => q.picked != q.answer).toList();
-    final ratio = _score / qs.length;
-    return ListView(
-      padding: const EdgeInsets.all(24),
-      children: [
-        Center(
-          child: SizedBox(
-            width: 140,
-            height: 140,
-            child: Stack(fit: StackFit.expand, children: [
-              CircularProgressIndicator(
-                value: ratio,
-                strokeWidth: 12,
-                backgroundColor: scheme.surfaceContainerHighest,
+  Widget _question(S s, List<_Question> qs, int index) {
+    final q = qs[index];
+    final answered = q.picked != null;
+    final right = q.picked == q.answer;
+    final tall = MediaQuery.sizeOf(context).height >= 700;
+    return Column(children: [
+      GameBar(
+        onClose: _toIntro,
+        middle: GameProgress((index + (answered ? 1 : 0)) / qs.length),
+        score: _score,
+      ),
+      Expanded(
+        child: LayoutBuilder(
+          builder: (context, box) => SingleChildScrollView(
+            padding: const EdgeInsets.fromLTRB(20, 16, 20, 12),
+            child: ConstrainedBox(
+              constraints: BoxConstraints(minHeight: box.maxHeight - 28),
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  _wordCard(s, q, index, qs.length),
+                  const SizedBox(height: 22),
+                  Shaker(
+                    key: q.shaker,
+                    child: Column(children: [
+                      for (final (i, opt) in q.options.indexed)
+                        Padding(
+                          key: i == q.answer ? q.rightTile : null,
+                          padding: const EdgeInsets.only(bottom: 14),
+                          child: FadeSlideIn(
+                            delay: Duration(milliseconds: 50 * i),
+                            child: _OptionTile(
+                              letter: 'ABCD'[i],
+                              label: opt,
+                              state: !answered
+                                  ? _OptState.idle
+                                  : i == q.answer
+                                      ? _OptState.correct
+                                      : i == q.picked
+                                          ? _OptState.wrong
+                                          : _OptState.dimmed,
+                              onTap: (at) => _pick(i, at),
+                            ),
+                          ),
+                        ),
+                    ]),
+                  ),
+                ],
               ),
-              Center(
-                child: Text('$_score/${qs.length}',
-                    style: text.headlineMedium
-                        ?.copyWith(fontWeight: FontWeight.w700)),
-              ),
-            ]),
+            ),
           ),
         ),
-        const SizedBox(height: 20),
-        Text(s.quizDone,
-            textAlign: TextAlign.center,
-            style: text.headlineSmall?.copyWith(fontWeight: FontWeight.w700)),
-        Text(s.quizScore(_score, qs.length), textAlign: TextAlign.center),
-        if (_newBest)
-          Padding(
-            padding: const EdgeInsets.only(top: 8),
-            child: Center(
-                child: Chip(
-                    avatar: const Icon(Icons.emoji_events, size: 18),
-                    label: Text('${s.bestScore}!'))),
-          ),
-        if (missed.isNotEmpty) ...[
-          const SizedBox(height: 24),
-          Text(s.wordsToReview,
-              style: text.titleMedium?.copyWith(fontWeight: FontWeight.w600)),
-          const SizedBox(height: 8),
-          Card(
-            child: Column(children: [
-              for (final m in missed)
-                ListTile(
-                  title: Text(m.word.word),
-                  subtitle: Text(m.options[m.answer]),
-                  trailing: const Icon(Icons.chevron_right),
-                  onTap: () => openWord(context, m.word.word),
+      ),
+      // Room for the answer, so that the options stay put when it comes. A
+      // short screen has none to spare.
+      ConstrainedBox(
+        constraints: BoxConstraints(minHeight: tall ? 124 : 0),
+        child: !answered
+            ? null
+            : FadeSlideIn(
+                child: Padding(
+                  padding: const EdgeInsets.fromLTRB(20, 4, 20, 14),
+                  child: Column(mainAxisSize: MainAxisSize.min, children: [
+                    GlassPill(
+                      icon: right
+                          ? Icons.check_circle_rounded
+                          : Icons.lightbulb_rounded,
+                      color: right ? Night.star : Night.coral,
+                      child: Text(right ? s.correct : s.wrong,
+                          style: const TextStyle(
+                              fontSize: 17, fontWeight: FontWeight.w800)),
+                    ),
+                    const SizedBox(height: 8),
+                    FilledButton(
+                      style: gameButton(),
+                      onPressed: _next,
+                      child: Text(index == qs.length - 1 ? s.finish : s.next),
+                    ),
+                  ]),
                 ),
-            ]),
-          ),
-        ],
-        const SizedBox(height: 24),
-        FilledButton.icon(
-          style: FilledButton.styleFrom(minimumSize: const Size.fromHeight(52)),
-          onPressed: () => setState(() => _questions = null),
-          icon: const Icon(Icons.replay_rounded),
-          label: Text(s.playAgain),
-        ),
-      ],
-    );
+              ),
+      ),
+    ]);
   }
+
+  Widget _wordCard(S s, _Question q, int index, int count) => Container(
+        width: double.infinity,
+        padding: const EdgeInsets.fromLTRB(16, 18, 16, 22),
+        decoration: glass(edge: GameLook.quiz.accent, radius: 32),
+        child: Column(children: [
+          GlassPill(
+            color: GameLook.quiz.accent,
+            height: 30,
+            child: Text(s.quizProgress(index + 1, count),
+                style: const TextStyle(fontSize: 14)),
+          ),
+          const SizedBox(height: 14),
+          Text(s.quizQuestion,
+              textAlign: TextAlign.center,
+              style: const TextStyle(fontSize: 15, color: Night.soft)),
+          Row(mainAxisAlignment: MainAxisAlignment.center, children: [
+            // As wide as the button, so that the word is in the middle.
+            const SizedBox(width: 44),
+            Flexible(
+              child: FittedBox(
+                fit: BoxFit.scaleDown,
+                child: Text(q.word.word,
+                    style: const TextStyle(
+                        fontSize: 36,
+                        height: 1.35,
+                        fontWeight: FontWeight.w800)),
+              ),
+            ),
+            SizedBox(width: 44, child: SpeakButton(q.word.word)),
+          ]),
+        ]),
+      );
+}
+
+/// The picture of the quiz on its first screen, floating in a soft light.
+class _Emblem extends StatelessWidget {
+  const _Emblem();
+
+  @override
+  Widget build(BuildContext context) => Loop(
+        period: const Duration(seconds: 5),
+        builder: (context, clock) => AnimatedBuilder(
+          animation: clock,
+          builder: (context, child) => Transform.translate(
+              offset: Offset(0, 5 * sin(clock.value * 2 * pi)), child: child),
+          child: Container(
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(36),
+              boxShadow: [
+                BoxShadow(
+                    color: GameLook.quiz.accent.withValues(alpha: 0.45),
+                    blurRadius: 44),
+              ],
+            ),
+            child: const GamePicture(GameArt.choices, GameLook.quiz, size: 144),
+          ),
+        ),
+      );
 }
 
 enum _OptState { idle, correct, wrong, dimmed }
 
 class _OptionTile extends StatelessWidget {
   const _OptionTile(
-      {required this.label, required this.state, required this.onTap});
+      {required this.letter,
+      required this.label,
+      required this.state,
+      required this.onTap});
+  final String letter;
   final String label;
   final _OptState state;
-  final VoidCallback onTap;
+
+  /// Called with the middle of the tile on the screen.
+  final ValueChanged<Offset> onTap;
 
   @override
   Widget build(BuildContext context) {
-    final scheme = Theme.of(context).colorScheme;
-    final (Color bg, Color border, IconData? icon) = switch (state) {
-      _OptState.idle => (
-          scheme.surfaceContainerLow,
-          scheme.outlineVariant,
-          null
-        ),
-      _OptState.correct => (
-          Night.star.withValues(alpha: 0.15),
-          Night.star,
-          Icons.check_circle
-        ),
-      _OptState.wrong => (
-          Night.coral.withValues(alpha: 0.15),
-          Night.coral,
-          Icons.cancel
-        ),
-      _OptState.dimmed => (
-          scheme.surfaceContainerLow,
-          scheme.outlineVariant.withValues(alpha: 0.4),
-          null
-        ),
+    final (Color color, IconData? icon) = switch (state) {
+      _OptState.idle || _OptState.dimmed => (const Color(0xFFE9E1FA), null),
+      _OptState.correct => (Night.star, Icons.check_rounded),
+      _OptState.wrong => (const Color(0xFFFF9C89), Icons.close_rounded),
     };
-    return Material(
-      color: bg,
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(16),
-        side: BorderSide(color: border, width: 1.5),
-      ),
-      child: InkWell(
-        borderRadius: BorderRadius.circular(16),
-        onTap: state == _OptState.idle ? onTap : null,
-        child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 16),
-          child: Row(children: [
-            Expanded(
-              child: Text(label,
-                  style: TextStyle(
-                      fontSize: 16,
-                      color: state == _OptState.dimmed
-                          ? scheme.onSurfaceVariant
-                          : scheme.onSurface)),
-            ),
-            if (icon != null) Icon(icon, color: border),
-          ]),
+    final idle = state == _OptState.idle;
+    return Semantics(
+      button: true,
+      child: Pressable(
+        onTap: !idle
+            ? null
+            : () {
+                final box = context.findRenderObject()! as RenderBox;
+                onTap(box.localToGlobal(box.size.center(Offset.zero)));
+              },
+        child: AnimatedOpacity(
+          opacity: state == _OptState.dimmed ? 0.4 : 1,
+          duration: const Duration(milliseconds: 250),
+          child: AnimatedContainer(
+            duration: const Duration(milliseconds: 250),
+            constraints: const BoxConstraints(minHeight: 56),
+            padding: const EdgeInsets.fromLTRB(10, 8, 16, 8),
+            decoration: raised(color, radius: 20),
+            child: Row(children: [
+              Container(
+                width: 38,
+                height: 38,
+                alignment: Alignment.center,
+                decoration: const BoxDecoration(
+                    shape: BoxShape.circle, color: Color(0xFF353B9E)),
+                child: icon != null
+                    ? Icon(icon, size: 24, color: Colors.white)
+                    : FittedBox(
+                        fit: BoxFit.scaleDown,
+                        child: Text(letter,
+                            style: const TextStyle(
+                                fontSize: 17, fontWeight: FontWeight.w800)),
+                      ),
+              ),
+              const SizedBox(width: 14),
+              Expanded(
+                child: Text(label,
+                    style: const TextStyle(
+                        fontSize: 18,
+                        height: 1.35,
+                        fontWeight: FontWeight.w700,
+                        color: Night.ink)),
+              ),
+            ]),
+          ),
         ),
       ),
     );

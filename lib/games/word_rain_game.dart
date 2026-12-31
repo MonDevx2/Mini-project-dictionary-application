@@ -10,9 +10,11 @@ import '../core/theme.dart';
 import '../core/tts.dart';
 import '../data/word_lists.dart';
 import '../widgets/common.dart';
-import '../widgets/night.dart';
+import 'game_art.dart';
 import 'game_fx.dart';
 import 'game_over_sheet.dart';
+import 'game_sky.dart';
+import 'game_ui.dart';
 import 'word_pool.dart';
 
 class _Bubble {
@@ -216,7 +218,16 @@ class _WordRainGameState extends State<WordRainGame>
       final pts = 10 + (_combo - 1) * 2 + _level;
       _score += pts;
       b.popAge = 0;
-      _fieldKey.currentState?.burst(c, count: 30 + min(_combo * 3, 30));
+      _fieldKey.currentState?.burst(c,
+          count: 30 + min(_combo * 3, 30),
+          colors: const [
+            Night.star,
+            Colors.white,
+            Color(0xFF93D5FF),
+            Color(0xFFFFB648),
+          ],
+          speed: 420,
+          ring: true);
       _floats.add(_FloatText('+$pts', c, Night.star));
       for (final o in _bubbles) {
         if (o != b && o.popAge == null && o.failAge == null) o.failAge = 0.2;
@@ -274,12 +285,6 @@ class _WordRainGameState extends State<WordRainGame>
     _isBest = AppScope.read(context)
         .finishGame(WordRainGame.id, _score, xpEarned: _xp);
     setState(() => _phase = _Phase.over);
-    if (_isBest) {
-      Future.delayed(const Duration(milliseconds: 300), () {
-        _fieldKey.currentState?.burst(Offset(_size.width / 2, _size.height / 3),
-            count: 80, confetti: true, speed: 520);
-      });
-    }
   }
 
   void _showBanner(String text) {
@@ -307,9 +312,10 @@ class _WordRainGameState extends State<WordRainGame>
   Widget build(BuildContext context) {
     final s = S.of(context);
     final t = _target;
-    return NightScaffold(
+    return GameScaffold(
+      look: GameLook.rain,
+      scenery: Scenery.village,
       child: Stack(children: [
-        const _Ground(height: _groundH),
         SafeArea(
           child: LayoutBuilder(builder: (context, c) {
             _size = c.biggest;
@@ -387,33 +393,43 @@ class _WordRainGameState extends State<WordRainGame>
               ? null
               : Align(
                   alignment: Alignment.centerRight,
-                  child: TweenAnimationBuilder<double>(
-                    key: ValueKey(_combo),
-                    tween: Tween(begin: 1.6, end: 1),
-                    duration: const Duration(milliseconds: 350),
-                    curve: Curves.easeOutBack,
-                    builder: (context, v, child) =>
-                        Transform.scale(scale: v, child: child),
-                    child: Text('x$_combo',
-                        style: const TextStyle(
-                            fontSize: 18,
-                            fontWeight: FontWeight.w800,
-                            color: Night.star)),
+                  child: FittedBox(
+                    fit: BoxFit.scaleDown,
+                    child: TweenAnimationBuilder<double>(
+                      key: ValueKey(_combo),
+                      tween: Tween(begin: 1.6, end: 1),
+                      duration: const Duration(milliseconds: 350),
+                      curve: Curves.easeOutBack,
+                      builder: (context, v, child) =>
+                          Transform.scale(scale: v, child: child),
+                      child: Container(
+                        padding: const EdgeInsets.fromLTRB(6, 2, 10, 2),
+                        decoration: raised(const Color(0xFFFF9B70),
+                            radius: 14, depth: 3),
+                        child: Row(mainAxisSize: MainAxisSize.min, children: [
+                          const Icon(Icons.local_fire_department_rounded,
+                              size: 18, color: Night.coralInk),
+                          Text('x$_combo',
+                              style: const TextStyle(
+                                  fontSize: 16,
+                                  height: 1.4,
+                                  fontWeight: FontWeight.w800,
+                                  color: Night.coralInk)),
+                        ]),
+                      ),
+                    ),
                   ),
                 ),
-          score: AnimatedCount(_score,
-              style:
-                  const TextStyle(fontSize: 24, fontWeight: FontWeight.w800)),
-          action: IconButton(
-            color: Colors.white,
+          score: _score,
+          action: RoundButton(
             tooltip: s.paused,
-            icon: Icon(_phase == _Phase.paused
+            icon: _phase == _Phase.paused
                 ? Icons.play_arrow_rounded
-                : Icons.pause_rounded),
+                : Icons.pause_rounded,
             onPressed: running ? _togglePause : null,
           ),
         ),
-        const SizedBox(height: 4),
+        const SizedBox(height: 8),
         AnimatedSwitcher(
           duration: const Duration(milliseconds: 350),
           transitionBuilder: (child, a) => ScaleTransition(
@@ -426,16 +442,23 @@ class _WordRainGameState extends State<WordRainGame>
                   key: ValueKey(t.word),
                   height: 60,
                   padding: const EdgeInsets.fromLTRB(26, 0, 8, 0),
-                  decoration: BoxDecoration(
-                    color: Colors.white,
-                    borderRadius: BorderRadius.circular(32),
-                  ),
+                  margin: const EdgeInsets.symmetric(horizontal: 16),
+                  decoration: raised(const Color(0xFFD5E9FF), radius: 30)
+                      .copyWith(boxShadow: const [
+                    BoxShadow(color: Color(0xFF6C8FD6), offset: Offset(0, 5)),
+                    BoxShadow(color: Color(0x6693D5FF), blurRadius: 26),
+                  ]),
                   child: Row(mainAxisSize: MainAxisSize.min, children: [
-                    Text(t.word,
-                        style: const TextStyle(
-                            color: Night.ink,
-                            fontSize: 28,
-                            fontWeight: FontWeight.w800)),
+                    Flexible(
+                      child: FittedBox(
+                        fit: BoxFit.scaleDown,
+                        child: Text(t.word,
+                            style: const TextStyle(
+                                color: Night.ink,
+                                fontSize: 28,
+                                fontWeight: FontWeight.w800)),
+                      ),
+                    ),
                     const SizedBox(width: 6),
                     IconButton(
                       tooltip: s.listen,
@@ -460,12 +483,14 @@ class _WordRainGameState extends State<WordRainGame>
             ? 1.0
             : appear;
     // While the answer is shown, the right star shines and the rest step back.
-    final Color fill = b.popAge != null || (teach && b.correct)
+    final gold = b.popAge != null || (teach && b.correct);
+    final wrong = teach && b == _wrong;
+    final Color color = gold
         ? Night.star
-        : teach && b == _wrong
-            ? Night.coralPaper
-            : Colors.white;
-    final dim = teach && !b.correct && b != _wrong;
+        : wrong
+            ? const Color(0xFFFF9C89)
+            : const Color(0xFFBFD6FF);
+    final dim = teach && !b.correct && !wrong;
     return Positioned(
       left: c.dx - _bubbleSize / 2,
       top: c.dy - _bubbleSize / 2 - _tailH,
@@ -478,29 +503,30 @@ class _WordRainGameState extends State<WordRainGame>
           alignment: const Alignment(0, 0.4),
           child: GestureDetector(
             onTapDown: (_) => _tap(b),
-            child: Column(children: [
-              CustomPaint(
-                  size: const Size(_bubbleSize, _tailH), painter: _Tail()),
-              Container(
-                width: _bubbleSize,
-                height: _bubbleSize,
-                alignment: Alignment.center,
-                padding: const EdgeInsets.all(10),
-                decoration: BoxDecoration(shape: BoxShape.circle, color: fill),
-                child: Text(
-                  b.word.meaning,
-                  textAlign: TextAlign.center,
-                  maxLines: 3,
-                  overflow: TextOverflow.ellipsis,
-                  style: TextStyle(
-                    color: teach && b == _wrong ? Night.coralInk : Night.ink,
-                    fontWeight: FontWeight.w700,
-                    fontSize: 16,
-                    height: 1.3,
+            child: CustomPaint(
+              painter: _FallingStar(color, sway: cos(b.wobble) * 7),
+              child: Column(children: [
+                const SizedBox(width: _bubbleSize, height: _tailH),
+                Container(
+                  width: _bubbleSize,
+                  height: _bubbleSize,
+                  alignment: Alignment.center,
+                  padding: const EdgeInsets.all(10),
+                  child: Text(
+                    b.word.meaning,
+                    textAlign: TextAlign.center,
+                    maxLines: 3,
+                    overflow: TextOverflow.ellipsis,
+                    style: TextStyle(
+                      color: wrong ? Night.coralInk : Night.ink,
+                      fontWeight: FontWeight.w700,
+                      fontSize: 16,
+                      height: 1.3,
+                    ),
                   ),
                 ),
-              ),
-            ]),
+              ]),
+            ),
           ),
         ),
       ),
@@ -536,99 +562,87 @@ class _WordRainGameState extends State<WordRainGame>
         duration: const Duration(milliseconds: 600),
         curve: Curves.elasticOut,
         builder: (context, v, child) => Transform.scale(scale: v, child: child),
-        child: Text(text,
-            style: const TextStyle(
-              fontSize: 48,
-              fontWeight: FontWeight.w800,
-              color: Night.star,
-              shadows: [Shadow(blurRadius: 20, color: Night.sky)],
-            )),
+        child: Container(
+          padding: const EdgeInsets.fromLTRB(26, 8, 30, 8),
+          decoration: raised(Night.star, radius: 36, depth: 6)
+              .copyWith(boxShadow: const [
+            BoxShadow(color: Color(0xFFAF8230), offset: Offset(0, 6)),
+            BoxShadow(color: Color(0x99FFD66B), blurRadius: 40),
+          ]),
+          child: Row(mainAxisSize: MainAxisSize.min, children: [
+            const Icon(Icons.auto_awesome_rounded, size: 30, color: Night.ink),
+            const SizedBox(width: 10),
+            Text(text,
+                style: const TextStyle(
+                    fontSize: 34,
+                    height: 1.35,
+                    fontWeight: FontWeight.w800,
+                    color: Night.ink)),
+          ]),
+        ),
       ),
     );
   }
 
   Widget _pauseOverlay(S s) {
     return Container(
-      color: Night.sky.withValues(alpha: 0.8),
+      color: Night.sky.withValues(alpha: 0.72),
       alignment: Alignment.center,
-      child: Column(mainAxisSize: MainAxisSize.min, children: [
-        Text(s.paused,
-            style: const TextStyle(
-                color: Colors.white,
-                fontSize: 32,
-                fontWeight: FontWeight.w700)),
-        const SizedBox(height: 20),
-        FilledButton.icon(
-          onPressed: _togglePause,
-          icon: const Icon(Icons.play_arrow_rounded),
-          label: Text(s.resume),
-        ),
-        TextButton(
-          onPressed: () => Navigator.pop(context),
-          child: Text(s.exit, style: const TextStyle(color: Colors.white70)),
-        ),
-      ]),
+      child: Container(
+        width: 280,
+        padding: const EdgeInsets.fromLTRB(24, 24, 24, 12),
+        decoration: glass(edge: GameLook.rain.accent, radius: 32),
+        child: Column(mainAxisSize: MainAxisSize.min, children: [
+          Text(s.paused,
+              textAlign: TextAlign.center,
+              style:
+                  const TextStyle(fontSize: 26, fontWeight: FontWeight.w800)),
+          const SizedBox(height: 20),
+          FilledButton.icon(
+            style: gameButton(),
+            onPressed: _togglePause,
+            icon: const Icon(Icons.play_arrow_rounded),
+            label: Text(s.resume),
+          ),
+          const SizedBox(height: 4),
+          TextButton(
+            style: TextButton.styleFrom(
+                foregroundColor: Colors.white,
+                minimumSize: const Size.fromHeight(48)),
+            onPressed: () => Navigator.pop(context),
+            child: Text(s.exit),
+          ),
+        ]),
+      ),
     );
   }
 }
 
-/// The three short streaks a falling star leaves behind.
-class _Tail extends CustomPainter {
+/// A ball of light with the tail it leaves behind. The tail reaches a little
+/// above the space the star takes up.
+class _FallingStar extends CustomPainter {
+  const _FallingStar(this.color, {required this.sway});
+  final Color color;
+  final double sway;
+
   @override
   void paint(Canvas canvas, Size size) {
-    final paint = Paint()
-      ..color = Night.line
-      ..strokeWidth = 2.5
-      ..strokeCap = StrokeCap.round;
-    void streak(double x, double top, double bottom) => canvas.drawLine(
-        Offset(size.width * x, size.height * top),
-        Offset(size.width * x, size.height * bottom),
-        paint);
-    streak(0.32, 0.45, 0.88);
-    streak(0.5, 0.05, 0.8);
-    streak(0.68, 0.3, 0.88);
+    final r = size.width / 2;
+    final c = Offset(r, size.height - r);
+    drawTail(canvas, c - Offset(sway, r + 74), c, r * 1.75,
+        color.withValues(alpha: 0.5));
+    drawTail(canvas, c - Offset(sway * 0.6, r + 46), c, r * 0.9,
+        Colors.white.withValues(alpha: 0.55));
+    drawGlow(canvas, c, r * 1.42, color.withValues(alpha: 0.6));
+    drawOrb(canvas, c, r - 2, color);
+    final spark = Paint()..color = Colors.white.withValues(alpha: 0.85);
+    canvas.drawPath(
+        sparklePath(c + Offset(-r * 0.55 - sway, -r - 24), 5, 0.18), spark);
+    canvas.drawPath(
+        sparklePath(c + Offset(r * 0.6 - sway, -r - 12), 4, 0.18), spark);
   }
 
   @override
-  bool shouldRepaint(_Tail old) => false;
-}
-
-/// Rolling hills at the bottom of the play field.
-class _Ground extends StatelessWidget {
-  const _Ground({required this.height});
-  final double height;
-
-  @override
-  Widget build(BuildContext context) {
-    return Positioned(
-      left: 0,
-      right: 0,
-      bottom: 0,
-      height: height + 30,
-      child: CustomPaint(painter: _HillPainter()),
-    );
-  }
-}
-
-class _HillPainter extends CustomPainter {
-  @override
-  void paint(Canvas canvas, Size size) {
-    void hill(double top, double amp, double phase, Color color) {
-      final path = Path()..moveTo(0, size.height);
-      for (var x = 0.0; x <= size.width; x += 8) {
-        path.lineTo(x, top + sin(x / size.width * pi * 2 + phase) * amp);
-      }
-      path
-        ..lineTo(size.width, top + sin(pi * 2 + phase) * amp)
-        ..lineTo(size.width, size.height)
-        ..close();
-      canvas.drawPath(path, Paint()..color = color);
-    }
-
-    hill(12, 10, 0.5, Night.raised);
-    hill(28, 8, 2.3, Night.panel);
-  }
-
-  @override
-  bool shouldRepaint(covariant CustomPainter old) => false;
+  bool shouldRepaint(_FallingStar old) =>
+      old.color != color || old.sway != sway;
 }
