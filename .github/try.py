@@ -58,7 +58,7 @@ sh('settings put global window_animation_scale 0; settings put global transition
 sh('settings put global auto_time 0')
 sh('settings put system screen_off_timeout 1800000'); sh('svc power stayon true'); sh('input keyevent 82')
 print(sh('getprop persist.sys.locale'), sh('date'))
-print(adb('install', '-r', 'build/app/outputs/flutter-apk/app-debug.apk', t=240))
+print(adb('install', '-r', 'build/app/outputs/flutter-apk/app-release.apk', t=240))
 sh('pm grant ' + APP + ' android.permission.POST_NOTIFICATIONS')
 # Two kept words that are due, in the form the shared_preferences plugin uses.
 day = (datetime.date.fromisoformat(sh('date +%F')) - datetime.date(1970, 1, 1)).days
@@ -70,7 +70,8 @@ xml = ('<?xml version="1.0" encoding="utf-8" standalone="yes" ?><map>'
   '</map>')
 open('p.xml', 'w').write(xml)
 adb('push', 'p.xml', '/data/local/tmp/p.xml'); sh('chmod 644 /data/local/tmp/p.xml')
-print(sh(f'run-as {APP} sh -c "mkdir -p shared_prefs && cp /data/local/tmp/p.xml shared_prefs/FlutterSharedPreferences.xml"'))
+home = f'/data/data/{APP}'
+print(sh(f'mkdir -p {home}/shared_prefs && cp /data/local/tmp/p.xml {home}/shared_prefs/FlutterSharedPreferences.xml && chown -R $(stat -c %u:%g {home}) {home}/shared_prefs && restorecon -R {home}/shared_prefs; ls -lZ {home}/shared_prefs'))
 adb('logcat', '-c')
 
 def cold():
@@ -84,20 +85,25 @@ def home():
 step('the app opens normally after that', home)
 
 def select():
-    sh('input keyevent 3'); time.sleep(2)
-    sh('am start -a android.intent.action.INSERT -t vnd.android.cursor.dir/contact --es notes generously --es name "hesitated"'); time.sleep(8)
-    shot('contacts')
-    b = find('hesitated')
-    print('field', b)
-    if not b: print([x[:2] for x in nodes()][:60]); return
-    x, y = b[0] + 120, (b[1] + b[3]) // 2
-    sh(f'input swipe {x} {y} {x} {y} 900'); time.sleep(3); shot('selected')
-    if not find('แปลด้วย Dictionary') and not find('Look up in Dictionary'):
-        for more in ('ตัวเลือกเพิ่มเติม', 'More options', 'overflow'):
-            if find(more): tap(more, 2); shot('selected-more'); break
-    if tap('แปลด้วย Dictionary', 6): shot('from-contacts')
-    sh('input keyevent 4'); time.sleep(3); shot('back-in-contacts')
-step('select a word in another app', select)
+    sh('echo "chrome --disable-fre --no-default-browser-check --no-first-run" > /data/local/tmp/chrome-command-line; chmod 644 /data/local/tmp/chrome-command-line')
+    sh('am set-debug-app --persistent com.android.chrome')
+    sh('am start -n com.android.chrome/com.google.android.apps.chrome.Main -a android.intent.action.VIEW -d https://example.com'); time.sleep(15)
+    shot('chrome')
+    for t in ('ใช้โดยไม่มีบัญชี', 'Use without an account', 'ไม่ เ', 'No thanks', 'รับทราบ', 'Got it'):
+        if find(t): tap(t, 4)
+    b = None
+    for t, i, c, _ in nodes():
+        if 'domain' in t.lower() and 'documentation' in t.lower() or 'illustrative' in t: b = c
+    print('text', b)
+    if not b: print([x[:2] for x in nodes() if x[0]][:60]); b = [60, 700, 1000, 800]
+    x, y = b[0] + 60, b[1] + 25
+    sh(f'input swipe {x} {y} {x} {y} 900'); time.sleep(4); shot('chrome-selected')
+    if not find('แปลด้วย Dictionary'):
+        for more in ('ตัวเลือกเพิ่มเติม', 'More options'):
+            if find(more): tap(more, 3); shot('chrome-more'); break
+    if tap('แปลด้วย Dictionary', 7): shot('from-chrome')
+    sh('input keyevent 4'); time.sleep(3); shot('back-in-chrome')
+step('select a word in Chrome', select)
 
 def share():
     text = 'Researchers found that people who borrow words rarely hesitate. It is a generous habit, she said. เราไปเดินเล่นที่สวนกันเถอะ https://example.com/page'
@@ -130,12 +136,14 @@ def taps():
     print('word', b, [t for t, i, _, c in nodes() if 'widget_' in i])
     tap('widget_word', 6); shot('widget-word-tapped')
     sh('input keyevent 4'); time.sleep(3); shot('widget-back')
+    if not find('widget_due'): sh('input swipe 900 1200 100 1200 200'); time.sleep(2)
     tap('widget_due', 6); shot('widget-due-tapped')
     sh('input keyevent 4'); time.sleep(3); shot('widget-due-back')
 step('tap it', taps)
 
 def midnight():
     sh('input keyevent 3'); time.sleep(2)
+    if not find('widget_word'): sh('input swipe 900 1200 100 1200 200'); time.sleep(2)
     sh(f'am kill {APP}'); time.sleep(1); print('running:', sh('pidof ' + APP))
     now = datetime.datetime.strptime(sh('date "+%F %T"'), '%Y-%m-%d %H:%M:%S')
     for days in (1, 2, 45):

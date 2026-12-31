@@ -7,7 +7,7 @@ permissions:
   actions: read
 env:
   # Takes the app from this earlier run instead of building it.
-  APK_RUN: '52997637736'
+  APK_RUN: ''
 jobs:
   try:
     runs-on: ubuntu-latest
@@ -41,7 +41,7 @@ jobs:
             gh run download "$APK_RUN" -n apk -D build/app/outputs/flutter-apk
           else
             flutter pub get
-            flutter build apk --debug --target-platform android-x64
+            flutter build apk --release --target-platform android-x64
           fi
           wait
           tail -3 sdk.log
@@ -49,7 +49,7 @@ jobs:
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: apk
-          path: build/app/outputs/flutter-apk/app-debug.apk
+          path: build/app/outputs/flutter-apk/app-release.apk
           compression-level: 0
           retention-days: 1
       - name: Try
