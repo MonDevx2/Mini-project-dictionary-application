@@ -100,7 +100,7 @@ def gallery():
         print(sh(f'content call --uri content://media --method scan_file --arg /sdcard/Pictures/{n}.jpg')); time.sleep(3)
 def choose(index):
     """The system's own page of pictures, newest first."""
-    tap('เลือกรูปในเครื่อง', 6); shot('picker')
+    tap('เลือกจากคลังรูป', 6); shot('picker')
     items = [(b, t) for t, i, b, c in nodes() if 'icon_thumbnail' in i]
     print('pictures', items[:6])
     if not items: print([x[:3] for x in nodes() if x[0] or x[1]][:60]); return False
@@ -195,7 +195,7 @@ def smoke():
     sh('input keyevent 3'); time.sleep(4); launch(); shot('rain-back'); time.sleep(6); shot('rain-3'); texts()
     sh('input keyevent 4'); time.sleep(2); shot('after-rain')
 def widget():
-    launch(); tap('=ฉัน', 3); swipe_up(4)
+    launch(); tap('=ฉัน', 3)
     if tap('วิดเจ็ตคำวันนี้', 5):
         shot('pin'); print([x[0] for x in nodes() if x[0]][:30])
         for t in ('เพิ่มไปยังหน้าจอหลัก', 'เพิ่ม', 'Add'):
