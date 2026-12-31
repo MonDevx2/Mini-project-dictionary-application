@@ -167,7 +167,7 @@ def update():
         s = [y for y in nodes() if 'Switch' in y[3] or 'switch' in y[1]]
         print(s)
         print('running', sh('pidof ' + APP))
-        if s: b = s[-1][2]; sh(f'input tap {(b[0]+b[2])//2} {(b[1]+b[3])//2}'); time.sleep(3); shot('allowed')
+        sh('input tap 970 1043'); time.sleep(4); shot('allowed')
         sh('input keyevent 4'); time.sleep(3); shot('back')
     print('running', sh('pidof ' + APP)); texts()
     if 'dictionary' not in (top() or ''): launch(); shot('opened-again'); texts()
