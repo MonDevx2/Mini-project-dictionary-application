@@ -7,7 +7,7 @@ permissions:
   actions: read
 env:
   # Takes the app from this earlier run instead of building it.
-  APK_RUN: '53012536434'
+  APK_RUN: '53026247960'
 jobs:
   try:
     runs-on: ubuntu-latest
@@ -38,7 +38,7 @@ jobs:
           SDK="$ANDROID_HOME/cmdline-tools/latest/bin"
           (yes | "$SDK/sdkmanager" emulator platform-tools "system-images;android-34;google_apis;x86_64" > sdk.log 2>&1) &
           if [[ -n "$APK_RUN" ]]; then
-            gh run download "$APK_RUN" -n apk -D build/app/outputs/flutter-apk
+            gh run download "$APK_RUN" -n android-apk -D build/app/outputs/flutter-apk
           else
             flutter pub get
             flutter build apk --release --target-platform android-x64

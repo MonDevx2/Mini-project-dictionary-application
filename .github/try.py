@@ -180,10 +180,34 @@ def update():
     for _ in range(5): sh('input swipe 540 1900 540 600 300'); time.sleep(1)
     time.sleep(2); shot('me-after'); texts(); info()
     print(sh('logcat -d | grep -iE "PackageInstaller|installd|INSTALL_|flutter " | tail -60'))
-step('the update inside the app', update)
-sh('input keyevent 3'); sh('am force-stop ' + APP)
-step('a reminder', remind)
-
+def swipe_up(n=1):
+    for _ in range(n): sh('input swipe 540 1900 540 600 300'); time.sleep(1)
+def smoke():
+    info(); print('installed', sh('du -sk /data/app/*/' + APP + '*'), sh(f'ls -la /data/data/{APP}/databases'))
+    launch(); time.sleep(5); shot('first')
+    sh('input tap 420 400'); time.sleep(2)
+    for w in ('beautifull', 'sma'):
+        sh('input text ' + w); time.sleep(1.5); shot('search-' + w); texts()
+        sh('input keyevent KEYCODE_MOVE_END'); sh('input keyevent ' + ' '.join(['67'] * 12)); time.sleep(1)
+    sh('input keyevent 4'); time.sleep(1); sh('input keyevent 4'); launch()
+    for t in ('คำของฉัน', 'เกม', 'ฉัน'): tap('=' + t, 3); shot('tab-' + {'คำของฉัน': 'words', 'เกม': 'games', 'ฉัน': 'me'}[t])
+    tap('=เกม', 3); tap('ฝนคำศัพท์', 7); shot('rain-1'); time.sleep(2); shot('rain-2')
+    sh('input keyevent 3'); time.sleep(4); launch(); shot('rain-back'); time.sleep(6); shot('rain-3'); texts()
+    sh('input keyevent 4'); time.sleep(2); shot('after-rain')
+def widget():
+    launch(); tap('=ฉัน', 3); swipe_up(4)
+    if tap('วิดเจ็ตคำวันนี้', 5):
+        shot('pin'); print([x[0] for x in nodes() if x[0]][:30])
+        for t in ('เพิ่มไปยังหน้าจอหลัก', 'เพิ่ม', 'Add'):
+            if find(t): tap(t, 4); break
+    sh('input keyevent 3'); time.sleep(4); shot('home-screen')
+    print(sh('dumpsys appwidget | grep -iE "dictionary|views=" | head -20'))
+    sh(f'cat /data/data/{APP}/shared_prefs/word_widget.xml | cut -c1-300')
+step('the parts that changed', smoke)
+step('the widget', widget)
+step('pictures', gallery)
+launch(); step('scanning', scan)
+print(sh(f'ls -la /data/data/{APP}/databases'))
 log = adb('logcat', '-d', t=120)
 bad = [l for l in log.splitlines() if re.search(r'FATAL EXCEPTION|E/flutter| E AndroidRuntime|(Outside|Scan|Profile picture|Widget|Look-up|Reminders) error', l)]
 print('\n'.join(bad[:80]) or 'no crash, no error')
