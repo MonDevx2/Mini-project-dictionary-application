@@ -43,3 +43,6 @@ app.*.map.json
 # Generated
 **/ios/Flutter/ephemeral/
 *.apk
+
+# The backup that tool/make_signing_key.sh leaves for its owner
+/signing-key-backup.txt
