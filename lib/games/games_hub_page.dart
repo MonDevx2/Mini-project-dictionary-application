@@ -9,6 +9,7 @@ import '../screens/quiz_page.dart';
 import '../widgets/common.dart';
 import '../widgets/night.dart';
 import 'constellation_game.dart';
+import 'fill_game.dart';
 import 'game_art.dart';
 import 'game_fx.dart';
 import 'game_sky.dart';
@@ -51,7 +52,9 @@ class GamesHubPage extends StatelessWidget {
       _Game(s.listenTitle, s.listenDesc, s.skillListening, GameArt.sound,
           GameLook.listen, ListenGame.id, const ListenGame()),
       _Game(s.speakTitle, s.speakDesc, s.skillSpeaking, GameArt.voice,
-          GameLook.speak, SpeakGame.id, const SpeakGame(),
+          GameLook.speak, SpeakGame.id, const SpeakGame()),
+      _Game(s.fillTitle, s.fillDesc, s.skillUse, GameArt.gap, GameLook.fill,
+          FillGame.id, const FillGame(),
           isNew: true),
       _Game(s.spellTitle, s.spellDesc, s.skillSpelling, GameArt.letters,
           GameLook.spell, SpellGame.id, const SpellGame()),

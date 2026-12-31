@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../core/strings.dart';
 import '../core/theme.dart';
 import 'game_art.dart';
+import 'game_fx.dart';
 
 /// Style of the main buttons in the games: a thick key that sinks when
 /// pressed.
@@ -463,6 +464,81 @@ class TeachCard extends StatelessWidget {
                   ),
               ],
             ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+enum OptionState { idle, correct, wrong, dimmed }
+
+/// An answer to pick, with its [letter] in front.
+class OptionTile extends StatelessWidget {
+  const OptionTile(
+      {super.key,
+      required this.letter,
+      required this.label,
+      required this.state,
+      required this.onTap});
+  final String letter;
+  final String label;
+  final OptionState state;
+
+  /// Called with the middle of the tile on the screen.
+  final ValueChanged<Offset> onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final (Color color, IconData? icon) = switch (state) {
+      OptionState.idle || OptionState.dimmed => (const Color(0xFFE9E1FA), null),
+      OptionState.correct => (Night.star, Icons.check_rounded),
+      OptionState.wrong => (const Color(0xFFFF9C89), Icons.close_rounded),
+    };
+    final idle = state == OptionState.idle;
+    return Semantics(
+      button: true,
+      child: Pressable(
+        onTap: !idle
+            ? null
+            : () {
+                final box = context.findRenderObject()! as RenderBox;
+                onTap(box.localToGlobal(box.size.center(Offset.zero)));
+              },
+        child: AnimatedOpacity(
+          opacity: state == OptionState.dimmed ? 0.4 : 1,
+          duration: const Duration(milliseconds: 250),
+          child: AnimatedContainer(
+            duration: const Duration(milliseconds: 250),
+            constraints: const BoxConstraints(minHeight: 56),
+            padding: const EdgeInsets.fromLTRB(10, 8, 16, 8),
+            decoration: raised(color, radius: 20),
+            child: Row(children: [
+              Container(
+                width: 38,
+                height: 38,
+                alignment: Alignment.center,
+                decoration: const BoxDecoration(
+                    shape: BoxShape.circle, color: Color(0xFF353B9E)),
+                child: icon != null
+                    ? Icon(icon, size: 24, color: Colors.white)
+                    : FittedBox(
+                        fit: BoxFit.scaleDown,
+                        child: Text(letter,
+                            style: const TextStyle(
+                                fontSize: 17, fontWeight: FontWeight.w800)),
+                      ),
+              ),
+              const SizedBox(width: 14),
+              Expanded(
+                child: Text(label,
+                    style: const TextStyle(
+                        fontSize: 18,
+                        height: 1.35,
+                        fontWeight: FontWeight.w700,
+                        color: Night.ink)),
+              ),
+            ]),
           ),
         ),
       ),

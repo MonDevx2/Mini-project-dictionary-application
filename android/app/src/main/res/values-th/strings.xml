@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="look_up">แปลด้วย Dictionary</string>
+    <string name="widget_name">คำวันนี้</string>
+    <string name="widget_about">คำใหม่ทุกวัน พร้อมจำนวนคำที่รอทบทวน</string>
+    <string name="widget_empty">เปิดแอปหนึ่งครั้งเพื่อเริ่ม</string>
+    <string name="sample_due">5 คำรอทบทวน</string>
+</resources>

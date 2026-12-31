@@ -111,10 +111,33 @@ class S {
       'Go closer, with the text sharp and level.');
   String get tapAWord => _('แตะคำในรูปเพื่อดูความหมาย',
       'Tap a word in the picture to see what it means');
+  // ---------- text from other apps ----------
+  String get lookUpTitle => _('แปลจากแอปอื่น', 'From another app');
+  String get lookUpSub => _(
+      'เลือกข้อความในแอปไหนก็ได้ แล้วแตะ "แปลด้วย Dictionary" หรือแชร์ข้อความมาที่แอปนี้',
+      'Select text in any app and tap "Look up in Dictionary", or share the text with this app');
+  String get tapAWordInText => _('แตะคำในข้อความเพื่อดูความหมาย',
+      'Tap a word in the text to see what it means');
+  String get noWordsInText => _('ไม่มีคำให้แปล', 'No words to look up');
+  String get lookUpTip => _('เลือกข้อความภาษาอังกฤษหรือไทยแล้วลองอีกครั้ง',
+      'Select some English or Thai text and try again.');
+  String textCut(int n) => _('ข้อความยาว แสดงแค่ $n ตัวอักษรแรก',
+      'A long text. These are its first $n characters.');
+
+  // ---------- the widget ----------
+  String get widgetTitle => _('วิดเจ็ตคำวันนี้', 'Word of the day widget');
+  String get widgetSub => _('ดูคำวันนี้และคำที่รอทบทวนบนหน้าจอหลัก',
+      "Today's word and your reviews on the home screen");
+  String get widgetByHand => _(
+      'แตะหน้าจอหลักค้างไว้ เลือกวิดเจ็ต แล้วหา Dictionary',
+      'Hold your home screen, choose Widgets, and look for Dictionary');
+  String wordsWaiting(int n) =>
+      _('$n คำรอทบทวน', n == 1 ? '1 word to review' : '$n words to review');
+
   String notInDictionary(String w) =>
       _('ไม่มีคำว่า $w ในพจนานุกรม', '$w is not in the dictionary');
   String worthKnowing(int n) =>
-      _('คำน่ารู้ในรูป $n คำ', n == 1 ? '1 word to know' : '$n words to know');
+      _('คำน่ารู้ $n คำ', n == 1 ? '1 word to know' : '$n words to know');
   String get memoryTitle => _('ความจำของฉัน', 'My memory');
   String get memorySub => _('จำได้แค่ไหน และคำไหนลืมบ่อย',
       'How much you remember, and what you forget');
@@ -253,6 +276,7 @@ class S {
   String get skillSpelling => _('สะกด', 'Spelling');
   String get skillListening => _('ฟัง', 'Listening');
   String get skillSpeaking => _('พูด', 'Speaking');
+  String get skillUse => _('ใช้คำ', 'Usage');
   String get isNew => _('ใหม่', 'New');
 
   String get starTitle => _('กลุ่มดาวคำ', 'Constellations');
@@ -326,6 +350,19 @@ class S {
         Slip.ending => _('ออกเสียงตัวสะกดท้ายคำให้ครบ',
             'Say the last sound of the word too.'),
       };
+
+  String get fillTitle => _('เติมคำในประโยค', 'Fill the Gap');
+  String get fillDesc =>
+      _('เลือกคำที่หายไปจากประโยค', 'Pick the word a sentence lacks');
+  String get fillPrompt => _('คำไหนหายไป', 'Which word is missing?');
+  String get fillBlank => _('ช่องว่าง', 'blank');
+  String get fillAskHint => _('ใบ้คำแปล เหลือ 5 คะแนน', 'Hint, for 5 points');
+  String get fillAgain => _('ยังไม่ใช่ ลองอีกครั้ง', 'Not that one, try again');
+  String fillHint(String meaning) =>
+      _('คำที่หายไปแปลว่า $meaning', 'It means $meaning');
+  String fillPoints(int n) => _('ถูกต้อง +$n', 'Correct, +$n');
+  String fillAnswer(String w) => _('คำตอบคือ $w', 'It was $w');
+  String get nextSentence => _('ประโยคต่อไป', 'Next sentence');
 
   String get listenTitle => _('ฟังแล้วพิมพ์', 'Listen and Type');
   String get listenDesc =>

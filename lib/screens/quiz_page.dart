@@ -247,16 +247,16 @@ class _QuizPageState extends State<QuizPage> {
                           padding: const EdgeInsets.only(bottom: 14),
                           child: FadeSlideIn(
                             delay: Duration(milliseconds: 50 * i),
-                            child: _OptionTile(
+                            child: OptionTile(
                               letter: 'ABCD'[i],
                               label: opt,
                               state: !answered
-                                  ? _OptState.idle
+                                  ? OptionState.idle
                                   : i == q.answer
-                                      ? _OptState.correct
+                                      ? OptionState.correct
                                       : i == q.picked
-                                          ? _OptState.wrong
-                                          : _OptState.dimmed,
+                                          ? OptionState.wrong
+                                          : OptionState.dimmed,
                               onTap: (at) => _pick(i, at),
                             ),
                           ),
@@ -359,77 +359,4 @@ class _Emblem extends StatelessWidget {
           ),
         ),
       );
-}
-
-enum _OptState { idle, correct, wrong, dimmed }
-
-class _OptionTile extends StatelessWidget {
-  const _OptionTile(
-      {required this.letter,
-      required this.label,
-      required this.state,
-      required this.onTap});
-  final String letter;
-  final String label;
-  final _OptState state;
-
-  /// Called with the middle of the tile on the screen.
-  final ValueChanged<Offset> onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    final (Color color, IconData? icon) = switch (state) {
-      _OptState.idle || _OptState.dimmed => (const Color(0xFFE9E1FA), null),
-      _OptState.correct => (Night.star, Icons.check_rounded),
-      _OptState.wrong => (const Color(0xFFFF9C89), Icons.close_rounded),
-    };
-    final idle = state == _OptState.idle;
-    return Semantics(
-      button: true,
-      child: Pressable(
-        onTap: !idle
-            ? null
-            : () {
-                final box = context.findRenderObject()! as RenderBox;
-                onTap(box.localToGlobal(box.size.center(Offset.zero)));
-              },
-        child: AnimatedOpacity(
-          opacity: state == _OptState.dimmed ? 0.4 : 1,
-          duration: const Duration(milliseconds: 250),
-          child: AnimatedContainer(
-            duration: const Duration(milliseconds: 250),
-            constraints: const BoxConstraints(minHeight: 56),
-            padding: const EdgeInsets.fromLTRB(10, 8, 16, 8),
-            decoration: raised(color, radius: 20),
-            child: Row(children: [
-              Container(
-                width: 38,
-                height: 38,
-                alignment: Alignment.center,
-                decoration: const BoxDecoration(
-                    shape: BoxShape.circle, color: Color(0xFF353B9E)),
-                child: icon != null
-                    ? Icon(icon, size: 24, color: Colors.white)
-                    : FittedBox(
-                        fit: BoxFit.scaleDown,
-                        child: Text(letter,
-                            style: const TextStyle(
-                                fontSize: 17, fontWeight: FontWeight.w800)),
-                      ),
-              ),
-              const SizedBox(width: 14),
-              Expanded(
-                child: Text(label,
-                    style: const TextStyle(
-                        fontSize: 18,
-                        height: 1.35,
-                        fontWeight: FontWeight.w700,
-                        color: Night.ink)),
-              ),
-            ]),
-          ),
-        ),
-      ),
-    );
-  }
 }
