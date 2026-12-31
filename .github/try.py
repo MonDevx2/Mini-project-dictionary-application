@@ -114,14 +114,14 @@ def launch():
 def profile():
     launch(); time.sleep(12)
     tap('=ฉัน', 3); shot('me')
-    tap('เพิ่มรูปโปรไฟล์', 3); shot('sheet')
+    sh('input tap 193 472'); time.sleep(3); shot('sheet')
     if not choose(-1): return
     shot('crop')
     sh('input swipe 540 1000 540 1200 400'); time.sleep(2); shot('crop-moved')
     tap('ใช้รูปนี้', 4); shot('me-with-picture')
     sh('am force-stop ' + APP); launch(); tap('=ฉัน', 3); shot('me-after-restart')
 def camera():
-    tap('เปลี่ยนรูปโปรไฟล์', 3); shot('sheet-with-remove'); tap('ถ่ายรูป', 10); shot('camera')
+    sh('input tap 193 472'); time.sleep(3); shot('sheet-with-remove'); tap('ถ่ายรูป', 10); shot('camera')
     print([x[:3] for x in nodes() if x[1]][:40])
     for t in ('ถัดไป', 'NEXT', 'Next', 'ขณะใช้แอป', 'While using'):
         if find(t): tap(t, 4)
@@ -132,12 +132,12 @@ def camera():
 def scan():
     tap('=ค้นหา', 3); tap('สแกนคำ', 3)
     if not choose(0): return
-    time.sleep(6); shot('scan'); print([x[0] for x in nodes() if x[0]][:40])
+    time.sleep(6); shot('scan'); print(''.join(l + '\n' for l in adb('logcat', '-d', t=60).splitlines() if re.search(r'Scan error|I flutter|mlkit|MLKit|TextRecog|DynamiteModule|ocr', l))[-6000:]); print([x[0] for x in nodes() if x[0]][:40])
 gallery()
 step('a profile picture from the gallery', profile)
 step('one from the camera', camera)
 step('scanning a page', scan)
 
 log = adb('logcat', '-d', t=120)
-bad = [l for l in log.splitlines() if re.search(r'FATAL EXCEPTION|E/flutter| E AndroidRuntime|(Outside|Widget|Look-up|Reminders) error', l)]
+bad = [l for l in log.splitlines() if re.search(r'FATAL EXCEPTION|E/flutter| E AndroidRuntime|(Outside|Scan|Profile picture|Widget|Look-up|Reminders) error', l)]
 print('\n'.join(bad[:80]) or 'no crash, no error')
