@@ -45,6 +45,7 @@ class AppState extends ChangeNotifier {
   static const _kLastPlayed = 'last_played';
   static const _kBestPrefix = 'best_';
   static const _kCards = 'review_cards';
+  static const _kLog = 'review_log';
   static const _kGameLevel = 'game_level';
   static const _kTodayDate = 'today_date';
   static const _kTodayWords = 'today_words';
@@ -59,6 +60,9 @@ class AppState extends ChangeNotifier {
 
   /// Words in one review.
   static const reviewSize = 10;
+
+  /// How many of the latest reviews tell how well words are remembered.
+  static const logSize = 400;
 
   /// Reminders are planned for this many days. Someone who does not open the
   /// app in all that time is left alone.
@@ -88,6 +92,8 @@ class AppState extends ChangeNotifier {
   late int _streak;
   late String? _lastPlayed;
   late Map<String, ReviewCard> _cards;
+  late List<double> _log; // as Fsrs.pace takes it, oldest first
+  double? _pace;
   late int _gameLevel;
   late String? _todayDate;
   late Set<String> _todayWords;
@@ -163,8 +169,7 @@ class AppState extends ChangeNotifier {
       if (raw is Map<String, dynamic>) {
         for (final e in raw.entries) {
           final card = ReviewCard.fromJson(e.value);
-          if (card == null) continue;
-          _cards[e.key] = _inReach(card);
+          if (card != null) _cards[e.key] = card.inReach(today);
         }
       }
     } on FormatException {
@@ -175,17 +180,15 @@ class AppState extends ChangeNotifier {
     final missing =
         favorites.where((w) => !_cards.containsKey(w)).toList(growable: false);
     for (final (i, w) in missing.indexed) {
-      _cards[w] = ReviewCard(due: today + i ~/ 10);
+      _cards[w] = ReviewCard.kept(today, wait: i ~/ 10);
     }
     if (missing.isNotEmpty) _saveCards();
+    try {
+      _setLog(Backup.readLog(jsonDecode(_read<String>(_kLog) ?? '[]')));
+    } on FormatException {
+      _setLog(const []);
+    }
   }
-
-  /// A date further away than any wait would never come.
-  ReviewCard _inReach(ReviewCard card) => ReviewCard(
-        step: card.step,
-        due: card.due.clamp(0, today + ReviewCard.intervals.last),
-        reviews: max(0, card.reviews),
-      );
 
   // ---------- settings ----------
   String get languageCode => _languageCode;
@@ -330,7 +333,50 @@ class AppState extends ChangeNotifier {
   ReviewCard? cardOf(String word) => _cards[word];
 
   Memory memoryOf(String word) =>
-      _cards[word]?.memory(today) ?? Memory.learning;
+      _cards[word]?.memory(today, pace: pace) ?? Memory.learning;
+
+  /// How long this user remembers words compared with the average, learned
+  /// from their reviews.
+  double get pace => _pace ??= Fsrs.pace(_log);
+
+  /// How many of the latest reviews there are, and in how many of them the
+  /// word was remembered.
+  ({int reviews, int remembered}) get recall =>
+      (reviews: _log.length, remembered: _log.where((e) => e > 0).length);
+
+  /// Words that keep being forgotten, the worst first.
+  List<String> get hardWords {
+    final hard = favorites.where((w) => (_cards[w]?.lapses ?? 0) > 1).toList();
+    return hard
+      ..sort((a, b) => _cards[b]!.lapses != _cards[a]!.lapses
+          ? _cards[b]!.lapses - _cards[a]!.lapses
+          : _cards[b]!.difficulty.compareTo(_cards[a]!.difficulty));
+  }
+
+  /// How many words come up for review on each of the next [days] days; those
+  /// that are due count for today.
+  List<int> dueByDay(int days) {
+    final out = List.filled(days, 0);
+    for (final c in _cards.values) {
+      final day = max(0, c.due - today);
+      if (day < days) out[day]++;
+    }
+    return out;
+  }
+
+  /// Days until [word] is reviewed again if the answer now is [r].
+  int daysAfter(String word, Recall r) {
+    final next = _cards[word]?.rate(r, today, pace: pace);
+    return next == null ? 1 : next.due - today;
+  }
+
+  /// How likely [word] is remembered now; null before its first review.
+  double? chanceOf(String word) {
+    final card = _cards[word];
+    return card == null || card.reviews == 0
+        ? null
+        : card.chance(today, pace: pace);
+  }
 
   /// Days until [word] is reviewed again; 0 when it is due.
   int daysUntilReview(String word) {
@@ -353,35 +399,52 @@ class AppState extends ChangeNotifier {
   void rateReview(String word, Recall recall) {
     final card = _cards[word];
     if (card == null) return;
-    _cards[word] = card.rate(recall, today);
+    _cards[word] = card.rate(recall, today, pace: pace);
     if (recall != Recall.forgot) _countToday(word);
+    // The same word twice a day says nothing about how long it lasts.
+    final waited = card.waited(today);
+    if (waited > 0) {
+      _setLog([..._log, recall == Recall.forgot ? -waited : waited]);
+      _saveLog();
+    }
     _saveCards();
     notifyListeners();
   }
 
+  void _setLog(List<double> log) {
+    _log = log.length > logSize ? log.sublist(log.length - logSize) : log;
+    _pace = null;
+  }
+
+  void _saveLog() => _prefs.setString(_kLog, jsonEncode(_rounded(_log)));
+
+  static List<double> _rounded(List<double> log) =>
+      [for (final e in log) double.parse(e.toStringAsFixed(3))];
+
   /// A correct answer in a game. It counts towards today's goal, and as a
   /// review if the word is saved and due. Picking an answer from a list is
-  /// weaker proof than producing the word, so only [produced] moves it up.
+  /// weaker proof than producing the word, which [produced] stands for.
   void practised(String word, {bool produced = false}) {
     _countToday(word);
     final card = _cards[word];
     if (card != null && card.isDue(today)) {
-      _cards[word] =
-          card.rate(produced ? Recall.remembered : Recall.unsure, today);
+      _cards[word] = card.rate(
+          produced ? Recall.remembered : Recall.recognised, today,
+          pace: pace);
       _saveCards();
     }
     notifyListeners();
   }
 
-  /// A word missed in a game is kept, or starts over if it was kept already,
-  /// and comes back tomorrow.
+  /// A word missed in a game is kept if it was not already, and comes back
+  /// tomorrow.
   void missed(String word) {
     final card = _cards[word];
     if (card == null) {
       _favorites.add(word);
-      _cards[word] = ReviewCard(due: today + 1);
-    } else if (card.step > 0 || card.isDue(today)) {
-      _cards[word] = card.rate(Recall.forgot, today);
+      _cards[word] = ReviewCard.kept(today, missed: true);
+    } else if (card.due != today + 1) {
+      _cards[word] = card.rate(Recall.forgot, today, pace: pace);
     }
     _saveFavorites();
   }
@@ -410,7 +473,7 @@ class AppState extends ChangeNotifier {
     final added = !_favorites.remove(word);
     if (added) {
       _favorites.add(word);
-      _cards[word] = _removedCards.remove(word) ?? ReviewCard(due: today + 1);
+      _cards[word] = _removedCards.remove(word) ?? ReviewCard.kept(today);
     } else {
       _forgetCard(word);
     }
@@ -435,7 +498,7 @@ class AppState extends ChangeNotifier {
     final i =
         (_favorites.length - newestFirstIndex).clamp(0, _favorites.length);
     _favorites.insert(i, word);
-    _cards[word] = _removedCards.remove(word) ?? ReviewCard(due: today + 1);
+    _cards[word] = _removedCards.remove(word) ?? ReviewCard.kept(today);
     _saveFavorites();
   }
 
@@ -492,6 +555,7 @@ class AppState extends ChangeNotifier {
           for (final w in _favorites)
             if (_cards[w] case final card?) w: card
         },
+        log: _rounded(_log),
         xp: _xp,
         streak: _savedStreak,
         best: {
@@ -517,8 +581,12 @@ class AppState extends ChangeNotifier {
     for (final MapEntry(key: word, value: card) in backup.words.entries) {
       final own = _cards[word];
       if (own == null || card.reviews > own.reviews) {
-        _cards[word] = _inReach(card);
+        _cards[word] = card.inReach(today);
       }
+    }
+    if (backup.log.length > _log.length) {
+      _setLog(backup.log);
+      _saveLog();
     }
     _xp = max(_xp, backup.xp);
     _prefs.setInt(_kXp, _xp);

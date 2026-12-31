@@ -17,26 +17,36 @@ import 'support.dart';
 String pack(String json) =>
     'DICT1:${base64.encode(gzip.encode(utf8.encode(json)))}:';
 
+ReviewCard card({required int due, int reviews = 0}) => ReviewCard(
+    due: due,
+    last: due - 10,
+    stability: 3.5,
+    difficulty: 5,
+    reviews: reviews,
+    lapses: 1);
+
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
   setUpAll(loadFonts);
   tearDown(() => AppState.clock = DateTime.now);
 
   group('the text', () {
-    const backup = Backup(
+    final backup = Backup(
       words: {
-        'borrow': ReviewCard(step: 3, due: 20800, reviews: 7),
-        'ประหยัด': ReviewCard(due: 20801),
+        'borrow': card(due: 20800, reviews: 7),
+        'ประหยัด': card(due: 20801),
       },
+      log: const [1.5, -0.25],
       xp: 1250,
       streak: (last: 20799, days: 12),
-      best: {'rain': 340, 'quiz': 9},
+      best: const {'rain': 340, 'quiz': 9},
     );
 
     void expectSame(Backup? b) {
       expect(b!.words.keys, ['borrow', 'ประหยัด']);
-      expect(b.words['borrow']!.toJson(), [3, 20800, 7]);
-      expect(b.words['ประหยัด']!.toJson(), [0, 20801, 0]);
+      expect(b.words['borrow']!.toJson(), [20800, 20790, 3.5, 5, 7, 1]);
+      expect(b.words['ประหยัด']!.toJson(), [20801, 20791, 3.5, 5, 0, 1]);
+      expect(b.log, [1.5, -0.25]);
       expect(b.xp, 1250);
       expect(b.streak, (last: 20799, days: 12));
       expect(b.best, {'rain': 340, 'quiz': 9});
@@ -47,6 +57,14 @@ void main() {
       final empty = Backup.decode(const Backup(words: {}).encode())!;
       expect(empty.words, isEmpty);
       expect(empty.streak, isNull);
+    });
+
+    test('of a version before 3.3 is still read', () {
+      final old = Backup.decode(pack('{"words":[["borrow",3,20800,7]],"xp":5,'
+          '"streak":[20799,2],"best":{"rain":7}}'))!;
+      final card = old.words['borrow']!;
+      expect((card.due, card.stability, card.reviews), (20800, 8, 7));
+      expect((old.xp, old.best['rain'], old.log.length), (5, 7, 0));
     });
 
     test('is found among other text and across lines', () {
@@ -78,9 +96,9 @@ void main() {
         for (var i = 0; i < 1000; i++)
           String.fromCharCodes(
                   [for (var k = 0; k < 8; k++) 97 + random.nextInt(26)]):
-              ReviewCard(step: i % 8, due: 20800 + i % 90, reviews: i % 12)
+              card(due: 20800 + i % 90, reviews: i % 12)
       });
-      expect(many.encode().length, lessThan(16000));
+      expect(many.encode().length, lessThan(20000));
       expect(Backup.decode(many.encode())!.words.length, 1000);
     });
 
@@ -155,6 +173,8 @@ void main() {
         for (final w in old.favorites) {
           expect(app.cardOf(w)!.toJson(), old.cardOf(w)!.toJson());
         }
+        expect(app.recall, (reviews: 2, remembered: 2));
+        expect(app.pace, old.pace);
         expect(app.xp, 300);
         expect(app.streak, 1);
         expect(app.bestScore('rain'), 120);
@@ -170,14 +190,16 @@ void main() {
         'both'
       ], more: {
         'review_cards': '{"mine":[2,$today,3],"both":[5,${today + 30},9]}',
+        'review_log': '[1,1]',
         'xp': 500,
         'best_rain': 200,
       });
       final backup = Backup(
         words: {
-          'older': ReviewCard(step: 1, due: today - 40, reviews: 1),
-          'both': ReviewCard(step: 1, due: today, reviews: 2),
+          'older': card(due: today - 40, reviews: 1),
+          'both': card(due: today, reviews: 2),
         },
+        log: const [-1],
         xp: 100,
         best: const {'rain': 50, 'spell': 70},
       );
@@ -189,6 +211,7 @@ void main() {
       expect(app.favorites, ['both', 'mine', 'older']);
       expect(app.cardOf('both')!.reviews, 9, reason: 'reviewed more often');
       expect(app.dueWords, ['older', 'mine']);
+      expect(app.recall, (reviews: 2, remembered: 2));
       expect(app.xp, 500);
       expect(app.bestScore('rain'), 200);
       expect(app.bestScore('spell'), 70);
@@ -196,11 +219,11 @@ void main() {
 
     test('takes the review of the word that was reviewed more', () async {
       final app = await stateWith(saved: ['a']);
-      app.restore(Backup(words: {
-        'a': ReviewCard(step: 9999, due: app.today + 100000, reviews: 4)
-      }));
+      app.restore(
+          Backup(words: {'a': card(due: app.today + 100000, reviews: 4)}));
       expect(app.cardOf('a')!.reviews, 4);
-      expect(app.daysUntilReview('a'), 180, reason: 'no wait is longer');
+      expect(app.daysUntilReview('a'), ReviewCard.maxWait,
+          reason: 'no wait is longer');
     });
 
     test('joins the streaks', () async {

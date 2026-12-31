@@ -250,7 +250,8 @@ void main() {
         expect(['th', 'en'], contains(app.languageCode));
         expect(app.favorites.toSet().length, app.favoriteCount);
         for (final w in app.favorites) {
-          expect(app.daysUntilReview(w), inInclusiveRange(0, 180));
+          expect(
+              app.daysUntilReview(w), inInclusiveRange(0, ReviewCard.maxWait));
         }
         await tester.pumpWidget(DictionaryApp(state: app));
         await settle(tester);
@@ -289,7 +290,8 @@ void main() {
         final app = await stateWith(
             saved: ['borrow'], more: {'review_cards': '{"borrow":${any(0)}}'});
         expect(app.favorites, ['borrow']);
-        expect(app.daysUntilReview('borrow'), inInclusiveRange(0, 180));
+        expect(app.daysUntilReview('borrow'),
+            inInclusiveRange(0, ReviewCard.maxWait));
         app.rateReview('borrow', Recall.remembered);
       }
     });

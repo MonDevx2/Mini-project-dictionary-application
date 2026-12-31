@@ -95,6 +95,45 @@ class S {
   String timesReviewed(int n) => n == 0
       ? _('เก็บไว้ทบทวนแล้ว', 'Kept for review')
       : _('ทบทวนแล้ว $n รอบ', n == 1 ? 'Reviewed once' : 'Reviewed $n times');
+  String chanceNow(double p) => _(
+      'น่าจะจำได้ ${(p * 100).round()}%', '${(p * 100).round()}% likely known');
+  String get memoryTitle => _('ความจำของฉัน', 'My memory');
+  String get memorySub => _('จำได้แค่ไหน และคำไหนลืมบ่อย',
+      'How much you remember, and what you forget');
+  String get noReviewsYet => _('ยังไม่มีผลทบทวน', 'No reviews yet');
+  String get noReviewsYetHint => _(
+      'ทบทวนคำที่เก็บไว้ก่อน แล้วแอปจะปรับรอบให้เข้ากับความจำของคุณ',
+      'Review your words, and the app will fit the waits to your memory.');
+  String rememberedOf(int n) => _(
+      'จำได้จากการทบทวน $n ครั้งล่าสุด',
+      n == 1
+          ? 'Remembered in your last review'
+          : 'Remembered in your last $n reviews');
+
+  /// What the app does with the [pace] it has learned.
+  String paceNote(double pace) {
+    String times(double x) => x.toStringAsFixed(1);
+    if (pace >= 1.05) {
+      return _(
+          'คุณจำได้นานกว่าคนทั่วไป แอปจึงเว้นรอบยาวขึ้น ${times(pace)} เท่า',
+          'You remember for longer than most, so the waits are ${times(pace)} times as long.');
+    }
+    if (pace <= 0.95) {
+      return _(
+          'แอปให้ทบทวนถี่ขึ้น ${times(1 / pace)} เท่า เพื่อให้คุณจำได้ราว 9 ใน 10',
+          'Reviews come ${times(1 / pace)} times as often, so that you remember about 9 words in 10.');
+    }
+    return _('แอปใช้รอบทบทวนเท่ากับคนทั่วไป', 'Your waits are the usual ones.');
+  }
+
+  String get nextDays => _('คำที่ต้องทบทวนใน 7 วัน', 'Words due in 7 days');
+  String get hardWords => _('คำที่ลืมบ่อย', 'Words you keep forgetting');
+  String timesForgotten(int n) => _('ลืม $n ครั้ง', 'Forgot $n times');
+
+  /// [day] is 1 on a Monday, and may run on past Sunday.
+  String weekday(int day) => _(
+      const ['จ.', 'อ.', 'พ.', 'พฤ.', 'ศ.', 'ส.', 'อา.'][(day - 1) % 7],
+      const ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'][(day - 1) % 7]);
   String get notKept => _('ยังไม่ได้เก็บคำนี้', 'Not kept yet');
   String get notKeptHint =>
       _('เก็บไว้แล้วจะถามให้ทบทวน', 'Keep it and it will come back for review');

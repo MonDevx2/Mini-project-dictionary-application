@@ -75,7 +75,7 @@ void main() {
     expect(app.todayCount, 5);
     expect(app.streak, 1);
     expect(app.favorites.map(app.daysUntilReview).toList()..sort(),
-        [1, 2, 4, 4, 4, 4]);
+        [1, 3, 4, 4, 4, 4]);
     await tester.tap(find.text('ไปเล่นเกมต่อ'));
     await settle(tester);
     expect(find.text('วันนี้ตอบถูกให้ครบ 10 คำ'), findsOneWidget);

@@ -161,7 +161,7 @@ class _ReviewPageState extends State<ReviewPage> {
                 borderRadius: BorderRadius.circular(4),
                 color: switch (c.recall) {
                   Recall.forgot => Night.coral,
-                  Recall.unsure => Night.outline,
+                  Recall.unsure || Recall.recognised => Night.outline,
                   Recall.remembered => const Color(0xFFF2B21B),
                   null =>
                     i == _shown ? scheme.onSurface : scheme.outlineVariant,
@@ -259,7 +259,7 @@ class _ReviewPageState extends State<ReviewPage> {
 
   Widget _rateButton(
       S s, _Card card, Recall r, String label, Color bg, Color fg) {
-    final days = AppScope.of(context).cardOf(card.word)?.daysAfter(r) ?? 1;
+    final days = AppScope.of(context).daysAfter(card.word, r);
     return FilledButton(
       style: FilledButton.styleFrom(
         backgroundColor: bg,
