@@ -135,12 +135,11 @@ flutter build ios --release
 open ios/Runner.xcworkspace
 ```
 
-**Build และ Release อัตโนมัติ**: เมื่อ push tag เวอร์ชัน GitHub Actions จะ build APK และ IPA แล้วแนบไว้ใน GitHub Release (ดู `.github/workflows/release-apk.yml`)
+**Build และ Release อัตโนมัติ** (ดู `.github/workflows/release-apk.yml`)
 
-```bash
-git tag -a v2.1.0 -m "v2.1.0"
-git push origin v2.1.0
-```
+- **merge หรือ push เข้า `master`**: GitHub Actions จะ build APK และ IPA แล้วอ่านเวอร์ชันจาก `version:` ใน `pubspec.yaml` ถ้ายังไม่มี tag `v<เวอร์ชัน>` จะสร้าง tag และ GitHub Release พร้อมไฟล์ให้อัตโนมัติ
+- ถ้าเวอร์ชันนั้นมี Release อยู่แล้ว จะ build อย่างเดียว ไม่สร้าง Release ซ้ำ ดังนั้นก่อน merge งานที่ต้องการออกเวอร์ชันใหม่ ให้เพิ่มเลขเวอร์ชันก่อน เช่น `2.1.0+4` → `2.2.0+5`
+- push tag `v*` เองก็ยังใช้ได้ ส่วน push เข้า branch `claude/**` จะ build อย่างเดียว เก็บไฟล์ไว้เป็น artifact
 
 - Release จะเผยแพร่ทันทีที่ build Android ผ่าน ถ้า build iOS ล้มเหลว ให้กด re-run job นั้นในแท็บ Actions แล้ว IPA จะถูกเพิ่มเข้า Release เดิม
 - APK เซ็นด้วย debug key ต้องเปลี่ยนเป็น keystore ของตัวเองก่อนขึ้น Google Play
