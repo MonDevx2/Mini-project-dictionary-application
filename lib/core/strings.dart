@@ -10,6 +10,9 @@ class S {
   static S of(BuildContext context) =>
       S._(AppScope.of(context).languageCode == 'th');
 
+  /// For texts that are shown outside the app.
+  static S inLanguage(String code) => S._(code == 'th');
+
   String _(String thai, String english) => th ? thai : english;
 
   String get appName => _('พจนานุกรม', 'Dictionary');
@@ -280,6 +283,22 @@ class S {
   String get testVoice => _('ทดสอบเสียง', 'Test voice');
   String get data => _('ข้อมูล', 'Data');
   String get saveHistory => _('บันทึกประวัติการค้นหา', 'Keep search history');
+  String get remindTitle => _('เตือนให้ทบทวน', 'Remind me to review');
+  String get remindSub => _('วันละครั้ง เฉพาะวันที่มีคำถึงรอบ',
+      'Once a day, only when words are due');
+  String get remindTime => _('เวลาเตือน', 'Time');
+  String get ok => _('ตกลง', 'OK');
+  String get hour => _('ชั่วโมง', 'Hour');
+  String get minute => _('นาที', 'Minute');
+  String get remindOffer =>
+      _('ให้เตือนเมื่อมีคำถึงรอบไหม', 'Remind you when words are due?');
+  String get turnOn => _('เปิดเตือน', 'Turn on');
+  String remindOn(String time) =>
+      _('จะเตือนราว $time', 'You will be reminded around $time');
+  String get remindBlocked => _('เครื่องนี้ปิดการแจ้งเตือนของแอปอยู่',
+      'Notifications from this app are off on this phone');
+  String get openSettings => _('ตั้งค่า', 'Settings');
+
   String get backUp => _('สำรองคำของฉัน', 'Back up my words');
   String get backUpSub => _('ส่งเป็นข้อความไปเก็บไว้ พร้อมรอบทบทวนและ XP',
       'Send them as a text to keep elsewhere, with reviews and XP');

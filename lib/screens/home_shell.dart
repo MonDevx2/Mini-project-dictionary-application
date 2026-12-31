@@ -1,12 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
+import '../core/reminders.dart';
 import '../core/strings.dart';
 import '../core/theme.dart';
 import '../games/game_art.dart';
 import '../games/games_hub_page.dart';
 import '../widgets/night.dart';
 import 'my_words_page.dart';
+import 'review_page.dart';
 import 'search_page.dart';
 import 'settings_page.dart';
 
@@ -19,6 +21,27 @@ class HomeShell extends StatefulWidget {
 
 class _HomeShellState extends State<HomeShell> {
   int _index = 0;
+
+  @override
+  void initState() {
+    super.initState();
+    Reminders.instance.tapped.addListener(_onReminder);
+    WidgetsBinding.instance.addPostFrameCallback((_) => _onReminder());
+  }
+
+  @override
+  void dispose() {
+    Reminders.instance.tapped.removeListener(_onReminder);
+    super.dispose();
+  }
+
+  /// A tapped reminder leads straight to the review.
+  Future<void> _onReminder() async {
+    if (!mounted || !Reminders.instance.tapped.value) return;
+    Reminders.instance.tapped.value = false;
+    if (ReviewPage.isOpen) return;
+    if (await openReview(context) && mounted) _go(2);
+  }
 
   void _go(int i) => setState(() => _index = i);
 

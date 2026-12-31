@@ -48,12 +48,21 @@ class AppState extends ChangeNotifier {
   static const _kGameLevel = 'game_level';
   static const _kTodayDate = 'today_date';
   static const _kTodayWords = 'today_words';
+  static const _kRemind = 'remind';
+  static const _kRemindAt = 'remind_at';
 
   /// Today's date; replaced in tests.
   static DateTime Function() clock = DateTime.now;
 
   /// Words to answer correctly each day, in any game or review.
   static const dailyGoal = 10;
+
+  /// Words in one review.
+  static const reviewSize = 10;
+
+  /// Reminders are planned for this many days. Someone who does not open the
+  /// app in all that time is left alone.
+  static const reminderDays = 14;
 
   /// XP needed per level.
   static const xpPerLevel = 250;
@@ -82,6 +91,8 @@ class AppState extends ChangeNotifier {
   late int _gameLevel;
   late String? _todayDate;
   late Set<String> _todayWords;
+  late bool? _remind;
+  late int _remindAt;
 
   /// Schedules of words that were just removed, so undo brings them back.
   final _removedCards = <String, ReviewCard>{};
@@ -113,6 +124,8 @@ class AppState extends ChangeNotifier {
     _gameLevel = (_read<int>(_kGameLevel) ?? 1).clamp(1, 3);
     _todayDate = _date(_kTodayDate);
     _todayWords = _words(_kTodayWords).toSet();
+    _remind = _read<bool>(_kRemind);
+    _remindAt = (_read<int>(_kRemindAt) ?? 19 * 60).clamp(0, 24 * 60 - 1);
     _removedCards.clear();
     _loadCards();
   }
@@ -217,6 +230,42 @@ class AppState extends ChangeNotifier {
     _keepHistory = v;
     _prefs.setBool(_kKeepHistory, v);
     notifyListeners();
+  }
+
+  // ---------- reminders ----------
+  bool get remind => _remind ?? false;
+
+  /// Whether the user has turned reminders on or off themselves.
+  bool get remindChosen => _remind != null;
+
+  /// Time of the daily reminder, in minutes after midnight.
+  int get remindAt => _remindAt;
+
+  set remind(bool v) {
+    _remind = v;
+    _prefs.setBool(_kRemind, v);
+    notifyListeners();
+  }
+
+  set remindAt(int v) {
+    _remindAt = v;
+    _prefs.setInt(_kRemindAt, v);
+    notifyListeners();
+  }
+
+  /// When to remind the user, and of how many words, if none is reviewed until
+  /// then. Days on which nothing is due are left out.
+  List<({DateTime at, int words})> get reminders {
+    if (!remind) return const [];
+    final now = clock();
+    return [
+      for (var i = 0; i < reminderDays; i++)
+        if (DateTime(now.year, now.month, now.day + i, 0, _remindAt)
+            case final at when at.isAfter(now))
+          if (_cards.values.where((c) => c.isDue(today + i)).length
+              case final words when words > 0)
+            (at: at, words: words)
+    ];
   }
 
   // ---------- games & progress ----------
