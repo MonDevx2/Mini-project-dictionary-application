@@ -36,8 +36,11 @@ class Hearing {
     _low = double.infinity;
     _high = double.negativeInfinity;
     try {
-      final ready =
-          await _speech.initialize(onError: _onError, onStatus: _onStatus);
+      final ready = await _speech.initialize(
+          onError: _onError,
+          onStatus: _onStatus,
+          // Would ask for one more permission.
+          options: [SpeechToText.androidNoBluetooth]);
       if (!ready) {
         _finish(const [], Deaf.off);
       } else if (!answer.isCompleted) {
