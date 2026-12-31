@@ -7,6 +7,7 @@ import android.appwidget.AppWidgetProvider
 import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
+import android.content.res.Configuration
 import android.os.Build
 import android.os.Bundle
 import android.view.View
@@ -126,8 +127,18 @@ class WordWidget : AppWidgetProvider() {
                 views.setTextViewText(R.id.widget_meaning, day.meaning)
                 views.setTextViewText(R.id.widget_due, day.due)
             }
-            val height = manager.getAppWidgetOptions(id)
-                .getInt(AppWidgetManager.OPTION_APPWIDGET_MIN_HEIGHT, 200)
+            // The most is its height when the phone is upright, the least when
+            // it is on its side.
+            val upright =
+                context.resources.configuration.orientation != Configuration.ORIENTATION_LANDSCAPE
+            val height = manager.getAppWidgetOptions(id).getInt(
+                if (upright) {
+                    AppWidgetManager.OPTION_APPWIDGET_MAX_HEIGHT
+                } else {
+                    AppWidgetManager.OPTION_APPWIDGET_MIN_HEIGHT
+                },
+                200,
+            )
             fun show(view: Int, on: Boolean) =
                 views.setViewVisibility(view, if (on) View.VISIBLE else View.GONE)
             show(R.id.widget_title, day != null && height >= 100)

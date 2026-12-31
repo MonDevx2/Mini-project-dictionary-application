@@ -31,7 +31,7 @@
         android:autoSizeMinTextSize="16sp"
         android:autoSizeTextType="uniform"
         android:ellipsize="end"
-        android:gravity="center_vertical"
+        android:gravity="bottom"
         android:maxLines="1"
         android:text="@string/sample_word"
         android:textColor="#FFFFFFFF"
