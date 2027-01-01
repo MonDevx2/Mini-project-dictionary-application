@@ -194,6 +194,19 @@ def smoke():
     tap('=เกม', 3); tap('ฝนคำศัพท์', 7); shot('rain-1'); time.sleep(2); shot('rain-2')
     sh('input keyevent 3'); time.sleep(4); launch(); shot('rain-back'); time.sleep(6); shot('rain-3'); texts()
     sh('input keyevent 4'); time.sleep(2); shot('after-rain')
+def over():
+    """3.6.0 with kept words, then 3.7.0 on top of it, as on a phone."""
+    db = f'ls -la /data/data/{APP}/databases'
+    def look(name):
+        info(); launch(); time.sleep(12); shot(name + '-first'); texts()
+        sh('input tap 420 400'); time.sleep(2); sh('input text beautifull'); time.sleep(3); shot(name + '-search'); texts()
+        sh('input keyevent 4'); time.sleep(1); sh('input keyevent 4'); launch()
+        tap('=คำของฉัน', 3); shot(name + '-words'); texts(); tap('=ฉัน', 3); shot(name + '-me'); texts()
+        print(name, sh(db), sh('du -sk /data/app/*/' + APP + '*'), sh(f'du -sk /data/data/{APP}'))
+    look('old')
+    print('over it:', adb('install', '-r', 'new.apk', t=240), flush=True)
+    look('new')
+    sh('am force-stop ' + APP); launch(); time.sleep(4); shot('new-again'); texts(); print(sh(db))
 def widget():
     launch(); tap('=ฉัน', 3)
     if tap('วิดเจ็ตคำวันนี้', 5):
@@ -205,6 +218,7 @@ def widget():
     sh(f'cat /data/data/{APP}/shared_prefs/word_widget.xml | cut -c1-300')
 part = os.environ['PART']
 if part == 'smoke': step('the parts that changed', smoke)
+if part.startswith('over'): step('3.7.0 over 3.6.0', over)
 if part == 'widget': step('the widget', widget)
 if part.startswith('scan'):
     step('pictures', gallery)
