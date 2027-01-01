@@ -346,16 +346,19 @@ class _Emblem extends StatelessWidget {
           animation: clock,
           builder: (context, child) => Transform.translate(
               offset: Offset(0, 5 * sin(clock.value * 2 * pi)), child: child),
-          child: Container(
-            decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(36),
-              boxShadow: [
-                BoxShadow(
-                    color: GameLook.quiz.accent.withValues(alpha: 0.45),
-                    blurRadius: 44),
-              ],
+          child: RepaintBoundary(
+            child: Container(
+              decoration: BoxDecoration(
+                borderRadius: BorderRadius.circular(36),
+                boxShadow: [
+                  BoxShadow(
+                      color: GameLook.quiz.accent.withValues(alpha: 0.45),
+                      blurRadius: 44),
+                ],
+              ),
+              child:
+                  const GamePicture(GameArt.choices, GameLook.quiz, size: 144),
             ),
-            child: const GamePicture(GameArt.choices, GameLook.quiz, size: 144),
           ),
         ),
       );

@@ -29,7 +29,7 @@ void main() {
   late bool broken;
 
   setUp(() {
-    AppState.clock = () => DateTime(2026, 12, 31, 9);
+    AppState.clock = () => DateTime(2096, 12, 31, 9);
     calls = [];
     allowed = true;
     opened = broken = false;
@@ -73,7 +73,7 @@ void main() {
   }
 
   group('the plan', () {
-    final today = dayNumber(DateTime(2026, 12, 31));
+    final today = dayNumber(DateTime(2096, 12, 31));
 
     Future<AppState> withDue(List<int> inDays,
             {Map<String, Object> more = const {}}) =>
@@ -90,21 +90,21 @@ void main() {
     test('counts what is due on each day', () async {
       final app = await withDue([-3, 0, 2, 2, 5, 40]);
       expect(app.reminders.length, AppState.reminderDays);
-      expect(app.reminders.first, (at: DateTime(2026, 12, 31, 19), words: 2));
-      expect(app.reminders[1], (at: DateTime(2027, 1, 1, 19), words: 2));
-      expect(app.reminders[2], (at: DateTime(2027, 1, 2, 19), words: 4));
-      expect(app.reminders.last, (at: DateTime(2027, 1, 13, 19), words: 5));
+      expect(app.reminders.first, (at: DateTime(2096, 12, 31, 19), words: 2));
+      expect(app.reminders[1], (at: DateTime(2097, 1, 1, 19), words: 2));
+      expect(app.reminders[2], (at: DateTime(2097, 1, 2, 19), words: 4));
+      expect(app.reminders.last, (at: DateTime(2097, 1, 13, 19), words: 5));
     });
 
     test('leaves out days without words and times that have passed', () async {
       final app = await withDue([3], more: {'remind_at': 8 * 60 + 30});
-      expect(app.reminders.first, (at: DateTime(2027, 1, 3, 8, 30), words: 1));
+      expect(app.reminders.first, (at: DateTime(2097, 1, 3, 8, 30), words: 1));
       app.rateReview('w0', Recall.remembered);
       app.toggleFavorite('w0');
       expect(app.reminders, isEmpty);
 
       final late = await withDue([0], more: {'remind_at': 9 * 60});
-      expect(late.reminders.first.at, DateTime(2027, 1, 1, 9),
+      expect(late.reminders.first.at, DateTime(2097, 1, 1, 9),
           reason: 'it is nine already');
     });
 
@@ -119,7 +119,7 @@ void main() {
         ..remindAt = 600;
       final again = await AppState.load();
       expect(again.remind, isTrue);
-      expect(again.reminders.first.at, DateTime(2026, 12, 31, 10));
+      expect(again.reminders.first.at, DateTime(2096, 12, 31, 10));
       await again.resetAll();
       expect(again.remindChosen, isFalse);
       expect(again.remindAt, 19 * 60);
@@ -140,7 +140,7 @@ void main() {
       expect(first['timeZoneName'], 'Etc/UTC');
       expect(
           DateTime.parse('${first['scheduledDateTime']}Z')
-              .isAtSameMomentAs(DateTime(2026, 12, 31, 19)),
+              .isAtSameMomentAs(DateTime(2096, 12, 31, 19)),
           isTrue);
       expect(planned().map((p) => p['id']).toSet(),
           hasLength(AppState.reminderDays));

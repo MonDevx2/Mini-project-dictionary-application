@@ -74,6 +74,10 @@ class _WordRainGameState extends State<WordRainGame>
   late final Ticker _ticker = createTicker(_tick);
   Duration _last = Duration.zero;
 
+  /// Counts the pictures while the words fall. Only what falls is built again
+  /// for each of them, not the whole screen.
+  final _picture = ValueNotifier(0);
+
   late WordPool _pool;
   _Phase _phase = _Phase.loading;
   GameWord? _target;
@@ -102,6 +106,7 @@ class _WordRainGameState extends State<WordRainGame>
   @override
   void dispose() {
     _ticker.dispose();
+    _picture.dispose();
     Tts.instance.stop();
     super.dispose();
   }
@@ -123,6 +128,7 @@ class _WordRainGameState extends State<WordRainGame>
     _pool =
         await WordPool.load(AppScope.read(context), maxLen: 10, maxMeaning: 16);
     await _nextRound();
+    await Tts.instance.prepare();
     if (mounted) setState(() => _phase = _Phase.countdown);
   }
 
@@ -196,7 +202,7 @@ class _WordRainGameState extends State<WordRainGame>
       f.age += dt;
     }
     _floats.removeWhere((f) => f.age > 1);
-    setState(() {});
+    _picture.value++;
   }
 
   Offset _center(_Bubble b) {
@@ -329,12 +335,10 @@ class _WordRainGameState extends State<WordRainGame>
                     curve: Curves.easeOutCubic,
                     builder: (context, v, child) => Transform.translate(
                         offset: Offset(0, -v), child: child),
-                    child: Stack(
-                        clipBehavior: Clip.none,
-                        children: [for (final b in _bubbles) _bubbleWidget(b)]),
+                    child: _falling(_bubbles, _bubbleWidget),
                   ),
                 ),
-                for (final f in _floats) _floatWidget(f),
+                Positioned.fill(child: _falling(_floats, _floatWidget)),
                 ParticleField(key: _fieldKey),
                 _hud(context, s),
                 if (_banner != null) _bannerWidget(_banner!),
@@ -378,6 +382,16 @@ class _WordRainGameState extends State<WordRainGame>
       ]),
     );
   }
+
+  Widget _falling<T>(List<T> things, Widget Function(T) build) =>
+      RepaintBoundary(
+        child: ValueListenableBuilder(
+          valueListenable: _picture,
+          builder: (context, _, __) => Stack(
+              clipBehavior: Clip.none,
+              children: [for (final t in things) build(t)]),
+        ),
+      );
 
   Widget _hud(BuildContext context, S s) {
     final t = _target;

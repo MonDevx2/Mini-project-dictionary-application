@@ -59,7 +59,8 @@ class _SearchPageState extends State<SearchPage> {
       _loading = _query.isNotEmpty;
     });
     if (_query.isEmpty) return;
-    _debounce = Timer(const Duration(milliseconds: 180), () async {
+    // Just long enough to skip the letters of someone who types fast.
+    _debounce = Timer(const Duration(milliseconds: 60), () async {
       final q = _query;
       final result = await DictionaryDb.instance.search(q);
       if (!mounted || q != _query) return;

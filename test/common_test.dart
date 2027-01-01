@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -33,6 +35,13 @@ void main() {
               MethodCall(method, method.endsWith('Error') ? 'broken' : null)),
           (_) {});
 
+  void leaveAndReturn(WidgetTester tester) => const [
+        AppLifecycleState.inactive,
+        AppLifecycleState.hidden,
+        AppLifecycleState.inactive,
+        AppLifecycleState.resumed,
+      ].forEach(tester.binding.handleAppLifecycleStateChanged);
+
   Object? said(List<MethodCall> calls, String method) =>
       calls.lastWhere((c) => c.method == method).arguments;
 
@@ -55,6 +64,35 @@ void main() {
       calls.clear();
       await Tts.instance.speak('  ');
       expect(calls, isEmpty);
+    });
+
+    testWidgets('sets the language once, and again after the app was away',
+        (tester) async {
+      final calls = voice(tester);
+      int times() => calls.where((c) => c.method == 'setLanguage').length;
+      await Tts.instance.speak('สุข');
+      calls.clear();
+      await Tts.instance.prepare();
+      expect(times(), 1);
+      await Tts.instance.speak('happy');
+      await Tts.instance.speak('sad');
+      expect(times(), 1);
+
+      leaveAndReturn(tester);
+      await Tts.instance.speak('glad');
+      expect(times(), 2);
+      await Tts.instance.stop();
+    });
+
+    testWidgets('a voice that never answers does not hold a game up',
+        (tester) async {
+      voice(tester, answer: (_) => Completer<void>().future);
+      Tts.instance.speaking.value = null;
+      var ready = false;
+      leaveAndReturn(tester);
+      Tts.instance.prepare().then((_) => ready = true);
+      await tester.pump(const Duration(milliseconds: 1100));
+      expect(ready, isTrue);
     });
 
     testWidgets('is over when it is cancelled, breaks or stops',

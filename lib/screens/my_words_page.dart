@@ -243,14 +243,17 @@ class _MyWordsPageState extends State<MyWordsPage> {
   ];
 
   /// Words with a shared meaning first go together, then the rest in order.
-  List<List<String>> _constellations(List<String> words) {
-    final lists = _lists;
+  static List<List<String>> _constellations(
+      List<String> words, Map<String, Set<String>> linked) {
     final left = {...words};
     final groups = <List<String>>[];
     final loose = <String>[];
     for (final w in words) {
       if (!left.remove(w)) continue;
-      final near = left.where((o) => _linked(lists, w, o)).toList();
+      final links = linked[w];
+      final near = links == null
+          ? const <String>[]
+          : left.where(links.contains).toList();
       if (near.isEmpty) {
         loose.add(w);
         continue;
@@ -270,12 +273,23 @@ class _MyWordsPageState extends State<MyWordsPage> {
     return groups;
   }
 
-  static bool _linked(WordLists? lists, String a, String b) =>
-      (lists?.groupOf(a)?.same.contains(b) ?? false) ||
-      (lists?.groupOf(b)?.same.contains(a) ?? false);
+  /// For each word that shares its meaning with another one: which ones.
+  Map<String, Set<String>> _links(List<String> words) {
+    final all = {...words};
+    final links = <String, Set<String>>{};
+    for (final a in words) {
+      for (final b in _lists?.groupOf(a)?.same ?? const <String>[]) {
+        if (!all.contains(b)) continue;
+        links.putIfAbsent(a, () => {}).add(b);
+        links.putIfAbsent(b, () => {}).add(a);
+      }
+    }
+    return links;
+  }
 
   Widget _sky(AppState app, List<String> words) {
-    final groups = _constellations(words);
+    final linked = _links(words);
+    final groups = _constellations(words, linked);
     return ListView.builder(
       padding: const EdgeInsets.fromLTRB(4, 8, 4, 16),
       itemCount: groups.length,
@@ -297,7 +311,7 @@ class _MyWordsPageState extends State<MyWordsPage> {
             lines: [
               for (final (a, b) in lines)
                 if (a < group.length && b < group.length)
-                  _linked(_lists, group[a], group[b])
+                  linked[group[a]]?.contains(group[b]) ?? false
                       ? MapLine(a, b, Night.star.withValues(alpha: 0.7))
                       : MapLine(a, b, Night.raised),
             ],

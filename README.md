@@ -6,7 +6,7 @@
 [![Dart](https://img.shields.io/badge/Dart-3-0175C2?logo=dart&logoColor=white)](pubspec.yaml)
 [![SQLite](https://img.shields.io/badge/SQLite-LEXiTRON-003B57?logo=sqlite&logoColor=white)](assets/db)
 [![Release](https://img.shields.io/badge/Release-GitHub%20Actions-2088FF?logo=githubactions&logoColor=white)](.github/workflows/release-apk.yml)
-[![Version](https://img.shields.io/badge/Version-3.6.0-171A3D)](pubspec.yaml)
+[![Version](https://img.shields.io/badge/Version-3.7.0-171A3D)](pubspec.yaml)
 [![License](https://img.shields.io/badge/License-MIT-blue)](LICENSE)
 
 [ภาพรวม](#ภาพรวม) · [ฟีเจอร์](#ฟีเจอร์หลัก) · [เริ่มต้นใช้งาน](#เริ่มต้นใช้งาน) · [การตั้งค่า](#การตั้งค่า) · [ทดสอบ](#การทดสอบและ-build) · [เอกสาร](#เอกสารประกอบ)
@@ -147,11 +147,11 @@ Mini-project-dictionary-application/
 │   ├── screens/                 # แถบนำทาง, ค้นหา, รายละเอียดคำ, คำของฉัน, ทบทวน, ความจำ, สแกนคำ, แปลจากแอปอื่น, รูปโปรไฟล์, ควิซ, ประวัติ, ตั้งค่า
 │   └── widgets/                 # ชิ้นส่วนที่ใช้ร่วมกัน และฉากกลางคืน (night.dart)
 ├── assets/
-│   ├── db/lexitron.sqlite       # ฐานข้อมูลคำศัพท์
+│   ├── db/lexitron.sqlite       # ฐานข้อมูลคำศัพท์ พร้อมดัชนีสำหรับค้นหา
 │   ├── words/                   # ระดับคำ กลุ่มคำพ้อง และประโยคตัวอย่าง พร้อมที่มา
 │   └── fonts/LINESeedSansTH/
-├── test/                        # เทสต์ระบบทบทวน การค้นหา เกม หน้าจอ และข้อมูลที่เสียหาย
-├── tool/                        # สคริปต์สร้างไฟล์ใน assets/words
+├── test/                        # เทสต์ระบบทบทวน การค้นหา ความเร็ว เกม หน้าจอ และข้อมูลที่เสียหาย
+├── tool/                        # สคริปต์สร้างไฟล์ใน assets/words และจัดฐานข้อมูลใน assets/db
 ├── screenshot/v3/               # ภาพหน้าจอเวอร์ชัน 3
 ├── docs/                        # เอกสาร PDF
 ├── android/ · ios/
@@ -209,10 +209,12 @@ open ios/Runner.xcworkspace
 
 **สร้างไฟล์ระดับคำหรือประโยคตัวอย่างใหม่** ทำเฉพาะเมื่อต้องการเปลี่ยนระดับ คำแปลที่ใช้ในเกม หรือประโยค วิธีรันอยู่ต้นไฟล์ `tool/build_word_levels.py` และ `tool/build_sentences.py`
 
+**เปลี่ยนไฟล์ฐานข้อมูลคำศัพท์** ให้รัน `python3 tool/pack_dictionary.py ไฟล์ใหม่.sqlite` เพื่อใส่ดัชนีและย่อขนาด แล้วเพิ่มเลข `_dbVersion` ใน `lib/data/dictionary_db.dart` เพื่อให้เครื่องที่มีไฟล์เดิมอยู่ได้ไฟล์ใหม่
+
 **Build และ Release อัตโนมัติ** (ดู `.github/workflows/release-apk.yml`)
 
 - **merge หรือ push เข้า `master`**: GitHub Actions จะ build APK แล้วอ่านเวอร์ชันจาก `version:` ใน `pubspec.yaml` ถ้ายังไม่มี tag `v<เวอร์ชัน>` จะสร้าง tag และ GitHub Release พร้อมไฟล์ให้อัตโนมัติ
-- ถ้าเวอร์ชันนั้นมี Release อยู่แล้ว จะ build อย่างเดียว ไม่สร้าง Release ซ้ำ ดังนั้นก่อน merge งานที่ต้องการออกเวอร์ชันใหม่ ให้เพิ่มเลขเวอร์ชันก่อน เช่น `3.6.0+13` → `3.7.0+14` ทั้งใน `pubspec.yaml` และ `appVersion` ใน `lib/main.dart`
+- ถ้าเวอร์ชันนั้นมี Release อยู่แล้ว จะ build อย่างเดียว ไม่สร้าง Release ซ้ำ ดังนั้นก่อน merge งานที่ต้องการออกเวอร์ชันใหม่ ให้เพิ่มเลขเวอร์ชันก่อน เช่น `3.7.0+14` → `3.8.0+15` ทั้งใน `pubspec.yaml` และ `appVersion` ใน `lib/main.dart`
 - push tag `v*` เองก็ยังใช้ได้ ส่วน push เข้า branch `claude/**` จะ build อย่างเดียว เก็บไฟล์ไว้เป็น artifact
 
 - Release จะเผยแพร่ทันทีที่ build Android ผ่าน
@@ -270,10 +272,11 @@ bash tool/make_signing_key.sh
 
 ## ประวัติเวอร์ชัน
 
-เวอร์ชันปัจจุบัน: **3.6.0+13**
+เวอร์ชันปัจจุบัน: **3.7.0+14**
 
 | เวอร์ชัน | การเปลี่ยนแปลงหลัก |
 | :--- | :--- |
+| v3.7.0 | แอปเร็วขึ้น: ผลค้นหาขึ้นไวขึ้นขณะพิมพ์, เกมสะดุดน้อยลงตอนอ่านออกเสียง, พื้นหลังเกมทำงานเบาลง, ไฟล์ APK เล็กลงจาก 67 เหลือ 37 MB |
 | v3.6.0 | ใส่รูปโปรไฟล์ในหน้าฉันจากกล้องหรือคลังรูป เลื่อนและซูมให้พอดีได้, แก้การสแกนคำที่อ่านรูปไม่ได้ใน APK ของ Release, อัปเดตต่อเองหลังอนุญาตให้ติดตั้งแอปในการตั้งค่า, ปรับข้อความในแอปให้อ่านเป็นธรรมชาติขึ้น |
 | v3.5.0 | แปลจากแอปอื่นโดยเลือกหรือแชร์ข้อความ, เกมเติมคำในประโยค, วิดเจ็ตคำวันนี้บนหน้าจอหลัก (แปลจากแอปอื่นและวิดเจ็ตมีเฉพาะ Android), GitHub Actions build เฉพาะ APK |
 | v3.4.2 | APK เซ็นด้วยกุญแจถาวร ตั้งแต่เวอร์ชันนี้อัปเดตทับในแอปได้ ผู้ที่มีเวอร์ชันก่อนหน้าต้องสำรองคำ ลบแอป แล้วลงใหม่หนึ่งครั้ง |

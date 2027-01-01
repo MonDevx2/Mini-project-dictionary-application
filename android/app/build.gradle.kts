@@ -47,6 +47,13 @@ android {
         }
     }
 
+    packaging {
+        // The native code makes up most of the APK. Compressed, a new version
+        // is about 37 MB to download instead of 67. The phone unpacks only the
+        // part for its own processor.
+        jniLibs.useLegacyPackaging = true
+    }
+
     buildTypes {
         release {
             signingConfig = signingConfigs.getByName(if (keystore != null) "release" else "debug")

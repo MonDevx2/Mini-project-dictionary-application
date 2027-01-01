@@ -14,7 +14,7 @@ import 'core/word_widget.dart';
 import 'data/dictionary_db.dart';
 import 'screens/home_shell.dart';
 
-const appVersion = '3.6.0';
+const appVersion = '3.7.0';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -32,38 +32,64 @@ Future<void> main() async {
   await Updater.instance.start(state, appVersion);
 }
 
-class DictionaryApp extends StatelessWidget {
+class DictionaryApp extends StatefulWidget {
   const DictionaryApp({super.key, required this.state});
   final AppState state;
 
   @override
+  State<DictionaryApp> createState() => _DictionaryAppState();
+}
+
+class _DictionaryAppState extends State<DictionaryApp> {
+  (Color, ThemeMode, String, double)? _look;
+  late Widget _app;
+
+  @override
   Widget build(BuildContext context) {
+    final state = widget.state;
     return AppScope(
       state: state,
       child: ListenableBuilder(
         listenable: state,
-        builder: (context, _) => MaterialApp(
-          title: 'Dictionary',
-          debugShowCheckedModeBanner: false,
-          theme: buildTheme(state.accent, Brightness.light),
-          darkTheme: buildTheme(state.accent, Brightness.dark),
-          themeMode: state.themeMode,
-          locale: Locale(state.languageCode),
-          supportedLocales: const [Locale('th'), Locale('en')],
-          localizationsDelegates: const [
-            GlobalMaterialLocalizations.delegate,
-            GlobalWidgetsLocalizations.delegate,
-            GlobalCupertinoLocalizations.delegate,
-          ],
-          builder: (context, child) => MediaQuery(
-            data: MediaQuery.of(context).copyWith(
-              textScaler: TextScaler.linear(state.textScale),
-            ),
-            child: child!,
-          ),
-          home: const HomeShell(),
-        ),
+        builder: (context, _) {
+          // Every answer in a game changes the state. Working out all colours
+          // again is only needed when the look itself has changed.
+          final look = (
+            state.accent,
+            state.themeMode,
+            state.languageCode,
+            state.textScale,
+          );
+          if (look != _look) {
+            _look = look;
+            _app = _build(state);
+          }
+          return _app;
+        },
       ),
     );
   }
+
+  static Widget _build(AppState state) => MaterialApp(
+        title: 'Dictionary',
+        debugShowCheckedModeBanner: false,
+        theme: buildTheme(state.accent, Brightness.light),
+        darkTheme: buildTheme(state.accent, Brightness.dark),
+        themeMode: state.themeMode,
+        locale: Locale(state.languageCode),
+        supportedLocales: const [Locale('th'), Locale('en')],
+        localizationsDelegates: const [
+          GlobalMaterialLocalizations.delegate,
+          GlobalWidgetsLocalizations.delegate,
+          GlobalCupertinoLocalizations.delegate,
+        ],
+        builder: (context, child) => MediaQuery(
+          data: MediaQuery.of(context).copyWith(
+            textScaler: TextScaler.linear(state.textScale),
+          ),
+          child: child!,
+        ),
+        // A scope of its own, which rests while a game covers it.
+        home: AppScope(state: state, child: const HomeShell()),
+      );
 }

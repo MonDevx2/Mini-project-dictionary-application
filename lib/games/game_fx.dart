@@ -130,9 +130,11 @@ class ParticleFieldState extends State<ParticleField>
   @override
   Widget build(BuildContext context) {
     return IgnorePointer(
-      child: CustomPaint(
-        painter: _ParticlePainter(_particles),
-        size: Size.infinite,
+      child: RepaintBoundary(
+        child: CustomPaint(
+          painter: _ParticlePainter(_particles),
+          size: Size.infinite,
+        ),
       ),
     );
   }

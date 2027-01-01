@@ -16,7 +16,7 @@ class DictionaryDb {
   static final DictionaryDb instance = DictionaryDb._();
 
   /// Bump when the bundled database asset changes, so the copy is refreshed.
-  static const _dbVersion = 2;
+  static const _dbVersion = 3;
   static const _fileName = 'lexitron_v$_dbVersion.sqlite';
 
   /// Longer than any headword. SQLite refuses very long search patterns.
@@ -45,8 +45,8 @@ class DictionaryDb {
     }
     await Directory(dir).create(recursive: true);
     // Remove copies left behind by older versions of the app.
-    for (final old in ['lexitron.sqlite', 'lexitron_v1.sqlite']) {
-      final f = File(p.join(dir, old));
+    for (final old in ['', '_v1', '_v2']) {
+      final f = File(p.join(dir, 'lexitron$old.sqlite'));
       if (await f.exists()) await f.delete();
     }
     final data = await rootBundle.load('assets/db/lexitron.sqlite');
@@ -63,11 +63,9 @@ class DictionaryDb {
   Future<Database> _openCopy(String path) async {
     final db = await openDatabase(path);
     try {
-      // Indexes make prefix search and exact lookups fast.
-      await db.execute(
-          'CREATE INDEX IF NOT EXISTS idx_eng_search ON eng2th(esearch COLLATE NOCASE)');
-      await db.execute(
-          'CREATE INDEX IF NOT EXISTS idx_th_search ON th2eng(tsearch)');
+      // Fails when the copy is not whole.
+      await db.rawQuery('SELECT (SELECT min(id) FROM eng2th), '
+          '(SELECT min(id) FROM th2eng)');
       return db;
     } on DatabaseException {
       await db.close();
@@ -112,7 +110,7 @@ class DictionaryDb {
     // missed: "beautifull" starts "beautifully" but is closer to "beautiful".
     if (hits.length >= 5) return SearchResult(hits);
     final close =
-        closestWords(q, await _headwords(english), rank: lists.rank, limit: 6);
+        (await _headwords(english)).closest(q, rank: lists.rank, limit: 6);
     if (hits.isNotEmpty) {
       final shown = {for (final h in hits) h.word};
       final more = close.where((w) => editDistance(q, w, limit: 1) == 1);
@@ -126,18 +124,21 @@ class DictionaryDb {
         close.isEmpty ? Correction.none : Correction.spelling);
   }
 
-  final _headwordCache = <bool, List<String>>{};
+  final _headwordCache = <bool, SpellingIndex>{};
 
   /// Every single-word headword, read once and kept for spelling checks.
-  Future<List<String>> _headwords(bool english) async {
+  Future<SpellingIndex> _headwords(bool english) async {
     final cached = _headwordCache[english];
     if (cached != null) return cached;
-    final db = await _database;
-    final (table, col) =
-        english ? ('eng2th', 'esearch') : ('th2eng', 'tsearch');
-    final rows = await db.rawQuery('SELECT DISTINCT $col AS w FROM $table '
-        "WHERE length($col) BETWEEN 2 AND 24 AND $col NOT LIKE '% %'");
-    return _headwordCache[english] = [for (final r in rows) r['w'] as String];
+    // In a few long rows: handing over one row for each of the 36,000 words
+    // would hold up the screen.
+    final rows = await (await _database).query('spelling',
+        columns: ['words'],
+        where: 'english = ?',
+        whereArgs: [english ? 1 : 0],
+        orderBy: 'rowid');
+    return _headwordCache[english] =
+        SpellingIndex([for (final r in rows) r['words'] as String].join('\n'));
   }
 
   /// Rows for exactly these [words], in the same order.
@@ -149,10 +150,12 @@ class DictionaryDb {
         ? ('eng2th', 'esearch', 'tentry')
         : ('th2eng', 'tsearch', 'eentry');
     final marks = List.filled(words.length, '?').join(', ');
+    // The index for English ignores case, so it only helps a search that does.
+    final any = english ? '$col COLLATE NOCASE IN ($marks) AND ' : '';
     final rows = await db.rawQuery(
       "SELECT $col AS w, group_concat($to, ', ') AS t FROM $table "
-      'WHERE $col IN ($marks) GROUP BY $col',
-      words,
+      'WHERE $any$col IN ($marks) GROUP BY $col',
+      [if (english) ...words, ...words],
     );
     final byWord = {for (final r in rows) r['w']: _hit(r, english)};
     return [
@@ -219,34 +222,34 @@ class DictionaryDb {
   /// Suggestions whose headword starts with [q]; exact match first.
   Future<List<WordHit>> _startingWith(String q, {int limit = 30}) async {
     if (q.isEmpty) return const [];
-    final db = await _database;
-    final like = '${_escapeLike(q)}%';
-    if (isThaiText(q)) {
-      final rows = await db.rawQuery(
-        "SELECT tsearch AS w, group_concat(eentry, ', ') AS t FROM th2eng "
-        "WHERE tsearch LIKE ? ESCAPE '\\' GROUP BY tsearch "
-        'ORDER BY (tsearch = ?) DESC, length(tsearch), tsearch LIMIT ?',
-        [like, q, limit],
-      );
-      return rows.map((r) => _hit(r, false)).toList();
-    }
-    final rows = await db.rawQuery(
-      "SELECT esearch AS w, group_concat(tentry, ', ') AS t FROM eng2th "
-      "WHERE esearch LIKE ? ESCAPE '\\' COLLATE NOCASE GROUP BY esearch "
-      'ORDER BY (lower(esearch) = lower(?)) DESC, length(esearch), esearch LIMIT ?',
-      [like, q, 300],
+    final english = !isThaiText(q);
+    // First only the words, which the index holds. The meanings of the 8,000
+    // words with a "c" would take much longer to read than to throw away.
+    // A range and not LIKE, which does not use the index.
+    final rows = await (await _database).rawQuery(
+      english
+          ? 'SELECT DISTINCT esearch AS w FROM eng2th '
+              'WHERE esearch >= ? COLLATE NOCASE AND esearch < ? COLLATE NOCASE '
+              'ORDER BY (lower(esearch) = lower(?)) DESC, length(esearch), '
+              'esearch LIMIT ?'
+          : 'SELECT DISTINCT tsearch AS w FROM th2eng '
+              'WHERE tsearch >= ? AND tsearch < ? '
+              'ORDER BY (tsearch = ?) DESC, length(tsearch), tsearch LIMIT ?',
+      [q, '$q\u{10FFFF}', q, english ? 300 : limit],
     );
-    // Common words first: "sma" suggests small and smart before smack.
-    final lists = await WordLists.load();
-    final hits = rows.map((r) => _hit(r, true)).toList();
-    final order = {for (final (i, h) in hits.indexed) h: i};
-    int rank(WordHit h) =>
-        h.word.toLowerCase() == q.toLowerCase() ? -1 : lists.rank(h.word);
-    hits.sort((a, b) {
-      final d = rank(a) - rank(b);
-      return d != 0 ? d : order[a]! - order[b]!;
-    });
-    return hits.take(limit).toList();
+    final words = [for (final r in rows) r['w'] as String];
+    if (english) {
+      // Common words first: "sma" suggests small and smart before smack.
+      final lists = await WordLists.load();
+      final lower = q.toLowerCase();
+      final order = {for (final (i, w) in words.indexed) w: i};
+      int rank(String w) => w.toLowerCase() == lower ? -1 : lists.rank(w);
+      words.sort((a, b) {
+        final d = rank(a) - rank(b);
+        return d != 0 ? d : order[a]! - order[b]!;
+      });
+    }
+    return _hitsFor(words.take(limit).toList(), english: english);
   }
 
   WordHit _hit(Map<String, Object?> r, bool english) {
@@ -368,7 +371,4 @@ class DictionaryDb {
         .toSet()
         .toList();
   }
-
-  static String _escapeLike(String s) =>
-      s.replaceAll(r'\', r'\\').replaceAll('%', r'\%').replaceAll('_', r'\_');
 }

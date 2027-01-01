@@ -122,7 +122,7 @@ void main() {
   group('the copied dictionary', () {
     late File file;
     setUp(() async => file = File(p.join(
-        await databaseFactory.getDatabasesPath(), 'lexitron_v2.sqlite')));
+        await databaseFactory.getDatabasesPath(), 'lexitron_v3.sqlite')));
 
     for (final (name, damage) in <(String, void Function(File))>[
       (
@@ -163,7 +163,7 @@ void main() {
 
     test('of an older version is removed', () async {
       await db.close();
-      final old = File(p.join(file.parent.path, 'lexitron_v1.sqlite'))
+      final old = File(p.join(file.parent.path, 'lexitron_v2.sqlite'))
         ..writeAsStringSync('old');
       file.deleteSync();
       await db.warmUp();
